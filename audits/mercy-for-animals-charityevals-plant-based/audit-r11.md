@@ -2,7 +2,7 @@
 Result: 0.02812 ced/$ = 1.664e-4 years of healthy life per 1,000 dollars (range 5.271e-5 – 6.478e-4, 0% of draws at or below zero, as audit-model prints them: the page's); ranked animal-welfare median about 0.0015 (x0.11). Headline on main 9fde95c3 2.204e-4 -> 1.664e-4 (-24%). Pledge-cost: no pledge branch, no change.
 Verdict: fail
 Model-sha: 860997cfe8e6d034e7c371b870b62b9b39139f836f7ebc210e67c927818c798c
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD` on the model: one row, `sch_attribution_share_shared` now `@coalition_credit.brazil_school_meals_mercy_for_animals` (30%, was a typed 45%). The Brazil pool adds to 100% (35/30/20/10/5; test passes); the US branches' 50% and 75% stay typed (explained). The move is the rule's: the school branch's share of the result at 0.73 x (0.30/0.45) + 0.27 = 0.757 reproduces the -24% (0.755 observed). Invariants pass.
 Preflight: passes (as on main; low: simulation out of date).
 Previous round: round 10 passed (no open high or medium).

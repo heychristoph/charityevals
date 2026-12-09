@@ -2,7 +2,7 @@
 Result: 0.5490 ced/$ = 0.003249 years of healthy life per 1,000 dollars (range 6.633e-4 - 0.01694, 1% of draws at or below zero); unchanged by the fix. Result shares by branch (ced, net of the cost): hens 79%, broilers 17%, shrimp 4%, Transfarmation under 0.1%.
 Verdict: fail
 Model-sha: 28f97fd07c7877463955bb71d4ebbd023a94ef68af03631d243e8021c75f5c3d
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD` on the model, write-up, facts/next_dollar.json and scripts/beneficiary-countries.ts, against the previous round's findings; every number the fixer typed or rendered recomputed with the engine (`audit-model.ts`, row values at the defaults). Round 5 finding 1 (`hen_switches_cap` peer mention): resolved. Finding 3 (text): resolved: the hens bullet says "weren't brought by a state law instead of the pledge", the dearer-eggs side effect and a Compliance cost bullet are added (the bullet sits after a blank line, a cosmetic list break), "What drives the result" names the cost, the summary names it, the left-out "buyers' higher prices" gap, route and write-up line are replaced by a modelled route (share 0.22, rows `hen_compliance_uov`, `br_compliance_uov`; cost is 22% of gross, checked). Finding 4 (low, prose): done, the explainer renders `{{row:hen_attribution_share_shared}}`. Finding 2 (`beneficiaries`): NOT resolved, see 1.
 Preflight: passes (no blocking line); low: simulation out of date. No `peer-mention`.
 Previous round: round 5 (fail: 3 mediums).

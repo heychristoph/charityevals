@@ -3,7 +3,7 @@
 Result: 0.001823 years of healthy life per $1,000 (0.3081 ced/$; check.ts prints 0.0018), unchanged by the fix (one explainer). Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
 Model-sha: a7216d557590132c18bec712007b823a8e1376d221f300c50e0a40fca43d759d
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/humane-society-of-the-united-states-charityevals-plant-based.json writeups/humane-society-of-the-united-states-charityevals-plant-based.md scripts/beneficiary-countries.ts`: the intl_brazil_share explainer only (the script diff touches other models' rows).
 Previous round: round 8 (pass: 0 high, 0 medium, 1 low).
 

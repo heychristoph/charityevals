@@ -2,7 +2,7 @@
 Result: 6.605e-4 years of healthy life per $1,000 (0.1116 ced/$; range -0.001437 to 0.01038 as the page shows it, 65% of draws at or below zero); pledge-cost moved it 7.057e-4 -> 6.605e-4 (-6.4%), coalition-credit did not touch it. Composition: gain 0.1480 ced (the old 0.1559 less the larger leakage and the new substitution) less the shoppers' cost 0.0367 (ced_from_uov, unchanged).
 Verdict: fail
 Model-sha: 151ea845b169406a7e9db6a0b8cab0448869d4b91e0912a3e1be61cb82fa0fb2
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/animal-policy-international-charityevals.json writeups/animal-policy-international-charityevals.md` (the model: `se_leakage_share` split by species, new `se_substitution_share` and `egg_gain_share`, `unmodelled_benefits_adj`, `eu_battery_cost_ratio` now the shared fact; the write-up is unchanged); the shared facts the rows read (facts/sad_factors.json, facts/compliance_costs.json); docs/normalization.md 2.21; the beneficiary fields (already passed in round 6).
 Previous round: round 6, no open high or medium (its low on `beneficiaries_note` is in the file as fixed).
 

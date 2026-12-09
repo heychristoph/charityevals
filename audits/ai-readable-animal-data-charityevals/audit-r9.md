@@ -2,7 +2,7 @@
 Result: 1.971e-4 years of healthy life per $1,000 (0.03332 ced/$; range 0.000 to 0.001729, 20% of draws at or below zero), unchanged from round 8; shoppers' cost -0.001621 ced (4.6% of the gross gain).
 Verdict: pass
 Model-sha: 1e2b472c5bb516c795ed0b1304cbc569d60258ac93982c77cf9f66fe8aa680d2
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/ai-readable-animal-data-charityevals.json writeups/ai-readable-animal-data-charityevals.md facts/next_dollar.json scripts/beneficiary-countries.ts`: the `gaps` entry for shoppers' prices (deleted), the routes entry (now modelled, share 0.05), the write-up's routes table (lines 22 and 31), line 79 and the deleted bullet on shoppers' prices. The facts/next_dollar.json and scripts/beneficiary-countries.ts changes are other models' (Mercy For Animals, THL), not read by this one.
 Previous round: round 8: medium 1 (page said shoppers' prices are not counted) resolved; low 2 (leakage row text, eggs' 10%) resolved; low 3 was a note.
 

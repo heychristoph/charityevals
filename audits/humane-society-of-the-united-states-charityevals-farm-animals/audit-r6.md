@@ -3,7 +3,7 @@
 Result: 6.653e-4 years of healthy life per $1,000 (0.1124 ced/$; check.ts prints 0.00067), unchanged by the fix (text only). Verdict: **pass** (0 high, 0 medium, 2 low).
 Verdict: pass
 Model-sha: a923501b08694470613fe1d690125503875e289da94f1243ca4348bfecd5c801
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/humane-society-of-the-united-states-charityevals-farm-animals.json writeups/humane-society-of-the-united-states-charityevals-farm-animals.md facts/next_dollar.json scripts/beneficiary-countries.ts` (write-up unchanged; the facts and script diffs touch other models): the summary, story step 4, and the explainer on sads_pig.
 Previous round: round 5 (fail: 1 medium, 3 low).
 

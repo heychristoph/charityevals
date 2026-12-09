@@ -2,7 +2,7 @@
 Result: 6.605e-4 years of healthy life per $1,000 (0.1116 ced/$; range -0.001437 to 0.01038, 65% of draws at or below zero), as in round 7: the fix touched text only.
 Verdict: pass
 Model-sha: 151ea845b169406a7e9db6a0b8cab0448869d4b91e0912a3e1be61cb82fa0fb2
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/animal-policy-international-charityevals.json writeups/animal-policy-international-charityevals.md facts/next_dollar.json scripts/beneficiary-countries.ts`: the write-up's Adjustments bullet (line 27) only; the model is unchanged. The facts/next_dollar.json and scripts/beneficiary-countries.ts changes are other models' (Mercy For Animals, THL), not read by this one.
 Previous round: round 7 medium 1 (stale leakage text) resolved; its low 2 was a note.
 

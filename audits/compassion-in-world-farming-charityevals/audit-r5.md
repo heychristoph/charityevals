@@ -3,7 +3,7 @@
 Result: 0.003349 years of healthy life per $1,000 (0.5660 ced/$; check.ts prints 0.0033), headline 0.004745 -> 0.003349 (-29%), matching the inventory. Coalition-credit moved nothing here; pledge-cost moved it -29%. Composition at the defaults (ced_per_donor_dollar 0.566): China hens and the 2024 branch 0.1748 (31%), broilers 0.6434 (114%), extra emissions -0.0432 (-7.6%), pledges' compliance costs -0.2091 (-37%). Verdict: **fail** (2 high, 2 medium, 2 low).
 Verdict: fail
 Model-sha: ca985451cc6ad9af8680e82f411a405dabb53528c3ce42885a3ae096130c3a92
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/compassion-in-world-farming-charityevals.json writeups/compassion-in-world-farming-charityevals.md` (write-up unchanged): se_leakage_share and se_substitution_share (China hens), outcome_total and sads_chicken, payer rows, bro_hic_share, bcc_/acc_/cnhen_/cnbro_compliance_uov, compliance_uov, ced_from_uov.
 Previous round: round 4 passed (no open high or medium).
 

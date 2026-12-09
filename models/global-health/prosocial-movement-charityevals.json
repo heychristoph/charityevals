@@ -14,7 +14,7 @@
   "url": "https://charityevals.org/prosocial-movement",
   "checked": "2026-12-04"
  },
- "summary": "An idea, not a charity: a secular membership community, with local chapters in US cities that meet weekly, small groups, shared vegan meals and campaign days, whose members commit to give 10% of their income to highly effective charities, eat a vegan diet, keep up wellbeing practices and campaign. Counting a dollar as part of its first five years' budget, it builds about {{row:chapter_years}} chapter-years, draws {{row:new_members}} new regulars and {{row:new_pledges}} 10% commitments, whose giving over their working lives, by the site's shared pledge persistence and the share the movement causes, is about {{row:caused_per_dollar}} its budget, before GiveWell's share of the credit for the part its research directs. Valued where members give, net of where shifted money would have gone, with the missing-data step and the shared chance a new organisation succeeds, that is almost all of the result, about {{result}} years of healthy life per 1,000 dollars; members' career changes add about a tenth, and their diet change (animals, climate, health), wellbeing, deaths averted and campaigning together well under 1%. The biggest uncertainties are how many people join and commit, how much they give, and how far a weekly community keeps them giving; the range is wide because the result is mostly uncertainty about a movement that doesn't exist yet.",
+ "summary": "An idea, not a charity: a secular membership community, with local chapters in US cities that meet weekly, small groups, shared vegan meals and campaign days, whose members commit to give 10% of their income to highly effective charities, eat a vegan diet, keep up wellbeing practices and campaign. Counting a dollar as part of its first five years' budget, it builds about {{row:chapter_years}} chapter-years, draws {{row:new_members}} new regulars and {{row:new_pledges}} 10% commitments, whose giving over their working lives, by the site's shared pledge persistence and the share the movement causes, is about {{row:caused_per_dollar}} its budget, before GiveWell's share of the credit for the part its research directs. Valued where members give, net of where shifted money would have gone, with the missing-data step and the shared chance a new organisation succeeds, that is the core of the result; members' career changes add about a tenth of it, and their diet change (animals, climate, health), wellbeing, deaths averted and campaigning together well under 1%. Within it is a long shot: a chance of about {{row:takeoff_chance}} that the movement takes off into a mass movement of a million members or more, which at its expected value multiplies the best guess by about five, and which the site's default setting for long shots counts at a small part of its odds, set against a smaller chance that at that scale the movement's own costs exceed the good it does, which at the default setting outweighs it slightly. The result is about {{result}} years of healthy life per 1,000 dollars. The biggest uncertainties are how many people join and commit, how much they give, how far a weekly community keeps them giving, and whether a movement like this can spread at all; the range is wide because the result is mostly uncertainty about a movement that doesn't exist yet.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Prosocial movement, a secular membership community, modelled as an idea (2026)",
@@ -90,6 +90,12 @@
    "title": "Career changes",
    "kind": "ours",
    "explainer": "Members who move into high-impact jobs: per career changed, the pay they give up for the years they stay, valued at the causes members give to, times the share of changes the movement caused (docs/normalization.md 2.8)."
+  },
+  {
+   "id": "takeoff",
+   "title": "Long shot: the movement takes off",
+   "kind": "ours",
+   "explainer": "A small chance that the movement grows into a mass movement after its first five years, valued per member as in the base case. This departs on purpose from the rule that an idea model counts only what its first five years buy: the case for a movement like this rests on the chance it spreads (the owner's decision, December 2026; .claude/skills/build-cea/templates/proposals/2026-12-04-idea-movement-takeoff.md would count it in every idea of this kind). Ordinary growth after year five, short of a takeoff, stays left out."
   },
   {
    "id": "adjustments",
@@ -1549,7 +1555,9 @@
    "section": "adjustments",
    "label": "Chance the new movement succeeds",
    "format": "percent",
-   "single_event": true,
+   "single_event": {
+    "with": "movement"
+   },
    "formula": "@meta.success_chance_new_org",
    "explainer": "The shared chance that a new, not-yet-proven organisation succeeds (facts: meta.success_chance_new_org), drawn as one event. A money-moving idea takes the shared step alone (build-idea-cea I4): a movement that fails still leaves some members giving and some vegan."
   },
@@ -1606,7 +1614,7 @@
    "section": "outcome",
    "label": "Total value, units of value",
    "format": "number",
-   "formula": "(downstream_value * total_adj + moved_value + careers_value + deaths_value + activism_value) * (1 + unmodelled_benefits_adj) + (uov_from_ced + uov_from_tco2e + uov_from_daly + uov_from_existence + uov_from_wellby) * (1 + unmodelled_benefits_adj)",
+   "formula": "(downstream_value * total_adj + moved_value + careers_value + deaths_value + activism_value + takeoff_value) * (1 + unmodelled_benefits_adj) + (uov_from_ced + uov_from_tco2e + uov_from_daly + uov_from_existence + uov_from_wellby) * (1 + unmodelled_benefits_adj)",
    "unit": "units of value",
    "explainer": "The giving, careers, members' deaths averted and activism in units of value, plus the animals, climate, members' diet health and wellbeing through their bridges, with the net unmodelled share."
   },
@@ -1875,10 +1883,178 @@
    "formula": "regulars_per_chapter * pledge_share",
    "unit": "people",
    "explainer": "For checking only (no row reads it): regulars times the share who commit, a stock of pledged members. Local groups that promote Giving What We Can's pledge have a mean of 16 and a median of 10 regulars, with a mean of 5 and a median of 2 or fewer members who have taken Giving What We Can's pledge (the 2019 survey of local group organisers by LEAN, Rethink Priorities and the Centre for Effective Altruism; members counted, not only regulars), a pledge rate among regulars of about 20% or less to 31% against this model's 30%. The chapter has more committed givers because it is bigger, which regulars_per_chapter argues from congregations."
+  },
+  {
+   "id": "takeoff_given_success",
+   "domain": "share",
+   "section": "takeoff",
+   "label": "Chance the movement becomes a mass movement (a million members or more within about 40 years), if its first five years succeed",
+   "format": "percent",
+   "value": {
+    "low": 0.001,
+    "best": 0.005,
+    "high": 0.02
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Barker (1999), New religious movements: their incidence and significance (LSE Research Online)",
+    "url": "https://researchonline.lse.ac.uk/id/eprint/11887",
+    "retrieved": "2026-12-04",
+    "note": "Checked against the chapter (accepted version PDF): two thousand or more new religions in the West and the lower tens of thousands worldwide; only a very few with any credibility claim millions of members."
+   },
+   "explainer": "Our judgment, from base rates. Of the two thousand or more new religions in the West and the low tens of thousands worldwide (Barker 1999), only a very few claim a million members or more (the Latter-day Saints, Jehovah's Witnesses, Soka Gakkai, the Bahá'í Faith); Alcoholics Anonymous, a fellowship without a church, reached about 2 million in 80 years. Secular congregations have not: Ethical Culture (1876) has fewer than 10,000 members, and Sunday Assembly (2013) shrank from about 70 chapters to 48 by 2019. A movement that has already run 12 chapters for five years is past the stage where most fail, which raises the odds several times; its demands (a tenth of income, a vegan diet) put it at the high tension that Stark's model says limits growth. 0.5%, from 0.1% to 2%."
+  },
+  {
+   "id": "takeoff_chance",
+   "section": "takeoff",
+   "label": "Chance the movement takes off (one event)",
+   "format": "percent",
+   "formula": "organisation_success * takeoff_given_success",
+   "explainer": "The chance it succeeds in its first five years times the chance it then takes off, drawn as one event that happens only in a world where the movement succeeds (docs/normalization.md 2.18; drawn with organisation_success). The site's risk setting counts a long shot below its expected value.",
+   "domain": "share",
+   "single_event": {
+    "with": "movement"
+   }
+  },
+  {
+   "id": "takeoff_members",
+   "domain": "positive",
+   "section": "takeoff",
+   "label": "People who join after year five, if it takes off",
+   "format": "number",
+   "value": {
+    "low": 1000000,
+    "best": 3000000,
+    "high": 20000000
+   },
+   "kind": "judgment",
+   "unit": "people",
+   "source": {
+    "title": "Deseret News (2011), 14 million Mormons and counting, on Stark's 1984 'The Rise of a New World Faith'",
+    "url": "https://www.deseret.com/2011/1/24/20169091/14-million-mormons-and-counting",
+    "retrieved": "2026-12-04",
+    "quote": "By 2080 there will be 63,939,000 members of the LDS Church.",
+    "note": "Stark's low projection (30% growth a decade); the high one, 267,452,000, assumed 50%. Membership passed 14 million in 2010, 180 years after the founding."
+   },
+   "explainer": "Our judgment of what 'takes off' means: a million members or more at a time within about 40 years, with members staying a few years on average, so about 3 million join over the period; up to 20 million for a movement on the scale of the Latter-day Saints (14 million members 180 years after their founding; Stark's 1984 low projection was 64 million by 2080)."
+  },
+  {
+   "id": "takeoff_join_years",
+   "domain": "positive",
+   "section": "takeoff",
+   "label": "Years from the gift to the average takeoff member joining",
+   "format": "number",
+   "value": {
+    "low": 10,
+    "best": 20,
+    "high": 35
+   },
+   "kind": "judgment",
+   "unit": "years",
+   "source": {
+    "title": "Alcoholics Anonymous (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Alcoholics_Anonymous",
+    "retrieved": "2026-12-04",
+    "quote": "By 2018, AA had 2,087,840 members and 120,300 AA groups worldwide.",
+    "note": "AA dates its origin to 1935."
+   },
+   "explainer": "Our judgment: growth to a million members takes decades (Alcoholics Anonymous reached about 2 million over 80 years; the Latter-day Saints passed 14 million 180 years after their founding), so the average member joins about 20 years after the gift, from 10 to 35."
+  },
+  {
+   "id": "takeoff_wait_discount",
+   "section": "takeoff",
+   "label": "Discount for the extra wait before takeoff members join",
+   "format": "percent",
+   "formula": "(1 + $discount_rate) ^ -(takeoff_join_years - join_wait_years)",
+   "explainer": "The wait beyond the one the base case's members already carry (join_wait_years)."
+  },
+  {
+   "id": "value_per_member",
+   "section": "takeoff",
+   "label": "Value of a new member in the base case, if the movement succeeds (units of value)",
+   "format": "number",
+   "formula": "(moved_value + careers_value) / (new_members * success_adj)",
+   "unit": "units of value",
+   "explainer": "The giving and career branches per new member, with every step they carry (own effect, GiveWell's share of the credit, the effective share, the mobiliser's share, missing data), less the success step, since the takeoff happens only if the movement succeeds. The diet, wellbeing, longevity and activism branches (under 1% together) are left out of it."
+  },
+  {
+   "id": "takeoff_cost_per_member",
+   "domain": "positive",
+   "section": "takeoff",
+   "label": "The movement's own spending per member who joins at scale (US dollars)",
+   "format": "usd",
+   "value": {
+    "low": 300,
+    "best": 2000,
+    "high": 6000
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "NORC, Tracking the professional and economic outlook of congregations (National Congregations Study 2018–19)",
+    "url": "https://www.norc.org/research/library/tracking-the-professional-and-economic-outlook-of-congregations.html",
+    "retrieved": "2026-12-09",
+    "quote": "the median congregation had only 70 regular participants, counting both adults and children, and an annual budget of $100,000. At the same time, the average attendee worshiped in a congregation with 360 regular participants and a budget of $450,000",
+    "note": "Sunday Assembly's figures: Charity Commission register, charity 1162995, financial history (central charity only, years ending 31 December 2020 to 2024)."
+   },
+   "explainer": "Our judgment. A member-year costs from very little in groups that meet in free space with volunteer leaders (a judgment: the Sunday Assembly's central charity spends £22,600 to £39,700 a year, its chapters volunteer-run and funded) to about $1,250 for the average US congregation attendee ($450,000 a year for 360 regular participants; $100,000 for 70 at the median congregation), and a member stays about three years (takeoff_members), so about $3,750 at a congregation's cost. The best guess is about half that, $2,000, because the movement's chapters run on volunteer leaders and shared venues without clergy or buildings, as the founding years' cost per new regular at its best guess shows ($25,000 a chapter-year with its share of overhead, for 15 new regulars: about $2,100). Drawn on its own, not from the founding years' draws of recruitment: a movement that takes off is one whose chapters recruit well, and tying the two would pair a takeoff with the worst recruitment."
+  },
+  {
+   "id": "later_cost_per_member",
+   "section": "takeoff",
+   "label": "The movement's own running cost per new member at scale, in units of value",
+   "format": "number",
+   "formula": "takeoff_cost_per_member * prior_dollar_value * mobiliser_share * join_wait_discount",
+   "unit": "units of value",
+   "explainer": "After year five members and later donors pay for the chapters and the central team: the cost per member who joins, valued at what that money would have done where it would otherwise have gone (the cause-mix prior), at the mobiliser's share, since the share applies to the good net of its cost (docs/normalization.md 2.24). Discounted for the base case's wait (join_wait_discount), as value_per_member is, so the extra wait (takeoff_wait_discount) dates cost and value alike to when takeoff members join."
+  },
+  {
+   "id": "takeoff_scale_value",
+   "domain": "share",
+   "section": "takeoff",
+   "label": "Value of a dollar given at takeoff scale against one given now",
+   "format": "percent",
+   "value": {
+    "low": 0.3,
+    "best": 0.5,
+    "high": 0.8
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment. At about a million members, 30% committed, giving about $6,500 a year with 30% of it caused by the movement, it would add several hundred million dollars a year, about as much as GiveWell directed in its 2024 metrics year ($397 million), so the next charities funded would be less cost-effective than today's top ones; GiveWell funds below its top charities at a bar it sets several times lower in value than its best. Half, from 30% to 80%."
+  },
+  {
+   "id": "takeoff_counterfactual_adj",
+   "domain": "share",
+   "section": "takeoff",
+   "label": "Share of a takeoff that wouldn't have happened anyway, through a similar movement",
+   "format": "percent",
+   "value": {
+    "low": 0.5,
+    "best": 0.8,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment. Secular congregations (Ethical Culture, Sunday Assembly) and pledge communities exist, and none has taken off, so a similar movement taking off in this one's place within the same decades is possible but unlikely. 80%, from 50% to 95%. The credit the founding years share with the movement's later leaders and members is the mobiliser's share, which value_per_member and later_cost_per_member already carry once (docs/normalization.md 2.24); its members' unpaid time is a resource only with credit by share of resources, as in the base case."
+  },
+  {
+   "id": "takeoff_cost_adj",
+   "section": "takeoff",
+   "label": "The expected budget against the full budget, for the long shot",
+   "format": "number",
+   "formula": "1 / (organisation_success + (1 - organisation_success) * failure_cost_share)",
+   "explainer": "As in the success step (success_adj): a movement that fails spends only part of its budget, so the long shot, which happens only if it succeeds, is set against the expected budget, not the full one (docs/normalization.md 2.8)."
+  },
+  {
+   "id": "takeoff_value",
+   "section": "takeoff",
+   "label": "Value of the takeoff, units of value",
+   "format": "number",
+   "formula": "takeoff_chance * takeoff_members * (value_per_member * takeoff_scale_value - later_cost_per_member) * takeoff_wait_discount * takeoff_counterfactual_adj * takeoff_cost_adj",
+   "unit": "units of value",
+   "explainer": "The chance it takes off times the members who join, each worth the base case's value per member (which already carries the mobiliser's share once) at the lower value of money at that scale, less the movement's own cost of reaching them; after the extra wait, for the share that wouldn't have happened anyway, against the expected budget."
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new movement whose members commit to give 10%, eat vegan and look after each other would bring **{1000 * new_pledges / cost_total} giving commitments**, whose giving over their working lives, **{1000 * caused_donations / cost_total|$}** caused, does almost all of the good, if the movement succeeds.",
+  "sentence": "$1,000 to a new movement whose members commit to give 10%, eat vegan and look after each other would bring **{1000 * new_pledges / cost_total} giving commitments**, whose giving over their working lives, **{1000 * caused_donations / cost_total|$}** caused, does most of the good if the movement succeeds; a small chance that it takes off would add about four times as much again at its expected value.",
   "questions": {
    "new_regulars_per_chapter_year": "How many people become regulars in a chapter each year?",
    "pledge_share": "What share of them commit to give 10%?",
@@ -1916,7 +2092,7 @@
    "actor": "members",
    "outcome": "money moved to high-impact charities",
    "sign": "good",
-   "share": 0.82,
+   "share": 0.169,
    "decision": "modelled",
    "rows": [
     "new_pledges",
@@ -1926,14 +2102,14 @@
     "moved_value"
    ],
    "overlap": "Valued once, at the net value of a dollar moved, with GiveWell's share of the credit for the part its research directs taken out (the site's shared split); the careers route counts the pay members give up in new jobs, a different flow.",
-   "note": "Quick estimate: about 590 new regulars × 30% committing ≈ 180 commitments × $6,500 a year × about 6.0 discounted years of giving × 1.14 for unrecorded giving × 30% caused, after the wait ≈ $2.1 million caused, $1.7 million credited once GiveWell's share of the credit is taken out, at about 0.085 units of value net per dollar (77% reaching recommended charities, at the mobiliser's share), the missing-data step and the success step: about 60,000 units of value, about four fifths of the total."
+   "note": "Quick estimate: about 590 new regulars × 30% committing ≈ 180 commitments × $6,500 a year × about 6.0 discounted years of giving × 1.14 for unrecorded giving × 30% caused, after the wait ≈ $2.1 million caused, $1.7 million credited once GiveWell's share of the credit is taken out, at about 0.085 units of value net per dollar (77% reaching recommended charities, at the mobiliser's share), the missing-data step and the success step: about 60,000 units of value, about four fifths of the base case, about a sixth of the total with the long shot at its expected value."
   },
   {
    "route": "Members move into high-impact careers",
    "actor": "members",
    "outcome": "career changes into high-impact work",
    "sign": "good",
-   "share": 0.11,
+   "share": 0.023,
    "decision": "modelled",
    "rows": [
     "career_change_share",
@@ -1944,11 +2120,28 @@
    "note": "Quick estimate: about 590 new regulars × 2% ≈ 12 career changes × the shared career value at the members' causes, the missing-data and success steps: about 7,800 units of value, about a tenth. Under a fifth, but cheap to model from the shared career step."
   },
   {
+   "route": "The movement takes off into a mass movement of a million members or more, on the scale of a world religion",
+   "actor": "members, later leaders",
+   "outcome": "money moved to high-impact charities",
+   "sign": "good",
+   "share": 0.79,
+   "decision": "modelled",
+   "rows": [
+    "takeoff_given_success",
+    "takeoff_chance",
+    "takeoff_members",
+    "value_per_member",
+    "takeoff_value"
+   ],
+   "overlap": "Each takeoff member is valued as a base-case member (giving and careers), so it shares no member with the giving route: the base case counts those who join in the first five years, the takeoff those who join after.",
+   "note": "Quick estimate: a chance of about 1 in 360 (55.7% that it succeeds × 0.5% that it then takes off) × about 3 million members joining × (about 140 units of value each, the base case's value per member with the mobiliser's share in it, × 0.5 for the lower value of money at that scale, less about 9 for the movement's own cost per member, discounted like the value) × 0.51 for the longer wait × 80% that wouldn't have happened anyway × 1.27 for the expected budget ≈ 260,000 units of value: about four fifths of the total at its expected value. In about one takeoff in twelve the movement's own cost per member exceeds the good its members do (a costly movement whose giving is worth little at that scale), which the site's cautious settings weigh heavily. Harms at that scale (backlash against a mass vegan movement, strain on members) would grow with it. A long shot: the site's default setting for long shots counts it far below its expected value."
+  },
+  {
    "route": "Members' wellbeing from belonging to a weekly community and its practices",
    "actor": "members",
    "outcome": "members' wellbeing",
    "sign": "good",
-   "share": 0.003,
+   "share": 0.000618,
    "decision": "modelled",
    "rows": [
     "belonging_effect_sd",
@@ -1962,7 +2155,7 @@
    "actor": "members",
    "outcome": "members' deaths averted",
    "sign": "good",
-   "share": 0.002,
+   "share": 0.000412,
    "decision": "modelled",
    "rows": [
     "baseline_mortality",
@@ -1977,7 +2170,7 @@
    "actor": "members and their households",
    "outcome": "animal suffering averted",
    "sign": "good",
-   "share": 0.0001,
+   "share": 2.1e-05,
    "decision": "modelled",
    "rows": [
     "converts",
@@ -1993,7 +2186,7 @@
    "actor": "members and their households",
    "outcome": "greenhouse gases avoided",
    "sign": "good",
-   "share": 6e-05,
+   "share": 1.2e-05,
    "decision": "modelled",
    "rows": [
     "kg_co2e_per_convert_year",
@@ -2007,7 +2200,7 @@
    "actor": "members",
    "outcome": "members' health from diet",
    "sign": "good",
-   "share": 4e-05,
+   "share": 8e-06,
    "decision": "modelled",
    "rows": [
     "health_dalys_per_convert_year",
@@ -2036,7 +2229,7 @@
    "actor": "members, campaigning organisations, companies and governments",
    "outcome": "campaign wins by others",
    "sign": "good",
-   "share": 8e-05,
+   "share": 1.6e-05,
    "decision": "modelled",
    "rows": [
     "activism_hours",
@@ -2050,7 +2243,7 @@
    "actor": "members' close ties",
    "outcome": "animal suffering averted",
    "sign": "good",
-   "share": 6e-06,
+   "share": 1e-06,
    "decision": "catch-all",
    "overlap": "A share added to the members' own diet change, not a second count of it.",
    "note": "In diet_spillover_share (+15%, 0 to +40%) on the diet branch."
@@ -2060,7 +2253,7 @@
    "actor": "members' friends and colleagues",
    "outcome": "money moved to high-impact charities",
    "sign": "good",
-   "share": 0.04,
+   "share": 0.008,
    "decision": "catch-all",
    "note": "In the shared side effects of a pledge organisation (moved_side_effects)."
   },
@@ -2069,25 +2262,25 @@
    "actor": "other founders and movements",
    "outcome": "field and precedent",
    "sign": "good",
-   "share": 0.03,
+   "share": 0.006,
    "decision": "catch-all",
    "note": "In movement_side_benefits (+3%, 0 to +10%) with the chapters' help for non-members; no anchor for its size."
   },
   {
-   "route": "The movement keeps growing after its first five years on members' dues and gifts",
+   "route": "The movement keeps growing after its first five years on members' dues and gifts, short of a takeoff",
    "actor": "members as funders",
    "outcome": "money moved to high-impact charities",
    "sign": "good",
-   "share": 0.15,
+   "share": 0.031,
    "decision": "left-out",
-   "note": "Left out by the rule every idea model follows (build-idea-cea I1: no reach bought after the budget counted). Quick estimate: if half of successful movements keep their size for ten more years on members' money, credited at the mobiliser's share net of that money's other use, about 15% more."
+   "note": "Left out by the rule every idea model follows (build-idea-cea I1: no reach bought after the budget counted). Quick estimate: if half of successful movements keep their size for ten more years on members' money, credited at the mobiliser's share net of that money's other use, about 15% more than the base case, about 3% of the total with the long shot."
   },
   {
    "route": "Backlash: the movement read as a cult, worse attitudes to vegans and to effective giving",
    "actor": "the public and media",
    "outcome": "harm to other giving and diet work",
    "sign": "harm",
-   "share": 0.05,
+   "share": 0.01,
    "decision": "catch-all",
    "note": "In movement_side_harms (−5%, −20% to 0)."
   },
@@ -2096,7 +2289,7 @@
    "actor": "former members",
    "outcome": "former members' wellbeing",
    "sign": "harm",
-   "share": 0.002,
+   "share": 0.000412,
    "decision": "catch-all",
    "note": "In movement_side_harms; leavers of high-cost groups report worse health (General Social Survey), and demanding commitments strain some members and partners who don't share them."
   },
@@ -2105,7 +2298,7 @@
    "actor": "members' children",
    "outcome": "money moved to high-impact charities",
    "sign": "good",
-   "share": 0.02,
+   "share": 0.004,
    "decision": "left-out",
    "note": "Left out: it falls decades after the years counted (build-idea-cea I1). Quick estimate: about 180 committed members, about half with children, a tenth of whom keep a commitment, giving from about 25 years on, discounted at 4%: a few per cent."
   },
@@ -2114,7 +2307,7 @@
    "actor": "neighbours, friends",
    "outcome": "wellbeing of non-members",
    "sign": "good",
-   "share": 0.0001,
+   "share": 2.1e-05,
    "decision": "catch-all",
    "note": "In movement_side_benefits; tiny at the site's values, like the members' own wellbeing."
   },
@@ -2123,7 +2316,7 @@
    "actor": "members",
    "outcome": "members' consumption",
    "sign": "harm",
-   "share": 0.0001,
+   "share": 2.1e-05,
    "decision": "left-out",
    "note": "Left out as in every pledge model on the site: a US member's tenth of income is about 0.1 doubled-income years a year, about 0.00002 units of value per dollar given against about 0.085 for the dollar given."
   },
@@ -2170,74 +2363,81 @@
  ],
  "gaps": [
   {
-   "what": "The movement keeps growing after its first five years on members' dues and gifts",
+   "what": "The movement keeps growing after its first five years on members' dues and gifts, short of a takeoff",
    "handling": "left-out",
-   "share": 0.15,
+   "share": 0.031,
    "of": "result",
-   "note": "Not counted, by the rule every idea model follows (build-idea-cea I1); would move the result up, by about 15% if half of successful movements kept their size for ten more years."
+   "note": "Not counted, by the rule every idea model follows (build-idea-cea I1); would move the result up, by about 3% of the total (15% of the base case) if half of successful movements kept their size for ten more years."
   },
   {
    "what": "Members' own consumption falls by the tenth they give",
    "handling": "left-out",
-   "share": 0.0001,
+   "share": 2.1e-05,
    "of": "result",
    "note": "Not counted, as in every pledge model on the site; under 0.1% of the result at the defaults; would move it down."
   },
   {
    "what": "The norm of giving 10% spreads beyond the members",
    "handling": "catch-all",
-   "share": 0.04,
+   "share": 0.008,
    "of": "result",
    "note": "In the shared side effects of a pledge organisation (moved_side_effects); either way."
   },
   {
    "what": "Members' households and friends eat fewer animal products",
    "handling": "catch-all",
-   "share": 1e-05,
+   "share": 2e-06,
    "of": "result",
    "note": "In diet_spillover_share (+15%) on the diet branch; up a little."
   },
   {
    "what": "Copies of the model elsewhere and what the field learns from trying",
    "handling": "catch-all",
-   "share": 0.03,
+   "share": 0.006,
    "of": "result",
    "note": "In movement_side_benefits (+3%); up."
   },
   {
    "what": "Backlash: the movement read as a cult, worse attitudes to vegans and to effective giving",
    "handling": "catch-all",
-   "share": 0.05,
+   "share": 0.01,
    "of": "result",
    "note": "In movement_side_harms (−5%, −20% to 0); down."
   },
   {
    "what": "Demanding commitments: strain on members and partners, and leavers fare worse",
    "handling": "catch-all",
-   "share": 0.002,
+   "share": 0.000412,
    "of": "result",
    "note": "In movement_side_harms; down a little."
   },
   {
    "what": "Members' children grow up with the commitments and carry them on",
    "handling": "left-out",
-   "share": 0.02,
+   "share": 0.004,
    "of": "result",
    "note": "After the years counted (I1); up a few per cent."
   },
   {
    "what": "The chapters' mutual aid and life-event support reach non-members",
    "handling": "catch-all",
-   "share": 0.0001,
+   "share": 2.1e-05,
    "of": "result",
    "note": "In movement_side_benefits; up a little."
   },
   {
    "what": "Members' wellbeing after they leave",
    "handling": "left-out",
-   "share": 0.0005,
+   "share": 0.000103,
    "of": "result",
    "note": "Only the years members take part are counted; up a little."
+  },
+  {
+   "what": "The takeoff's diet, wellbeing, longevity and activism, and its own harms at scale",
+   "handling": "left-out",
+   "share": 0.003,
+   "of": "result",
+   "note": "value_per_member counts the giving and career branches only (the rest is under 1% of the base case); harms at scale are in movement_side_harms. Up a little."
   }
  ]
 }

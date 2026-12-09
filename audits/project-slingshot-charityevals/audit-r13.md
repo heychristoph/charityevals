@@ -3,7 +3,7 @@
 Result: 0.09127 ced/$ = 5.401e-4 years of healthy life per $1,000 (range 0.000 to 0.003736 as the page shows it, 19% of draws at or below zero); pledge-cost moved it 5.486e-4 -> 5.401e-4 (-1.6%). The broiler pledges now cost -10.52 units of value (`brl_compliance_uov`) beside the pig ban's -12.01; `ced_from_uov` -0.003081 (the broilers' part -0.001439, 3.1% of the broilers' gain 0.04708).
 Verdict: fail
 Model-sha: 6ae494f5c44997db0353f9635448a33c9ce41cccbbfb959d93be98b9d8cb3f48
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/project-slingshot-charityevals.json writeups/project-slingshot-charityevals.md` (the model: new `brl_compliance_uov`, `compliance_uov` now the pig ban's plus it; the write-up is unchanged); facts/compliance_costs.json `broiler_ecc_cost_per_bird_eur`, `broiler_space_only_cost_share`; docs/normalization.md 2.21; the model's `gaps` list.
 Previous round: round 12, no open high or medium.
 

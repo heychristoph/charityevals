@@ -3,7 +3,7 @@
 Result: 0.003147 years of healthy life per $1,000 (1.607e-4 uov/$; range 0.001012 to 0.01033, 0% of draws at or below zero), with The Humane League read at ACE's own import again. Against main (9fde95c3) at the same destination: 0.005453 -> 0.003147 (-42%), the move the rules make through the imported destinations in our view (The Humane League 0.00411 -> 0.00221, Sinergia Animal 0.00019 -> 0.00005, Çiftlik 0.00030 -> 0.00009, Shrimp Welfare Project 0.00080 -> 0.00071, Aquatic Life Institute 0.00011 -> 0.00010; Wild Animal Initiative, Dansk Vegetarisk Forening and Good Food Fund unchanged). With The Humane League at our own models instead the result would be 0.000933 (the inventory's 0.000934). Verdict: **fail** (0 high, 1 medium, 1 low).
 Verdict: fail
 Model-sha: 6307559346bd2984b63178eaf4d92f6ec21e0dcc69eed56b20532c20af5ad1a6
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/animal-charity-evaluators-charityevals.json writeups/animal-charity-evaluators-charityevals.md` (the switch of the value_destinations formula back to `#ace:the-humane-league`, the summary, the moved_dollar_value explainer and the write-up) and the rules' moves through the destinations (no round on these rules yet).
 Previous round: round 13 (pass: 0 high, 0 medium, 1 low (rules 0.11.1)).
 

@@ -3,7 +3,7 @@
 Result: 0.003147 years of healthy life per $1,000 (1.607e-4 uov/$; range 0.001012 to 0.01033, 0% of draws at or below zero); unchanged by the fix (one write-up line). The Humane League is read at ACE's own import.
 Verdict: pass
 Model-sha: 6307559346bd2984b63178eaf4d92f6ec21e0dcc69eed56b20532c20af5ad1a6
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git show fa80b24f` (writeups/animal-charity-evaluators-charityevals.md, the "split between charities" bullet) against round 14 finding 1.
 Previous round: round 14 (fail: 0 high, 1 medium, 1 low).
 

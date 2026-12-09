@@ -2,7 +2,7 @@
 Result: -2.649e-5 years of healthy life per $1,000 (-0.004476 ced/$; range -0.003670 to 0.002260 as the page shows it; 93% of draws at zero or below); pledge-cost moved it -2.450e-5 -> -2.649e-5 (-8.1%, a slightly larger net harm). Composition: pigs' suffering spared +0.1665 ced, farms' compliance cost and State inspections -0.1710 (1.027 times the gain).
 Verdict: pass
 Model-sha: 0bd8b2bcd3134410f724f54769d488862af814ba4c35fa75ee43c6579bbe4eaa
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/animal-law-enforcement-charityevals.json writeups/animal-law-enforcement-charityevals.md` (the model: `leakage_share` and its explainer only; the write-up is unchanged); facts/sad_factors.json `pork_market_leakage_share`; docs/normalization.md 2.21.
 Previous round: round 7, no open high or medium.
 

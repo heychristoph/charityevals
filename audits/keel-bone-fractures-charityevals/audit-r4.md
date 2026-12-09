@@ -1,4 +1,5 @@
 # Audit: keel-bone-fractures-charityevals, round 4 (scoped verification of rules sads-v2 and broiler-breeders)
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 4 on main, renumbered.)
 
 Result: 0.02033 years of healthy life per $1,000 (3.435 ced/$; range 0.000 to 0.4443, 79% of draws at or below zero, as audit-model prints them); before the rules 0.009113 (x2.231, all sads-v2; no broiler-breeders move). Composition: all laying hens' keel fracture pain, a 2026-SADs branch (34 days of disabling-pain equivalent a fractured hen), so it rises with the slider alone: 0.0051832 / 0.0023237 = 2.2306 (x2.231 observed).
 Verdict: pass

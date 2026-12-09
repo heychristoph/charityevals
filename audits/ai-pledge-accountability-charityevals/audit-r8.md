@@ -3,7 +3,7 @@
 Result: 0.0003519 years of healthy life per $1,000 (0.0595 ced/$; check.ts prints 0.00035), headline 0.0009313 -> 0.0003519 (-62%), matching the inventory. Composition at the defaults: hens 0.152 ced (battery 0.1419, enriched 0.0100), compliance costs -0.0924 (-61% of the hens' gain; LMIC payers at 88% of the hens). Coalition-credit does not apply (an idea; its counterfactual is its own). Verdict: **fail** (0 high, 2 medium, 2 low).
 Verdict: fail
 Model-sha: 6d95140b3c847fdca995f9009eef4625654d7e4096ff8677200f11e37853f7ba
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/ai-pledge-accountability-charityevals.json writeups/ai-pledge-accountability-charityevals.md` (write-up unchanged): se_leakage_share, se_substitution_share, unmodelled_benefits_adj; payer rows, hic_hen_share, hen_compliance_uov, compliance_uov, ced_from_uov.
 Previous round: round 7 passed (no open high or medium).
 

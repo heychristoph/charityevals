@@ -2,7 +2,7 @@
 
 A corporate pledge's branch owns the resource cost of the change it credits (docs/normalization.md 2.21), and the egg and pork market side effects are two shared figures plus an egg-to-chicken substitution figure.. Applied by `scripts/_pledge-cost.py`; files changed: 28. 53 models moved; 1 receipts re-stamped (headline within 1%), 30 to verify, 0 other models moved more than 2×.
 
-Rules 0.12.1 → 0.13.0 (major); 0 receipts moved to 0.13.0, the 30 to verify stay on theirs until verified.
+Rules 0.13.1 → 0.14.0 (major); 0 receipts moved to 0.14.0, the 30 to verify stay on theirs until verified.
 
 ## Verification list
 

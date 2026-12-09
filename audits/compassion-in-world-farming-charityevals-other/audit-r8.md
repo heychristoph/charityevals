@@ -3,7 +3,7 @@
 Result: 0.00009511 years of healthy life per $1,000 (0.016074 ced/$), unchanged by the fix (the two rows merged, same value: bb_compliance_uov -7.758 uov = -4.44 + -3.32; compliance_uov -11.97). Verdict: **pass** (0 high, 0 medium, 0 low).
 Verdict: pass
 Model-sha: 53eb551ed677ced1c9908298932528892b59b501dc3b146ec4b7ea47cfd23871
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/compassion-in-world-farming-charityevals-other.json writeups/compassion-in-world-farming-charityevals-other.md`: bb_compliance_uov (merged), compliance_uov, summary, the finance bullet and drivers paragraph and the farmland share in the write-up.
 Previous round: round 7 (fail: 2 high, 3 low).
 

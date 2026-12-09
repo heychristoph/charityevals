@@ -1,18 +1,10 @@
 # Audit: animal-movement-growth-charityevals, round 6
-Result: 6.061e-5 uov/$ = 0.001187 years of healthy life per 1,000 dollars (range 3.374e-4 to 0.004015, 0% of draws at or below zero) (as audit-model prints it). Verdict: pass.
-Verdict: pass
-Model-sha: ea4f89429f8e4e453935e1f8fd24a61257632517219e11dc880258fffe0e7ac3
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 5 on main, renumbered.)
+Scoped verification of the story-wording change (change notes: /tmp/fixnotes/story-fix.md). Previous round passed with no open high or medium. Only the story sentence and step text changed ("if the charity succeeds" to "counting the chance the new charity fails"); no row, input or result changed. Pre-existing preflight lines (missing routes/gaps list, stale generated simulation) are lows outside this round.
+
+Medium (story): the sentence figure and the step "days of a newcomer's work at an animal organisation" are 1000 * apprentices_funded * placement_years * 365 / cost_total. apprentices_funded (apprentices_per_year * (years_counted - 1) * later_years_scale_share) has no success step; success_adj enters only careers_value. So the days figure is conditional on the charity running and "counting the chance the new charity fails" is false for it. Fix: multiply the days figure in the sentence and steps by the money-success factor (organisation_success + (1 - organisation_success) * failure_money_share), or restore "if the charity succeeds".
+
+Low (pre-existing, preflight): no gaps list and no routes list (blocking lines from before this change, out of scope); generated simulation out of date.
+Verdict: fail
+Model-sha: 4518607846c4d11754de95080cbf221be09af0b6f42768b631b2cc1bada6eee5
 Rules: 0.10.1
-Scope: unchanged. Idea model (theoretical). Scoped verification of the follow-up fix to the story figure (/tmp/fixnotes/story-fix.md, "Follow-up"): the figure is now multiplied by `success_adj`. No row, input or result changed.
-Preflight: pre-existing blocking lines only (no gaps list, no routes list), out of scope this round; low: generated simulation out of date
-Previous round: round 5 had one open medium (story figure conditional on success).
-
-No open high or medium.
-
-Checked: story.sentence and steps carry 1000 * apprentices_funded * placement_years * 365 * success_adj / cost_total. success_adj multiplies both branches of the result (careers_value and placement_work_value), so the days of work figure is the unconditional expectation. In each case the shared `success_adj` is the one the result uses once (no second success factor), the ratio step divides by the same product so the chain ends at `result`, and the words "counting the chance the new charity fails" are true of the figure.
-
-## Sources checked
-None needed: no number or source changed.
-
-## Drivers
-Unchanged from the previous round.

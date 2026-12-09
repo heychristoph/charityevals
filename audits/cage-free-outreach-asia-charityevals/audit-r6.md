@@ -3,7 +3,7 @@
 Result: 0.004258 years of healthy life per $1,000 (0.7196 ced/$; check.ts prints 0.0043), headline 0.003008 -> 0.005014 (coalition-credit, +67%) -> 0.004258 (pledge-cost, -15%), matching the inventory. Composition at the defaults: hens 0.8594 ced (battery 0.676, enriched 0.183), extra emissions -0.0479, compliance costs -0.0919. Verdict: **fail** (0 high, 2 medium, 3 low).
 Verdict: fail
 Model-sha: b14e7331a8c39f3f302723b982e1c0b00a15921ebc49bd9134915d16e6f6ee10
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/cage-free-outreach-asia-charityevals.json writeups/cage-free-outreach-asia-charityevals.md` (write-up unchanged): counterfactual_adj 0.6 -> 1; se_leakage_share, se_substitution_share, unmodelled_benefits_adj; payer_consumption_hic; hen_compliance_uov; compliance_uov and per-dollar rows; the gaps note on the egg price.
 Previous round: round 5 passed (no open high or medium).
 

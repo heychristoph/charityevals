@@ -2,7 +2,7 @@
 Result: 0.03332 ced/$ = 1.971e-4 years of healthy life per $1,000 (range 0.000 to 0.001729 as the page shows it, 20% of draws at or below zero); pledge-cost moved it 2.084e-4 -> 1.971e-4 (-5.4%). Composition: hens +0.007068, chickens +0.028254, hens' extra emissions -0.000383, compliance costs -0.001621 (hens -0.350 units of value, chickens -0.576).
 Verdict: fail
 Model-sha: f5e84cdd2a2490f43d0a028db8c53d6d6707c13c4edee7efb0e0e6a0b6e50fce
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/ai-readable-animal-data-charityevals.json writeups/ai-readable-animal-data-charityevals.md` (the model: the leakage split, `se_substitution_share`, `egg_unmodelled_benefits_adj`, `payer_consumption_hic`, `hen_compliance_uov`, `chk_compliance_uov`, `compliance_uov`, `compliance_uov_per_donor_dollar`, `ced_from_uov`, `ced_per_donor_dollar`, the "Shoppers' higher prices" gap; the write-up is unchanged); docs/normalization.md 2.21.
 Previous round: round 7, no open high or medium.
 

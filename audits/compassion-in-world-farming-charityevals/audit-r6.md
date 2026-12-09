@@ -3,7 +3,7 @@
 Result: 0.003406 years of healthy life per $1,000 (0.5756 ced/$), 0.003349 -> 0.003406 (+1.7%, finding 4's side-effect fix). Composition at the defaults (net ced 0.5756): China hens and 2024 branch 0.1844 (32%), broilers 0.6434 (112%), pledges' compliance costs -0.2091 (-36%), extra emissions -0.0432 (-7.5%). Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
 Model-sha: f871aa83e5cf4f33bcc25f708deb98acce5c6109ee51b75f64339305d8ee836c
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/compassion-in-world-farming-charityevals.json writeups/compassion-in-world-farming-charityevals.md`: cn_compliance_uov (merged), compliance_uov, outcome_total, sads_chicken, the se_extra_birds_share explainer, payer_consumption_hic explainer, summary, story step 4, write-up.
 Previous round: round 5 (fail: 2 high, 2 medium, 2 low).
 

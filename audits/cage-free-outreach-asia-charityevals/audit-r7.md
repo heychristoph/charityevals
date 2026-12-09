@@ -3,7 +3,7 @@
 Result: 0.004258 years of healthy life per $1,000 (0.7196 ced/$; hens 0.676 + 0.183, emissions -0.0479, shoppers' cost -0.0919), unchanged by the fix (text, a routes list and a dropped source block). 19% of draws at or below zero (the charity closes). Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
 Model-sha: bd0f364ab21799acb2b28b81f00f1e2a88188dc958aa1e7af1ee752465e5d111
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/cage-free-outreach-asia-charityevals.json writeups/cage-free-outreach-asia-charityevals.md`: summary, story question, new routes list, counterfactual_adj source block, payer_consumption_hic explainer, write-up.
 Previous round: round 6 (fail: 2 medium, 3 low).
 

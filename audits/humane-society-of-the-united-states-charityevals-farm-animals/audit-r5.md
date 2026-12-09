@@ -3,7 +3,7 @@
 Result: 6.653e-4 years of healthy life per $1,000 (0.1124 ced/$; check.ts prints 0.00067), headline 0.0009788 -> 0.0006653 (-32%), matching the inventory. Coalition-credit moved nothing (0.0009788 unchanged); pledge-cost moved it -32%. Verdict: **fail** (0 high, 1 medium, 3 low).
 Verdict: fail
 Model-sha: 0ec4cd08d40ec70dd974b1c512ce1b08832748339aa67ef5cdc84693585b24fd
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/humane-society-of-the-united-states-charityevals-farm-animals.json writeups/humane-society-of-the-united-states-charityevals-farm-animals.md` (write-up unchanged): acc_counterfactual_adj and acc_attribution_share_shared read the shared facts (coalition-credit), se_leakage_share split into egg leakage, egg-to-chicken substitution and pork leakage, def_egg_gain_share, acc_/intacc_/int_compliance_uov, compliance_uov and its per-dollar row (pledge-cost).
 Previous round: round 4 passed (no open high or medium).
 

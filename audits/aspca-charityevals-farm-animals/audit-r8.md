@@ -2,7 +2,7 @@
 Result: 2.537e-4 years of healthy life per $1,000 (0.04288 ced/$; range 2.596e-6 to 0.004151, 0% of draws at or below zero), as in round 7: the fix touched text only.
 Verdict: pass
 Model-sha: 0db33ada13dc40b78f2afd398a7e8ae76872e09ca4cc3ac7591d2201ae39dab5
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/aspca-charityevals-farm-animals.json writeups/aspca-charityevals-farm-animals.md facts/next_dollar.json scripts/beneficiary-countries.ts`: the model's `summary`, story step 4 and the label of `compliance_uov_per_donor_dollar`; the write-up is unchanged. The facts/next_dollar.json and scripts/beneficiary-countries.ts changes are other models' (Mercy For Animals, THL), not read by this one.
 Previous round: round 7: medium 1 (summary said below zero, -0.0004) resolved; low 2 (labels) resolved; low 3 was a note.
 

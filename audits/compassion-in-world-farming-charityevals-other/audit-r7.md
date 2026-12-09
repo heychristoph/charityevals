@@ -3,7 +3,7 @@
 Result: 0.00009511 years of healthy life per $1,000 (0.016074 ced/$; check.ts prints 0.000095), headline 0.0001045 -> 0.00009511 (-9.0%), matching the inventory. Coalition-credit moved nothing here. Verdict: **fail** (2 high, 0 medium, 3 low).
 Verdict: fail
 Model-sha: 120b03172e2126f84a5d467cacb7a3a279aec6507da964723943fef70980cb74
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/compassion-in-world-farming-charityevals-other.json writeups/compassion-in-world-farming-charityevals-other.md` (write-up unchanged): bb_hen_compliance_uov, bb_broiler_compliance_uov and compliance_uov.
 Previous round: round 6 passed (no open high or medium).
 

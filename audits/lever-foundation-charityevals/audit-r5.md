@@ -2,7 +2,7 @@
 Result: 1.309 ced/$ = 0.007747 years of healthy life per 1,000 dollars (range -0.03644 - 0.08197, 25% of draws at or below zero); unchanged by the fix (text and one explainer).
 Verdict: fail
 Model-sha: c9ec5770e7dd12ca6f4a069164afc41122d8b1e0d99de34d389f624dc79f79cb
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD` on the model, write-up, facts/next_dollar.json and scripts/beneficiary-countries.ts, against the previous round's findings; every number the fixer typed or rendered recomputed with the engine (`audit-model.ts`, row values at the defaults). Round 4 finding 1 (`payer_consumption_hic` peer mention): resolved. Finding 2 (text): resolved in the summary (the cost to the shoppers who pay, mostly in LMICs) and the write-up (leakage and substitution rendered, a Compliance cost bullet naming the payers, `cost_price_level_lmic` and `hic_hen_share` 7%, the cost inputs added to "What drives the result"; "takes most of the hens' gain" holds at 63%); the write-up's gap line on higher egg prices was removed. The model's own gap and route were not.
 Preflight: passes (no blocking line); lows: simulation notes on the shared cost inputs. The `peer-mention` is gone.
 Previous round: round 4 (fail: 2 mediums).

@@ -2,7 +2,7 @@
 Result: 0.5491 ced/$ = 0.003249 years of healthy life per 1,000 dollars (range 6.633e-4 - 0.01694, 1% of draws at or below zero); unchanged by the fix (`git show fa80b24f` touches only `beneficiaries`, `beneficiaries_note` and the `OURS` entry). Result shares by branch at the defaults, recomputed from the row values (ced, net of the cost): hens 73.8% (0.405), broilers 22.2% (0.120 broilers plus 0.0015 Transfarmation), shrimp 4.1% (0.0225); gross of the cost 77.8 / 19.0 / 3.2.
 Verdict: fail
 Model-sha: 28f97fd07c7877463955bb71d4ebbd023a94ef68af03631d243e8021c75f5c3d
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git show fa80b24f` (the model's `beneficiaries` and `beneficiaries_note`, scripts/beneficiary-countries.ts) against round 6 finding 1, every share recomputed with the engine (`audit-model.ts`, row values at the defaults).
 Previous round: round 6 (fail: 1 medium).
 

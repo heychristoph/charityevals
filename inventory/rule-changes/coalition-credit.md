@@ -2,7 +2,7 @@
 
 groups that claim the same outcome read one split of it (Brazil's school meals, US institutional meals, Tesco's shrimp stunning, US cage-free pledges), and the cage-free counterfactuals are one value each (state-law share at the pledge stage, 0.2 for accountability). Applied by `scripts/_coalition-credit.py`; files changed: 16. 41 models moved; 2 receipts re-stamped (headline within 1%), 22 to verify, 0 other models moved more than 2×.
 
-Rules 0.11.2 → 0.12.0 (major); 0 receipts moved to 0.12.0, the 22 to verify stay on theirs until verified.
+Rules 0.11.2 → 0.13.0 (major); 0 receipts moved to 0.13.0, the 22 to verify stay on theirs until verified.
 
 ## Verification list
 

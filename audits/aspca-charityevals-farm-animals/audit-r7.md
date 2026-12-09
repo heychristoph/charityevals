@@ -2,7 +2,7 @@
 Result: 2.537e-4 years of healthy life per $1,000 (0.04288 ced/$; range 2.596e-6 to 0.004151 as the page shows it, 0% of draws at or below zero). pledge-cost moved it 2.693e-4 -> 2.537e-4 (-5.8%). Composition: chickens +0.04808, pigs +0.00051, compliance costs -0.003043 (defence and market branches), the hens' extra emissions -0.002666.
 Verdict: fail
 Model-sha: 138fa0687aad4b82e552bf5309f9e614fcdc4eae3151eb8ab13abdaa26d58011
-Rules: 0.13.0
+Rules: 0.14.0
 Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/aspca-charityevals-farm-animals.json writeups/aspca-charityevals-farm-animals.md` (model only: `se_leakage_share` by species, `egg_gain_share`, `se_substitution_share`, `unmodelled_benefits_adj`, new `payer_consumption_hic`, `mkt_compliance_uov`, `compliance_uov`, `compliance_uov_per_donor_dollar`); the shared facts they read; docs/normalization.md 2.21.
 Previous round: round 6 (pass; text-only scope). Its model fingerprint is not the current one.
 
