@@ -112,7 +112,7 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new charity measuring how good or bad farmed animals' whole days are would improve the choices behind about **{1000 * grants_informed / cost_total|$}** of funders' animal grants and bring about **{1000 * money_moved / cost_total|$}** of extra giving to animal charities, net of giving put off, counting the chance the new charity fails.",
+  "sentence": "$1,000 to a new charity measuring how good or bad farmed animals' whole days are would improve the choices behind about **{1000 * grants_informed * success_adj / cost_total|$}** of funders' animal grants and bring about **{1000 * money_moved * success_adj / cost_total|$}** of extra giving to animal charities, net of giving put off, counting the chance the new charity fails.",
   "questions": {
    "valence_choice_gain": "How much does knowing whether lives are worth living change the choices of funders who count lives that never start?",
    "share_of_gain_realised": "Can good states be measured well enough, and do funders use the findings?",
@@ -128,15 +128,15 @@
     "text": "given to the new charity in its first five years"
    },
    {
-    "op": "× {grants_informed / cost_total}",
+    "op": "× {grants_informed * success_adj / cost_total}",
     "text": "dollars of funders' grants whose choice its findings inform, per dollar, over the years each finding counts (in today's dollars)"
    },
    {
-    "total": "1000 * grants_informed / cost_total",
+    "total": "1000 * grants_informed * success_adj / cost_total",
     "text": "dollars of grants chosen with better findings"
    },
    {
-    "op": "× {(result * informed_money_value * (1 + research_side_effects) / (informed_money_value * (1 + research_side_effects) + money_moved * moved_dollar_net_value * missing_data_adj)) / (1000 * grants_informed / cost_total)}",
+    "op": "× {(result * informed_money_value * (1 + research_side_effects) / (informed_money_value * (1 + research_side_effects) + money_moved * moved_dollar_net_value * missing_data_adj)) / (1000 * grants_informed * success_adj / cost_total)}",
     "text": "years of healthy life per dollar of grants informed: the fraction of a per cent of extra good the better choices do, with their side effects, after the missing-data discount, the charity's share of the credit and the chance it fails"
    },
    {
