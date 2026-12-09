@@ -109,7 +109,7 @@ The chain runs like this. Governments and labs set their misuse defences on what
 - How much of the work agents can do, {{row:automation_share}}, and how good their output is, {{row:automated_quality}}.
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
-The staff alumni route adds about 30% to the result (0.0584 to 0.0759 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
+The staff alumni route adds about 30% to the result; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
