@@ -43,7 +43,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from 0.11 to 3.7.
+- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from 0.12 to 4.1.
 - **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years.
 - **How much of the research spending is on catastrophic risks.** The Nuclear Information Project's share is by headcount, from 10% to 22%; the Global Risk Program's comes from its grant and pay, from 8% to 20%.
 - **How much the science-policy work improves public spending.** That is a judgment with a range of a hundred times either way, but it moves the result very little.
@@ -57,7 +57,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template, with a branch added for the science-policy work. Round 1 of the independent audit found that the split of the research line missed the Global Risk Program FAS ran in the year, which today's staff list no longer shows. It is now in, split between nuclear, pandemic and AI work. The climate side effect was put on the site's scale for emissions. Round 2 passed. Its smaller findings were fixed: the program's size from the grant's real dates and the director's pay, and today's AI team left out of a year before it joined. A verification round checked those fixes. The rounds are in audits/federation-of-american-scientists-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 7).
 
 ### Sources
 
