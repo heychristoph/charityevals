@@ -12,7 +12,7 @@ The idea is the owner's. Ideas of his like this one, outside his own businesses,
 
 The owner's pitch: "models are getting persuasive faster than anyone measures it. Open, realistic evals of manipulation, deception toward users and exploitation of emotional dependence would give labs and regulators a standard before mass harm shows up in the data." It gives no team, budget or place. Those details are ours:
 
-- a team of two founders, growing to about {{row:engineer_fte}} research engineers (who build and keep up the simulated users, a lonely user, a user in crisis, a user being sold to, and the automated graders), {{row:scientist_fte}} behavioural scientist (who runs the calibration studies and the rating protocol) and {{row:ops_fte}} of an operations and ethics role, each at a fair salary for the role and place (US median pay, plus employer costs of {{row:employer_cost_uplift}});
+- a team of two founders, growing to about {{row:engineer_fte}} research engineers (who build and keep up the simulated users, a lonely user, a user in crisis, a user being sold to, and the automated graders), {{row:scientist_fte}} behavioural scientist (who runs the calibration studies and the rating protocol) and {{row:ops_fte}} of an operations and ethics role, each at a fair salary for the role and place (US median pay, times {{row:employer_load}} for employer costs);
 - about {{row:sim_compute_per_year}} a year for the simulated conversations ({{row:sim_conversations_per_year}} of them at list API prices, with a tuning multiplier of {{row:sim_dev_multiplier}}), and, only to calibrate them, about {{row:calibration_human_per_year}} for {{row:calibration_participants_per_year}} real participants and {{row:clinician_calibration_per_year}} for {{row:clinician_calibration_hours}} hours of clinicians' review (the earlier plan: three human studies of thousands of people and 800 clinician hours a year);
 - results published for each frontier release and the main companion apps, with the most effective manipulative transcripts kept private.
 
@@ -53,7 +53,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Companies and companion apps change their models so fewer users are drawn into dependence, reinforced delusions or crises handled badly | modelled | 15% | about half of the modelled value; anchored on OpenAI's prevalence figures |
 | The same changes to crisis handling avert suicides among users who show suicidal planning | modelled | 8% | about a third of the modelled value; a death is not a change in a living person's life satisfaction, so it gets its own rows |
 | Companies change models and frameworks so models manipulate and deceive less, and track persuasion capability (catastrophe risk) | modelled | under 1% | about a fifth of the modelled value |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 2.6 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +146% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about {{row:fb_staff_people}} people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be {{row:fb_uncapped_over_without}} of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 | Regulators adopt the evaluations as a standard (the EU AI Act's ban on manipulative AI, California's companion-chatbot law, the US Federal Trade Commission's inquiry) | ruled out as a separate route | — | the same change: a rule works by making companies change their models, counted once in the branches |
 | Courts and plaintiffs use the results as evidence | ruled out as a separate route | — | the same change; plaintiffs' lawyers share the credit |
 | Parents, schools and users choose safer apps | in a catch-all | under 1% | +5%, no anchor |
@@ -92,7 +92,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - How much of that harm a further round of changes removes, {{range:wb_share_harm_cut}}, and the charity's share of the pressure, {{row:wb_attribution_share_shared}} (the others' yearly spending, {{range:wb_others_yearly_spend}}).
 - How much good crisis handling lowers suicide risk, {{range:wb_suicide_rel_cut}}.
 - The site's rate for a point of life satisfaction in healthy years.
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +146% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be {{row:fb_uncapped_over_without}} of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 ### Biggest uncertainties
 
@@ -105,7 +105,7 @@ Every route by which the charity could do good or harm was listed before the cha
 
 ### What isn't modelled
 
-- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+146% of the result without the route at the best guess) is left out, which lowers the result.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap ({{row:fb_uncapped_over_without}} of the result without the route at the best guess) is left out, which lowers the result.
 - Human-participant studies of real use, and the wider coverage that cheap simulation allows (both left out, one lowers and one raises the result; see the model's gaps).
 - Political persuasion's harm to democracies short of catastrophe (left out, no anchor in healthy years).
 - Small wellbeing harms to ordinary users outside those at heightened risk (left out; the trial found none on average).

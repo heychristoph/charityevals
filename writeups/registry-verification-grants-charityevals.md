@@ -88,7 +88,7 @@ The routes are those of the sibling idea, which the sizes there describe; they a
 
 ### How this model was checked
 
-Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template, from the owner's change list for the agent reputation layer: the "no new organisation" variant modelled as its own idea, an alternative to the sibling. It reuses the sibling's judgments for the record's value (relevance, uptake, counterfactual, credit, harms) and types its own cost, host and leverage rows. Preflight passes. Round 1 audit (9 December 2026) led to: valuing the project at its own spend (the leverage over the sibling's budget is dropped), charging the host's staff work the plan relies on as in-kind, a lower chance a registry agrees, the competitor update above, and a lower auto_share.
+Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template, from the owner's change list for the agent reputation layer: the "no new organisation" variant modelled as its own idea, an alternative to the sibling. It reuses the sibling's judgments for the record's value (relevance, uptake, counterfactual, credit, harms) and types its own cost and host rows. Preflight passes. Round 1 audit (9 December 2026) led to: valuing the project at its own spend (the leverage over the sibling's budget is dropped), charging the host's staff work the plan relies on as in-kind, a lower chance a registry agrees, the competitor update above, and a lower auto_share.
 
 ### Sources
 
