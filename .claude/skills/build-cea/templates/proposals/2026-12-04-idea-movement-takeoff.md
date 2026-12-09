@@ -13,7 +13,7 @@ it, so it enters once) at half the value of money at that scale, less the moveme
 member (a judgment of its own, so a takeoff isn't paired with the founding years' worst recruitment), after
 the longer wait, for the 80% that wouldn't have happened anyway, against the expected budget: about four
 times the base case on top of it at its expected value. At the site's default setting for long shots it
-lowers the page figure by about a fifth, and the most cautious setting takes it to about zero, since in about one takeoff in twelve the running costs exceed the good done. Ideas are shown on the Ideas page and never ranked, so counting it in one idea first ranks
+lowers the page figure by a fifth to a quarter, and the most cautious setting takes it to about zero, since in about one takeoff in twelve the running costs exceed the good done. Ideas are shown on the Ideas page and never ranked, so counting it in one idea first ranks
 nothing; this proposal makes it the rule for every idea of the kind, for one consistent way (impact-routes.md
 section 3), with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
 owner's to add.
