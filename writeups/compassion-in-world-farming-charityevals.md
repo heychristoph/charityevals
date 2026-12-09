@@ -22,7 +22,7 @@ The corporate model has four branches: new broiler commitments ({{row:bcc_chicke
 
 ### What drives the result
 
-In the corporate model the Chinese award winners' caged hens carry about half the result: a hen out of a battery cage is spared far more suffering a year than a broiler under the full standard is over its life. How many of the 15 million birds are hens, and how many weren't already at the award's standard, are our judgments and the largest swings. Then come the charity's share of the broiler commitments and the share of them kept. The extra emissions take off about a tenth.
+In the corporate model the Chinese award winners' caged hens carry about a quarter of the result: a hen out of a battery cage is spared far more suffering a year than a broiler under the full standard is over its life. How many of the 15 million birds are hens, and how many weren't already at the award's standard, are our judgments and the largest swings. Then come the charity's share of the broiler commitments and the share of them kept. The extra emissions take off about a twentieth.
 
 In the policy model the EU hens carry most of both the good and the cost. A hen out of an enriched cage costs about €8 a year more to keep, in England as in the EU, and free farrowing about €95 a sow a year; at the site's default weights the hens gain more than that costs and the sows less, so the hen bans are a net good and the crate laws a net harm. The net is sensitive to the weight on a chicken's suffering, the suffering spared per hen and who bears the cost.
 

@@ -7,4 +7,4 @@ Low: the first figure (ai_spend_counted / cost_total, work at a typical project'
 Low (pre-existing): lint range lines on several rows; generated simulation out of date.
 Verdict: pass
 Model-sha: 3e2e325c4970c399ba6e24170008ab46cb1c9c642ee2ada9b9bf0a80c2d637d2
-Rules: 0.10.1
+Rules: 0.11.1

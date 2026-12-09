@@ -1,6 +1,6 @@
 ### Summary
 
-This is an idea, not a charity. In 2022 Ambitious Impact (then Charity Entrepreneurship) researched a new charity that would use legal action to make farms keep animal welfare laws already in force, and did not recommend it; no charity does this in France. This model takes Ambitious Impact's own example: cases that make the French authorities enforce the EU ban on routine tail docking of pigs, which over 99% of French pigs are still subject to. Counting a dollar as part of the new charity's first five years, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**: a net harm. A pig moved to the rearing the law requires is spared the docking and gets rooting material, less some extra tail biting, a gain of a little under one day of disabling pain; but rearing that pig to the law costs the farm about {{row:compliance_cost_usd_per_pig}}, and the State pays for the added inspections; at the site's default weight of a chicken's suffering against a person's, those costs to people in France are about five thousand times the pig's gain. Every draw is at or below zero, and the sign turns only if a pig's suffering weighs about five thousand times more against a person's than the default, far beyond the slider's range. The biggest uncertainties are whether a court win would move farms at all and how much a pig gains once the extra tail biting is counted.
+This is an idea, not a charity. In 2022 Ambitious Impact (then Charity Entrepreneurship) researched a new charity that would use legal action to make farms keep animal welfare laws already in force, and did not recommend it; no charity does this in France. This model takes Ambitious Impact's own example: cases that make the French authorities enforce the EU ban on routine tail docking of pigs, which over 99% of French pigs are still subject to. Counting a dollar as part of the new charity's first five years, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**, close to zero. A pig moved to the rearing the law requires is spared the docking and gets rooting material, less some extra tail biting, a gain of about 3 days of disabling pain (2.4 + 1.3 - 0.5); but rearing that pig to the law costs the farm about {{row:compliance_cost_usd_per_pig}}, and the State pays for the added inspections; at the site's default weight of a chicken's suffering against a person's, those costs to people in France are about as large as the pig's gain (1.02 times), so the result is close to zero: 91% of draws are at or below zero (a fifth because the charity closes, most of the rest because the cases do not win), and the sign turns with a pig's welfare range 2% higher or the cost per pig 2% lower. The biggest uncertainties are whether a court win would move farms at all and how much a pig gains once the extra tail biting is counted.
 
 ### What the idea is
 
@@ -32,18 +32,18 @@ A won case makes the authorities inspect and act, and farms in the departments i
 
 ### What drives the result
 
-- the compliance cost per pig and the weight of a chicken's suffering against a person's (shared): together they set the size of the cost term, which is the whole result (the State's inspections are about a thirtieth of it);
+- the compliance cost per pig and the weight of a chicken's suffering against a person's (shared): together they set the size of the cost term, which nearly cancels the pigs' gain (the State's inspections are about a thirtieth of it);
 - the mobiliser's share, the years a won change counts and the missing-data discount (shared), which scale both sides alike;
 - the share of pigs a won case moves and the chance of a win (judgments), which also scale both sides;
 - the pigs' net gain per pig and the pig's welfare range, which set the small positive term.
 
-At the defaults the pigs' gain is about a five-thousandth of the cost term (0.05 against 242 chicken pain days a dollar), so the result is close to the cost term alone. Every draw is at or below zero: a fifth because the new charity closes, most of the rest because the cases do not win (both zero), and the remainder below zero.
+At the defaults the pigs' gain (0.20 chicken pain days a dollar) and the cost term (0.21) are within 2% of each other, so the result is the small difference. 91% of draws are at or below zero: a fifth because the new charity closes, most of the rest because the cases do not win (both zero), and a few because costs exceed the gain; 9% are above zero.
 
 ### Where we differ from Ambitious Impact
 
 Our import of Ambitious Impact's legal tab comes to about {{result:animal-law-enforcement-aim}} years per 1,000 dollars in our view. This model differs on purpose:
 
-- **Compliance costs counted.** Ambitious Impact's sheet counts none, and our import follows the site's rule for a cost no regulator has analysed. This model counts the cost of rearing a pig to the law from a sector study, because it sets the sign; the import would come out below zero too if it read the same figure.
+- **Compliance costs counted.** Ambitious Impact's sheet counts none, and our import follows the site's rule for a cost no regulator has analysed. This model counts the cost of rearing a pig to the law from a sector study, because it sets the sign; the import would come out close to zero or below if it read the same figure.
 - **Reach.** Ambitious Impact counts a successful case as moving France from 95% docked to about 20% of pigs (its general non-compliance rate), for 13 million pigs at a time. We count pigs slaughtered a year (21.9 million in 2024) and a won case moving {{row:share_moved_if_won}} of the docked ones, because the cases won so far in France and the Netherlands made authorities act on single farms, and national plans have barely moved the share.
 - **The chance of a win.** Ambitious Impact's 17% is close to ours ({{row:p_success}}), which we draw as one event.
 - **The gain per pig.** Ambitious Impact scores a pig moved to compliance on its welfare-point scale; we price the docking, the measures and the extra tail biting in days of pain from the studies.
@@ -53,7 +53,7 @@ Our import of Ambitious Impact's legal tab comes to about {{result:animal-law-en
 
 - **Whether a win moves farms.** French administrative courts have so far awarded damages for single farms, the criminal route failed on appeal, and the Commission has never opened an infringement case on pigs; a ruling that makes prefects enforce the ban for a department is untested.
 - **The pig's net gain.** No study puts the docking's lasting pain, the measures' benefit or the extra biting in days of pain; on a farm that stops docking without enough straw and space, tail biting can make pigs worse off than docking (the high end of the tail-biting figure is near that case).
-- **The cost per pig.** No French study prices compliance; the figure spans €9 to €32 a pig, from a modern farm to a traditional one still learning (the Dutch study's farm types). Even at the low end the costs are far larger than the pigs' gain at the default weights.
+- **The cost per pig.** No French study prices compliance; the figure spans €9 to €32 a pig, from a modern farm to a traditional one still learning (the Dutch study's farm types). At the low end (EUR 9) the pigs' gain is larger than the costs and the result is positive.
 
 ### What isn't modelled
 

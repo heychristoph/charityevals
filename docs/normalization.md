@@ -173,12 +173,13 @@ healthy years                      = chicken-equivalent days × $chicken_vs_pers
   value a hen-year out of a battery cage: shoppers pay about €25 a year more for a hen's cage-free eggs, against
   €100,000 for a person's healthy year, so about 10,000 such hen-years (4,000 to 16,000) are worth one healthy
   year. This weight multiplies days of disabling pain, not hen-years: a year out of a cage spares a hen
-  17.49 / 0.463966 = 37.70 days (`@sad_factors.sads_per_hen_year_cage_to_aviary` over `@aim_sads.chicken_2024`),
-  each `$daly_per_sad` = 0.0011416 healthy years at the default. So the spending gives
-  `$chicken_vs_person` = 1 / (10,000 × 37.70 × 0.0011416) = 0.0023237 (0.0014523–0.0058095 for 16,000–4,000).
-  Until then the default was 1/10,000 itself, which valued the hen-year at 1/232,000 of a healthy year, 23 times
-  less than the spending shows. The default is a number (sliders have no formulas): it holds at the default
-  `$daly_per_sad` and the 2024 hen figure, and a change to either should restate it.
+  16.9 days on Ambitious Impact's 2026 SADs (battery cage 29.5, cage-free 12.6; `@sad_factors.sads_per_hen_year_cage_to_aviary`
+  7.841 over `@aim_sads.chicken_2024`, the "2026 basis" below), each `$daly_per_sad` = 0.0011416 healthy years at
+  the default. So the spending gives `$chicken_vs_person` = 1 / (10,000 × 16.9 × 0.0011416) = 0.0051832
+  (0.0032395–0.012958 for 16,000–4,000). From 3 to 9 December 2026 it was anchored on the 2024 figure (37.70 days,
+  0.0023237); before that the default was 1/10,000 itself. The default is a number (sliders have no formulas): it
+  holds at the default `$daly_per_sad` and the hen figure, and a change to either should restate it
+  (src/engine/chicken-calibration.test.ts checks it).
 - Dogs and cats (November 2026, companion-animal models): Rethink Priorities publishes no figure, so
   `@welfare_ranges.dog_vs_chicken` and `cat_vs_chicken` are a ranged judgment anchored on Rethink's
   pig, the mammal it estimated (as cattle already are), labelled as ours.
@@ -260,6 +261,30 @@ SADs (its 28.94 SADs per caged hen is 62.38 intensity-weighted days × the 2024 
 
 So, on shrimp, AIM puts a shrimp at 0.199 / 0.332 = 0.60 of a chicken and RP at 0.093: 6.4 times
 less. Rebasing multiplies shrimp SADs by 0.093 × 0.332 / 0.199 = **0.156**.
+
+**2026 basis (rule sads-v2, owner 2026-12-09).** One SAD method everywhere: Ambitious Impact's v2 (April 2026), as
+ACE's 2026 SADs summary gives it per animal (<https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit>).
+Every shared fact that sat on 2024 or 2025 SADs (`sad_factors`, `lives.sads_per_*`, `aim_wp.pain_days_per_wp_year`) is
+restated as v2 days and stored in its stated basis (v2 days × the AIM weight of that version), so each row that divides
+it by that weight yields v2 days and no model formula changes. v2 cut chronic low-level states and fish most (a
+battery-caged hen 62.4 days on the 2024 basis, 29.5 on v2; a farmed fish 299 days as ACE's 2024 salmon stand-in, 13–44 on
+v2; a wild-caught fish's capture and death 68 days on 2024, 0.027 on v2), so the chicken slider is re-anchored on the
+v2 hen-year (above): cage-free results hardly move, figures built in v2 days (traps, labs, fur, insects, tail docking)
+count 2.2 times more than before, and diet change counts much less.
+
+*Replaced meal.* Rebuilt from a person-year of the average diet (ACE's 105 vertebrates a year) on v2 days per animal,
+over 1,095 meals: wild-caught fish 78.77 eaten plus those caught for fishmeal and oil (56% of wild finfish by number,
+Mood & Brooke 2024) plus 25% unrecorded catch and discards, about 224 a year × 0.027 days; farmed fish 13.82 × 14 days
+(tilapia, pangasius and catfish 10–14, carps taken alike, salmon 44); birds 10.97 broilers × 5.2 and 0.65 hens × 24.4;
+mammals 0.61 (pigs with their sows' share, dairy cows 852.9 days a life, beef cattle 76.5, sheep 8.8). That is about 288
+days a person-year, 0.09 SADs (2024 units) a meal, 56% fish, 34% chickens, 10% mammals (`sad_factors.sads_per_meal_replaced`
+and `meal_sads_share_*`; `lives.sads_per_person_year` 98.4). Farmed shrimp are not in the mix yet (about +10% on the fish part).
+
+*Broiler breeders (rule broiler-breeders, 2026-12-09).* `sads_per_broiler_bcc` adds the parent stock's chronic hunger, which slower-growing breeds' parents are largely spared (Welfare Footprint, broilers ch. 6: at least about 1,800 h disabling and 2,700 h hurtful a breeder female, 130 broilers each, 0.79 days a broiler on v2 weights), to the broiler's own 1.4 days. The space-only, alarm and selection facts stay on the broiler's own part.
+
+*Not restated:* the 2025-basis shrimp stunning figure (v2 has no shrimp slaughter row; 2025 SADs sit close to v2 for the
+species v2 covers), AIM's 2025-basis per-animal figures inside AIM imports (alt-protein, supermarket ratio, keel bones:
+within ±30% of v2 except cattle), and ACE's own pig constants in its 2025 Sinergia sheet (reproduced as published).
 
 **Counts that aren't SADs** (bridges): fill the first line of the recipe yourself, by species
 (`ced_s = disabling_days_s * @welfare_ranges.s_vs_chicken`). "Animals spared" becomes animals
@@ -914,8 +939,9 @@ benefit of a win = per year once in effect × fulfilment × credit
   field's spending until help arrives.
 - **Diet change**: every meals-replaced or animals-spared path multiplies by `@sad_factors.production_response`
   (0.76, `published` 1), as charityevals' own diet template does, and, outside Latin America, by
-  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure is Sinergia's Latin American
-  canteen meal. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
+  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure was Sinergia's Latin American
+  canteen meal until rule sads-v2 (December 2026) made it the world's average-diet meal on the 2026 SADs (2.4); the
+  ratios below were judged against the old one and are within the new one's range. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
   only their ratio is used: US meals 1.5 (0.75–3); Denmark, Germany and China 1 (0.5–2), a labelled judgment.
 - **ACE 2016 hens and broilers** read the shared SADs figures (decision 3): a cage-free hen-year 17.49 SADs (ACE 2016:
   its proportional improvement 0.105 × 28.9 = 3.03), a broiler under better standards 0.64 in 2025 SADs (ACE 2016:

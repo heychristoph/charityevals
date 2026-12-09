@@ -1,0 +1,22 @@
+# Audit: supermarket-plant-protein-ratio-charityevals, round 6 (re-verification of rules sads-v2 and broiler-breeders)
+Result: 0.01904 years of healthy life per $1,000 (3.218 ced/$; range 0.000 to 0.1566, 19% of draws at or below zero, as audit-model prints them); unchanged by the fix (text only). Composition by chicken pain days (engine rows): animals 0.7449 (23.2%: fish 0.1850, chickens 0.3682, pigs 0.1914), greenhouse gases 1.4392 (44.7%), eaters' health 0.6744 (21.0%), species 0.3598 (11.2%), of 3.2180.
+Verdict: pass
+Model-sha: 4239725a6d9877ffbb796a0f65a66c8e088f3b4631daeb8a402160030ee54083
+Rules: 0.11.1
+Scope: round 5's medium and low and the fix commit df130819 (`git diff 38123601..df130819`: `summary`, the `meal_mix_vs_reference`, `sads_per_meal`, `sads_per_egg_meal`, `sads_per_dairy_meal` and three species-weight explainers, write-up line 37). Composition words checked against the engine's rows; the explainers' wording against facts/sad_factors.json; preflight run.
+Previous round: round 5, finding 1 (medium, shares typed from the old composition): resolved. Summary and write-up now say about a quarter (23.2%), about 45% (44.7%), about a fifth (21.0%) and about a ninth (11.2%), as round 5 prescribed. Finding 2 (low, "fish carry most of the suffering"): resolved ("a little over half": facts meal_sads_share_fish 0.555; the "feed fish and unrecorded catch" parenthetical matches the shared meal figure's own explainer, which counts wild fish caught for fishmeal and oil and unrecorded catch). The "2024 SADs" labels the fixer reworded to "stored on the 2024 basis" read as the shared fact's explainer does.
+
+## Checks
+- **Composition words against the rows**: as above; the four shares sum to 100%. "About one draw in five is zero: the new charity closes" matches 19% at or below zero.
+- **Text left on the old basis**: grep for "two fifths", "a third", "a sixth", "twelfth", "fish carry most", "2024 SADs" in the model and write-up: none left (the one "a quarter to a third" is a restaurant's ingredient cost, unrelated).
+- **Preflight:** one blocking line, `routes` (no routes list), pre-existing and identical on main (the model has had no routes list since before the rules); low: generated/distributions.json out of date. audit-model: a `far-above` medium (12.7 times the cause median) and a `spread` low, both as in round 5, which gave the cause: three quarters of the result is greenhouse gases, health and species, which the rules did not move.
+
+| # | Severity | Category | Row | Finding | Fix | Effect on result |
+|---|---|---|---|---|---|---|
+| (none open from the rules) | | | | | | |
+
+## Sources checked
+No source or number changed; none re-fetched.
+
+## Drivers
+animal_sales_fall, mobiliser_share, species_existence_value, win_years_counted, missing_data_discount (unchanged by the rules).
