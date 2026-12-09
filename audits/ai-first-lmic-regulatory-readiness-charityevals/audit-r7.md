@@ -2,7 +2,7 @@
 Result: 0.5130 years of healthy life per 1,000 dollars (unchanged). Verdict: pass.
 Verdict: pass
 Model-sha: 0cedc0c225fc437ee52dac5ea5c4fab8a4eac889ab7a8a62ad296ef846949fab
-Rules: 0.11.0
+Rules: 0.11.1
 Scope: unchanged. Scoped verification of the story-figure follow-up (/tmp/fixnotes/story-fix.md, "Follow-up"): the story figure is now multiplied by `success_adj`. No row, input or result changed.
 Preflight: pass. Low: generated/distributions.json out of date (pre-existing).
 Previous round: round 6 failed on one medium (story figure conditional on success).
