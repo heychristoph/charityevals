@@ -1265,10 +1265,10 @@
     {
       "id": "ruminant_share",
       "section": "outcome",
-      "label": "Meat: beef and lamb's share of the meat not eaten, by weight",
+      "label": "Meat: beef and lamb's share of the US meat not eaten, by weight",
       "format": "percent",
-      "formula": "((gov_credited_meals + gs_credited_meals) * @diet_effects.us_ruminant_share_of_meat + sch_credited_meals * @diet_effects.bra_school_ruminant_share_of_meat) / (gov_credited_meals + gs_credited_meals + sch_credited_meals)",
-      "explainer": "The meat not eaten, weighted by kilograms: the US meals at the share of US meat that is beef or lamb (facts: diet_effects.us_ruminant_share_of_meat, the mix of diet_effects.us_kg_co2e_per_kg_meat) and the Brazilian school meals at the school meals' beef share (diet_effects.bra_school_ruminant_share_of_meat, the mix of diet_effects.bra_school_meat_kg_co2e_per_kg): the same mixes the model's emissions per kilogram rest on. The land and species rows below are straight lines in this share, so the weighted mix gives each branch exactly its own. Beef and lamb carry nearly all of meat's cost in land and species. Dairy servings: none counted (as in every diet model)."
+      "formula": "@diet_effects.us_ruminant_share_of_meat",
+      "explainer": "The share of US meat that is beef, buffalo, sheep or goat (facts: diet_effects.us_ruminant_share_of_meat): the mix behind the US meals' emissions per kilogram (diet_effects.us_kg_co2e_per_kg_meat). The Brazilian school meals take their own mix in the sch_ rows below. Beef and lamb carry nearly all of meat's cost in land and species."
     },
     {
       "id": "habitat_species_per_kg_meat",
@@ -1292,9 +1292,9 @@
     {
       "id": "freed_land_ha",
       "section": "outcome",
-      "label": "Land: farmland freed (hectares, for a year)",
+      "label": "Land: farmland freed by the US meals (hectares, for a year)",
       "format": "number",
-      "formula": "(gov_credited_meals + gs_credited_meals + sch_credited_meals) * meat_per_meal_kg * freed_land_ha_per_kg_meat",
+      "formula": "(gov_credited_meals + gs_credited_meals) * meat_per_meal_kg * freed_land_ha_per_kg_meat",
       "unit": "ha year",
       "explainer": "The kilograms of meat no longer produced (the same kilograms the health row counts, after the production response where the model has one) × the land a kilogram frees. One stock of land: the species term takes the share that returns to nature, and a later effect of cheaper food would take its own share of the same hectares (facts: nature.freed_land_to_cheaper_food_share, 0 for now), never both."
     },
@@ -1326,11 +1326,56 @@
     {
       "id": "existence_dalys_total",
       "section": "outcome",
-      "label": "Species: species kept on the freed land that returns to nature, at your value of a species (healthy years)",
+      "label": "Species: species kept on the freed US farmland that returns to nature, at your value of a species (healthy years)",
       "format": "number",
       "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value",
       "unit": "DALYs",
       "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the wait before it holds them × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
+    },
+    {
+      "id": "sch_ruminant_share",
+      "section": "outcome",
+      "label": "Meat: beef's share of the Brazilian school meat not served, by weight",
+      "format": "percent",
+      "formula": "@diet_effects.bra_school_ruminant_share_of_meat",
+      "explainer": "About half the meat in Brazilian school meals is beef (facts: diet_effects.bra_school_ruminant_share_of_meat): the mix behind the school meals' emissions per kilogram (diet_effects.bra_school_meat_kg_co2e_per_kg). The school meals' land and species rows below are the shared ones at this mix."
+    },
+    {
+      "id": "sch_habitat_species_per_kg_meat",
+      "section": "outcome",
+      "label": "Species: species-equivalents the land behind a kg of Brazilian school meat costs, net of the plant food",
+      "format": "small",
+      "formula": "@nature.life_extinctions_per_kg_grain * (sch_ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - sch_ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)",
+      "unit": "species / kg",
+      "side_effect": "added",
+      "explainer": "The shared figure (habitat_species_per_kg_meat above) at the school meals' meat mix."
+    },
+    {
+      "id": "sch_freed_land_ha_per_kg_meat",
+      "section": "outcome",
+      "label": "Land: farmland a kg of Brazilian school meat frees for a year, net of the plant food",
+      "format": "small",
+      "formula": "sch_ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - sch_ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
+      "unit": "ha year / kg",
+      "explainer": "The shared figure (freed_land_ha_per_kg_meat above) at the school meals' meat mix."
+    },
+    {
+      "id": "sch_freed_land_ha",
+      "section": "outcome",
+      "label": "Land: farmland freed by the Brazilian school meals (hectares, for a year)",
+      "format": "number",
+      "formula": "sch_credited_meals * meat_per_meal_kg * sch_freed_land_ha_per_kg_meat",
+      "unit": "ha year",
+      "explainer": "The school meals' kilograms of meat no longer served (the same kilograms as child_dalys_total) × the land a kilogram frees."
+    },
+    {
+      "id": "sch_existence_dalys_total",
+      "section": "outcome",
+      "label": "Species: species kept on the freed Brazilian farmland that returns to nature, at your value of a species (healthy years)",
+      "format": "number",
+      "formula": "freed_land_to_nature_share * sch_freed_land_ha * sch_habitat_species_per_kg_meat / sch_freed_land_ha_per_kg_meat * restoration_discount * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "As existence_dalys_total, for the Brazilian school meals' land at their own meat mix: the share returning to nature × the land freed × the species a hectare of it holds × the wait × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0."
     },
     {
       "id": "sav_usd_per_meal_us",
@@ -1593,7 +1638,7 @@
       "section": "species",
       "label": "Species: healthy years per dollar you give",
       "format": "number",
-      "formula": "existence_dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "(existence_dalys_total + sch_existence_dalys_total) / cost_total * donor_cost_share * marginal_vs_past_average"
     },
     {
       "id": "ced_from_existence",
