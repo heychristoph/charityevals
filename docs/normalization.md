@@ -366,16 +366,34 @@ evaluator counts deaths beside its tonnes). They are added per tonne at the air-
 tonnes' wait and credit steps, move with the value of a life and not with `$deaths_per_tco2e` (a waiver records that
 for INV-10). The row is taken per year brought forward, so it reads no shared value (INV-2b).
 
-**Damage beyond deaths (15 Nov 2026, owner).** Lost labour, crops, energy and coasts add 0.6 times the heat deaths'
-value (`@climate.nondeath_damages_vs_deaths`, 0.3–1.1): EPA's 2023 social cost of carbon split by impact category
-(Table 3.1.4), non-mortality over mortality in its two sectoral damage modules together, the range the two modules
-(DSCIM 0.30, GIVE after Rennert et al. 2022 1.11). A side effect (2.16): the conversion reads it as
+**Damage beyond deaths (15 Nov 2026, owner; growth and other routes 9 Dec 2026).** `@climate.nondeath_damages_vs_deaths`,
+2.05 (0.38–6.8) times the heat deaths' value, is three facts (a test keeps them equal):
+
+- Lost output as the standard models count it (`@climate.market_damages_vs_deaths`, 0.6, 0.3–1.1): labour, crops,
+  energy and coasts, from EPA's 2023 social cost of carbon split by impact category (Table 3.1.4), non-mortality over
+  mortality in its two sectoral damage modules together (DSCIM 0.30, GIVE 1.11). A level loss: the economy grows on
+  from the lower point.
+- Times its persistence (`@climate.growth_persistence_multiplier`, 3, 1–10, judgment): part of a hot year's loss
+  lasts and compounds. Nath, Ramey & Klenow (2025) find losses three to six times the level estimates (effects that
+  last but fade); we take the low end because Newell, Prest & Sexton (2021) find no significant effect on growth (the
+  low end, 1). High: Bilal & Känzig's global-shock estimate (a social cost above $1,200), about nine times the level
+  loss. Kotz et al. (2024) is retracted and not used. Rethink Priorities' Model 2+ uses 2 to 5 on its whole figure.
+- Plus deaths and harm the models leave out (`@climate.other_damages_vs_deaths`, 0.25, 0.08–0.8, judgment):
+  undernutrition, malaria and diarrhoea (WHO 2014: 203,000 a year by 2030 besides heat, mostly young children), about
+  a tenth as many deaths as the heat count, at about twice the value each (young children's deaths), 0.2; conflict
+  (Mach et al. 2019) about 0.03; storms' and floods' deaths about 0.02. Migration is a response to the other damages,
+  whose cost they carry, so not added.
+
+Cross-check: about $140 of mortality damage a tonne in EPA's modules × 3.05 is about $430 a tonne (low about $195,
+EPA's own $190; high about $1,100, Bilal & Känzig's); Moore et al.'s (2024) synthesis of 147 studies has a mean of
+$283 for a 2020 tonne (5–95%: $32–874). A side effect (2.16): the conversion reads it as
 `1 + $side_effect_weight × ratio` on the heat part, the one place it enters (every tonne and every tco2e bridge copy
-alike); before, 0. Years per $1,000 at the defaults: ×1.6 for models without smoke (Carbon180 0.00012 → 0.00019,
-SilverLining 0.12 → 0.19, Woodland Trust 0.00089 → 0.0014), ×1.2–1.5 with it (Clean Air Task Force 0.0041 → 0.0062,
-Earthjustice 0.0017 → 0.0023, EDF's climate 0.0014 → 0.0020, Sierra Club Foundation 0.0058 → 0.0071, UCS's climate
-0.0014 → 0.0018, Evergreen 0.0026 → 0.0035, Project Drawdown 0.0020 → 0.0029), less for models where tonnes are a
-part (Good Food Institute ×1.07, TerraPraxis ×1.04).
+alike); air-pollution deaths are not multiplied. Before 15 November 2026, 0; until 9 December 2026, 0.6 (the level
+loss alone). Healthy years per $1,000 at the defaults, 0.6 → 2.05: a tonne with no smoke ×1.9 (SilverLining 0.064 →
+0.11, Woodland Trust 0.0014 → 0.0026; Carbon180 ×3.6, its net of costs and tonnes), with smoke ×1.15–1.6 (Clean Air
+Task Force 0.0025 → 0.0039, EDF's climate 0.00071 → 0.0011, Earthjustice 0.00083 → 0.0013, Sierra Club Foundation
+0.0020 → 0.0029, UCS's climate 0.00049 → 0.00079, Evergreen 0.00083 → 0.0014), less where tonnes are a part (diet
+change ×1.05–1.2, cage-free a little lower since cage-free hens emit more: inventory/rule-changes/climate-growth-damages.md).
 
 **Judgments, labelled.** A cost per tonne that is an
 organisation's past budget over its past wins is an average; a model built that way multiplies tonnes per dollar
@@ -426,10 +444,9 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
 - `$life_value_multiplier` makes climate move with the same weight on lives as GiveWell's and HLI's
   models (decision 8's lever, here applied in the conversion because no evaluator's climate model
   counts deaths).
-- At the defaults: a tonne with `air_pollution_weight` 0 = 0.00015 healthy years (about 1.3 hours),
-  so $1 a tonne = 0.15 healthy years per $1,000; each 0.1 of weight adds 0.0005 (0.53 per $1,000 at
-  $1 a tonne), up to 0.0055 (about 2 days, 5.5 per $1,000) at weight 1. Undiscounted (0%) the ends
-  are 0.0016 and 0.0070.
+- At the defaults (9 December 2026: tipping, species and damage beyond deaths at 2.05 in): a tonne with
+  `air_pollution_weight` 0 = 0.00036 healthy years (about 3.2 hours), so $1 a tonne = 0.36 healthy years per
+  $1,000; each 0.1 of weight adds 0.0003, up to 0.0034 (about 1.2 days, 3.4 per $1,000) at weight 1.
 - Cross-checks, not read by models: the social cost of carbon, $185/t (Rennert et al. 2022), of which
   $90 is the same heat deaths valued at income-weighted, 2%-discounted prices (Rethink Priorities' re-run; a cross-check, no longer stored as a fact since no model reads it);
   Giving What We Can's 2016 estimate, 258,200 tonnes per life (a cross-check, no longer stored as a fact),
@@ -445,8 +462,8 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
   of the conversion (its bridge rows) carries the factor; applied by scripts/_ecosystem-earth-systems.py. A model
   that counts tipping-event deaths in channels of its own (2.28) multiplies its tonnes by
   `(1 + tipping − tail) / (1 + tipping)`, so those deaths count once.
-- What it leaves out: damage the social cost of carbon's sectors don't cover (migration, conflict), growth
-  effects (Rethink's Model 2+ multiplies its whole-damages figure by 2.5 to 6) and the tipping points not in the
+- What it leaves out: deaths that lower incomes cause in turn (Bilal, Känzig & Lisiecki 2026 find most of
+  warming's mortality runs through the economy; the output loss is valued as income, not as these deaths), and the tipping points not in the
   factor above (hydrates at the best guess; Amazon dieback's carbon, +0.1% in Dietz, below materiality).
   Biodiversity is counted per hectare, not per tonne (2.28). Air pollution per
   tonne differs by fuel and place; each model's `air_pollution_weight` carries that. Methane is valued by its own timing and ozone (Methane, above). At the slider's high end
@@ -2069,6 +2086,8 @@ not. Its "albedo" and "warming-induced emissions" pathways are warming, already 
 | Permafrost feedback, and about 1.6% for tipping-event deaths | the tonne, through `@climate.tipping_feedback_vs_heat_deaths` | the heat channel of a model with tail channels: it takes the 1.6% back out (`heat_tail_excluded`; the factor scales the tonne's species term too, about 0.04% of SilverLining's result, left because the split would need the heat-death value a model row may not read, INV-2b) |
 | AMOC famine and monsoon deaths, sea-level displacement deaths | the tail channels of models that change their chance directly | ecosystem P, R |
 | Sea-level property damage | the tonne's damage beyond deaths (`@climate.nondeath_damages_vs_deaths`) | the tail channels, which count deaths only |
+| Lost output, its persistence (growth effects), storm and flood damage to property | the tonne's damage beyond deaths (`market_damages_vs_deaths` × `growth_persistence_multiplier`) | ecosystem P (a collapse of services, per hectare), the tail channels |
+| Deaths by other routes than heat (children's undernutrition, malaria, diarrhoea, conflict, storms and floods) | the tonne's damage beyond deaths (`other_damages_vs_deaths`) | the tail channels' AMOC famine (a collapse, not gradual warming); the pandemic step (disease from habitat loss) |
 | Amazon dieback: carbon released | the tonne (Dietz: +0.1%, inside the 0.10's range) | ecosystem rows |
 | Amazon dieback: lost services, rain and income | ecosystem R only, per Amazon hectare, with the land-use share applied; the climate-driven share is not counted per tonne (a stated exclusion, below materiality) | the tonne, the tail channels |
 | Boreal forest, coral reefs, other biomes | not counted: `eco_other_biome_uov_per_intact_ha`, a row at 0 | |

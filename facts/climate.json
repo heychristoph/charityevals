@@ -68,7 +68,27 @@
     {
       "id": "nondeath_damages_vs_deaths",
       "domain": "positive",
-      "label": "Climate damage other than deaths, as a multiple of the heat deaths' value",
+      "label": "Climate damage beyond the heat deaths, as a multiple of their value",
+      "unit": "multiple",
+      "format": "number",
+      "value": {
+        "low": 0.38,
+        "best": 2.05,
+        "high": 6.8
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "charityevals' arithmetic on climate.market_damages_vs_deaths, climate.growth_persistence_multiplier and climate.other_damages_vs_deaths",
+        "url": "https://www.epa.gov/environmental-economics/scghg",
+        "note": "Best: 0.6 × 3 + 0.25 = 2.05. Low: the smaller damage module with no persistence and the low end of the rest, 0.30 × 1 + 0.08 = 0.38. High: the high multiplier on the middle level loss, 0.6 × 10 + 0.8 = 6.8 (Bilal and Känzig's estimate is a total output loss, not a multiple of one module, so it is taken on the middle). src/engine/normalization.test.ts keeps it equal to its parts. Cross-check on the whole social cost of carbon: EPA's two sectoral modules put a tonne's mortality damage at $179 and $104 (2030 emissions, 2%), about $140; × (1 + 2.05) is about $430 a tonne (low $195, about EPA's own $190; high about $1,100, about Bilal and Känzig's). Moore, Drupp, Rising, Dietz, Rudik & Wagner (2024, PNAS 121:e2410733121), a synthesis of 1,823 estimates from 147 studies weighted by a survey of their authors, has a mean of $283 for a 2020 tonne (5% to 95%: $32 to $874), and names persistent damages among the three choices that move it most. Before 9 December 2026 this was 0.6, the level loss alone.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Damage a tonne does besides the heat deaths it causes, as a multiple of their value: lost output (labour, crops, energy, coasts) at 0.6 times the deaths as standard models count it (climate.market_damages_vs_deaths), times 3 because part of that loss lasts and compounds rather than recovering at once (climate.growth_persistence_multiplier), plus 0.25 for deaths and harm those models leave out, from undernutrition, malaria and diarrhoea, conflict, storms and floods (climate.other_damages_vs_deaths). Together 2.05 (0.38 to 6.8). Counted as a side effect: it multiplies the heat part of every tonne by 1 + this × the side-effects weight, in the climate unit's conversion, so every climate model moves alike. Air-pollution deaths are not multiplied: they come from the fuel's smoke, not the warming."
+    },
+    {
+      "id": "market_damages_vs_deaths",
+      "domain": "positive",
+      "label": "Climate damage to output (labour, crops, energy, coasts) as a level loss, as a multiple of the heat deaths' value",
       "unit": "multiple",
       "format": "number",
       "value": {
@@ -85,7 +105,49 @@
         "note": "EPA's two sectoral damage modules split the social cost of carbon by impact category (2020 dollars per tonne, 2030 emissions, 2%). DSCIM: health (temperature mortality) $179 of $233, the other $54 (labour $47, agriculture $4, coastal $3, energy -$4) 0.30 times the deaths. GIVE (Rennert et al. 2022): health $104 of $219, the other $115 (agriculture $103, energy $10, coastal $2) 1.11 times. EPA's central estimate averages the modules; its meta-analysis module ($238) has no split, so the two sectoral modules' sums give the best guess: (54 + 115) / (179 + 104) = 0.60. Range: the two modules (0.30 to 1.11). Read from the report as filed in the oil and gas rule's docket (https://www.energy.gov/sites/default/files/2024-02/114.%20EPA%2C%20Final%20Report%20on%20the%20Social%20Cost%20of%20GHGs.pdf).",
         "retrieved": "2026-11-15"
       },
-      "explainer": "Damage a tonne does besides the deaths it causes: lost labour and crops, energy, coasts. EPA's 2023 social cost of carbon puts it at 0.6 times the death damage (0.3 in one damage module, 1.1 in the other). Counted as a side effect: it multiplies the heat part of every tonne by 1 + this × the side-effects weight, in the climate unit's conversion, so every climate model moves alike."
+      "explainer": "Damage a tonne does to what economies produce, as the standard models count it: lost labour and crops, energy, coasts, each a loss in the year it happens that the economy then grows on from. EPA's 2023 social cost of carbon puts it at 0.6 times the death damage (0.3 in one damage module, 1.1 in the other). It is one part of climate.nondeath_damages_vs_deaths, which also counts that part of these losses persists (climate.growth_persistence_multiplier) and the deaths and harms the models leave out (climate.other_damages_vs_deaths)."
+    },
+    {
+      "id": "growth_persistence_multiplier",
+      "domain": "positive",
+      "label": "Climate damage to output once its persistence is counted, as a multiple of the level loss alone",
+      "unit": "multiple",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 10
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Nath, Ramey & Klenow (2025), How Much Will Global Warming Cool Global Growth? (NBER Working Paper 32761, March 2025 version)",
+        "url": "https://www.hks.harvard.edu/publications/how-much-will-global-warming-cool-global-growth",
+        "quote": "These estimates imply projected future global losses of 8-13% of GDP from unabated warming.",
+        "note": "Same abstract: the losses are 'at least three to six times larger than level-effect estimates and 25-70% smaller than permanent-growth-effect estimates' (warming's effect on output persists for years but not for ever, because technology flows between countries). Low end, 1: Newell, Prest & Sexton (2021, Journal of Environmental Economics and Management 108), cross-validating 800 temperature-GDP models, find hot temperatures significantly lower the level of poor countries' GDP but 'do not identify significant temperature effects on GDP growth' (https://www.rff.org/publications/working-papers/the-gdp-temperature-relationship-implications-for-climate-change-damages/). High end, 10: Bilal & Känzig (Känzig's research statement, October 2026, https://dkaenzig.github.io/diegokaenzig.com/CV/kaenzig_research.pdf): 'a permanent 1°C increase in global temperature lowers world GDP by more than 20 percent in the long run' and 'the implied social cost of carbon exceeds $1,200 per ton of CO2', from global rather than local temperature shocks, about nine times the level damage of EPA's two sectoral modules ($54 and $115 a tonne); contested (Dietz's CEPR discussion, 2024, https://cepr.org/system/files/2024-07/CEPR_discussion_BilalKaenzig.pdf). Left out: Kotz, Levermann & Wenz (Nature, 2024), retracted on 3 December 2025 for data errors (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12711553/). Rethink Priorities' own review of the growth literature (Clare & Vargas 2026, Model 2+, Table 4, p. 25) lists multipliers of 1.9 to 15 on the whole social cost of carbon and uses 2 (conservative) and 5 (mid-range).",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Standard climate models count a loss of output as a dip the economy then grows on from. Studies of how hot years affect GDP afterwards find part of the loss lasts: capital not built, schooling lost, slower catch-up, so the losses add up over the years. This multiplies the level loss (climate.market_damages_vs_deaths) by how much more it comes to once that is counted. Our judgment, 3 (1 to 10): Nath, Ramey and Klenow (2025), the middle position (effects that last but fade), find losses three to six times the level estimates, and we take the low end of that because whether the losses persist at all is not settled (Newell, Prest and Sexton 2021, the low end). The high end is Bilal and Känzig's estimate from global temperature shocks, about nine times the level damage. A study retracted in 2025 (Kotz et al.) is not used."
+    },
+    {
+      "id": "other_damages_vs_deaths",
+      "domain": "positive",
+      "label": "Deaths and harm the climate models leave out (undernutrition, malaria and diarrhoea, conflict, storms and floods), as a multiple of the heat deaths' value",
+      "unit": "multiple",
+      "format": "number",
+      "value": {
+        "low": 0.08,
+        "best": 0.25,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "WHO (2014), Quantitative risk assessment of the effects of climate change on selected causes of death, 2030s and 2050s (Hales et al.)",
+        "url": "https://www.who.int/publications/i/item/9789241507691",
+        "quote": "38 000 due to heat exposure in elderly people, 48 000 due to diarrhoea, 60 000 due to malaria, and 95 000 due to childhood undernutrition",
+        "note": "Extra deaths a year 2030-2050 from climate change. Outside heat, 203,000 of them in 2030, mostly young children in poor countries; WHO projects these to fall by the 2050s as child mortality falls, while heat deaths rise. Conflict: Mach et al. (2019, Nature 571:193), an expert elicitation: climate influenced 3% to 20% of armed-conflict risk over the last century, and a substantial rise in conflict risk has a 13% chance at 2°C of warming and 26% at 4°C; other drivers (poverty, weak states) matter much more. Storms and floods: their damage to property is in the output terms; their deaths are a few tens of thousands a year from all causes, of which warming's part is small. Migration: mostly a response to the other damages, whose cost the output terms carry, so not added.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The heat deaths behind 'Deaths caused by one more tonne of CO₂' are the extra deaths on hot days (all causes, all ages: the temperature-mortality studies in the GIVE model). They leave out deaths that come by other routes: children's undernutrition when harvests fail, malaria and diarrhoea spreading with warmth and rain, conflict, storms and floods. WHO's 2014 projection counts 203,000 such deaths a year by 2030 against 38,000 from heat among the elderly; but the heat-death count we use is far larger than WHO's (all ages, all causes on hot days), the child deaths fall as poor countries grow richer while heat deaths come late in the century, and part of the disease deaths on hot days is already in the heat count. Our judgment: these deaths are about a tenth as many as the heat deaths (3% to 40%), worth about twice as much each because most are of young children (GiveWell's 116 for a death under five against 60 for the ages of heat deaths), 0.2; conflict (Mach et al. 2019: climate a minor driver so far, rising with warming) adds about 0.03 and storms and floods' deaths about 0.02. Together 0.25 (0.08 to 0.8). Migration is mostly a response to the other damages, not a harm of its own on top."
     },
     {
       "id": "advocacy_share_of_policy_win",
