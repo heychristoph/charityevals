@@ -1595,6 +1595,24 @@ opposition's share of the risk, the share that would revert, the egg share, sows
 facts/the_humane_league.json: the ASPCA's farm work 0.00004 → −0.0014. The puppy-mill laws and the UK dog import law have
 no analysis giving a cost (one explainer line each); Animal Policy International's import rules carry the EU cage-free
 egg-import cost (facts/compliance_costs.json).
+Pledges, the same way (9 December 2026, owner decision): a corporate pledge's branch owns the resource cost of the change
+it credits. The cost is the same whether a law or a pledge forces a hen out of a cage or a bird to the Better Chicken
+Commitment (`@compliance_costs.cage_free_cost_per_hen_year_eur`, scaled by `cage_free_battery_cost_ratio` for battery
+hens; `broiler_ecc_cost_per_bird_eur`, a space-only bird at `broiler_space_only_cost_share` of it); "voluntary" names only
+who pays at the till, their customers. Each pledge branch has a `<branch>_compliance_uov` row, the same row as a law's:
+the credited hen-years or birds before the evidence adjustment (which is about the benefit), the cost, the payers' loss
+on the log scale (`compliance_cost_payer_multiple` times the payers' spending per person: the country's where it is rich,
+`lmy_na_consumption_per_person_2024 × survey_to_na_world_median` in low and middle income countries, where the cost is
+`cost_price_level_lmic` of the euro figure: feed is world-priced, labour and housing cheaper), over the same side
+effects as the gain. Leakage is two shared figures by species, not one: `egg_market_leakage_share` (−9%) and
+`pork_market_leakage_share` (−26%), one minus Norwood and Lusk's production responses; the dearer eggs' move to chicken
+is its own row, `egg_to_chicken_substitution_share` (−5%), on egg (hen) branches only (a broiler branch keeps its
+more-birds row). Imports (ACE, Ambitious Impact) carry the cost and the egg side effects in our view only, in an ours
+section, so the published view is untouched. Invariant INV-28 checks it: a model with a row on the path reading a
+hens-out-of-cages or broiler-standard SADs figure also reads the matching shared cost, or has a waiver with a reason
+(`PLEDGE_COST_WAIVERS`). The biggest sensitivity is the payer in low and middle income countries: egg buyers there are
+richer than average, and at the payer multiple's top (2) those models' cuts shrink by about 40%.
+
 ### 2.22 Net harm shows as a negative result (15 Nov 2026)
 
 Owner: "negative is allowed". A model whose honest result is net harm keeps a headline below zero; the lint
@@ -2145,6 +2163,7 @@ shrinks).
 | INV-23 | An import that credits a won policy or commitment counts the shared years (2.9). | Every imported model (not variants) classed mobilised with a result in common units and a row on the path whose label names a chance of success or of the change coming anyway, a commitment or pledge, years brought forward or sustained, or a duration of impact: a row on the path reads `$win_years_counted`, and the evaluator view is the same at twice the years. Waived with reasons (`WON_REFORM_WAIVERS`, src/engine/invariants.ts): outreach, services, pilots, technical assistance and money moved that credit no reform for a number of years. charityevals' own builds read it through their templates. |
 | INV-25 | Lives that never start are weighed where they are read, and never in the evaluator view (2.25). | Every row marked `never_started` is read by a row on the path; no row reads `$never_started_weight` itself; a row reading a piece of the lives a result adds (`$descendants_*`, `$newborn_*`, `$animal_dalys_per_person_year_*`) also reads `$lives_added`; the evaluator headline is the same with the weight, the pain-free setting and the switch off and on, unless the model pins the weight. |
 | INV-24 | Side-effect rows are tagged (2.16). | Every row on the path whose label or id names excluded effects, a spillover, additional benefits or GiveWell's supplemental intervention-level adjustments (not leverage, funging, costs, downsides or corrections for inflation and exchange rates; not a total of benefit streams that reads development effects) carries `side_effect`, reads a tagged row or is read by one. November 2026: 25 imports tagged (GiveWell's excluded-effects totals or, where a total holds development effects, its components; HLI's and SoGive's household spillovers, split out where folded into a total). |
+| INV-28 | A cage-free or broiler-commitment branch counts its compliance cost (2.21). | Every model with a result in common units (not templates or variants, ideas included) and a row on the path to its output that reads `sad_factors.sads_per_hen_year_cage_to_aviary` or `_enriched_to_aviary`: a row on the path reads a shared hen cost (`cage_free_cost_per_hen_year_eur`, or a law's or import rule's cost of the same change); one that reads `sads_per_broiler_bcc` or `_space_only`: a row reads `compliance_costs.broiler_ecc_cost_per_bird_eur`. Waived with reasons in `PLEDGE_COST_WAIVERS` (src/engine/invariants.ts). |
 
 Engine changes these need: unit `ced`; assumptions `chicken_vs_person` (stored 0.332),
 `daly_per_sad`, toggle `rp_species_weights`; `output.native` and `output.species` in the
