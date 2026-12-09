@@ -53,14 +53,14 @@ The Center's main funder halved its general support in 2023, and that grant ends
 
 ### What drives the result
 
-Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 45.
+Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the result. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 57.
 
 Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: 1.6 to 16.
-- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.62 to 8.8.
+- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: 1.7 to 18.
+- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.68 to 9.7.
 - **The Center's budget.** We built it from its grants. The result barely moves with it, because the cut is counted per dollar.
 - **How likely catastrophic pandemics are.** The superforecasters put an extinction-level pandemic at about a hundredth of the experts' chance.
 
@@ -74,7 +74,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found no high issues and two medium ones. The first was the next-dollar figure: a gift cannot buy CORI, which a restricted CDC grant pays for, so it now buys the higher-valued policy work and the figure rose from 53% to 64%. The second was the other benefits, now 5% with an anchor instead of 15%. The low findings were fixed too: the university's and the School's assessments on gifts, funging at 0.9, and the grant terms. A verification round checked those changes. Later the evidence multiplier was applied to each branch's own value instead of blended by spending, checked in a further round. The rounds are in audits/johns-hopkins-center-for-health-security-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
 
 ### Sources
 
