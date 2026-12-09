@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-09"
   },
-  "summary": "An idea, not a charity: a free, open AI scorer built by charityevals' owner as a module of charityevals (not a separate organisation with a founding team) that gives high-impact grantmakers' reviewers a fully automated first read of the applications to their open rounds (calls like Coefficient Giving's requests for proposals, the Long-Term Future Fund, the Survival and Flourishing Fund, the EA Animal Welfare Fund), with humans still deciding. It is improved and validated against grant track records and outcome forecasts, tested and checked by a third party, and its failures published. The model counts the chance the validation fails (the best open model in the one large test agreed with individual reviewers less than reviewers agree with each other, 0.19 against 0.24) and the gain if it succeeds. Counting a dollar as part of its first five years' cost, about {{row:cost_total}}, mostly compute, the funded test set and reviewers' labels, plus the owner's time at fair value, it would do good by three routes: grantmakers fund a slightly better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI would not have done the same, across its market's causes (about nine tenths catastrophic-risk rounds, with animal-welfare, global-health and meta rounds each valued at the charities the site ranks in that cause), net of the grant it displaced, with the shared chance a new effort succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: whether the scorer validates, and how many funders would adopt it. A conflict of interest: the idea is the owner's, the scorer is his project and it would run on his site. The model holds only with these safeguards: no fees, an independent board majority, third-party evaluation, and funders' and applicants' data staying with them; the write-up says what changes if they don't hold. The grant-evaluation route is counted only in this model, not in charityevals' own.",
+  "summary": "An idea, not a charity: a free, open AI scorer built by charityevals' owner as a module of charityevals (not a separate organisation with a founding team) that gives high-impact grantmakers' reviewers a fully automated first read of the applications to their open rounds (calls like Coefficient Giving's requests for proposals, the Long-Term Future Fund, the Survival and Flourishing Fund, the EA Animal Welfare Fund), with humans still deciding. It is improved and validated against grant track records and outcome forecasts, tested and checked by a third party, and its failures and its calibration (its scores against the grants' later track records and outcome forecasts, by cause and funder) published. The model counts the chance the validation fails, and a failed validation stops the programme after its first year (the budget is counted in expectation: about {{row:total_expenses}} against {{row:total_expenses_full}} if it validates), (the best open model in the one large test agreed with individual reviewers less than reviewers agree with each other, 0.19 against 0.24) and the gain if it succeeds. Counting a dollar as part of its first five years' cost, about {{row:cost_total}}, mostly compute, the funded test set and reviewers' labels, plus the owner's time at fair value, it would do good by three routes: grantmakers fund a slightly better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI would not have done the same, across its market's causes (about nine tenths catastrophic-risk rounds; animal-welfare and meta rounds each a vertical branch at its own value per dollar; the global-health research call added earlier in the day is taken out after a critical check: valued as the research it funds it adds about nothing, and it carried about 60% of the result at Top Charity value), net of the grant it displaced, with the shared chance a new effort succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: whether the scorer validates, and how many funders would adopt it. A conflict of interest: the idea is the owner's, the scorer is his project and it would run on his site. The model holds only with these safeguards: no fees, an independent board majority, third-party evaluation, published calibration, and funders' and applicants' data staying with them; the write-up says what changes if they don't hold. The grant-evaluation route is counted only in this model, not in charityevals' own. Staff alumni are counted by the site's family rule (counterfactual uplift, capped) but the plan hires no staff, so the route is zero at the best guess.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: a free open AI grant evaluator module, an idea (2026)",
@@ -223,7 +223,7 @@
     {
       "what": "Where grantmakers' money goes: the market's split by cause",
       "handling": "stand-in",
-      "note": "Valued at the scorer's market's own split (facts: meta.grant_evaluator_market_*): about nine tenths catastrophic-risk rounds including Manifund's mostly AI-safety rounds, a twentieth global-health rounds (Coefficient Giving's 2026 call on global health and AI, one call counted at a quarter of its midpoint a year, valued at GiveWell's Top Charities as a stand-in though it is research and policy grants), a twentieth animal welfare, a fiftieth meta rounds (the EA Infrastructure Fund) at Giving What We Can donors' high-impact mix. No climate slice or others: no open round with a sourced size was found. The split is a judgment from the funds' own giving; the funds that adopt it first may not match the market, and the global-health slice, valued about seventeen times a catastrophic-risk dollar, carries a large part of the result."
+      "note": "Valued at the scorer's market's own split (facts: meta.grant_evaluator_market_*): about nine tenths catastrophic-risk rounds including Manifund's mostly AI-safety rounds, a twentieth animal welfare, a fiftieth meta rounds (the EA Infrastructure Fund) at Giving What We Can donors' high-impact mix. No global-health slice (the one sourced round is research and policy, closed: see its gap), no climate slice or others: no open round with a sourced size was found. The split is a judgment from the funds' own giving; the funds that adopt it first may not match the market."
     },
     {
       "what": "Grants and time changed after the five years counted: the scorer and its tests outlast the budget",
@@ -236,19 +236,24 @@
       "note": "Spent before the gift, so not part of what a dollar now pays for; the improved scorer's build, validation, compute and the owner's time in it are counted (cost_total). Conditions of the modelled version, the conflict-of-interest safeguards: a free module of charityevals, owned and released openly (code, tests, test data where agreements allow) under an open licence; no fees from funders or applicants and no licence fees or purchases from the owner's company; an independent board majority over the module; third-party evaluation of the scorer (its cost is in the model); funders' and applicants' data stays with them (the scorer runs in the funder's own account, nothing kept). If these don't hold, the model overstates it: fees or purchases from the owner's company are a cost that buys nothing a free licence wouldn't, tests that improve a commercial product are a private benefit to the owner that the model counts as no good, and without an independent board and evaluator the published failure modes, the part that justifies an open module, lose the independence that makes funders trust them."
     },
     {
-      "what": "Stopping early if the validation fails",
-      "handling": "left-out",
-      "note": "If the scorer does not beat reviewers' agreement the owner would stop after the first year or two and spend less; the model charges all five years in every case (cost_total). Leaving it out moves the result down by up to a quarter (in the half of draws where it fails, the last three years' running costs are spent for nothing)."
-    },
-    {
       "what": "Cause areas beyond the four sourced slices (climate, and others)",
       "handling": "left-out",
-      "note": "No open round with a sourced size was found for climate or other causes, so they are not counted although a module could cover them at the cost of a rubric and a test sample each (area_setup_cost). Leaving them out moves the result down."
+      "note": "No open round with a sourced size was found for climate, education, democracy or public research funding (the Coefficient Giving fish-slaughter call, about $7M once, is a farm-animal research call counted in no slice), so they are not counted although a module could cover them at the cost of a rubric and a test sample each (area_setup_cost). Leaving them out moves the result down."
     },
     {
       "what": "A scorer for charityevals' own grant-like decisions, and charityevals' donors, founders and charities",
       "handling": "left-out",
       "note": "Counted in charityevals' own model, not here; this model counts only grantmakers' open rounds, so the grant-evaluation route is counted once, here."
+    },
+    {
+      "what": "Global-health research round (Coefficient Giving's 2026 call): taken out",
+      "handling": "left-out",
+      "note": "Added earlier on 9 December and now removed after a critical check: the call funds research, policy, implementation and field-building about how AI affects health and says it is 'not an AI for good funding call' (the ASU relay, fetched 9 December; the official page 403: to check against the page); it closed on 21 August 2026, so it is one call, not a yearly programme ($5M a year was a quarter of its midpoint). Valued at GiveWell's Top Charities it carried about 60% of the result, which a research grant does not earn; valued as research (a fraction of a Top Charity's dollar, against a displaced dollar valued at GiveDirectly's) its gain is about zero and could be negative. The fact meta.grant_evaluator_market_ghw stays on the site, unused here. Direction: counting it at a fraction of a Top Charity's value would add a few percent at most."
+    },
+    {
+      "what": "Version: a scorer for all philanthropy and public research funding",
+      "handling": "left-out",
+      "note": "Beyond the cause areas counted (catastrophic risk, animal welfare, meta) no open round with a sourced size was found (climate, education, democracy, public research funding), and research councils already screen with AI themselves; each would need its own rubric and test sample (area_setup_cost). Not sized (no sourced money); a research fund's dollar counts for far less per dollar here than a catastrophic-risk one, so the size is probably small against the result. Raises the result."
     }
   ],
   "rows": [
@@ -381,6 +386,21 @@
       "explainer": "A safeguard against the owner's conflict of interest (the write-up's paragraph on it): an outside group, not the owner, reruns the scorer's tests against the track records and publishes the result, so the claim that it beats reviewers is not the owner's own. Anchor: a university research group's part-time work on one validation study a year. {{row:independent_evaluation_per_year}}, from {{low:independent_evaluation_per_year}} to {{high:independent_evaluation_per_year}}."
     },
     {
+      "id": "calibration_publication_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Publishing the scorer's calibration, a year (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 20000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "explainer": "The safeguard that the scorer's calibration is published: each year its scores against the grants' later track records and the forecasts of their outcomes, by cause area and funder, with the failures, in the form of reliability tables a funder or outsider can check (the claim that it beats reviewers is then not the owner's alone). Beyond the third party's evaluation (its own row), the staff time and a statistician's part-time work to prepare and keep the tables, hosting the data and answering funders: $20,000, from $5,000 to $60,000. Judgment, anchor: a research group's part-time work on one reporting task a year.",
+      "unit": "USD / year"
+    },
+    {
       "id": "areas_added",
       "domain": "positive",
       "section": "cost",
@@ -388,11 +408,11 @@
       "format": "number",
       "value": {
         "low": 1,
-        "best": 3,
-        "high": 3
+        "best": 2,
+        "high": 2
       },
       "kind": "judgment",
-      "explainer": "The plan covers the scorer's whole market, each area counted as its own slice of money at its own cause's value and each needing its own rubric and labelled test data: animal welfare, global health and meta, besides catastrophic risk (open_round_grants_per_year). Fixed costs (the owner's time, hosting, the independent evaluation) are counted once for all of them. No climate area: no sourced open round (facts: meta.grant_evaluator_market_ghw). Best and high: all three; low: only one (the one with the most money) gets its own test data. {{row:areas_added}}, from {{low:areas_added}} to {{high:areas_added}}."
+      "explainer": "The plan covers the scorer's whole market, each area counted as its own slice of money at its own cause's value and each needing its own rubric and labelled test data: animal welfare and meta, besides catastrophic risk (open_round_grants_per_year). Fixed costs (the owner's time, hosting, the independent evaluation) are counted once for all of them. No climate area: no sourced open round and no global-health area (the one sourced round is research and policy and closed: its gap). Best and high: both; low: only one (the one with the most money) gets its own test data. {{row:areas_added}}, from {{low:areas_added}} to {{high:areas_added}}."
     },
     {
       "id": "area_setup_cost",
@@ -417,12 +437,109 @@
       "explainer": "The setup of the added cause areas, spread over the later years: {{row:area_setup_per_year}} a year."
     },
     {
+      "id": "staff_hired_work_years",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Hired staff: work-years over the span",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "The plan has no hired staff: the owner (who stays), outside reviewers paid honoraria and an independent evaluator (paid fees). So the staff-alumni route is 0 at the best guess; at the high end a part-time engineer or analyst for a couple of years (0.5 work-years in all). Judgment from the plan's own cost rows (owner_time_year_1, owner_time_later), not the shared cost of a team of founders.",
+      "unit": "work-years"
+    },
+    {
+      "id": "fb_staff_years_per_person",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Staff alumni: years a person stays",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 2.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Average years of a staff member inside the span (turnover at small nonprofits, about 2 to 4 years). Judgment.",
+      "unit": "years"
+    },
+    {
+      "id": "fb_staff_share_working",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Staff alumni: the extra field work the job causes, share of later work-years",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "The counterfactual career uplift only (the site's staff-alumni family rule, 9 December 2026): the extra later field work the job causes, beyond what the person would have done anyway; the rest is their next employer's. Anchor and weakness: GovAI's fellowship alumni (about a third of their impact credited to the fellowship) are selected for careers, which an analyst on a grant scorer is not: 0.10, from 0.03 to 0.25."
+    },
+    {
+      "id": "fb_staff_career_years",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Staff alumni: years of later field work counted",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 8
+      },
+      "kind": "judgment",
+      "explainer": "Years of work after leaving that the added share applies to; judgment, below a full career because only the uplift counts. Reference class: the family's field-building rows (a trained person's years in field work, GovAI's fellows and MATS scholars, careers of 4 to 10 years counted); here only the years after a support job and below a full career, because only the uplift counts: 4, from 2 to 8.",
+      "unit": "years"
+    },
+    {
+      "id": "fb_years_until_effect",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Staff alumni: years until they move to field work",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 7
+      },
+      "kind": "judgment",
+      "explainer": "Alumni leave years after the gift; 4, from 2 to 7. Judgment."
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "cost",
+      "label": "Staff alumni: discount for the wait",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
+      "explainer": "The wait to their field work at the shared rate."
+    },
+    {
+      "id": "fb_staff_people",
+      "section": "cost",
+      "label": "Staff alumni: people employed over the span",
+      "format": "number",
+      "formula": "staff_hired_work_years / fb_staff_years_per_person * validation_success_chance",
+      "explainer": "The hired work-years from the plan's own rows over the years each stays, in expectation across the validation (a failed one stops early and hires none). The owner and the contracted reviewers and evaluators are not counted. 0 at the best guess."
+    },
+    {
+      "id": "fb_staff_work_dollars",
+      "section": "cost",
+      "label": "Staff alumni: their added later work, in dollars of work",
+      "format": "usd",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_staff_career_years) * owner_pay_fair_value * fb_wait_discount",
+      "explainer": "People x the extra share of their later work-years x the discounted years x what a year of such work costs (the model's own fair value of a research scientist's year, owner_pay_fair_value)."
+    },
+    {
       "id": "budget_year_1",
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "owner_time_year_1 + build_compute + test_set_cost + independent_evaluation_per_year + hosting_ops_per_year",
-      "explainer": "The first year's cost, from the write-up's own plan (a free charityevals module built by the owner, not a founding team, so the shared first-year budget of a new charity, facts: new_charity.budget_year_1, does not apply): the owner's build time at fair value, AI compute for the build and validation iterations, the funded test set, the first third-party evaluation and hosting: {{row:budget_year_1}}. The first year scores no rounds (grants_scored counts years two to five)."
+      "formula": "owner_time_year_1 + build_compute + test_set_cost + independent_evaluation_per_year + hosting_ops_per_year + calibration_publication_per_year",
+      "explainer": "The first year's cost, from the write-up's own plan (a free charityevals module built by the owner, not a founding team, so the shared first-year budget of a new charity, facts: new_charity.budget_year_1, does not apply): the owner's build time at fair value, AI compute for the build and validation iterations, the funded test set, the first third-party evaluation, the first published calibration (calibration_publication_per_year) and hosting: {{row:budget_year_1}}. The first year scores no rounds (grants_scored counts years two to five)."
     },
     {
       "id": "fixed_costs_at_scale",
@@ -486,8 +603,8 @@
       "section": "cost",
       "label": "Yearly programme costs, years 2 to 5 (US dollars)",
       "format": "usd",
-      "formula": "compute_per_year + validation_upkeep_per_year + partnerships_per_year + independent_evaluation_per_year + area_setup_per_year",
-      "explainer": "The costs that grow with the work at full size: AI compute, the validation upkeep, the work with grantmakers, the third-party evaluation and the added areas' setup."
+      "formula": "compute_per_year + validation_upkeep_per_year + partnerships_per_year + independent_evaluation_per_year + calibration_publication_per_year + area_setup_per_year",
+      "explainer": "The costs that grow with the work at full size: AI compute, the validation upkeep, the work with grantmakers, the third-party evaluation, the published calibration and the added areas' setup."
     },
     {
       "id": "later_years_scale_share",
@@ -506,12 +623,42 @@
       "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size."
     },
     {
-      "id": "total_expenses",
+      "id": "total_expenses_full",
       "section": "cost",
-      "label": "Total budget over the years counted (US dollars)",
+      "label": "Total budget if the scorer validates and runs the five years (US dollars)",
       "format": "usd",
       "formula": "budget_year_1 + (years_counted - 1) * later_year_budget",
-      "explainer": "The first year's cost plus each later year's, in-kind time at fair value included. Costs are not discounted: the dollar is given now and spent over the five years. If the validation fails the owner would stop early and spend less (left out, in gaps: the result is too low by it)."
+      "explainer": "The first year's cost plus each later year's, in-kind time at fair value included, if the validation succeeds and the module runs all five years. Costs are not discounted: the dollar is given now and spent over the five years."
+    },
+    {
+      "id": "stop_wind_down_share",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Part of a year to wind down after a failed validation",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "If the validation fails the owner stops: the first year's budget is spent, and about a quarter of a year of running costs more goes on telling funders, publishing the failed results and closing contracts. Judgment. Reference class: the closing of a funded pilot or short grant, a few weeks to a quarter of a year of running costs (our experience of grant-funded projects, no study): 0.25 of a year, from 0.1 to 0.5."
+    },
+    {
+      "id": "early_stop_cost",
+      "section": "cost",
+      "label": "Cost if the validation fails and the owner stops (US dollars)",
+      "format": "usd",
+      "formula": "budget_year_1 + stop_wind_down_share * fixed_costs_at_scale",
+      "explainer": "The stop-early cost: the first year (build, test set, first evaluation and calibration, hosting) plus the wind-down. The later years' compute, upkeep and added areas are not spent."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Expected total budget over the years counted, validation passing or failing (US dollars)",
+      "format": "usd",
+      "formula": "validation_success_chance * total_expenses_full + (1 - validation_success_chance) * early_stop_cost",
+      "explainer": "The budget in expectation: the full five years if the validation succeeds (validation_success_chance), only the first year and the wind-down if it fails. The grants scored (grants_scored) are in the same expectation. About {{row:total_expenses}}."
     },
     {
       "id": "programme_share",
@@ -571,8 +718,8 @@
       "section": "reach",
       "label": "High-impact grantmakers' money given through open application rounds a year (US dollars)",
       "format": "usd",
-      "explainer": "The sum of the named funds' yearly open-round giving, the scorer's market (facts: meta.grant_evaluator_market_*, each a judgment with its sources): catastrophic-risk rounds about $104M (the Survival and Flourishing Fund about $50M, the average of its 2025 and 2026 rounds; Coefficient Giving's 2025 technical AI-safety call about $40M; the Long-Term Future Fund about $10M; Manifund's mostly AI-safety rounds about $4M), animal-welfare rounds about $6.5M (the EA Animal Welfare Fund, ACE's Movement Grants) meta rounds about $2M (the EA Infrastructure Fund) and global-health rounds about $5M (Coefficient Giving's 2026 call on global health and AI, $10M to $30M once, counted at a quarter of its midpoint a year). {{row:open_round_grants_per_year}}. Most of Coefficient Giving's giving, and GiveWell's, is not through open rounds and is left out; no climate open round with a sourced size was found, and the EA Global Health and Development Fund's open applications have no size we could source.",
-      "formula": "@meta.grant_evaluator_market_gcr + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_meta + @meta.grant_evaluator_market_ghw"
+      "explainer": "The sum of the named funds' yearly open-round giving, the scorer's market (facts: meta.grant_evaluator_market_*, each a judgment with its sources): catastrophic-risk rounds about $104M (the Survival and Flourishing Fund about $50M, the average of its 2025 and 2026 rounds; Coefficient Giving's 2025 technical AI-safety call about $40M; the Long-Term Future Fund about $10M; Manifund's mostly AI-safety rounds about $4M), animal-welfare rounds about $6.5M (the EA Animal Welfare Fund, ACE's Movement Grants) and meta rounds about $2M (the EA Infrastructure Fund). The one global-health round with a sourced size (Coefficient Giving's 2026 call on global health and AI, $10M to $30M once, closed) is not counted: see the gap (checked critically on 9 December 2026). {{row:open_round_grants_per_year}}. Most of Coefficient Giving's giving, and GiveWell's, is not through open rounds and is left out; no climate open round with a sourced size was found, and the EA Global Health and Development Fund's open applications have no size we could source.",
+      "formula": "@meta.grant_evaluator_market_gcr + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_meta"
     },
     {
       "id": "validation_success_chance",
@@ -1007,8 +1154,8 @@
       "section": "moved_money",
       "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: an ordinary charity of each cause its money goes to, in the market's own mix), units of value",
       "format": "small",
-      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.grant_evaluator_market_ghw * #cause:global-health + @meta.grant_evaluator_market_meta * (@meta.gwwc_high_impact_2023_24_ghw * #cause:global-health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr) + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_ghw + @meta.grant_evaluator_market_meta + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
-      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the scorer's market's split (global health, meta, animal welfare, catastrophic risk) (facts: meta.grant_evaluator_market_*), with the meta rounds at the Giving What We Can donors' high-impact mix, the same weights as value_destinations, all live under your values."
+      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.grant_evaluator_market_meta * (@meta.gwwc_high_impact_2023_24_ghw * #cause:global-health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr) + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_meta + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
+      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the scorer's market's split (meta, animal welfare, catastrophic risk) (facts: meta.grant_evaluator_market_*), with the meta rounds at the Giving What We Can donors' high-impact mix, the same weights as value_destinations, all live under your values."
     },
     {
       "id": "mobiliser_share",
@@ -1025,6 +1172,78 @@
       "format": "small",
       "formula": "mobiliser_share * (moved_dollar_value - prior_dollar_value)",
       "explainer": "Money that would have been given or spent anyway counts only for the gain over where it would have gone: a grantmaker's grants, or spending that research or advice changed. Its owners spent it, so the organisation is credited its share of that gain (mobiliser_share)."
+    },
+    {
+      "id": "vertical_gcr_money_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the scored money in catastrophic-risk rounds",
+      "format": "percent",
+      "formula": "@meta.grant_evaluator_market_gcr / open_round_grants_per_year",
+      "explainer": "This vertical's open-round money as a share of the market (facts: meta.grant_evaluator_market_*, each with its sources). Each vertical is its own branch of the result at its own value per dollar; the fixed costs and the validation are shared, each added area pays its own setup (area_setup_cost)."
+    },
+    {
+      "id": "vertical_gcr_gain_per_dollar",
+      "section": "moved_money",
+      "label": "Vertical: gain per dollar moved, catastrophic-risk rounds (units of value)",
+      "format": "small",
+      "formula": "mobiliser_share * (#cause:catastrophic-risk - @meta.prior_vs_cash * #givedirectly / #cause:global-health * #cause:catastrophic-risk)",
+      "explainer": "The gain of a dollar shifted in these rounds over where it would have gone (an ordinary charity of the same cause, at the shared rule), at the mobiliser's share: this vertical's own value per dollar."
+    },
+    {
+      "id": "vertical_gcr_result_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the result from catastrophic-risk rounds",
+      "format": "percent",
+      "formula": "vertical_gcr_money_share * vertical_gcr_gain_per_dollar / shifted_dollar_value",
+      "explainer": "This vertical's part of the result: its money share times its gain per dollar over the blended gain (shifted_dollar_value). The branches add to the result (the blend is their money-weighted sum)."
+    },
+    {
+      "id": "vertical_animals_money_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the scored money in animal-welfare rounds",
+      "format": "percent",
+      "formula": "@meta.grant_evaluator_market_animals / open_round_grants_per_year",
+      "explainer": "This vertical's open-round money as a share of the market (facts: meta.grant_evaluator_market_*, each with its sources). Each vertical is its own branch of the result at its own value per dollar; the fixed costs and the validation are shared, each added area pays its own setup (area_setup_cost)."
+    },
+    {
+      "id": "vertical_animals_gain_per_dollar",
+      "section": "moved_money",
+      "label": "Vertical: gain per dollar moved, animal-welfare rounds (units of value)",
+      "format": "small",
+      "formula": "mobiliser_share * (#cause:animal-welfare - @meta.prior_vs_cash * #givedirectly / #cause:global-health * #cause:animal-welfare)",
+      "explainer": "The gain of a dollar shifted in these rounds over where it would have gone (an ordinary charity of the same cause, at the shared rule), at the mobiliser's share: this vertical's own value per dollar."
+    },
+    {
+      "id": "vertical_animals_result_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the result from animal-welfare rounds",
+      "format": "percent",
+      "formula": "vertical_animals_money_share * vertical_animals_gain_per_dollar / shifted_dollar_value",
+      "explainer": "This vertical's part of the result: its money share times its gain per dollar over the blended gain (shifted_dollar_value). The branches add to the result (the blend is their money-weighted sum)."
+    },
+    {
+      "id": "vertical_meta_money_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the scored money in meta rounds",
+      "format": "percent",
+      "formula": "@meta.grant_evaluator_market_meta / open_round_grants_per_year",
+      "explainer": "This vertical's open-round money as a share of the market (facts: meta.grant_evaluator_market_*, each with its sources). Each vertical is its own branch of the result at its own value per dollar; the fixed costs and the validation are shared, each added area pays its own setup (area_setup_cost)."
+    },
+    {
+      "id": "vertical_meta_gain_per_dollar",
+      "section": "moved_money",
+      "label": "Vertical: gain per dollar moved, meta rounds (units of value)",
+      "format": "small",
+      "formula": "mobiliser_share * (((@meta.gwwc_high_impact_2023_24_ghw * value_global_health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)) - @meta.prior_vs_cash * #givedirectly / #cause:global-health * ((@meta.gwwc_high_impact_2023_24_ghw * #cause:global-health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)))",
+      "explainer": "The gain of a dollar shifted in these rounds over where it would have gone (an ordinary charity of the same cause, at the shared rule), at the mobiliser's share: this vertical's own value per dollar."
+    },
+    {
+      "id": "vertical_meta_result_share",
+      "section": "moved_money",
+      "label": "Vertical: share of the result from meta rounds",
+      "format": "percent",
+      "formula": "vertical_meta_money_share * vertical_meta_gain_per_dollar / shifted_dollar_value",
+      "explainer": "This vertical's part of the result: its money share times its gain per dollar over the blended gain (shifted_dollar_value). The branches add to the result (the blend is their money-weighted sum)."
     },
     {
       "id": "informed_money_value",
@@ -1211,8 +1430,23 @@
       "label": "Chance the new organisation succeeds",
       "format": "percent",
       "single_event": true,
-      "formula": "@meta.success_chance_new_org",
-      "explainer": "The site's one chance of success for a new, not-yet-proven organisation (facts: meta.success_chance_new_org, Ambitious Impact's average of three methods), drawn as one event. The grant evaluator's good is grantmakers' money put to better use, so it takes the meta models' success step: one that fails still scores some rounds before it stops (build-idea-cea I4)."
+      "formula": "1 - (1 - @meta.success_chance_new_org) * (1 - product_share_of_failures)",
+      "explainer": "The site's one chance of success for a new, not-yet-proven organisation (facts: meta.success_chance_new_org, Ambitious Impact's average of three methods), less the failures that are the scorer not working, which the validation chance and the stop-early cost count (product_share_of_failures): so the technical failure is not taken twice. The grant evaluator's good is grantmakers' money put to better use, so it takes the meta models' success step: one that fails still scores some rounds before it stops (build-idea-cea I4).",
+      "domain": "share"
+    },
+    {
+      "id": "product_share_of_failures",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of a new organisation's failures that are the scorer not working",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The shared chance of success of a new organisation (facts: meta.success_chance_new_org, 55.7%) includes failures for any reason; the scorer not beating reviewers is one of them, and it has its own chance (validation_success_chance) and its own stop-early cost. To count it once, half of the shared failures are taken as 'the scorer does not work' (50%, from 30% to 80%) and only the rest stays here. Judgment, no source found for the split."
     },
     {
       "id": "failure_money_share",
@@ -1227,8 +1461,8 @@
       "section": "adjustments",
       "label": "Share of the budget a failing organisation spends",
       "format": "percent",
-      "formula": "(budget_year_1 + (@meta.failure_years_run - 1) * later_year_budget) / total_expenses",
-      "explainer": "A failing meta organisation spends its first three years' budget and then stops (facts: meta.failure_years_run): the first year's budget and two later years', out of the five counted."
+      "formula": "(budget_year_1 + (@meta.failure_years_run - 1) * later_year_budget) / total_expenses_full",
+      "explainer": "A failing meta organisation spends its first three years' budget and then stops (facts: meta.failure_years_run): the first year's budget and two later years', out of the five counted. Out of the full budget (total_expenses_full), the cost of a scorer that validates and then runs into other trouble; the early stop after a failed validation is in total_expenses."
     },
     {
       "id": "success_adj",
@@ -1255,13 +1489,51 @@
       "explainer": "The product of the adjustments above, for the empty policy branch."
     },
     {
+      "id": "outcome_before_alumni",
+      "section": "outcome",
+      "label": "Total value before the staff-alumni route (units of value)",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "downstream_value * total_adj + moved_value",
+      "explainer": "The donations it moves and the spending it changes (moved_value); it wins no policy itself. What the staff-alumni cap is a share of."
+    },
+    {
+      "id": "alumni_uncapped",
+      "section": "outcome",
+      "label": "Staff alumni: value before the cap (units of value)",
+      "format": "number",
+      "formula": "fb_staff_work_dollars * max(0, outcome_before_alumni) / cost_total",
+      "explainer": "The alumni's added work valued at the model's own mix: each dollar of work at what a dollar of this module's own work returns (its value over its cost, which carries its own mix of verticals and its own adjustments), not a field-wide mix (the family rule). The evidence and counterfactual cuts of the scorer do not describe the alumni's work and are not applied."
+    },
+    {
+      "id": "alumni_cap_share",
+      "domain": "positive",
+      "section": "outcome",
+      "label": "Staff alumni: cap, share of the value before this route",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "The owner's decision: staff alumni count only at a small cap. At most this share of the model's value without the route: 30%, from 10% to 50% (judgment; most staff are hired from the field already)."
+    },
+    {
+      "id": "alumni_value",
+      "section": "outcome",
+      "label": "Staff alumni: value counted (units of value)",
+      "format": "number",
+      "formula": "min(alumni_uncapped, alumni_cap_share * max(0, outcome_before_alumni))",
+      "explainer": "The route's value, capped (the engine's min). 0 at the best guess, since the plan hires no staff."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Total value (units of value)",
       "format": "number",
-      "unit": "units of value",
-      "formula": "downstream_value * total_adj + moved_value",
-      "explainer": "The donations it moves and the spending it changes (moved_value); it wins no policy itself."
+      "formula": "outcome_before_alumni + alumni_value",
+      "explainer": "The value without the staff-alumni route plus the capped route."
     },
     {
       "id": "uov_per_dollar",
@@ -1317,8 +1589,8 @@
       "section": "moved_money",
       "label": "Value of a dollar in the scorer's market (live), units of value",
       "format": "small",
-      "formula": "(@meta.grant_evaluator_market_ghw * value_global_health + @meta.grant_evaluator_market_meta * (@meta.gwwc_high_impact_2023_24_ghw * value_global_health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr) + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_ghw + @meta.grant_evaluator_market_meta + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
-      "explainer": "A dollar of the money the scorer would read is valued at its market's own split by cause (facts: meta.grant_evaluator_market_*, from the funds named in open_round_grants_per_year): about nine tenths catastrophic-risk rounds (the Survival and Flourishing Fund, Coefficient Giving's AI-safety call, the Long-Term Future Fund, Manifund) at the median of the charities the site ranks in that cause, a twentieth global-health rounds (Coefficient Giving's 2026 global health and AI call) at GiveWell's Top Charities, a twentieth animal-welfare rounds (the EA Animal Welfare Fund, ACE's Movement Grants) at that cause's median, and a fiftieth meta rounds (the EA Infrastructure Fund) at the Giving What We Can donors' high-impact mix, all live under your values. The global-health slice is research and policy grants about AI and health, valued at the cause's charities as a stand-in, and, small as it is, carries a large part of the value (global-health charities are valued about seventeen times catastrophic-risk ones per dollar on this site). No climate slice: no sourced open round."
+      "formula": "(@meta.grant_evaluator_market_meta * (@meta.gwwc_high_impact_2023_24_ghw * value_global_health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr) + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_meta + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
+      "explainer": "A dollar of the money the scorer would read is valued at its market's own split by cause (facts: meta.grant_evaluator_market_*, from the funds named in open_round_grants_per_year): about nine tenths catastrophic-risk rounds (the Survival and Flourishing Fund, Coefficient Giving's AI-safety call, the Long-Term Future Fund, Manifund) at the median of the charities the site ranks in that cause, a twentieth animal-welfare rounds (the EA Animal Welfare Fund, ACE's Movement Grants) at that cause's median, and a fiftieth meta rounds (the EA Infrastructure Fund) at the Giving What We Can donors' high-impact mix, all live under your values. No global-health slice (it rested on one closed research-and-policy call: the gap) and no climate slice: no sourced open round."
     }
   ],
   "routes": [
@@ -1459,7 +1731,7 @@
       "sign": "good",
       "share": 0,
       "decision": "ruled-out",
-      "note": "A company's business that would happen anyway (and does: grant platforms sell AI scoring); the modelled version is free and pays the owner's company nothing (see the gap on the owner's scorer)."
+      "note": "Reconsidered on 9 December 2026 as a free or donated module of charityevals under the same safeguards (no fees, independent board majority, third-party evaluation, published calibration, data stays with funders): that is the version modelled. Selling it as a product stays ruled out: a company's business that would happen anyway, and a conflict."
     },
     {
       "route": "Version: a scorer for all philanthropy and public research funding",
@@ -1467,8 +1739,8 @@
       "outcome": "grants chosen differently",
       "sign": "good",
       "share": 0,
-      "decision": "ruled-out",
-      "note": "Mainstream grants are valued far less per dollar on the site's scale, commercial tools already serve them, and one scorer across all funders sharpens the homogenisation harm; its spill-over is the catch-all above."
+      "decision": "left-out",
+      "note": "Reconsidered on 9 December 2026: each vertical with a sourced open round is its own branch of the model at its own value per dollar, sharing the fixed costs (catastrophic risk, animal welfare, meta: vertical_*_result_share). What is left out is the rest of philanthropy and public research funding, where no open round with a sourced size was found (climate, education, democracy, and research councils, whose own AI screening is already under way): the scorer would need a rubric and a test sample for each (area_setup_cost). Raises the result."
     },
     {
       "route": "Version: the scorer decides without human review",
@@ -1505,6 +1777,50 @@
       "share": 0,
       "decision": "ruled-out",
       "note": "A conflict-of-interest safeguard: the module takes no fees from funders or applicants, so its published tests are no sales pitch; no figure counts revenue."
+    },
+    {
+      "route": "Staff who go on to other field work after working on the scorer",
+      "actor": "hired analysts and engineers",
+      "outcome": "their later work in the cause areas",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "staff_hired_work_years",
+        "fb_staff_share_working",
+        "alumni_cap_share",
+        "alumni_value"
+      ],
+      "note": "Counted by the site's staff-alumni family rule (counterfactual career uplift only, capped at a share of the model's value without it). The plan hires no staff (the owner stays; reviewers and evaluators are contracted), so 0 at the best guess; at most a part-time analyst at the high end. (Share 0 at the best guess.)",
+      "share": 0
+    },
+    {
+      "route": "Validation fails and the owner stops early",
+      "actor": "the owner, funders",
+      "outcome": "spending stops after the first year",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "validation_success_chance",
+        "early_stop_cost",
+        "total_expenses",
+        "product_share_of_failures"
+      ],
+      "note": "The gate is the chance the improved scorer beats reviewers' agreement (validation_success_chance). A failed validation costs the first year and a wind-down (early_stop_cost), not five years; the budget in expectation (total_expenses) is lower than the full one. The shared closure chance of a new organisation is reduced by the share that is the scorer not working (product_share_of_failures), so the technical failure is not counted twice. (Share 0: not a separate route of value; it changes how the first three routes are counted.)",
+      "share": 0
+    },
+    {
+      "route": "Verticals: each cause area with an open round is its own branch at its own value per dollar",
+      "actor": "funders in each cause",
+      "outcome": "their grants and reviewers' time better used",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "open_round_grants_per_year",
+        "value_destinations",
+        "prior_dollar_value"
+      ],
+      "note": "Open-round sizes by vertical are the shared facts meta.grant_evaluator_market_* (each sourced): catastrophic risk, animal welfare and meta are counted. The global-health round is not (see the gap). The vertical_*_result_share rows report each branch's share of the result. (Share 0: not a separate route of value; it changes how the first three routes are counted.)",
+      "share": 0
     }
   ]
 }
