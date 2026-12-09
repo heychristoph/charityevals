@@ -1,20 +1,10 @@
 # Audit: animal-welfare-academic-research-charityevals, round 6
-Result: 8.742e-4 years of healthy life per 1,000 dollars (unchanged). Verdict: pass.
-Verdict: pass
-Model-sha: b68a868049b2b282c16383986ccc2d14aebb5caca08d2008f1499bc6cbbcc2c0
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 5 on main, renumbered.)
+Scoped verification of the story-wording change (change notes: /tmp/fixnotes/story-fix.md). Previous round passed with no open high or medium. Only the story sentence and step text changed ("if the charity succeeds" to "counting the chance the new charity fails"); no row, input or result changed. Pre-existing preflight lines (missing routes/gaps list, stale generated simulation) are lows outside this round.
+
+Medium (story): the sentence figure 1000 * informed_money / cost_total has no success step (informed_money = project_equivalents * study_use_share * ... * discounted_years; success_adj enters only moved_value and total_adj). The figure is conditional on success, so "counting the chance the new charity fails" is false for it (the later step text correctly says the chance of failure is applied after it). Fix: multiply the figure by the money-success factor (organisation_success + (1 - organisation_success) * failure_money_share) in the sentence and step, or restore "if the charity succeeds".
+
+Low (pre-existing, preflight): no routes list (blocking line from before this change, out of scope); generated simulation out of date.
+Verdict: fail
+Model-sha: 28209c545bde719a1fa0822d42f1e766bb1541eea8865bb3fb320fea4884ab79
 Rules: 0.10.1
-Scope: unchanged. Scoped verification of the story-figure follow-up (/tmp/fixnotes/story-fix.md, "Follow-up"): the story figure is now multiplied by `success_adj`. No row, input or result changed.
-Preflight: one blocking line, no routes list: pre-existing, not introduced by this change (out of scope; low for this round). Low: generated/distributions.json out of date (pre-existing).
-Previous round: round 5 failed on one medium (story figure conditional on success).
-
-| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
-|---|---|---|---|---|---|---|---|
-| 1 | resolved (was medium) | story | story.sentence, story.steps | Sentence and steps use 1000 * informed_money * success_adj / cost_total; informed_money has no success term of its own (success_adj enters moved_value and total_adj only), so the figure is the unconditional expectation. | `npx tsx scripts/story.ts animal-welfare-academic-research-charityevals --check`: story holds. | none | none |
-
-Checked: success_adj is the shared step ((organisation_success + (1 - organisation_success) * failure_money_share) / (organisation_success + (1 - organisation_success) * failure_cost_share)); the figure rows carry no success factor of their own, so multiplying by it counts it once (no double count); the ratio step divides by the same product and the chain ends at `result`; the words "counting the chance the new charity fails" are now true.
-
-## Sources checked
-None needed: no number or source changed.
-
-## Drivers
-Unchanged from the previous round.
