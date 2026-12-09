@@ -390,6 +390,7 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "glue-trap-bans-aim": { b: { USA: 1 }, note: "California: the sheet models a ban there, sized from Victoria's 2005 glue-trap counts (before its 2008 ban), grown with a California rat-complaint trend." },
   "upstream-policies-aim": { b: { USA: 1 }, note: "Farmed bait fish in Ohio, and the invertebrates and wild fish anglers would use instead." },
   "ai-adoption-benchmark-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population; the labour-market branch, valued at rich-country consumption, is a smaller part." },
+  "ai-research-work-benchmark-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population; the labour-market branch, valued at rich-country consumption, is a smaller part." },
   "ai-uplift-for-safety-orgs-charityevals": { b: "world", note: "Our idea model: the AI-safety work it speeds up is valued as a cut in the risk of an AI catastrophe, which kills people everywhere, so the result is spread by world population." },
   "ai-grant-evaluator-charityevals": { b: "destinations", note: "Our idea model: grantmakers' money put to better use, valued at the charities the site ranks in each cause, each bringing its own countries." },
 };
