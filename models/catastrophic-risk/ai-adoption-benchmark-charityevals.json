@@ -413,13 +413,13 @@
       "label": "Employer costs on top of pay (benefits, taxes, equipment)",
       "format": "percent",
       "domain": "share",
-      "explainer": "Read from the shared fact ai_work_benchmark.employer_cost_uplift, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:employer_cost_uplift}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.employer_cost_uplift",
-      "range": {
+      "explainer": "employer_cost_uplift, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:employer_cost_uplift}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.15,
-        "high": 0.35,
-        "note": "the shared fact's range"
-      }
+        "best": 0.25,
+        "high": 0.35
+      },
+      "kind": "judgment"
     },
     {
       "id": "sal_engineer",
@@ -435,12 +435,18 @@
       "label": "Fair pay of the economist who designs the tasks and writes the index (US dollars a year)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.sal_economist, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_economist}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.sal_economist",
-      "range": {
+      "explainer": "sal_economist, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_economist}}. Basis and range are in the fact.",
+      "value": {
         "low": 110000,
-        "high": 140000,
-        "note": "the shared fact's range"
+        "best": 124720,
+        "high": 140000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: economists",
+        "url": "https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm",
+        "quote": "The median annual wage for economists was $124,720 in May 2025.",
+        "retrieved": "2026-12-09"
       }
     },
     {
@@ -449,12 +455,18 @@
       "label": "Fair pay of the panel and operations manager (US dollars a year)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.sal_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_ops}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.sal_ops",
-      "range": {
+      "explainer": "sal_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_ops}}. Basis and range are in the fact.",
+      "value": {
         "low": 90000,
-        "high": 115000,
-        "note": "the shared fact's range"
+        "best": 102320,
+        "high": 115000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: project management specialists",
+        "url": "https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm",
+        "quote": "The median annual wage for project management specialists was $102,320 in May 2025.",
+        "retrieved": "2026-12-09"
       }
     },
     {
@@ -463,13 +475,13 @@
       "label": "Pay in Europe against US median pay",
       "format": "multiple",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.place_pay_factor, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:place_pay_factor}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.place_pay_factor",
-      "range": {
+      "explainer": "place_pay_factor, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:place_pay_factor}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.55,
-        "high": 1.2,
-        "note": "the shared fact's range"
-      }
+        "best": 0.85,
+        "high": 1.2
+      },
+      "kind": "judgment"
     },
     {
       "id": "fte_engineer",
@@ -508,13 +520,13 @@
       "format": "number",
       "domain": "positive",
       "unit": "FTE",
-      "explainer": "Read from the shared fact ai_work_benchmark.fte_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:fte_ops}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.fte_ops",
-      "range": {
+      "explainer": "fte_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:fte_ops}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.3,
-        "high": 1.2,
-        "note": "the shared fact's range"
-      }
+        "best": 0.6,
+        "high": 1.2
+      },
+      "kind": "judgment"
     },
     {
       "id": "staff_fte",
@@ -555,13 +567,13 @@
       "format": "number",
       "domain": "positive",
       "unit": "hours",
-      "explainer": "Read from the shared fact ai_work_benchmark.paid_hours_per_participant, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:paid_hours_per_participant}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.paid_hours_per_participant",
-      "range": {
+      "explainer": "paid_hours_per_participant, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:paid_hours_per_participant}}. Basis and range are in the fact.",
+      "value": {
         "low": 15,
-        "high": 60,
-        "note": "the shared fact's range"
-      }
+        "best": 30,
+        "high": 60
+      },
+      "kind": "judgment"
     },
     {
       "id": "participant_hourly_pay",
@@ -628,12 +640,18 @@
       "label": "Share of task building and grading that AI agents do",
       "format": "percent",
       "domain": "share",
-      "explainer": "Read from the shared fact ai_work_benchmark.automation_share, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:automation_share}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.automation_share",
-      "range": {
+      "explainer": "automation_share, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:automation_share}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.3,
-        "high": 0.9,
-        "note": "the shared fact's range"
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Patwardhan et al. (OpenAI), GDPval (arXiv 2510.04374, 2025)",
+        "url": "https://arxiv.org/abs/2510.04374",
+        "quote": "when paired with human oversight, to perform GDPval tasks cheaper and faster than unaided experts",
+        "retrieved": "2026-12-09"
       }
     },
     {
@@ -680,13 +698,13 @@
       "label": "AI compute for the pipelines a year at full size (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.pipeline_compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:pipeline_compute_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.pipeline_compute_per_year",
-      "range": {
+      "explainer": "pipeline_compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:pipeline_compute_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 15000,
-        "high": 150000,
-        "note": "the shared fact's range"
-      }
+        "best": 40000,
+        "high": 150000
+      },
+      "kind": "judgment"
     },
     {
       "id": "pilot_participants",
@@ -717,13 +735,13 @@
       "label": "Legal advice and data-protection officer a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.legal_dp_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:legal_dp_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.legal_dp_per_year",
-      "range": {
+      "explainer": "legal_dp_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:legal_dp_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 30000,
-        "high": 150000,
-        "note": "the shared fact's range"
-      }
+        "best": 60000,
+        "high": 150000
+      },
+      "kind": "judgment"
     },
     {
       "id": "security_audit_per_year",
@@ -731,13 +749,13 @@
       "label": "Security audits and testing a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.security_audit_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:security_audit_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.security_audit_per_year",
-      "range": {
+      "explainer": "security_audit_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:security_audit_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 10000,
-        "high": 60000,
-        "note": "the shared fact's range"
-      }
+        "best": 25000,
+        "high": 60000
+      },
+      "kind": "judgment"
     },
     {
       "id": "hosting_per_year",
@@ -745,13 +763,13 @@
       "label": "Hosting and secure storage a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.hosting_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:hosting_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.hosting_per_year",
-      "range": {
+      "explainer": "hosting_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:hosting_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 5000,
-        "high": 60000,
-        "note": "the shared fact's range"
-      }
+        "best": 20000,
+        "high": 60000
+      },
+      "kind": "judgment"
     },
     {
       "id": "admin_per_year",
@@ -759,13 +777,13 @@
       "label": "Administration, accounting and insurance a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.admin_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:admin_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.admin_per_year",
-      "range": {
+      "explainer": "admin_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:admin_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 10000,
-        "high": 50000,
-        "note": "the shared fact's range"
-      }
+        "best": 20000,
+        "high": 50000
+      },
+      "kind": "judgment"
     },
     {
       "id": "third_party_review_per_year",
@@ -773,13 +791,13 @@
       "label": "Independent review a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.third_party_review_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:third_party_review_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.third_party_review_per_year",
-      "range": {
+      "explainer": "third_party_review_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:third_party_review_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 15000,
-        "high": 70000,
-        "note": "the shared fact's range"
-      }
+        "best": 30000,
+        "high": 70000
+      },
+      "kind": "judgment"
     },
     {
       "id": "setup_year_1",
@@ -787,13 +805,13 @@
       "label": "One-off set-up in the first year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "explainer": "Read from the shared fact ai_work_benchmark.setup_year_1, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:setup_year_1}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.setup_year_1",
-      "range": {
+      "explainer": "setup_year_1, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:setup_year_1}}. Basis and range are in the fact.",
+      "value": {
         "low": 20000,
-        "high": 100000,
-        "note": "the shared fact's range"
-      }
+        "best": 40000,
+        "high": 100000
+      },
+      "kind": "judgment"
     },
     {
       "id": "fixed_costs_at_scale",
@@ -825,12 +843,18 @@
       "section": "cost",
       "label": "AI runs and model access a year, years 2 to 5 (US dollars)",
       "format": "usd",
-      "explainer": "Read from the shared fact ai_work_benchmark.compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:compute_per_year}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.compute_per_year",
-      "range": {
+      "explainer": "compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:compute_per_year}}. Basis and range are in the fact.",
+      "value": {
         "low": 40000,
-        "high": 400000,
-        "note": "the shared fact's range"
+        "best": 120000,
+        "high": 400000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "UK AI Security Institute, Evidence for inference scaling in AI cyber tasks (5 March 2026)",
+        "url": "https://www.aisi.gov.uk/blog/evidence-for-inference-scaling-in-ai-cyber-tasks-increased-evaluation-budgets-reveal-higher-success-rates",
+        "quote": "at AISI's 50M token limit, the average cost per run was around $10, with maximum cost per run below $60",
+        "retrieved": "2026-12-08"
       }
     },
     {
@@ -1149,13 +1173,13 @@
       "label": "AI: years from a demonstration to its effect on the risk",
       "format": "number",
       "unit": "years",
-      "explainer": "Read from the shared fact ai_work_benchmark.ai_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:ai_effect_lag}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.ai_effect_lag",
-      "range": {
+      "explainer": "ai_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:ai_effect_lag}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.5,
-        "high": 3,
-        "note": "the shared fact's range"
-      }
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment"
     },
     {
       "id": "ai_years_until_effect",
@@ -1541,13 +1565,13 @@
       "section": "effect",
       "label": "Labour: yearly public spending on workers' adjustment to AI the work bears on, per dollar of it",
       "format": "number",
-      "explainer": "Read from the shared fact ai_work_benchmark.lab_policy_dollars_per_dollar, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_policy_dollars_per_dollar}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.lab_policy_dollars_per_dollar",
-      "range": {
+      "explainer": "lab_policy_dollars_per_dollar, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_policy_dollars_per_dollar}}. Basis and range are in the fact.",
+      "value": {
         "low": 30,
-        "high": 1000,
-        "note": "the shared fact's range"
-      }
+        "best": 200,
+        "high": 1000
+      },
+      "kind": "judgment"
     },
     {
       "id": "lab_efficiency_gap",
@@ -1563,13 +1587,13 @@
       "section": "effect",
       "label": "Labour: share of that gap the index closes",
       "format": "percent",
-      "explainer": "Read from the shared fact ai_work_benchmark.lab_gap_closed, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_gap_closed}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.lab_gap_closed",
-      "range": {
+      "explainer": "lab_gap_closed, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_gap_closed}}. Basis and range are in the fact.",
+      "value": {
         "low": 0.0002,
-        "high": 0.01,
-        "note": "the shared fact's range"
-      }
+        "best": 0.002,
+        "high": 0.01
+      },
+      "kind": "judgment"
     },
     {
       "id": "lab_effect_lag",
@@ -1578,13 +1602,13 @@
       "label": "Labour: years from an index to the programmes it informs",
       "format": "number",
       "unit": "years",
-      "explainer": "Read from the shared fact ai_work_benchmark.lab_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_effect_lag}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.lab_effect_lag",
-      "range": {
+      "explainer": "lab_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_effect_lag}}. Basis and range are in the fact.",
+      "value": {
         "low": 1,
-        "high": 4,
-        "note": "the shared fact's range"
-      }
+        "best": 2,
+        "high": 4
+      },
+      "kind": "judgment"
     },
     {
       "id": "lab_years_until_effect",
@@ -2687,13 +2711,13 @@
       "label": "Other uses of the index, as a share of modelled value",
       "format": "percent",
       "side_effect": "added",
-      "explainer": "Read from the shared fact ai_work_benchmark.other_uses_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:other_uses_side_effect}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.other_uses_side_effect",
-      "range": {
+      "explainer": "other_uses_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:other_uses_side_effect}}. Basis and range are in the fact.",
+      "value": {
         "low": 0,
-        "high": 0.25,
-        "note": "the shared fact's range"
-      }
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "judgment"
     },
     {
       "id": "privacy_harm_side_effect",
@@ -2702,13 +2726,13 @@
       "label": "Harm: privacy of the panel's records, as a share of modelled value",
       "format": "percent",
       "side_effect": "added",
-      "explainer": "Read from the shared fact ai_work_benchmark.privacy_harm_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:privacy_harm_side_effect}}. Basis and range are in the fact.",
-      "formula": "@ai_work_benchmark.privacy_harm_side_effect",
-      "range": {
+      "explainer": "privacy_harm_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:privacy_harm_side_effect}}. Basis and range are in the fact.",
+      "value": {
         "low": -0.05,
-        "high": 0,
-        "note": "the shared fact's range"
-      }
+        "best": -0.01,
+        "high": 0
+      },
+      "kind": "judgment"
     },
     {
       "id": "unmodelled_benefits_adj",
