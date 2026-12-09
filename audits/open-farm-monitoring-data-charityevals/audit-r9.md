@@ -1,7 +1,7 @@
 # Audit: open-farm-monitoring-data-charityevals, round 9 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 0.002596 years of healthy life per $1,000 (range 0.000 – 0.0479; 66% of draws at zero or below), before 0.001164 (+123%). 0.4388 chicken pain days a dollar, all broiler chickens (2026 SADs); buyers' terms, the French rule and the EU rule branches. Verdict: pass.
 Verdict: pass
-Model-sha: 5d77af44ff1fe700d820a59bb436feb03fc2477d39243cc6bb690d43428bae7f
+Model-sha: 782dd359f89c7fbfe65314829f9420a0532df54f0cf0f05fba1566872485c55b
 Rules: 0.11.1
 Scope: Only the shared-fact changes of rules sads-v2 (2026 SADs restatement, chicken slider re-anchored 0.0023237 to 0.0051832, replaced meal rebuilt) and broiler-breeders (Better Chicken Commitment 0.64 to 0.76) as they reach this model, plus the model's own text and judgments that type a figure those rules changed. The model file and writeup are unchanged since 6ca6ece6 (git diff empty). No re-audit of earlier rounds.
 
@@ -22,3 +22,5 @@ Checks
 
 ## Drivers
 Not re-assessed. Whether buyers share data and enforce thresholds; how much a lesion hurts (shared, twenty-fold).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

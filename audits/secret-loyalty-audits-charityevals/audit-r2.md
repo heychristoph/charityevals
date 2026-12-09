@@ -1,6 +1,6 @@
 # Audit: secret-loyalty-audits-charityevals, round 2
 Result: 7.415e-6 daly/$ = 0.007415 years of healthy life per 1,000 dollars (range 0.000–0.06865, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3357 (×0.0221). Verdict: pass.
-Model-sha: c92f614591efea092c39f1eb314ceaee4dd66e6b19c088a618388980625c14f9
+Model-sha: ebfa11a6121a7ec3283e8cfa067bed5a489c9229e8725511f2944ea91ac32329
 Rules: 0.9.0
 Scope: unchanged from round 1: an idea (theoretical), a small US team that keeps a planted-loyalty test set, audits the most-used open-weight models in full and frontier models pre-release where access is granted, and publishes methods and miss rates; first five years' budget about $6.06M. This round is a scoped verification of round 1's two highs and one medium and of the changes made for them (builder's notes /tmp/fixnotes/secret-loyalty-audits-charityevals.md).
 Preflight: pass (two lows: the `ai_misuse_cost_share` swing, as in round 1; the out-of-date simulation, which the builder has since rerun: generated/distributions.json now holds this model's draws, 20.1% at zero).
@@ -31,3 +31,5 @@ None high or medium. The changes touched no shared fact (facts/ and assumptions/
 
 ## Drivers
 Unchanged in order from round 1: `ai_catastrophe_chance` (×0.08 to ×10), `@catastrophe.ai_extinction_cut_per_million` (×0.29 to ×8.1), `mobiliser_share`, `win_years_counted`, `eval_uptake_adj` (0.15–2: 0.0016–0.021), then `ai_misuse_cost_share` (×10.6 at its 10% end) and `ai_counterfactual_adj` (0.1–0.45: 0.0030–0.0134). `eval_uptake_adj` now names deterrence and the positive grey-box result; it still has no numeric reference class, as every evaluation idea's uptake judgment. What would most improve the model: evidence on whether any audit method finds a narrow loyalty without knowing the principal (the uptake's range), and Formation Research's own audit plans (the counterfactual's).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

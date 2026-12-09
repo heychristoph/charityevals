@@ -2,7 +2,7 @@
 
 Result: 0.4800 ced/$ = 0.001273 years of healthy life per $1,000 (range 0 – 0.01972, 86% of draws at or below zero, as audit-model prints them); cause median 0.001320 (x0.96). Composition at the defaults: tonnes 58%, health 25%, animals 19%, species on freed land 10%, less taxpayers' cost about 11%. Main was 0.001122 (+13%). 
 Verdict: pass
-Model-sha: 9ddca240bf6ef4b0205a2248558b4da06089d83a96512a8b8a3a5844ebe17788
+Model-sha: 17a89e4fd7d230a55e94692ae2359064cc845b4fef8e873882b9543d77ccd4a9
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, 12 rows): the tipping factor (1 + @climate.tipping_feedback_vs_heat_deaths) and the species term in `ced_from_tco2e`; the species-on-freed-land chain (`ruminant_share`, `freed_land_ha_per_kg_meat`, `habitat_species_per_kg_meat`, `freed_land_ha`, `freed_land_to_nature_share`, `habitat_species_per_freed_ha`, `restoration_discount`, `existence_dalys_total`, `existence_dalys_bridged`, `ced_from_existence`) and its sum into `ced_per_donor_dollar`; the summary, routes/gaps and headline-explainer text. Programmes, reach, cost and effect are as in the previous round and not re-audited.
 Preflight: no new blocking line (diff touches neither routes nor gaps; any blocking line listed in Findings is pre-existing on main). audit-model: no high finding, all normalization invariants hold.
@@ -26,3 +26,5 @@ Pre-existing, not this rule's: preflight blocks on `routes` (no routes list) on 
 
 ## Drivers
 Of the species term: `$species_existence_value` (judgment, 4 to 50,000; at 0 the result falls by the species share above), `ruminant_share` (sourced), `@nature.freed_land_to_nature_share` and `restoration_lag_years` (judgments). The result's own top drivers are unchanged from the previous round (see the tornado in audit-model). Most improving: a country-specific LIFE ratio per kilogram (not built).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

@@ -1,6 +1,6 @@
 # Audit: machine-intelligence-research-institute-charityevals, round 8 (scoped verification)
 Result: 0.0312 years of healthy life per $1,000 (was 0.0366, -14.9%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: c6ba6ec86e3954595a62e3cdc1abe6f4ec9d47fc30ad4593469d3b2746d48e8d
+Model-sha: 95794cff94de2b507a7b11af79c5214ce49a0d5f03011e54a2c09ba1ddaa407d
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, animals-never-bred and never-started-prose only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -25,3 +25,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

@@ -2,7 +2,7 @@
 
 Result: 0.0003519 years of healthy life per $1,000 (0.0595 ced/$), unchanged by the fix (text and routes). An idea, never ranked. Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
-Model-sha: 562b9e5a9896788c819e7a1bda79ca8eb91a4ed637694eaf0845cefa32ccc973
+Model-sha: 8acb3a2110e3d5d2767301d79aa34e5c2815c055eed34c3d2f98b704b66c2419
 Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/ai-pledge-accountability-charityevals.json writeups/ai-pledge-accountability-charityevals.md`: gaps note on leakage, routes list (new compliance-cost route, rescaled shares), payer_consumption_hic and hen_compliance_uov explainers, the write-up's route table.
 Previous round: round 8 (fail: 2 medium, 2 low).
@@ -18,3 +18,5 @@ Previous round: round 8 (fail: 2 medium, 2 low).
 
 ## Checks
 - Preflight passes (lows: three sensitivities, a route with no share, distributions.json). No new high or medium introduced.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

@@ -565,7 +565,7 @@
       "section": "effect",
       "label": "Texas 2023: years counted, discounted",
       "format": "number",
-      "formula": "(pv_annuity_due(1, $discount_rate, tx_delay_years) + tx_mitigation_share * prop3_detyears_per_year / tx_detyears_per_year * pv_annuity_due(1, $discount_rate, $win_years_counted) * (1 + $discount_rate) ^ (0 - tx_delay_years)) * (1 + $discount_rate) ^ (0 - tx_years_until_effect)",
+      "formula": "(pv_annuity_due(1, $discount_rate, tx_delay_years) + tx_mitigation_share * prop3_detyears_per_year / tx_detyears_per_year * pv_annuity_due(1, $discount_rate, @reform_speedup.social_policy) * (1 + $discount_rate) ^ (0 - tx_delay_years)) * (1 + $discount_rate) ^ (0 - tx_years_until_effect)",
       "unit": "years",
       "explainer": "The two years held off, plus the protections' share of Proposition 3's detention over the site's years counted for a won reform after them, all after the wait."
     },
@@ -1153,9 +1153,9 @@
       "section": "effect",
       "label": "Years a won reform counts",
       "format": "number",
-      "formula": "$win_years_counted",
+      "formula": "@reform_speedup.social_policy",
       "unit": "years",
-      "explainer": "The site's one number of years, used for the Texas protections' share."
+      "explainer": "The site's number of years for this kind of reform, used for the Texas protections' share."
     },
     {
       "id": "years_until_effect",

@@ -1,7 +1,7 @@
 # Audit: project-slingshot-charityevals, round 14 (re-verification of rules coalition-credit and pledge-cost)
 Result: 5.401e-4 years of healthy life per $1,000 (0.09127 ced/$; range 0.000 to 0.003736, 19% of draws at or below zero), unchanged from round 13; the broiler pledges' cost -10.52 units of value (1.6% of the result's size).
 Verdict: pass
-Model-sha: d2a32242b3edfedd5579c1b82c8680dcf38b664e4ffb232f174adbaf3149d1d7
+Model-sha: 3ae5e57ff54a5da53c329de97702f9866d17ad8559e2484a333de15520938b5c
 Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/project-slingshot-charityevals.json writeups/project-slingshot-charityevals.md facts/next_dollar.json scripts/beneficiary-countries.ts`: the `gaps` list, the routes (cost-of-pledges route now modelled, `overlap` on the ban's route), row labels and explainers, the write-up's routes table and 'What isn't modelled'. The facts/next_dollar.json and scripts/beneficiary-countries.ts changes are other models' (Mercy For Animals, THL), not read by this one.
 Previous round: round 13: medium 1 (page said the pledges' cost is left out) resolved; low 2 (labels, `* (1) *`) resolved.
@@ -21,3 +21,5 @@ None re-fetched: no source or sourced value changed by the fix.
 
 ## Drivers
 Unchanged from round 13.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

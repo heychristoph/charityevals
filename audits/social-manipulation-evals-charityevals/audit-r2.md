@@ -1,6 +1,6 @@
 # Audit: social-manipulation-evals-charityevals, round 2
 Result: 1.029e-5 daly/$ = 0.0103 years of healthy life per 1,000 dollars (range 0.000–0.0757, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.336 (×0.031). Verdict: pass.
-Model-sha: 854f15fcf92fcf883aad309794e5bc4bae9173f9827e66f729993ab8f7251aae
+Model-sha: a48be3f77ac780e1d38de248e1db599b6020feb3263acf27aba44b1735beb66e
 Rules: 0.9.0
 Scope: unchanged from round 1. An idea model (`theoretical`, no `runs`): a small US/UK team of 3 research staff with participants, clinician review and compute, on the shared new-charity budget and ramp. `cost_total` $4.85M over five years, `later_year_budget` $1.18M. At the defaults the wellbeing branch is 81% of the result (living users' life satisfaction 4,331 healthy years before adjustments, suicides averted 2,802) and the AI branch 19%.
 Preflight: pass (one low: generated/distributions.json stale). audit-model: one medium lint, `far-below` (×0.031 of the cause median). It is explained as in round 1, finding 9: the wellbeing outcome doesn't scale with catastrophe risk, and only 20% of the work bears on catastrophe. No invariant violations.
@@ -46,3 +46,5 @@ Previous round:
 5. `wb_share_harm_cut`: judgment, re-anchored on what a further round can still remove.
 
 Next are `wb_attribution_share_shared` (now by resources), `ai_catastrophe_chance` (shared), `wb_people_at_risk`, and `wb_suicide_rel_cut` (judgment, 0–4%). The biggest gain would come from an anchor for the size of the life-satisfaction harm per user: a trial contrast among heavy users. No open high or medium.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

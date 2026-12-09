@@ -1,6 +1,6 @@
 # Audit: the-trevor-project-charityevals-advocacy, round 2
 Result: 2.214e-6 daly/$ = 0.002214 years of healthy life per 1,000 dollars (range 0.000393–0.0113, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.936 (×0.0024). Verdict: pass.
-Model-sha: a52ea201a4fe10b7771acb6afd431756c6285a86c2c3b77a84e77891eddf4009
+Model-sha: 12495620164ae3f4bf7f53bd84ab6ad4c8239ec0fcda09cf3140f277a457a023
 Rules: 0.5.1
 Scope: unchanged from round 1. The Research ($2,101,466) and Advocacy and Education ($2,856,345) columns of the audited statement of functional expenses, fiscal year to 31 July 2025, less donated legal work and advertising; cost with overhead $4.61M. Crisis services ($54.7M) are in the sister model. No programme is missing.
 Preflight: pass (preflight-advocacy-r2.txt: two low lines, generated/distributions.json and generated/usage.json out of date; run `npx tsx scripts/summaries.ts`). No blocking line.
@@ -51,3 +51,5 @@ Tornado after the shared sliders (`$missing_data_discount`, `$mobiliser_share`, 
 What would most improve the model: a tracker's count of anti-transgender bills passed against introduced in the 2025 sessions, to firm up the counterfactual's anchor; a split of Trevor's advocacy and education column between advocacy and training (headcount or timesheets) for `trevor_policy_share`; and outcome data on the trainings.
 
 Re-stamped (28 Nov 2026): Round 2 lows fixed in wording only (years_of_impact, law_counterfactual_adj and youth_suicide_rate explainers, summary's effect range); values unchanged. Mechanical: headline unchanged, against f688f0d9.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

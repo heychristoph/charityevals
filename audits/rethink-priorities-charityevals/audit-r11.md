@@ -1,7 +1,7 @@
 # Audit: rethink-priorities-charityevals, round 11 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 8.218e-4 years of healthy life per 1,000 dollars (main 7.850e-4, +4.7%: sads-v2 +4.2%, broiler-breeders +0.43%; range 1.736e-4 – 0.003813 as the page shows it, 0% of draws at or below zero). Composition: the roughly $3.9M a year its research and forum steer is valued at the animal-welfare portfolio's live result (value_destinations 8.383e-4 a dollar), less where the shifted money would have gone, with the department's side effects; no animal-SADs row of its own, no tonnes, health or species terms.
 Verdict: pass
-Model-sha: c41e54523d0d7c654ee3dbb2f842640fe15a3b79d4d20a1fed2999f31e03ecc0
+Model-sha: dc5f197f8fe86aeb7ebc90ae94fec64712ba1e8917cfb6fcf84042c9d34973db
 Rules: 0.11.1
 Scope: Charity model (Rethink Priorities' animal welfare department, 2025). Rules sads-v2 (0.11.0) and broiler-breeders (0.11.1). The model file and its write-up are unchanged since round 10 (git diff 6ca6ece6..HEAD is empty); the shared facts and the charities it reads live (`#cause:animal-welfare`) moved. Scoped to the move, to judgments or text anchored on an old shared figure, and to the preflight.
 Previous round (r10): pass (rule income-wellbeing-anchor).
@@ -20,3 +20,5 @@ No source changed in the model. Round 10's checks stand.
 
 ## Drivers
 Tornado at the defaults (years of healthy life per $1,000, low – high): mobiliser_share 2.3e-5 – 0.0091; missing_data_discount 3.3e-5 – 0.0033; win_years_counted 2.0e-4 – 0.0024; daly_per_sad 1.9e-4 – 0.0019; @next_dollar.rethink_priorities_aw 2.8e-4 – 0.0021; chicken_vs_person 5.1e-4 – 0.0021. Against the cause median of the ranked animal-welfare models (0.001988) the model is ×0.41; the result is mostly judgment (95% of the uncertainty).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 0.0003483 → 0.0003466 (−0.47%), 11 rows changed, against the tree before the rule.

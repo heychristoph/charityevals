@@ -1,6 +1,6 @@
 # Audit: blueprint-biosecurity-charityevals, round 5 (scoped verification)
 Result: 1.593 years of healthy life per $1,000 (was 1.767, -9.9%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: fdf768b56c18c6c3c5a01b53883a289a6b96474d4855d70b86ff36a17112522a
+Model-sha: e13e15eb60651de69d9dd313953f937032912da68ae2abc01fc7fc3e0140682f
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -24,3 +24,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

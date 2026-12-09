@@ -2,7 +2,7 @@
 
 Result: 8.780e-5 years of healthy life per $1,000 (0.01484 ced/$; range 3.341e-5 to 2.784e-4, 0% of draws at or below zero, as audit-model prints them); before the rules 6.864e-5 (+28%, sads-v2; no broiler-breeders move). Composition by chicken pain days: owners' and survivors' wellbeing 0.0077 (52%), bites avoided 0.0013 (9%), dogs 0.0046 (31%), cats 0.0013 (9%): animals 40%, people 60%.
 Verdict: pass
-Model-sha: 74429dd8b87ec459d3715708e52bdfca38ed751dea584f26d833edd2b5cc477a
+Model-sha: 1ae186cb0f3e581a8e3051707293f58d35a768a412fb85b847d20e5e5849e34e
 Rules: 0.11.1
 Scope: Rules sads-v2 (shared suffering facts restated on Ambitious Impact's 2026 v2 days, stored on their old basis; chicken slider $chicken_vs_person 0.0023237 to 0.0051832; replaced meal rebuilt) and broiler-breeders (rules 0.11.1). Main before the rules: 6ca6ece6. `git diff 6ca6ece6..HEAD` on the model file and its write-up is empty: facts moved, not the model.
 Preflight: one blocking line, pre-existing and unchanged (file unchanged since main): high gaps, no gaps list. Lows: distributions.json out of date. No new blocking line.
@@ -27,3 +27,5 @@ No source fetched: the model file and write-up are unchanged since main, so its 
 ## Drivers
 
 1. missing_data_discount; 2. daly_per_wellby; 3. prev_owner_ls_gain; 4. daly_per_sad; 5. prev_years_better_life. Unchanged by the rules.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 0.0000878 → 0.00008785 (+0.053%), 18 rows changed, against the tree before the rule.

@@ -1,6 +1,6 @@
 # Audit: open-source-ai-forecaster-charityevals, round 3
 Result: 8.332e-5 daly/$ = 0.08332 years of healthy life per 1,000 dollars (range 0.000–0.8582, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3357 (×0.248). Verdict: pass.
-Model-sha: d321100e9edb1e00663c26175c7da192dfa17d399b26a872ab476231d2ef2875
+Model-sha: 637801cfb9b23898f97b6cc8fdb92cb2031e45868354f543a3b3aa4180abb828
 Rules: 0.9.0
 Scope: a scoped round-3 check of round 2's medium (N1) and of the changes made for it and for round 2's lows. The only number that changed is `funder_gain_realised`, which went from 0.04/0.12/0.35 to 0.03/0.08/0.30. The rest is text: the row's explainer, the funders' route note, the light-outreach route note, `theoretical.reason`, and the write-up's "What the idea is", "How the impact would happen" and "How this model was checked" sections. No shared fact changed. The result went from 0.110 to 0.0833 (−24%), which matches round 2's estimate of −20% to −25%. At the new defaults the funders' branch is about 64% of the result and the AI branch about 36%. That comes from the tornado's linear ends: 0.0499 at 0.03 and 0.2303 at 0.3 give 0.0299 with the row at zero.
 Preflight: pass. One low line: generated/distributions.json is out of date (run `npx tsx scripts/summaries.ts`).
@@ -29,3 +29,5 @@ Previous round: N1 resolved. L-a was applied in the model but not in the write-u
 Peers: ×0.25 of the cause median, inside the 10× band.
 
 Note for the caller (another model, outside this round's scope): the builder's change notes point out that ai-risk-forecasting-service-charityevals' `funder_gain_realised` (0.2) has no derivation. Its own round 6 already raised this as H1, with the same BTF-3 anchor, so it is being handled in that model's rounds.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

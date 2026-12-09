@@ -1,6 +1,6 @@
 # Audit: johns-hopkins-center-for-health-security-charityevals, round 8 (scoped verification)
 Result: 2.889 years of healthy life per $1,000 (was 3.205, -9.9%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: 3bfedbd490a03da090dd8c72f6367e1c78e790a46bb125247aace6cb49cb9f15
+Model-sha: 69002ca231dd5f259129180b632a80ef44604156f55239825592db69635bd963
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes (no blocking problem; low range lints only)
@@ -24,3 +24,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

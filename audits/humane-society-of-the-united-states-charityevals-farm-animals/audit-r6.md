@@ -2,7 +2,7 @@
 
 Result: 6.653e-4 years of healthy life per $1,000 (0.1124 ced/$; check.ts prints 0.00067), unchanged by the fix (text only). Verdict: **pass** (0 high, 0 medium, 2 low).
 Verdict: pass
-Model-sha: a923501b08694470613fe1d690125503875e289da94f1243ca4348bfecd5c801
+Model-sha: 485e4d6e8903f437a0d8790347768f220af1c618d72101f596ce5b21082c91bf
 Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/humane-society-of-the-united-states-charityevals-farm-animals.json writeups/humane-society-of-the-united-states-charityevals-farm-animals.md facts/next_dollar.json scripts/beneficiary-countries.ts` (write-up unchanged; the facts and script diffs touch other models): the summary, story step 4, and the explainer on sads_pig.
 Previous round: round 5 (fail: 1 medium, 3 low).
@@ -21,3 +21,5 @@ Previous round: round 5 (fail: 1 medium, 3 low).
 - `npx tsx scripts/check.ts`: 0.112 ced/$, 0.00067 years/$1k, as round 5; the model's rows did not change, only text.
 - Preflight: one blocking line, `gaps` (no gaps list), which main (9fde95c3) shows too; low: distributions.json out of date. No new line.
 - No new high or medium introduced.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

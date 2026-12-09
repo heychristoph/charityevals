@@ -1,6 +1,6 @@
 # Audit: centre-for-long-term-resilience-charityevals, round 7 (scoped verification)
 Result: 1.783 years of healthy life per $1,000 (was 1.945, -8.3%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: ed24680055d189b3606956f772a2b336e7b3f292ffaeae9bc07d9ce02eb4a96e
+Model-sha: f373ef50b707ae25f3772f194bacec1c46d0e10d808f38dcc8e31a2b749d5be9
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes (one low prose line about a typed 17% for rm_covid_scale_share).
@@ -25,3 +25,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

@@ -1,7 +1,7 @@
 # Audit: charityevals-charityevals, round 5
 Result: 1.752 years of healthy life per 1,000 dollars (unchanged). Verdict: pass.
 Verdict: pass
-Model-sha: 4f9df7758a429caa4faae416c9b08fbbcc3c6a4312c0e86c7616f6f553194e5a
+Model-sha: 8d12761d7975df48810e44c3f51f207cf7903a72aa861b9cf38bdbabf867c5e2
 Rules: 0.11.1
 Scope: unchanged. Scoped verification of the story-figure follow-up (/tmp/fixnotes/story-fix.md, "Follow-up"): the story figure is now multiplied by `success_adj`. No row, input or result changed.
 Preflight: one blocking line, no routes list: pre-existing, not introduced by this change (out of scope; low for this round). Low: generated/distributions.json out of date (pre-existing).
@@ -18,3 +18,5 @@ None needed: no number or source changed.
 
 ## Drivers
 Unchanged from the previous round.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 1.753 → 1.751 (−0.093%), 16 rows changed, against the tree before the rule.

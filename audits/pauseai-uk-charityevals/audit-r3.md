@@ -1,7 +1,7 @@
 # Audit: pauseai-uk-charityevals, round 3
 
 Result: 4.624e-5 daly/$ = 0.0462 years of healthy life per 1,000 dollars (range 0.0045–0.376, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.666 (×0.069). Verdict: pass (no high or medium open; three lows).
-Model-sha: 38f711bfb5d959a2406d9fc1f6cdbcc664356117df9d17b897dc38aa76b2d22a
+Model-sha: 36d4ee9f901af0c73b904f1bed1ed63bba761c1dbc887a22724d07d7b0b0dd42
 Rules: 0.8.0
 Scope: unchanged from rounds 1 and 2. The model covers every programme of Safe AI Alliance Ltd (PauseAI UK) from July 2026 to June 2027, at £60,000 a month (Donor Prospectus p. 22). The spending is split between field work (protests and lawmaker outreach) and chapter-building. There are no accounts until January 2028.
 Preflight: pass (preflight5.txt, run after the model's last edit). The lows are the same as in rounds 1 and 2: four zero-size template rows have no range, and `generated/distributions.json` is stale.
@@ -47,3 +47,5 @@ Previous round:
 Peers: ×0.069 of the catastrophic-risk median, down from ×0.083. Round 1's explanation still holds: the advocacy multipliers are below 1, the next dollar is 0.56, and the misuse share is small. Since round 2, fewer of the organisers' later work-years count as misuse work, which lowers the result. That is a rule, not a move toward any peer. No summary or write-up text compares with peers.
 
 What would most improve the model is a documented split of the year's lobbying between the Cyber Security and Resilience Bill and the pause. That split sets `ai_misuse_cost_share`, which carries a third of the result. After it, a follow-up of the 2025 and 2026 organisers would set `fb_share_working` and `fb_misuse_share`.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

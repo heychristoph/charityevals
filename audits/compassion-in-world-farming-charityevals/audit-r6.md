@@ -2,7 +2,7 @@
 
 Result: 0.003406 years of healthy life per $1,000 (0.5756 ced/$), 0.003349 -> 0.003406 (+1.7%, finding 4's side-effect fix). Composition at the defaults (net ced 0.5756): China hens and 2024 branch 0.1844 (32%), broilers 0.6434 (112%), pledges' compliance costs -0.2091 (-36%), extra emissions -0.0432 (-7.5%). Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
-Model-sha: f871aa83e5cf4f33bcc25f708deb98acce5c6109ee51b75f64339305d8ee836c
+Model-sha: 741b4f1cb3f6fc1c856a08335b13972be7865aef2c80480e32673e449e138934
 Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/compassion-in-world-farming-charityevals.json writeups/compassion-in-world-farming-charityevals.md`: cn_compliance_uov (merged), compliance_uov, outcome_total, sads_chicken, the se_extra_birds_share explainer, payer_consumption_hic explainer, summary, story step 4, write-up.
 Previous round: round 5 (fail: 2 high, 2 medium, 2 low).
@@ -22,3 +22,5 @@ Previous round: round 5 (fail: 2 high, 2 medium, 2 low).
 - `npx tsx scripts/preflight.ts compassion-in-world-farming-charityevals`: passes; low: distributions.json out of date.
 - The merged row's formula is the sum of the two earlier formulas term by term (diff read), including the (1 + spillover + leakage + substitution) factor on the hens and (1 + spillover) on the broilers.
 - No new high or medium introduced.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

@@ -2,7 +2,7 @@
 
 Result: 0.009850 ced/$ = 0.00005828 years of healthy life per $1,000 (range 0.00001043 - 0.0002984, 0% of draws at or below zero). Composition: tonnes 51%, animals 39% (dairy cows' share the largest), health 7%, species on freed land 4%. Before the rules 0.00006299 (-7.5%).
 Verdict: pass
-Model-sha: 5d5712ca47b754c5e8e07f9dc942f6180830754a305e46f6d1b6e4317bb7857f
+Model-sha: 86afb3b6ea5d7dc34b14bc7f1a7b49cb4e6871a7681ddfb7082643c2ca5af924
 Rules: 0.11.1
 Scope: only what rules sads-v2 and broiler-breeders changed for this model: no row, value or text changed since main.
 Preflight: one blocking line, pre-existing on main (no gaps list; model file unchanged); no new blocking line.
@@ -25,3 +25,5 @@ Checks:
 
 ## Drivers
 Top drivers: `missing_data_discount`, `species_existence_value`, `mobiliser_share`, `mlk_drinks_per_store_day`, `win_years_counted`. Preflight carries one pre-existing blocking line (high, `gaps` missing): not in the rules' scope. Mechanical `far-below` medium (0.0293x the median) is pre-existing (0.032x on main).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

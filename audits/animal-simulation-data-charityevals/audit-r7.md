@@ -2,7 +2,7 @@
 
 Result: 0.05974 ced/$ = 0.0003535 years of healthy life per $1,000 (range 0 - 0.009829, 83% of draws at or below zero). Composition: people's repairs, deaths and injuries 95%, people's health 5%, the animals' strike pain 0.03%. Before the rules 0.0003393 (+4.2%).
 Verdict: pass
-Model-sha: fda78ff72586c92eb8ed43ff9aac143e16d9f1c3ec5b911362333b8737e89570
+Model-sha: 0885b278dc82d5ad495a7584923315b3bba94705524dd35417eabbb5fb9a10df
 Rules: 0.11.1
 Scope: only what rules sads-v2 and broiler-breeders changed for this model: no row, value or text changed since main.
 Preflight: no new blocking line (model unchanged; lows: covered_share, simulation out of date).
@@ -23,3 +23,5 @@ Checks:
 
 ## Drivers
 Top drivers: `side_effect_weight`, `covered_share`, `collision_reduction`, `mobiliser_share`, `win_years_counted`. The animals' term does not drive anything.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

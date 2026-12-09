@@ -2,7 +2,7 @@
 
 Result: 1.061e-4 years of healthy life per $1,000 (0.01793 ced/$; range 3.195e-5 to 3.802e-4, 0% of draws at or below zero, as audit-model prints them); before the rules 7.727e-5 (+37%, sads-v2; no broiler-breeders move). Composition by chicken pain days: owners' wellbeing 0.0091 (51%), dogs 0.0028 (16%), cats 0.0053 (30%), other animals 0.0007 (4%).
 Verdict: pass
-Model-sha: 31f2014f84ffbd1697525b44b8d170522ccdcd5ba850da2eb6f3029b7495ac45
+Model-sha: 2c8a93ad8ce3d859ad0730cdfbb2c98651f174e8991f7149f668ba234bbc2b06
 Rules: 0.11.1
 Scope: Rules sads-v2 (shared suffering facts restated on Ambitious Impact's 2026 v2 days, stored on their old basis; chicken slider $chicken_vs_person 0.0023237 to 0.0051832; replaced meal rebuilt) and broiler-breeders (rules 0.11.1). Main before the rules: 6ca6ece6. `git diff 6ca6ece6..HEAD` on the model file and its write-up is empty: facts moved, not the model.
 Preflight: two blocking lines, both pre-existing and unchanged (file unchanged since main; pain_weight_hurtful_2026 is not a fact the rules touched): high shared-fact crl_suffering_share_avoided (0.245, the value of @sad_factors.pain_weight_hurtful_2026) and high gaps (no gaps list). Lows: distributions.json out of date. No new blocking line.
@@ -30,3 +30,5 @@ No source fetched: the model file and write-up are unchanged since main, so its 
 ## Drivers
 
 1. missing_data_discount; 2. daly_per_wellby; 3. @companion_animals.owner_years_burdened; 4. daly_per_sad; 5. @companion_animals.owner_burden_gap_sd. Unchanged by the rules.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 0.0001061 → 0.0001063 (+0.19%), 21 rows changed, against the tree before the rule.

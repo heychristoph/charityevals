@@ -1,6 +1,6 @@
 # Audit: law-following-ai-eval-charityevals, round 2
 Result: 2.331e-6 daly/$ = 0.00233 years of healthy life per 1,000 dollars (range 0.000–0.101, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.336 (×0.0069). Verdict: pass.
-Model-sha: b0371db94119bab56f80672b86c00cf30ac856113fdb35b135d9477f4b0dc857
+Model-sha: aa82c51935501de0b54edbb1ce73ae6594f8c250e3d63f0d2632afd9bcf4ff4a
 Rules: 0.9.0
 Scope: an idea model (theoretical, no `runs`), unchanged from round 1: a small US/EU team keeping an open, lawyer-graded benchmark of AI agents breaking laws under instruction and incentive pressure, $4.93M over the five years counted (year one the shared $130k). No charity runs it. Budget checked in round 1 against Palisade Research's and METR's Form 990s.
 Preflight: pass (lows only: `ai_misuse_cost_share` moves the result ×29.7 at its high end, which is expected from the misuse preset and discussed under #3 below; generated/distributions.json is out of date, so run `npx tsx scripts/summaries.ts`).
@@ -36,3 +36,5 @@ No new high or medium was introduced. The changed rows are each ranged judgments
 5. `eval_uptake_adj` and `ai_counterfactual_adj` (judgments, reference classes named).
 
 What would most improve the model: evidence on whether law-following scores are taken up in labs' training. That would narrow `eval_uptake_adj`, or it would come from a real lab's use of EU-Agent-Bench or ODCV-Bench.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.
