@@ -15,7 +15,6 @@ field work     cost_total × <a>_cost_share / 1e6 × <a>_deaths_per_million (and
 policy win     pol_wins × pol_p_success (single_event) × pol_relative_cut × the area's yearly deaths
 field-building fb_people × fb_share_working × @catastrophe.field_work_years × @catastrophe.cost_per_work_year
                → dollars of typical work × fb_credit_share
-staff alumni   min(uplift-only later work, alumni_cap_share × outcome_before_alumni)
 climate        cost_total × climate_cost_share × #cause:climate (option, share 0 unless used)
 deaths         deaths_averted × value_per_death (world age split, × $life_value_multiplier);
                the COVID-scale part (covid_scale_deaths_averted) × covid_value_per_death (COVID's age mix)
@@ -47,8 +46,6 @@ Why this shape:
   (both sizes), then a named multiple. People trained go in field-building. Credit (Convention 2):
   field work and field-building `research`, the policy branch `win`; adopters (labs, governments,
   employers) are in no denominator.
-- **Staff alumni** (adopted proposal, 9 Dec 2026): career uplift
-  only, own mix, capped; missing-data and `mobiliser_share` only; animal harm from unweighted future years.
 - **Years.** Every cut counts `$win_years_counted` years (normalization.md 2.9), the wait discounted;
   someone else doing the work now is `counterfactual_adj`.
 
