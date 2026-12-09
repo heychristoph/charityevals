@@ -60,6 +60,7 @@ charityevals delivers nothing itself: its good is where other people's money goe
 - Founders who start a charity only because of its idea models, rather than choosing a different idea (left out; it moves the result down).
 - People who change careers after reading its models (no career route; left out).
 - The minimum viable site already built: spent before the gift, so not part of the cost.
+- Grantmakers' decisions, reviewers' time and applicants' time changed by an open AI grant scorer, which the owner would build as a free module of charityevals: counted only in [the grant evaluator's model](/ai-grant-evaluator), with its own cost (the owner's time at fair value, compute, testing), never here. This model's cost is the site's own, and none of the module's cost or benefit is in it.
 - Where its readers actually give: a stand-in split from Giving What We Can's donors.
 - Errors in its models, and its other side effects, are in two side-effect rows rather than modelled one by one.
 
