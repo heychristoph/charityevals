@@ -1064,7 +1064,7 @@
       "label": "Share of those animals not already covered by other changes, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row.",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_share_not_yet_compliant + hen_pick_weight * hen_outcome * hen_share_not_yet_compliant) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)"
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_share_not_yet_compliant + hen_pick_weight * hen_outcome * hen_share_not_yet_compliant) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_share_not_yet_compliant + hen_pick_weight * hen_share_not_yet_compliant)"
     },
     {
       "id": "animals_affected_per_year",
@@ -1079,7 +1079,7 @@
       "section": "effect",
       "label": "SADs averted per animal once the extra gain has built up, the outcome-weighted average of the branches, for reading only",
       "format": "small",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_sads_per_animal_year + hen_pick_weight * hen_outcome * hen_sads_per_animal_year) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_sads_per_animal_year + hen_pick_weight * hen_outcome * hen_sads_per_animal_year) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_sads_per_animal_year + hen_pick_weight * hen_sads_per_animal_year)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1088,14 +1088,14 @@
       "label": "Years from the donation until commercial animals carry the change, the outcome-weighted average of the branches, for reading only",
       "format": "number",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row.",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_years_until_effect + hen_pick_weight * hen_outcome * hen_years_until_effect) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)"
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_years_until_effect + hen_pick_weight * hen_outcome * hen_years_until_effect) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_years_until_effect + hen_pick_weight * hen_years_until_effect)"
     },
     {
       "id": "wait_discount",
       "section": "effect",
       "label": "Discount for the wait, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_wait_discount + hen_pick_weight * hen_outcome * hen_wait_discount) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_wait_discount + hen_pick_weight * hen_outcome * hen_wait_discount) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_wait_discount + hen_pick_weight * hen_wait_discount)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1103,7 +1103,7 @@
       "section": "effect",
       "label": "Full-gain years counted, discounted, the outcome-weighted average of the branches, for reading only",
       "format": "number",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_discounted_years + hen_pick_weight * hen_outcome * hen_discounted_years) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_discounted_years + hen_pick_weight * hen_outcome * hen_discounted_years) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_discounted_years + hen_pick_weight * hen_discounted_years)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1111,7 +1111,7 @@
       "section": "adjustments",
       "label": "Evidence adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_evidence_adj + hen_pick_weight * hen_outcome * hen_evidence_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_evidence_adj + hen_pick_weight * hen_outcome * hen_evidence_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_evidence_adj + hen_pick_weight * hen_evidence_adj)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1119,7 +1119,7 @@
       "section": "adjustments",
       "label": "Counterfactual adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_counterfactual_adj + hen_pick_weight * hen_outcome * hen_counterfactual_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_counterfactual_adj + hen_pick_weight * hen_outcome * hen_counterfactual_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_counterfactual_adj + hen_pick_weight * hen_counterfactual_adj)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1128,14 +1128,14 @@
       "label": "The charity's share among those who pressed for the same change, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row.",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_attribution_share_shared + hen_pick_weight * hen_outcome * hen_attribution_share_shared) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)"
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_attribution_share_shared + hen_pick_weight * hen_outcome * hen_attribution_share_shared) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_attribution_share_shared + hen_pick_weight * hen_attribution_share_shared)"
     },
     {
       "id": "attribution_share",
       "section": "adjustments",
       "label": "Attribution share used, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_attribution_share + hen_pick_weight * hen_outcome * hen_attribution_share) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_attribution_share + hen_pick_weight * hen_outcome * hen_attribution_share) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_attribution_share + hen_pick_weight * hen_attribution_share)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1143,7 +1143,7 @@
       "section": "adjustments",
       "label": "Share of a breeder's welfare commitment carried out, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_implementation_adj + hen_pick_weight * hen_outcome * hen_implementation_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_implementation_adj + hen_pick_weight * hen_outcome * hen_implementation_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_implementation_adj + hen_pick_weight * hen_implementation_adj)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1152,14 +1152,14 @@
       "label": "Chance a major breeder commits, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row.",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_commitment_chance + hen_pick_weight * hen_outcome * hen_commitment_chance) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)"
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_commitment_chance + hen_pick_weight * hen_outcome * hen_commitment_chance) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_commitment_chance + hen_pick_weight * hen_commitment_chance)"
     },
     {
       "id": "total_adj",
       "section": "adjustments",
       "label": "Total adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(broiler_pick_weight * broiler_outcome * broiler_total_adj + hen_pick_weight * hen_outcome * hen_total_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome)",
+      "formula": "if(broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome <> 0, (broiler_pick_weight * broiler_outcome * broiler_total_adj + hen_pick_weight * hen_outcome * hen_total_adj) / (broiler_pick_weight * broiler_outcome + hen_pick_weight * hen_outcome), broiler_pick_weight * broiler_total_adj + hen_pick_weight * hen_total_adj)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {

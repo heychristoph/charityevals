@@ -1735,7 +1735,7 @@
       "section": "effect",
       "label": "Share of the asks won, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_p_success + chn_pick_weight * chn_outcome * chn_p_success + vnm_pick_weight * vnm_outcome * vnm_p_success) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_p_success + chn_pick_weight * chn_outcome * chn_p_success + vnm_pick_weight * vnm_outcome * vnm_p_success) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_p_success + chn_pick_weight * chn_p_success + vnm_pick_weight * vnm_p_success)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1743,7 +1743,7 @@
       "section": "effect",
       "label": "Years counted, discounted, the outcome-weighted average of the branches, for reading only",
       "format": "number",
-      "formula": "(ken_pick_weight * ken_outcome * ken_discounted_years + chn_pick_weight * chn_outcome * chn_discounted_years + vnm_pick_weight * vnm_outcome * vnm_discounted_years) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_discounted_years + chn_pick_weight * chn_outcome * chn_discounted_years + vnm_pick_weight * vnm_outcome * vnm_discounted_years) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_discounted_years + chn_pick_weight * chn_discounted_years + vnm_pick_weight * vnm_discounted_years)",
       "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1759,7 +1759,7 @@
       "section": "adjustments",
       "label": "Evidence adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_evidence_adj + chn_pick_weight * chn_outcome * chn_evidence_adj + vnm_pick_weight * vnm_outcome * vnm_evidence_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_evidence_adj + chn_pick_weight * chn_outcome * chn_evidence_adj + vnm_pick_weight * vnm_outcome * vnm_evidence_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_evidence_adj + chn_pick_weight * chn_evidence_adj + vnm_pick_weight * vnm_evidence_adj)",
       "explainer": "The outcome-weighted average of the branches' evidence adjustment (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {
@@ -1767,7 +1767,7 @@
       "section": "adjustments",
       "label": "Counterfactual adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_counterfactual_adj + chn_pick_weight * chn_outcome * chn_counterfactual_adj + vnm_pick_weight * vnm_outcome * vnm_counterfactual_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_counterfactual_adj + chn_pick_weight * chn_outcome * chn_counterfactual_adj + vnm_pick_weight * vnm_outcome * vnm_counterfactual_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_counterfactual_adj + chn_pick_weight * chn_counterfactual_adj + vnm_pick_weight * vnm_counterfactual_adj)",
       "explainer": "The outcome-weighted average of the branches' counterfactual adjustment (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {
@@ -1775,7 +1775,7 @@
       "section": "adjustments",
       "label": "The charity's share among those who campaigned, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_attribution_share_shared + chn_pick_weight * chn_outcome * chn_attribution_share_shared + vnm_pick_weight * vnm_outcome * vnm_attribution_share_shared) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_attribution_share_shared + chn_pick_weight * chn_outcome * chn_attribution_share_shared + vnm_pick_weight * vnm_outcome * vnm_attribution_share_shared) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_attribution_share_shared + chn_pick_weight * chn_attribution_share_shared + vnm_pick_weight * vnm_attribution_share_shared)",
       "explainer": "The outcome-weighted average of the branches' the charity's share among those who campaigned (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {
@@ -1783,7 +1783,7 @@
       "section": "adjustments",
       "label": "Attribution share used, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_attribution_share + chn_pick_weight * chn_outcome * chn_attribution_share + vnm_pick_weight * vnm_outcome * vnm_attribution_share) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_attribution_share + chn_pick_weight * chn_outcome * chn_attribution_share + vnm_pick_weight * vnm_outcome * vnm_attribution_share) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_attribution_share + chn_pick_weight * chn_attribution_share + vnm_pick_weight * vnm_attribution_share)",
       "explainer": "The outcome-weighted average of the branches' attribution share used (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {
@@ -1791,7 +1791,7 @@
       "section": "adjustments",
       "label": "Missing-data step, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_missing_data_adj + chn_pick_weight * chn_outcome * chn_missing_data_adj + vnm_pick_weight * vnm_outcome * vnm_missing_data_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_missing_data_adj + chn_pick_weight * chn_outcome * chn_missing_data_adj + vnm_pick_weight * vnm_outcome * vnm_missing_data_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_missing_data_adj + chn_pick_weight * chn_missing_data_adj + vnm_pick_weight * vnm_missing_data_adj)",
       "explainer": "The outcome-weighted average of the branches' missing-data step (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {
@@ -1799,7 +1799,7 @@
       "section": "adjustments",
       "label": "Total adjustment, the outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(ken_pick_weight * ken_outcome * ken_total_adj + chn_pick_weight * chn_outcome * chn_total_adj + vnm_pick_weight * vnm_outcome * vnm_total_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome)",
+      "formula": "if(ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome <> 0, (ken_pick_weight * ken_outcome * ken_total_adj + chn_pick_weight * chn_outcome * chn_total_adj + vnm_pick_weight * vnm_outcome * vnm_total_adj) / (ken_pick_weight * ken_outcome + chn_pick_weight * chn_outcome + vnm_pick_weight * vnm_outcome), ken_pick_weight * ken_total_adj + chn_pick_weight * chn_total_adj + vnm_pick_weight * vnm_total_adj)",
       "explainer": "The outcome-weighted average of the branches' total adjustment (each weighted by the chance it is picked), for reading only: each branch applies its own."
     },
     {

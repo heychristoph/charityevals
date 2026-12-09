@@ -996,7 +996,7 @@
       "section": "adjustments",
       "label": "Evidence adjustment, the average of the versions weighted by the spending each changes and the chance it is picked",
       "format": "multiple",
-      "formula": "(regions_pick_weight * regions_informed_money * regions_evidence_adj + funders_pick_weight * funders_informed_money * funders_evidence_adj + trials_pick_weight * trials_informed_money * trials_evidence_adj) / (regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money)",
+      "formula": "if(regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money <> 0, (regions_pick_weight * regions_informed_money * regions_evidence_adj + funders_pick_weight * funders_informed_money * funders_evidence_adj + trials_pick_weight * trials_informed_money * trials_evidence_adj) / (regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money), regions_pick_weight * regions_evidence_adj + funders_pick_weight * funders_evidence_adj + trials_pick_weight * trials_evidence_adj)",
       "explainer": "Each version's own evidence adjustment (regions_, funders_ and trials_evidence_adj), averaged with weights of the spending it changes times the chance it is picked, so that informed_money × evidence_adj is each version's spending changed × its own evidence adjustment, weighted by the chance it is picked: the shared row informed_money_value then counts each version at its own evidence. The policy branch, which is empty, takes it in total_adj."
     },
     {
@@ -1004,7 +1004,7 @@
       "section": "adjustments",
       "label": "Share of the spending changed that no other research would have changed, the average of the versions, for reading only",
       "format": "percent",
-      "formula": "(regions_pick_weight * regions_informed_money * regions_counterfactual_adj + funders_pick_weight * funders_informed_money * funders_counterfactual_adj + trials_pick_weight * trials_informed_money * trials_counterfactual_adj) / (regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money)",
+      "formula": "if(regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money <> 0, (regions_pick_weight * regions_informed_money * regions_counterfactual_adj + funders_pick_weight * funders_informed_money * funders_counterfactual_adj + trials_pick_weight * trials_informed_money * trials_counterfactual_adj) / (regions_pick_weight * regions_informed_money + funders_pick_weight * funders_informed_money + trials_pick_weight * trials_informed_money), regions_pick_weight * regions_counterfactual_adj + funders_pick_weight * funders_counterfactual_adj + trials_pick_weight * trials_counterfactual_adj)",
       "explainer": "The average of the versions' own counterfactual shares (regions_, funders_ and trials_counterfactual_adj), weighted by the spending each changes and the chance it is picked, for reading only: each version applies its own in its spending changed. The empty policy branch takes it in total_adj, where it multiplies nothing."
     },
     {

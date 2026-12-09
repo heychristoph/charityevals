@@ -1729,7 +1729,7 @@
    "section": "reach",
    "label": "Share of those animals not already covered, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_share_not_yet_compliant + fish_pick_weight * fish_outcome * fish_share_not_yet_compliant + ovo_pick_weight * ovo_outcome * ovo_share_not_yet_compliant) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_share_not_yet_compliant + fish_pick_weight * fish_outcome * fish_share_not_yet_compliant + ovo_pick_weight * ovo_outcome * ovo_share_not_yet_compliant) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_share_not_yet_compliant + fish_pick_weight * fish_share_not_yet_compliant + ovo_pick_weight * ovo_share_not_yet_compliant)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1745,7 +1745,7 @@
    "section": "effect",
    "label": "SADs averted per animal-year, the outcome-weighted average of the branches, for reading only",
    "format": "small",
-   "formula": "(sow_pick_weight * sow_outcome * sow_sads_per_animal_year + fish_pick_weight * fish_outcome * fish_sads_per_animal_year + ovo_pick_weight * ovo_outcome * ovo_sads_per_animal_year) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_sads_per_animal_year + fish_pick_weight * fish_outcome * fish_sads_per_animal_year + ovo_pick_weight * ovo_outcome * ovo_sads_per_animal_year) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_sads_per_animal_year + fish_pick_weight * fish_sads_per_animal_year + ovo_pick_weight * ovo_sads_per_animal_year)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1753,7 +1753,7 @@
    "section": "effect",
    "label": "Years from the donation until the change, before exploring, the outcome-weighted average of the branches, for reading only",
    "format": "number",
-   "formula": "(sow_pick_weight * sow_outcome * sow_years_until_effect + fish_pick_weight * fish_outcome * fish_years_until_effect + ovo_pick_weight * ovo_outcome * ovo_years_until_effect) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_years_until_effect + fish_pick_weight * fish_outcome * fish_years_until_effect + ovo_pick_weight * ovo_outcome * ovo_years_until_effect) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_years_until_effect + fish_pick_weight * fish_years_until_effect + ovo_pick_weight * ovo_years_until_effect)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1761,7 +1761,7 @@
    "section": "effect",
    "label": "Discount for the wait, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_wait_discount + fish_pick_weight * fish_outcome * fish_wait_discount + ovo_pick_weight * ovo_outcome * ovo_wait_discount) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_wait_discount + fish_pick_weight * fish_outcome * fish_wait_discount + ovo_pick_weight * ovo_outcome * ovo_wait_discount) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_wait_discount + fish_pick_weight * fish_wait_discount + ovo_pick_weight * ovo_wait_discount)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1769,7 +1769,7 @@
    "section": "effect",
    "label": "Years counted, discounted, the outcome-weighted average of the branches, for reading only",
    "format": "number",
-   "formula": "(sow_pick_weight * sow_outcome * sow_discounted_years + fish_pick_weight * fish_outcome * fish_discounted_years + ovo_pick_weight * ovo_outcome * ovo_discounted_years) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_discounted_years + fish_pick_weight * fish_outcome * fish_discounted_years + ovo_pick_weight * ovo_outcome * ovo_discounted_years) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_discounted_years + fish_pick_weight * fish_discounted_years + ovo_pick_weight * ovo_discounted_years)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1777,7 +1777,7 @@
    "section": "adjustments",
    "label": "Evidence adjustment, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_evidence_adj + fish_pick_weight * fish_outcome * fish_evidence_adj + ovo_pick_weight * ovo_outcome * ovo_evidence_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_evidence_adj + fish_pick_weight * fish_outcome * fish_evidence_adj + ovo_pick_weight * ovo_outcome * ovo_evidence_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_evidence_adj + fish_pick_weight * fish_evidence_adj + ovo_pick_weight * ovo_evidence_adj)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1785,7 +1785,7 @@
    "section": "adjustments",
    "label": "Counterfactual adjustment, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_counterfactual_adj + fish_pick_weight * fish_outcome * fish_counterfactual_adj + ovo_pick_weight * ovo_outcome * ovo_counterfactual_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_counterfactual_adj + fish_pick_weight * fish_outcome * fish_counterfactual_adj + ovo_pick_weight * ovo_outcome * ovo_counterfactual_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_counterfactual_adj + fish_pick_weight * fish_counterfactual_adj + ovo_pick_weight * ovo_counterfactual_adj)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1793,7 +1793,7 @@
    "section": "adjustments",
    "label": "The charity's share among those who did the same work, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_attribution_share_shared + fish_pick_weight * fish_outcome * fish_attribution_share_shared + ovo_pick_weight * ovo_outcome * ovo_attribution_share_shared) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_attribution_share_shared + fish_pick_weight * fish_outcome * fish_attribution_share_shared + ovo_pick_weight * ovo_outcome * ovo_attribution_share_shared) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_attribution_share_shared + fish_pick_weight * fish_attribution_share_shared + ovo_pick_weight * ovo_attribution_share_shared)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1801,7 +1801,7 @@
    "section": "adjustments",
    "label": "Attribution share used, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_attribution_share + fish_pick_weight * fish_outcome * fish_attribution_share + ovo_pick_weight * ovo_outcome * ovo_attribution_share) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_attribution_share + fish_pick_weight * fish_outcome * fish_attribution_share + ovo_pick_weight * ovo_outcome * ovo_attribution_share) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_attribution_share + fish_pick_weight * fish_attribution_share + ovo_pick_weight * ovo_attribution_share)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1809,7 +1809,7 @@
    "section": "adjustments",
    "label": "Share carried out as intended, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_implementation_adj + fish_pick_weight * fish_outcome * fish_implementation_adj + ovo_pick_weight * ovo_outcome * ovo_implementation_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_implementation_adj + fish_pick_weight * fish_outcome * fish_implementation_adj + ovo_pick_weight * ovo_outcome * ovo_implementation_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_implementation_adj + fish_pick_weight * fish_implementation_adj + ovo_pick_weight * ovo_implementation_adj)",
    "explainer": "The outcome-weighted average of the branches (each weighted by the chance it is picked), for reading only: each branch applies its own row."
   },
   {
@@ -1881,7 +1881,7 @@
    "section": "adjustments",
    "label": "Total adjustment, the outcome-weighted average of the branches, for reading only",
    "format": "percent",
-   "formula": "(sow_pick_weight * sow_outcome * sow_total_adj + fish_pick_weight * fish_outcome * fish_total_adj + ovo_pick_weight * ovo_outcome * ovo_total_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome)",
+   "formula": "if(sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome <> 0, (sow_pick_weight * sow_outcome * sow_total_adj + fish_pick_weight * fish_outcome * fish_total_adj + ovo_pick_weight * ovo_outcome * ovo_total_adj) / (sow_pick_weight * sow_outcome + fish_pick_weight * fish_outcome + ovo_pick_weight * ovo_outcome), sow_pick_weight * sow_total_adj + fish_pick_weight * fish_total_adj + ovo_pick_weight * ovo_total_adj)",
    "explainer": "The outcome-weighted average of the branches' total adjustments (each weighted by the chance it is picked), for reading only: each branch applies its own."
   },
   {
