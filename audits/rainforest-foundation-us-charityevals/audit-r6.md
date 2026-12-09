@@ -2,7 +2,7 @@
 
 Result: 0.01367 years of healthy life per $1,000 (range 0.003561 – 0.05553, 0% of draws at or below zero, as audit-model prints them). Main (844622f8) was 0.007956 (+72%). Composition at the defaults (153.9 healthy years a year): species 38%, pandemic risk 38%, carbon 17%, pollination and breakdown risk 4%, the patrollers' pay 3%; Peru's territories about 70%.
 Verdict: pass
-Model-sha: b0bd4fb3cbbc123cc5ef4b74d4c814cc77bca9cd553e845bb78199e5dfa63e3c
+Model-sha: 6160e8fe457d87982106502118cdde82de5d659a7ffc58f4ded9a8f929e5cc94
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, 51 rows): the tipping factor and species term in `dalys_from_tco2e`; per-branch intact hectares and Amazon shares (`terpe_`, `tero_`, `glob_`, `land_`), `eco_*`, `species_kept`, `existence_dalys`, their sums and the four branch weights; `terpe_`/`tero_unmodelled_benefits_adj` (0 to −5%, biodiversity and water out); summary, story step and write-up. Branches, cost and the trial evidence as in round 5, not re-audited.
 Preflight: 1 blocking line (gaps), pre-existing on main, out of scope. No new blocking line. audit-model's far-above medium is pre-existing (12× on main).
@@ -29,3 +29,5 @@ Checks (all pass unless a finding says otherwise):
 `$species_existence_value` first; then permanence, the discount rate, Peru's counterfactual and `@nature.species_share_lost_per_ha`. The model's own new inputs (Amazon shares) move the result under 1%.
 
 Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline unchanged, against b36c2df4.
+
+Re-stamped (9 Dec 2026), rule climate-growth-damages: Summary/write-up figures restated for the climate-growth-damages rule (shared fact 0.6 -> 2.05); rows unchanged; audited under that rule change's round 1. Mechanical: headline 0.01367 → 0.01582 (+16%), 30 rows changed, against e2c8e91f.
