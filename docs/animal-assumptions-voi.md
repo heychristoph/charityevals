@@ -34,8 +34,8 @@ compare with other causes, and for how much good the movement does, which is wha
 
 ### 1. The two numbers that decide animals against global health are value judgments
 
-- **A chicken's suffering against a person's** (`chicken_vs_person`). The site's default (a ten-thousandth,
-  from what people pay for higher-welfare eggs) and Rethink Priorities' 0.332 are 3,300 times apart; the
+- **A chicken's suffering against a person's** (`chicken_vs_person`). The site's default (about 1/190 since December 2026, from what people pay for higher-welfare eggs,
+  anchored on the 2026 SADs hen-year; it was a ten-thousandth when this was written) and Rethink Priorities' 0.332 were 3,300 times apart; the
   slider's range spans 40,000 times. Settled here by choice (Rethink's figure); research such as
   Rethink's Moral Weight Project informs it, but no study settles how much a chicken's experience counts.
 - **How much healthy life a day of disabling pain costs** (`daly_per_sad`). The default, 10 hours, follows
@@ -68,7 +68,7 @@ Knowing every shared animal-science input exactly would change about a third to 
 | Species welfare ranges (fish 0.0015 to 1.6 of a chicken, shrimp 0.0015 to 3.5, insects) | +4.0%, 23% of picks change | +11.2%, 22% | +14.1%, 23% |
 | Suffering per welfare change (cage to aviary, broiler standards, stunning, 30 more) | +1.8%, 17% | +3.0%, 14% | +7.7%, 19% |
 | Diet change: meals replaced, production response | +0.7%, 9% | +1.1%, 5% | +3.7%, 15% |
-| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50%) | +0.2%, 10% | +0.3%, 3% | +0.5%, 11% |
+| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50% when run; the fact is now 8% to 40%) | +0.2%, 10% | +0.3%, 3% | +0.5%, 11% |
 | How long a won reform counts (1 to 20 years) | +0.6%, 14% | 0, 0% | +0.1%, 8% |
 | All of the above | +4.4%, 39% | +17.6%, 31% | +19.7%, 41% |
 
