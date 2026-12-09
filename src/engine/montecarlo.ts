@@ -313,10 +313,14 @@ const MAX_IMPOSSIBLE = 0.75;
 const round = (x: number, scale = 1) => (Math.abs(x) < 1e-6 * Math.abs(scale) ? 0 : Number(x.toPrecision(4)));
 /** Rare events: a key whose least likely event is below this chance is drawn by stratifying. */
 export const RARE = 0.02;
-/** The share of draws a rare key spends where its least likely event happens. */
-const RARE_SHARE = 0.1;
-/** Draws for a model with a rare event (its long shot's payoff, in a tenth of them, needs more to settle). */
+/** The share of draws a rare key spends where its least likely event happens: half, since a long shot's
+ * payoff (and its harm tail, which the cautious settings weigh most) is most of what needs settling. */
+const RARE_SHARE = 0.5;
+/** Draws for a model with a rare event re-simulated on a page (the reader's edits), and for its stored
+ * simulation: a long shot's payoff varies wildly, and at 10,000 draws its weighted tail still moved the page
+ * figure by a fifth from one seed to another; 200,000 settle it within a few per cent (about a minute). */
 const RARE_DRAWS = 10000;
+export const RARE_STORED_DRAWS = 200000;
 
 /** Weighted quantiles (draws of a stratified simulation): the value at which the weight below reaches each
  * of QUANTILES, each draw's weight centred on its place. */
@@ -438,8 +442,8 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
 export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Record<string, number>, edits: Record<string, number> = {}): Distribution | undefined {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
-  // A rare long shot's payoff is drawn in only a tenth of the draws: more draws, so its average settles.
-  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
+  // A rare long shot's payoff varies wildly: many more draws, so its weighted average and tail settle.
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_STORED_DRAWS);
   const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
   const redrawn = drawInto(p, draws, xs, smooth, ws, off);
   return summarise(xs, smooth, draws, p.central, redrawn, convOf(p), ws, off, p.centralOff / p.central);
