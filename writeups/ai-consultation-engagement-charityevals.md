@@ -29,7 +29,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: asks screened for low cost per SAD (stunning parameters, catching, transitions under way) | ruled out | — | a clearly positive result, and nothing anchors the screen; the parameter is not shaded |
 | Version: Global South governments (Brazil, India) with fewer groups answering | ruled out | — | the same sign, size unclear |
 
-**The version modelled.** Farmed-animal consultations in the EU and the UK, the owner's scope. No version the idea allows turns the sign under the site's rule on payers' costs and default weights: the near-cancelling comes from the cost per day of suffering spared, not from a missing route. A triage that chose asks for their low cost per day spared would make the result clearly positive (about five times the default's), but nothing anchors how low such a screen would get the cost, so the model doesn't assume it.
+**The version modelled.** Farmed-animal consultations in the EU and the UK, the owner's scope. No version the idea allows turns the sign under the site's rule on payers' costs and default weights: the near-cancelling comes from the cost per day of suffering spared, not from a missing route. A triage that chose asks for their low cost per day spared would make the result clearly positive (about 0.018 years of healthy life per 1,000 dollars at the ratio's low end), but nothing anchors how low such a screen would get the cost, so the model doesn't assume it.
 
 **Counting each change once, and the ceiling.** The animals' gain and the compliance costs come from the same won changes, counted once each. Partner groups' wins and rules copied abroad would scale both sides, so they would move the result away from zero by their share of the gross rather than offset anything; diet and procurement consultations, which carry no compliance cost, are a separate change (meals), left out for want of an anchor.
 
@@ -54,7 +54,7 @@ What the AI changes, against a consultation charity that drafts by hand: it watc
 
 - how many animals a typical consultation's rule covers, how many of them a won ask reaches and how much it changes each, which scale the gain and the harm alike;
 - the cost of the changes per day of suffering spared (most of it the pigs': in the shared figures a sow's housing costs tens of times a hen's per day spared), whether a won step costs more or less than a whole reform, and the share of the changes that cost anything, which set the size of the harm against the gain;
-- the weight of a chicken's suffering against a person's (shared): the result turns positive at about {{row:sign_turn_weight_multiple}} times the default weight;
+- the weight of a chicken's suffering against a person's (shared): the loss and the gain cancel at about {{row:sign_turn_weight_multiple}} times the default weight;
 - the share of submissions whose asks reach the final text, and how much of that the submission caused;
 - the mobiliser's share and the years a won change counts (shared).
 

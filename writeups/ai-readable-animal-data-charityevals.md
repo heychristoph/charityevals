@@ -52,7 +52,7 @@ AI agents now shop for people: online grocery reached a record 20.9% of US groce
 
 ### What drives the result
 
-- the weight of a chicken's suffering against a person's, the harm of a tonne of greenhouse gases and how much side effects count (shared): the hens' gain and their climate harm are of similar size, the climate harm slightly the larger at the defaults, so these weights decide whether the hens add or subtract;
+- the weight of a chicken's suffering against a person's, the harm of a tonne of greenhouse gases and how much side effects count (shared): the hens' climate harm is about 5% of their gain at the defaults, so these weights move how much the hens add, not whether;
 - the mobiliser's share and the years a change counts (shared);
 - how many grocery purchases AI agents make in the early 2030s, and how many of their users ask for higher welfare, chicken above all;
 - whether the platforms' agents read the charity's data;
@@ -60,7 +60,7 @@ AI agents now shop for people: online grocery reached a record 20.9% of US groce
 
 The largest effect not counted is bigger than any of these: the extra chickens the leakage implies (see What isn't modelled), which on the model's own figures would lower the result by about 3e-5, to about 1.7e-4.
 
-About a fifth of the simulation's draws are zero (the new charity closes), and about one in ten more fall below zero, where the hens' extra emissions outweigh the chickens' and hens' gain.
+About a fifth of the simulation's draws are zero (the new charity closes), and almost none fall below zero (the hens' extra emissions are about 5% of their gain, and the chickens' gain is four times the hens').
 
 ### Biggest uncertainties
 
