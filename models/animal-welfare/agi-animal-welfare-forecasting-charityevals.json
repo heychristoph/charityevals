@@ -296,7 +296,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity forecasting what AGI means for animals would change how **{1000 * moved_per_dollar|$}** of the animal movement's money is spent, and draw about **{1000 * outside_money_amount / cost_total|$}** of AI-safety funders' money into animal work, which the site counts as a loss, if the charity succeeds.",
+    "sentence": "$1,000 to a new charity forecasting what AGI means for animals would change how **{1000 * moved_per_dollar * success_adj|$}** of the animal movement's money is spent, and draw about **{1000 * outside_money_amount * success_adj / cost_total|$}** of AI-safety funders' money into animal work, which the site counts as a loss, counting the chance the new charity fails.",
     "questions": {
       "outside_share_from_scenarios": "How much of an AI-safety funder's animal round would the scenarios add, taken from its AI-safety grants?",
       "dual_funder_share": "How much of the movement's money is held by donors who also fund AI safety and set both budgets themselves?",
@@ -310,15 +310,15 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {moved_per_dollar}",
+        "op": "× {moved_per_dollar * success_adj}",
         "text": "dollars of the movement's spending its forecasts change, per dollar"
       },
       {
-        "total": "1000 * moved_per_dollar",
-        "text": "dollars of funders' and advocates' spending changed, if the charity succeeds"
+        "total": "1000 * moved_per_dollar * success_adj",
+        "text": "dollars of funders' and advocates' spending changed, counting the chance the new charity fails"
       },
       {
-        "op": "× {result * (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect)) / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value) / (1000 * moved_per_dollar)}",
+        "op": "× {result * (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect)) / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value) / (1000 * moved_per_dollar * success_adj)}",
         "text": "years of healthy life per dollar changed that stays in animal work, for the gain over where it would have gone, after the chance the charity doesn't succeed"
       },
       {

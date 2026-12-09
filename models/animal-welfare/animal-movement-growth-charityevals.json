@@ -111,7 +111,7 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new charity funding first jobs in animal advocacy for newcomers would pay for **{1000 * apprentices_funded * placement_years * 365 / cost_total} days** of a newcomer's funded entry role at an animal organisation, and a share of the careers that follow, if the charity succeeds.",
+  "sentence": "$1,000 to a new charity funding first jobs in animal advocacy for newcomers would pay for **{1000 * apprentices_funded * placement_years * 365 * success_adj / cost_total} days** of a newcomer's funded entry role at an animal organisation, and a share of the careers that follow, counting the chance the new charity fails.",
   "questions": {
    "share_staying_on": "How many apprentices stay on in animal advocacy jobs?",
    "career_counterfactual_share": "How many of them would have come anyway?",
@@ -125,15 +125,15 @@
     "text": "given to the new charity in its first five years"
    },
    {
-    "op": "× {apprentices_funded * placement_years * 365 / cost_total}",
+    "op": "× {apprentices_funded * placement_years * 365 * success_adj / cost_total}",
     "text": "days of a funded entry role per dollar, with recruiting and mentoring"
    },
    {
-    "total": "1000 * apprentices_funded * placement_years * 365 / cost_total",
-    "text": "days of a newcomer's work at an animal organisation, if the charity succeeds"
+    "total": "1000 * apprentices_funded * placement_years * 365 * success_adj / cost_total",
+    "text": "days of a newcomer's work at an animal organisation, counting the chance the new charity fails"
    },
    {
-    "op": "× {result / (1000 * apprentices_funded * placement_years * 365 / cost_total)}",
+    "op": "× {result / (1000 * apprentices_funded * placement_years * 365 * success_adj / cost_total)}",
     "text": "years of healthy life for each day, from the work itself and the careers that follow, after the chance the charity fails"
    },
    {
