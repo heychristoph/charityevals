@@ -173,7 +173,7 @@
     {
       "what": "Leakage: caged eggs sold to other buyers, some buyers move to chicken",
       "handling": "catch-all",
-      "note": "In se_leakage_share, the shared market-leakage figure (about −10%, −25% to 0). Lowers the result."
+      "note": "In se_leakage_share and se_substitution_share, the shared figures (caged eggs sold elsewhere -9%, dearer eggs moving buyers to chicken -5%, -14% of the hens' gain together). Lowers the result."
     },
     {
       "what": "Supply-side spillover and national standards made easier (including the tracker used as evidence for laws)",
@@ -217,7 +217,7 @@
       "actor": "restaurant, retail and hotel chains in Asia-Pacific and Latin America",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.615,
+      "share": 0.439,
       "decision": "modelled",
       "rows": [
         "pledges_unfulfilled",
@@ -238,16 +238,31 @@
       "share": 0.056,
       "decision": "catch-all",
       "rows": [
-        "se_leakage_share"
+        "se_leakage_share",
+        "se_substitution_share"
       ],
-      "note": "The shared figure, about −10% of the result; in the side-effect shares."
+      "note": "The shared figures in se_leakage_share (caged eggs sold elsewhere, -9%) and se_substitution_share (dearer eggs moving buyers to chicken, -5%), -14% of the hens' gain together; in the side-effect shares."
+    },
+    {
+      "route": "Cost of keeping hens cage-free falls on egg buyers",
+      "actor": "egg buyers, mostly in low- and middle-income countries",
+      "outcome": "money lost by egg buyers",
+      "sign": "harm",
+      "share": 0.268,
+      "decision": "modelled",
+      "rows": [
+        "hen_compliance_uov",
+        "compliance_uov",
+        "ced_from_uov"
+      ],
+      "note": "The compliance cost of the pledges kept (docs/normalization.md 2.21): the hen-years credited at the shared cost of a cage-free hen-year (EUR 7.96, 1.4 times for battery hens), valued as money lost by those who pay: payers in low- and middle-income countries at 2,114 a person (88% of the hens), the rest at the UK stand-in. About 61% of the hens' gain."
     },
     {
       "route": "Supply-side spillover and national standards made easier",
       "actor": "egg producers, national regulators",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.062,
+      "share": 0.044,
       "decision": "catch-all",
       "rows": [
         "se_spillover_share"
@@ -268,7 +283,7 @@
       "actor": "Open Wing Alliance members, Chicken Watch",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.028,
+      "share": 0.02,
       "decision": "catch-all",
       "rows": [
         "se_data_for_others_share"
@@ -281,7 +296,7 @@
       "actor": "companies already pressed by others",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.074,
+      "share": 0.053,
       "decision": "catch-all",
       "rows": [
         "se_pressed_pledges_share"
@@ -294,7 +309,7 @@
       "actor": "companies named in public scorecards",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.093,
+      "share": 0.066,
       "decision": "left-out",
       "note": "Quick estimate: 1-2 new pledges a year × 3.5 years × 5,750 hens × scale 0.7 × not yet cage-free 0.9 × would not have pledged anyway 0.5 = 6-13k hen-units against the main route's 46k: +14% to +27% before the campaigner time it takes from escalations, about +10% to +20% net, no anchor for the pledges won. Left out for want of an anchor for the pledges won."
     },
@@ -303,7 +318,7 @@
       "actor": "companies, partner groups",
       "outcome": "hens out of cages",
       "sign": "harm",
-      "share": 0.019,
+      "share": 0.014,
       "decision": "catch-all",
       "rows": [
         "se_reputation_share"
@@ -315,7 +330,7 @@
       "actor": "investors, lenders",
       "outcome": "hens out of cages",
       "sign": "good",
-      "share": 0.012,
+      "share": 0.009,
       "decision": "left-out",
       "note": "Few investors screen Asia-Pacific and Latin American restaurant chains: a few percent at most, no anchor."
     },
@@ -324,7 +339,7 @@
       "actor": "Open Wing Alliance regional grants, other funders",
       "outcome": "money moved within animal welfare",
       "sign": "good",
-      "share": 0.006,
+      "share": 0.004,
       "decision": "left-out",
       "note": "Regional grants are a few million dollars a year; a 1% better-targeted share at a small gain is about +1%, no anchor."
     },
@@ -340,7 +355,7 @@
       "route": "Broiler (Better Chicken Commitment) pledges",
       "outcome": "version",
       "sign": "good",
-      "share": 0.019,
+      "share": 0.014,
       "decision": "ruled-out",
       "note": "version: 0.64 SADs per bird, fulfilment about 0.30 and few such pledges in these regions: a few percent. Kept as a gap."
     },
@@ -348,7 +363,7 @@
       "route": "Version: follow every pledge worldwide (North America, Europe, Africa)",
       "outcome": "version",
       "sign": "good",
-      "share": 0.019,
+      "share": 0.014,
       "decision": "ruled-out",
       "note": "version: mostly pressed by Open Wing Alliance groups already (share_not_pressed_by_others well under half), about +3% in hens but less per dollar; the least-followed regions are the stronger version."
     }
@@ -1068,11 +1083,20 @@
     {
       "id": "se_leakage_share",
       "section": "adjustments",
-      "label": "Side effect: caged eggs sold elsewhere and dearer eggs, as a share of the hens' gain",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
       "format": "percent",
       "side_effect": "added",
-      "formula": "@sad_factors.cage_crate_market_leakage_share",
-      "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while, and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative."
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): when a buyer stops taking caged eggs, some are still produced and sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%). A harm, so negative: −9%, from −20% to −3%. Dearer eggs moving buyers to chicken are the next row."
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): cage-free eggs cost 10-13% more, buyers switch a little to chicken meat (more animals per calorie): −5%, from −12% to 0. Egg branches only; a broiler branch keeps its own more-birds row (docs/normalization.md 2.21)."
     },
     {
       "id": "se_data_for_others_share",
@@ -1124,7 +1148,7 @@
       "section": "adjustments",
       "label": "Side effects, net, as a share of the hens' gain",
       "format": "percent",
-      "formula": "se_spillover_share + se_leakage_share + se_data_for_others_share + se_pressed_pledges_share + se_reputation_share",
+      "formula": "se_spillover_share + se_leakage_share + se_substitution_share + se_data_for_others_share + se_pressed_pledges_share + se_reputation_share",
       "explainer": "The five side effects above, each read through the side-effects slider."
     },
     {
@@ -1151,6 +1175,52 @@
       "unit": "SADs",
       "formula": "(sads_2024 + sads_2025) * (1 + unmodelled_benefits_adj)",
       "explainer": "Hens switching in the years followed × the years counted (discounted) × SADs averted per hen-year × the adjustments, with the side effects added."
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "hic_hen_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Share of the hens in rich countries (Japan, Korea), where the payers are",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.12,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "From the beneficiary split (Japan 8%, South Korea 4%): about 12% of the hens are in rich countries, from 5% to 25%; the rest, in Latin America and the rest of Asia, pay at low- and middle-income prices."
+    },
+    {
+      "id": "hen_compliance_uov",
+      "section": "outcome",
+      "label": "Pledges kept in Asia-Pacific and Latin America: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-animals_affected_per_year * discounted_years * total_adj / evidence_adj * (battery_share * @compliance_costs.cage_free_battery_cost_ratio + 1 - battery_share) * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (hic_hen_share / payer_consumption_hic + (1 - hic_hen_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + unmodelled_benefits_adj)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain (the whole side-effects share, which also holds the data-for-others, pressed-pledges and reputation shares, none of them about hens' housing; the cost grows with them as the gain does)."
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "hen_compliance_uov"
     },
     {
       "id": "sads_per_dollar",
@@ -1233,11 +1303,27 @@
       "explainer": "The same step for the 2025 figure, with Ambitious Impact's 2025 hen weight."
     },
     {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share"
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "ced_chicken + ced_chicken_2025",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_from_uov",
       "explainer": "Every species, already in chicken pain days."
     }
   ]

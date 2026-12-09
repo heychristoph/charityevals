@@ -239,10 +239,19 @@
       "explainer": "Across 25 institutions, as reported by Sinergia. Context: the SADs row below is ACE's conversion of these meals."
     },
     {
+      "id": "mr_coalition_share",
+      "section": "meat_reduction",
+      "label": "Share of the credit for Brazil's plant-based school meals that is Sinergia's, among the groups behind them",
+      "format": "percent",
+      "formula": "@coalition_credit.brazil_school_meals_sinergia",
+      "published": 1,
+      "explainer": "Rule coalition-credit (9 Dec 2026): our view takes only this group's share of the credit for the outcome, Sociedade Vegetariana Brasileira, Mercy For Animals and Humane World for Animals press the same Brazilian schools (@coalition_credit; the groups' shares add to at most 100%). ACE's view credits it in full (1)."
+    },
+    {
       "id": "mr_sads",
       "section": "meat_reduction",
       "label": "SADs averted by meals replaced",
-      "formula": "mr_meals * @sad_factors.sads_per_meal_replaced",
+      "formula": "mr_meals * @sad_factors.sads_per_meal_replaced * mr_coalition_share",
       "published": {
         "low": 86972,
         "best": 900203,
@@ -655,7 +664,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: chickens",
       "format": "number",
-      "formula": "(cf_sads + mr_sads * production_response * @sad_factors.meal_sads_share_chicken) / cost_total * donor_cost_share * marginal_vs_past_average",
+      "formula": "(cf_sads * (1 + se_market_adj) + mr_sads * production_response * @sad_factors.meal_sads_share_chicken) / cost_total * donor_cost_share * marginal_vs_past_average",
       "explainer": "SADs averted for chickens per dollar you give: cage-free hens count as chickens, the pig campaigns as pigs, and replaced meals by ACE's global estimate of which animals a meal spares (Share of a replaced meal's suffering, under Data). A marginal dollar is counted at the share of the past average you set (row marginal_vs_past_average)."
     },
     {
@@ -707,11 +716,86 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work."
     },
     {
+      "id": "payer_consumption_lmic",
+      "section": "species",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "se_leakage_share",
+      "section": "species",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): −9%, from −20% to −3%. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "species",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): −5%, from −12% to 0. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "se_market_adj",
+      "section": "species",
+      "label": "Egg market side effects, as a share of the whole gain",
+      "format": "percent",
+      "formula": "se_leakage_share + se_substitution_share",
+      "explainer": "The two shared egg figures, added (weighted by the hens' share of the gain where the model has other branches).",
+      "published": 0
+    },
+    {
+      "id": "hen_compliance_uov",
+      "section": "species",
+      "label": "Cage-free commitments: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-cf_hens_impacted * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_market_adj)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. The hens are in Latin America and Asia: low- and middle-income payers. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "compliance_uov",
+      "section": "species",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "hen_compliance_uov",
+      "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average",
+      "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6). Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_pig + ced_fish) * mobiliser_share",
+      "formula": "(ced_chicken + ced_pig + ced_fish + ced_from_uov) * mobiliser_share",
       "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],

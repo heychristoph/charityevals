@@ -776,11 +776,15 @@ export function inv10(lib: Library, av = asWritten(lib)): InvariantReport {
     // on its own: no proportionality either (an animal mover's ordinary charity includes companion-
     // animal charities valued on human outcomes).
     const inherited = new Set(referencedModels(lib, m).flatMap((t) => usedAssumptions(lib, t)));
+    // A mix of others' results is proportional to a slider only if each is; a model that carries a cost bridged from
+    // units of value (a pledge's or a law's compliance cost, 2.21) is a difference of two parts that move apart.
+    const inheritsBridge = referencedModels(lib, m).some((t) => bridgesOf(lib, t).length > 0);
     const mover = m.beneficiaries === "destinations";
     const check = (part: (a: Record<string, number>, extra?: Record<string, number>) => number, unit: string, animal: boolean, where: string, whole?: number) => {
       if (!Number.isFinite(part(av)) || part(av) === 0) return;
       for (const [a, shape] of expectations(unit, animal)) {
         if ((shape === "independent" || mover) && inherited.has(a)) continue;
+        if (shape === "linear" && inheritsBridge && inherited.has(a)) continue;
         // Methane's tonnes (row methane_share) also carry its ozone deaths, a rate from methane's own
         // chemistry that rightly doesn't scale with $deaths_per_tco2e (docs/normalization.md 2.5): that
         // proportionality is checked on the other tonnes, with the methane share held at 0.
@@ -1882,10 +1886,52 @@ export function inv23(lib: Library, av = asWritten(lib)): InvariantReport {
   };
 }
 
+// --- INV-28: a model with a cage-free or broiler-commitment branch counts its compliance cost (2.21) -------
+
+/** Shared figures that mark a branch moving hens out of cages, or broilers to a higher standard. */
+const PLEDGE_HEN_SADS = ["sad_factors.sads_per_hen_year_cage_to_aviary", "sad_factors.sads_per_hen_year_enriched_to_aviary"];
+const PLEDGE_BROILER_SADS = ["sad_factors.sads_per_broiler_bcc", "sad_factors.sads_per_broiler_space_only"];
+/** The shared costs of the same change (a pledge's, a law's, an import rule's: one resource cost). */
+const PLEDGE_HEN_COSTS = ["compliance_costs.cage_free_cost_per_hen_year_eur", "compliance_costs.ca_prop12_net_cost_per_year", "compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur", "compliance_costs.uk_laying_hen_cage_ban_cost_per_year_gbp"];
+const PLEDGE_BROILER_COSTS = ["compliance_costs.broiler_ecc_cost_per_bird_eur"];
+/** Models whose cage-free or broiler branch counts no compliance cost, each with its reason (key: `<model id>:hens` or `<model id>:broilers`). */
+export const PLEDGE_COST_WAIVERS: Record<string, string> = {
+  "breeding-for-welfare-charityevals:broilers": "reads the Better Chicken Commitment's SADs only as the ceiling on what breeding can add per bird; no pledge or law is credited, so there is no compliance cost to count",
+  "footpad-burn-turkeys-charityevals:broilers": "reads it for the suffering that slower-growing broiler pledges add (a harm of other groups' pledges, which this model does not credit); its own change is a footpad standard whose cost is not a pledge branch",
+  "supermarket-plant-protein-ratio-aim:broilers": "reads the broiler's SADs only to value the broilers a plant-protein shift spares (a bird not eaten), not a commitment that raises a bird to a standard",
+};
+
+/** INV-28 (docs/normalization.md 2.21): a pledge's branch owns the resource cost of the change it credits, as a
+ * won law's does. A model with a row on the path to its output that reads a shared hens-out-of-cages or
+ * broiler-standard SADs figure also has a row on that path reading the matching shared cost, or a waiver with a reason. */
+export function inv28(lib: Library): InvariantReport {
+  const title = "A cage-free or broiler-commitment branch counts its compliance cost";
+  const violations: Violation[] = [];
+  const models = [...lib.models.values()].filter((m) => m.output && m.kind !== "template" && m.kind !== "variant" && headlineConversion(lib, m.output.unit));
+  let checked = 0;
+  for (const m of models) {
+    const path = rowsFeeding(m);
+    const onPath = m.rows.filter((r) => path.has(r.id));
+    const reads = (ids: string[]) => onPath.some((r) => r.factDeps.some((d) => ids.includes(d.replace(/^@/, ""))));
+    for (const [kind, sads, costs, what] of [["hens", PLEDGE_HEN_SADS, PLEDGE_HEN_COSTS, "a hens-out-of-cages figure (sads_per_hen_year_*_to_aviary)"], ["broilers", PLEDGE_BROILER_SADS, PLEDGE_BROILER_COSTS, "a broiler-standard figure (sads_per_broiler_bcc, _space_only)"]] as const) {
+      if (!reads(sads)) continue;
+      checked++;
+      const key = `${m.id}:${kind}`;
+      const costed = reads(costs);
+      if (key in PLEDGE_COST_WAIVERS) { if (costed) violations.push({ inv: "INV-28", model: m.id, where: `waiver ${kind}`, detail: `waived (${PLEDGE_COST_WAIVERS[key]}) but counts the cost: remove the waiver` }); continue; }
+      if (!costed) violations.push({ inv: "INV-28", model: m.id, where: kind, detail: `a row on the path reads ${what} but none reads ${costs.map((c) => "@" + c).join(" or ")}: add the branch's compliance cost row (docs/normalization.md 2.21: the resource cost is the same whether a law or a pledge forces the change, and customers pay), or waive it with a reason (PLEDGE_COST_WAIVERS)` });
+    }
+  }
+  return {
+    id: "INV-28", title, status: "checked", checked, violations,
+    how: "Every model with a result in common units (not templates or variants, ideas included) and a row on the path to its output that reads sad_factors.sads_per_hen_year_cage_to_aviary or _enriched_to_aviary: a row on the path reads a shared hen cost (cage_free_cost_per_hen_year_eur, or a law's or import rule's cost of the same change); one that reads sads_per_broiler_bcc or _space_only: a row reads compliance_costs.broiler_ecc_cost_per_bird_eur. Waived with reasons (PLEDGE_COST_WAIVERS).",
+  };
+}
+
 /** Every invariant against every model, in the design's order. */
 export function checkAll(lib: Library): InvariantReport[] {
   const av = asWritten(lib);
-  return [inv1(lib), inv2a(lib, av), inv2b(lib), inv2c(lib, av), inv2d(lib), inv3(lib), inv4(lib), inv5(lib, av), inv6(lib), inv7(lib), inv8(lib, av), inv9(lib), inv9b(lib, av), inv9c(lib, av), inv5b(lib), inv10(lib, av), sameChange(lib, av), inv11(lib), inv12(lib), inv13(lib), inv14(lib), inv16(lib), inv17(lib, av), inv18(lib, av), inv19(lib, av), inv20(lib, av), inv21(lib, av), inv22(lib, av), inv23(lib, av), inv24(lib), inv25(lib), inv26(lib), inv27(lib)];
+  return [inv1(lib), inv2a(lib, av), inv2b(lib), inv2c(lib, av), inv2d(lib), inv3(lib), inv4(lib), inv5(lib, av), inv6(lib), inv7(lib), inv8(lib, av), inv9(lib), inv9b(lib, av), inv9c(lib, av), inv5b(lib), inv10(lib, av), sameChange(lib, av), inv11(lib), inv12(lib), inv13(lib), inv14(lib), inv16(lib), inv17(lib, av), inv18(lib, av), inv19(lib, av), inv20(lib, av), inv21(lib, av), inv22(lib, av), inv23(lib, av), inv24(lib), inv25(lib), inv26(lib), inv27(lib), inv28(lib)];
 }
 
 /** Allowlist file shape: invariant id → sorted "model where" keys. */

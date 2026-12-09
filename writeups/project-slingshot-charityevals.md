@@ -40,7 +40,7 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 | New money for the movement from donors the posters reach | left out | 1% | no figure for money brought to others |
 | Investigations change policy (bird flu compensation, biosecurity) | left out | 1% | nothing to size yet |
 | Other countries copy the UK ban on CO2 stunning of pigs | left out | under 1% | at the site's values it would add more cost than gain, as the UK ban does |
-| Companies' and buyers' cost of the chicken pledges | left out | −5% | the site counts compliance costs for won rules only, in every model |
+| Companies' and buyers' cost of the chicken pledges | modelled | −2% | a pledge's compliance cost, counted as for a won rule (docs/normalization.md 2.21): the shared extra cost of a bird raised to the Better Chicken Commitment, valued as money lost by those who pay |
 | Grants to AI projects | ruled out | — | made in 2025, before the years counted, and not planned again |
 | Funders' money that would have gone to other animal groups | ruled out | — | a funder's alternative is never subtracted |
 | Shoppers who avoid pork or fast-growing chicken switch to another meat | ruled out | — | the demand lost to animal-welfare news leaves meat rather than moving to other meats (Tonsor and Olynk 2011) |
@@ -91,7 +91,6 @@ About one draw in five of the simulation is zero: the organisation closes.
 - **Other countries copying the UK ban**: left out; under 1% either way.
 - **Backlash**: industry and farm groups call its US foundation funding "dark money"; in the side-harms share.
 - **New money for the movement** from donors the posters reach, and **investigations** (bird flu compensation paid to poultry producers): no figure yet; each would raise the result a little.
-- **Companies' and buyers' cost of the chicken pledges**: the site counts compliance costs for won rules only, in every model, so a pledge's cost isn't added to this one alone; it would lower the result.
 - **UK meat's climate footprint**: the shared US meat mix stands in, with no land-use change counted.
 - **Years after the five counted**: the campaigns' later pressure is in the social-licence share.
 - **Its well-funded start**: the shared chance that a new organisation succeeds stands in, though Slingshot is in its second year with large foundations behind it; it would raise the result a little.

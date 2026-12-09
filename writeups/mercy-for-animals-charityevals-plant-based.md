@@ -11,7 +11,7 @@ Each replaced meal spares animals and cuts greenhouse gases, including the land 
 
 The model also counts what institutions save on cheaper plant-based meals, about a quarter of the result. These are the county and city kitchens, Guest Services and the Brazilian municipalities. Each saving is valued for those who pay: taxpayers, or the company's customers and owners. A dollar saved by poorer Brazilian taxpayers counts for more than one saved by US taxpayers. Meat getting cheaper for everyone else isn't counted as a gain. It moves money from producers to buyers, and its effect on animals is already in the production response: others eat about a quarter of the meat not bought.
 
-Mercy For Animals stopped funding its South American affiliate in 2025, after $4.7 million of grants in 2024. A dollar given now therefore buys mostly the US work, which does less per dollar here. So the next dollar counts at {{row:marginal_vs_past_average}} of the past average, below the 43% we use for MFA's corporate work.
+Mercy For Animals stopped funding its South American affiliate in 2025, after $4.7 million of grants in 2024. A dollar given now therefore buys mostly the US work, which does less per dollar here. So the next dollar counts at {{row:marginal_vs_past_average}} of the past average, below the figure we use for MFA's corporate work.
 
 ### How this model was checked
 
@@ -26,7 +26,7 @@ We also fixed four smaller points. The Brazilian school meals now come from the 
 
 The second round found one moderate point and one minor one. The institutions' savings had been cut for the doubt that diners eat meat at other meals, which has no bearing on what a canteen saves on the meals it serves, so that step is taken back out of them. The land-use carbon share now counts the coffee-shop dairy tonnes in its denominator.
 
-The third round found one moderate point: counting the municipalities' savings in full made the Brazilian branches a larger part of the result, so the US branches' share fell from 0.30 to 0.27. The next-dollar figure now uses 0.27 (use 0.32, best 0.23, from 0.11 to 0.41) and the beneficiaries are Brazil 73%, US 25%, Canada 2%. The result fell by about a tenth.
+The third round found one moderate point: counting the municipalities' savings in full made the Brazilian branches a larger part of the result, so the US branches' share fell from 0.30 to 0.27. The next-dollar figure now uses 0.27 (use 0.32, best 0.23, from 0.11 to 0.41) and the beneficiaries are Brazil 73%, US 25%, Canada 2%. The result fell by about a tenth. After the shared credit for Brazilian school meals cut MFA's part to 30% (a later rule), the school meals are about 65% of the result and the US branches 35%: the next-dollar figure now uses 0.42 (best 0.30, from 0.14 to 0.53) and the beneficiaries are Brazil 65%, US 33%, Canada 2%.
 
 The fourth round passed. A later code review found that the land-use carbon share weighed the coffee-shop dairy tonnes without their own shorter years, milk's production response and their evidence step, so dairy counted for too much in the mix of methane and air pollution. Each branch is now weighed by its own factors, which cut the result by about 2.5%; the fifth round checked it.
 

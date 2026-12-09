@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "the-humane-league",
   "owner": "charityevals",
-  "summary": "The Humane League's own cage-free accountability campaigns in the US and globally cost about $5.1 million in 2025 (ACE's 2024 programme costs in 2025 prices; THL UK's UK work is in the grants line and THL's running of the Open Wing Alliance in its other programmes). We credit them with a share of the 5.5 million hens that left cages in 2025 at companies THL pressed itself (its count of 7.5 million, less THL UK's and the Alliance members' switches, which the grants line credits), of which we judge 30% wouldn't have switched yet without the pressure. That share is THL's among the groups times this line's part of THL's own resources on the campaigns; the other-programmes model takes its grassroots mobilisation's part of the same pool, so no switch is credited twice. The count is THL's own and what the pressure brought forward a judgment, so the result is discounted for missing data, and past wins count at THL's own next-dollar figure. The biggest uncertainties are how many switches the pressure brought forward and how THL's 2025 money splits between this line and its mobilisation.",
+  "summary": "The Humane League's own cage-free accountability campaigns in the US and globally cost about $5.1 million in 2025 (ACE's 2024 programme costs in 2025 prices; THL UK's UK work is in the grants line and THL's running of the Open Wing Alliance in its other programmes). We credit them with a share of the 5.5 million hens that left cages in 2025 at companies THL pressed itself (its count of 7.5 million, less THL UK's and the Alliance members' switches, which the grants line credits), of which we judge {{row:acc_counterfactual_share}} wouldn't have switched yet without the pressure. The pledges' compliance cost, valued as money lost by the shoppers who pay (docs/normalization.md 2.21), is taken off. That share is THL's among the groups times this line's part of THL's own resources on the campaigns; the other-programmes model takes its grassroots mobilisation's part of the same pool, so no switch is credited twice. The count is THL's own and what the pressure brought forward a judgment, so the result is discounted for missing data, and past wins count at THL's own next-dollar figure. The biggest uncertainties are how many switches the pressure brought forward and how THL's 2025 money splits between this line and its mobilisation.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: The Humane League, cage-free accountability campaigns (US and global), 2025",
@@ -320,17 +320,11 @@
     },
     {
       "id": "acc_counterfactual_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of switches under pressed commitments that wouldn't have come yet without the pressure",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, one question per switch: would it have come this year anyway? The anchor, pressed pledges kept at 92% (the Open Wing Alliance's tracker, 2025 Fair and Fowl report) against 77% for all due cage-free pledges (the site's shared rate), gives (0.92 - 0.77) / 0.92, about 0.16, for an average pressed pledge. The switches credited here come from companies that had stalled or gone silent (Subway, Walmart, Ahold Delhaize; REWE dropped its deadline), where pressure matters more than for a pledge already on track (THL UK's switches under passed UK deadlines take 0.2), so 0.3 (0.1-0.6). Each switch credited counts the shared years."
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the one value for every cage-free accountability branch (@cage_free_counterfactual: 0.2, from 0.05 to 0.45): one question per switch, would it have come this year anyway. Pressed pledges are kept at 92% (the Open Wing Alliance's tracker, 2025 Fair and Fowl report) against 77% for all due cage-free pledges, (0.92 - 0.77) / 0.92, about 0.16, for an average pressed pledge; the switches credited here come from companies that had stalled or gone silent (Subway, Walmart, Ahold Delhaize; REWE dropped its deadline), where pressure matters more. Before: 0.3 (0.1 to 0.6), against 0.2 for Humane World's and the UK's. Each switch credited counts the shared years."
     },
     {
       "id": "counterfactual_adj",
@@ -342,17 +336,34 @@
     },
     {
       "id": "thl_acc_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "THL's share of all groups' resources behind the switches at companies it pressed itself",
       "format": "percent",
+      "formula": "thl_us_cost_share * @coalition_credit.us_cage_free_pledges_the_humane_league + (1 - thl_us_cost_share) * thl_global_share",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the US part of the work (by cost, 0.68) at its share of the one credit for the US cage-free pledges that Humane World for Animals, Mercy For Animals, Compassion in World Farming, Animal Equality and others also claim (@coalition_credit: 25%, adding to 100%), the global part at ACE's: other groups contribute 15% of The Humane League's global accountability work, and Alliance members press the same companies. The switches at companies Alliance members pressed and THL UK's are taken out of the pool, so what is left is THL's own campaigns. Before: ACE's 87% for both parts, which with Humane World's 25% and Mercy For Animals' 20% for the same pledges (Subway among them) added to more than 100%."
+    },
+    {
+      "id": "thl_us_cost_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of The Humane League's cage-free accountability cost that is the US programme",
+      "format": "percent",
+      "formula": "ace_cost_us / (ace_cost_us + ace_cost_global)",
+      "explainer": "The two programmes' costs as ACE lists them, the weights of the US and global shares of the work."
+    },
+    {
+      "id": "thl_global_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The Humane League's share among the groups on the global accountability work",
+      "format": "percent",
       "value": {
         "low": 0.7,
-        "best": 0.87,
+        "best": 0.85,
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "ACE's estimates for the same campaigns: other groups contribute 11% of THL's US and 15% of its global accountability work (5-20% by ACE's bounds), so THL's share, weighted by the two programmes' costs ($3.37 million US, $1.60 million global), is about 0.87; the low end, 0.7, allows for Alliance members' part in THL's global campaigns. The switches at companies Alliance members pressed and THL UK's are taken out of the pool, so what is left is THL's own campaigns."
+      "explainer": "ACE's estimate: other groups contribute 15% of the global accountability work (5-20% by ACE's bounds), so The Humane League's share is 0.85; the low end, 0.7, allows for Alliance members' part in its global campaigns."
     },
     {
       "id": "core_volunteers",
@@ -547,18 +558,27 @@
     {
       "id": "se_leakage_share",
       "section": "adjustments",
-      "label": "Side effect: caged eggs sold elsewhere and dearer eggs, as a share of the hens' gain",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
       "format": "percent",
       "side_effect": "added",
-      "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%), and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative: −10%, from −25% to 0.",
-      "formula": "@sad_factors.cage_crate_market_leakage_share"
+      "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): when a buyer stops taking caged eggs, some are still produced and sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%). A harm, so negative: −9%, from −20% to −3%. Dearer eggs moving buyers to chicken are the next row.",
+      "formula": "@sad_factors.egg_market_leakage_share"
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): cage-free eggs cost 10-13% more, buyers switch a little to chicken meat (more animals per calorie): −5%, from −12% to 0. Egg branches only; a broiler branch keeps its own more-birds row (docs/normalization.md 2.21)."
     },
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Side effects, net, as a share of the hens' gain",
       "format": "percent",
-      "formula": "se_spillover_share + se_leakage_share",
+      "formula": "se_spillover_share + se_leakage_share + se_substitution_share",
       "explainer": "The two side effects above, each read through the side-effects slider."
     },
     {
@@ -584,6 +604,52 @@
       "format": "number",
       "unit": "SADs",
       "formula": "(sads_2024 + sads_2025) * (1 + unmodelled_benefits_adj)"
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The site's figure for the payers of a won rule's compliance cost (docs/normalization.md 2.21): US household spending per person (Consumer Expenditure Survey)."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "hic_hen_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Share of the hens switched that are in rich countries (the US, mostly), where the payers are",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the hens at companies THL pressed itself are mostly American (its US programme is 68% of the accountability cost and the US pledges cover far more hens per dollar than the global ones), the rest in Latin America, Asia and Africa. 80%, from 60% to 95%; the payers in rich countries are valued at US household spending."
+    },
+    {
+      "id": "hen_compliance_uov",
+      "section": "outcome",
+      "label": "Cage-free switches under pressed commitments: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-animals_per_year * discounted_years * total_adj / evidence_adj * (battery_share * @compliance_costs.cage_free_battery_cost_ratio + 1 - battery_share) * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (hic_hen_share / payer_consumption_hic + (1 - hic_hen_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + unmodelled_benefits_adj)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain."
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "hen_compliance_uov"
     },
     {
       "id": "sads_per_dollar",
@@ -690,11 +756,27 @@
       "explainer": "The same step for the 2025 figure, with Ambitious Impact's 2025 hen weight."
     },
     {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_chicken_2025",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_from_uov",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days."
     }

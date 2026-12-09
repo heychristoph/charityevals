@@ -129,7 +129,8 @@ describe("lint", () => {
   });
   it("flags a missing estimate_basis, and a past average without the next-dollar slider", () => {
     expect(codes({ ...base(), estimate_basis: undefined })).toContain("estimate-basis:");
-    expect(codes(withRow(base(), "sads_per_donor_dollar", { formula: "sads_per_dollar * donor_cost_share" }))).toContain("estimate-basis:");
+    // Neither branch reads the next-dollar slider (the compliance cost's donor steps mirror the animals').
+    expect(codes(withRow(withRow(base(), "sads_per_donor_dollar", { formula: "sads_per_dollar * donor_cost_share" }), "compliance_uov_per_donor_dollar", { formula: "compliance_uov / cost_total * donor_cost_share" }))).toContain("estimate-basis:");
     expect(codes({ ...base(), estimate_basis: "unit_cost" })).toContain("estimate-basis:marginal_vs_past_average");
   });
   it("flags a model without the date it was built", () => {
@@ -272,7 +273,8 @@ describe("idea models (theoretical, no charity runs them)", () => {
     rows = rows.map((r) =>
       r.id === "total_adj" ? { ...r, formula: `${r.formula} * ${ideaRows.total_adj_factor}` }
       : r.id === reach ? { ...r, formula: `${r.formula} * ${ideaRows.reach_factor}` }
-      : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" } : r);
+      : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" }
+      : r.id === "compliance_uov_per_donor_dollar" ? { ...r, formula: "compliance_uov / cost_total * donor_cost_share" } : r);
     return { ...raw, estimate_basis: "marginal", theoretical: { reason: "An idea for a new charity that no one runs yet.", url: "https://example.org/idea", checked: "2026-11-28" }, rows };
   };
   const idea = () => asIdea(filled(files["corporate-campaign"]));
