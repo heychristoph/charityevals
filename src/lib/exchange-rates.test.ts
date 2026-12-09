@@ -26,7 +26,9 @@ describe("exchange rates", () => {
     const users = [...lib.models.values()].filter((m) => m.byId.has("sads_per_animal_spared"));
     expect(users.length).toBeGreaterThan(1);
     for (const m of users) expect(m.byId.get("sads_per_animal_spared")!.formula).toBe("@sad_factors.sads_per_meal_replaced / @sad_factors.animals_spared_per_meal_replaced");
-    expect(ratio).toBeCloseTo(8.67, 1);
+    // 2026 SADs (rule sads-v2): a replaced meal's 0.0898 SADs over ACE's 0.104 vertebrates eaten (feed fish and
+    // unrecorded catch are in the SADs, not in the animals a charity counts).
+    expect(ratio).toBeCloseTo(0.864, 2);
   });
 
   it("split a replaced meal's suffering into species shares that add up to the whole", () => {

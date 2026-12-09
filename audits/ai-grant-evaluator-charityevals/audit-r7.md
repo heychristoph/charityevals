@@ -3,7 +3,7 @@ Scoped verification of the follow-up to the story-wording round (/tmp/fixnotes/s
 Result: unchanged from the previous round (no row, input or result changed).
 Verdict: pass
 Model-sha: 1536736faec0d65942f46e8ea0c32642581724a54b77ea97b57ba3c255cf2e21
-Rules: 0.10.1
+Rules: 0.11.1
 Scope: unchanged. Idea model (theoretical). Round 6's medium (story figure conditional on success) and the changes made for it.
 Preflight: passes (no blocking problem); low: simulation out of date.
 Previous round: round 6 had one open medium (story).

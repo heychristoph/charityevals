@@ -14,7 +14,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes mapping the biggest animal welfare datasets and making them structured and readable by AI, since AI agents increasingly decide from what they can read. This model fills it in as a charity in the US that opens welfare certification and product data (the certifiers', ASPCA ShopKind's and others') to the AI shopping agents that will choose more and more of the eggs and chicken people buy, so that agents told to prefer higher-welfare products can find them; that version, and counting only the agents' purchases, is ours. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. At the site's default settings the cage-free hens' extra greenhouse gases (the shared figure) cancel what the hens gain, so the result rests on the meat chickens moved to certified farms; two effects that no model on the site counts yet could turn it negative, and we propose settling both site-wide: the extra chickens still raised for other buyers when agents switch (the larger, about −3e-5 on the model's own leakage) and the extra emissions of slower-growing breeds. The other big uncertainties are how many grocery purchases AI agents will make, how many of their users ask for higher welfare, and whether the platforms' agents take in the charity's data; its other aims (AI models that know about corporate pledges and farm conditions, better welfare tools) aren't counted, and with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes mapping the biggest animal welfare datasets and making them structured and readable by AI, since AI agents increasingly decide from what they can read. This model fills it in as a charity in the US that opens welfare certification and product data (the certifiers', ASPCA ShopKind's and others') to the AI shopping agents that will choose more and more of the eggs and chicken people buy, so that agents told to prefer higher-welfare products can find them; that version, and counting only the agents' purchases, is ours. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. At the site's default settings the cage-free hens' extra greenhouse gases (the shared figure) take about 5% of what the hens gain, so the hens carry about a fifth of the result and the meat chickens moved to certified farms the rest; two effects that no model on the site counts yet would lower it, and we propose settling both site-wide: the extra chickens still raised for other buyers when agents switch (the larger, about 3e-5 on the model's own leakage, a sixth of the result) and the extra emissions of slower-growing breeds (a few percent). The other big uncertainties are how many grocery purchases AI agents will make, how many of their users ask for higher welfare, and whether the platforms' agents take in the charity's data; its other aims (AI models that know about corporate pledges and farm conditions, better welfare tools) aren't counted, and with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Build animal data that AI can find and use, an idea for a new charity (2026)",
@@ -80,7 +80,7 @@
     {
       "what": "Pledge accountability: AI assistants, journalists, investors and campaigners read ChickenWatch's commitment data and press companies to keep their pledges",
       "handling": "left-out",
-      "note": "The source's named example (ChickenWatch is rendered in JavaScript, so AI and Common Crawl can't read it). At the site's defaults the cage-free part nets to about zero (a hen-year's welfare gain against its extra feed emissions), so only Better Chicken Commitment pledges would count: about two billion pledged broilers a year not yet moved (to check against ChickenWatch), one in a hundred thousand more moved a year because the data is readable, at the model's adjustments, about 6,000 chicken-equivalent days, about +15% of the result. No anchor for readability's effect on fulfilment, so it is left out with that size rather than carried as a share. Raises the result."
+      "note": "The source's named example (ChickenWatch is rendered in JavaScript, so AI and Common Crawl can't read it). At the site's defaults the cage-free part nets to about 95% of the hens' gain (a hen-year's welfare gain against its extra feed emissions), so it counts too but is not sized here; the Better Chicken Commitment pledges: about two billion pledged broilers a year not yet moved (to check against ChickenWatch), one in a hundred thousand more moved a year because the data is readable, at the model's adjustments, about 6,900 chicken-equivalent days, about +10% of the result. No anchor for readability's effect on fulfilment, so it is left out with that size rather than carried as a share. Raises the result."
     },
     {
       "what": "Foodservice and institutional purchasing agents reading the same data",
@@ -102,12 +102,12 @@
     {
       "what": "The extra higher-welfare animals raised because of the leakage, their suffering and their emissions (proposed for every model with a market leakage)",
       "handling": "left-out",
-      "note": "Where conventional hens and chickens are still raised for other buyers, the cage-free hens and certified chickens the agents buy are extra animals, each still with most of its suffering and a whole animal's emissions; the leakage rows count only the welfare gain lost. On the model's own leakage, about 0.24 extra chickens per switch at about 6 kg CO2e each would take the result to about −3e-5 years per $1,000 (about −3.3e-5 with their remaining suffering); even 5% extra birds turns it negative (about −4e-6), and the eggs' 10% leakage adds more of the same. The other view: feed, housing and other inputs are shared across welfare tiers, so conventional supply may fall nearly one for one and few extra birds are raised. No model with a market leakage counts these animals, so they are left out here too, and we propose that the site either counts them in every such model or rules that a switch between welfare tiers raises no extra animals (.claude/skills/build-cea/templates/proposals/2026-12-01-leakage-extra-animals.md). The largest effect not counted; lowers the result, likely below zero."
+      "note": "Where conventional hens and chickens are still raised for other buyers, the cage-free hens and certified chickens the agents buy are extra animals, each still with most of its suffering and a whole animal's emissions; the leakage rows count only the welfare gain lost. On the model's own leakage, about 0.24 extra chickens per switch at about 6 kg CO2e each would lower the result by about 3e-5 years per $1,000 (about 3.5e-5 with their remaining suffering), a sixth of the result, to about 1.7e-4; 5% extra birds would lower it by about 6e-6; and the eggs' 10% leakage adds more of the same. The other view: feed, housing and other inputs are shared across welfare tiers, so conventional supply may fall nearly one for one and few extra birds are raised. No model with a market leakage counts these animals, so they are left out here too, and we propose that the site either counts them in every such model or rules that a switch between welfare tiers raises no extra animals (.claude/skills/build-cea/templates/proposals/2026-12-01-leakage-extra-animals.md). The largest effect not counted; lowers the result by about a sixth."
     },
     {
       "what": "Extra greenhouse gases of slower-growing chicken breeds (proposed for every broiler model)",
       "handling": "left-out",
-      "note": "Slower-growing breeds eat more feed per kilogram of meat: Wageningen's study of the European Chicken Commitment found 6% more emissions at farm level and 11% after processing (Faunalytics' summary), ADAS for the UK farmers' union 23% to 24% more; on about 6 kg CO2e for a conventional US bird, about 0.6 kg a bird (0.25 to 1.7). At the site's climate conversion this could outweigh the bird's welfare gain, and in a test it turned this model's result negative. No other broiler model counts it, so it is left out here too and proposed as a shared fact for every model that moves broilers to the Better Chicken Commitment's breeds (.claude/skills/build-cea/templates/proposals/2026-12-01-broiler-breed-emissions.md). Lowers the result, possibly below zero."
+      "note": "Slower-growing breeds eat more feed per kilogram of meat: Wageningen's study of the European Chicken Commitment found 6% more emissions at farm level and 11% after processing (Faunalytics' summary), ADAS for the UK farmers' union 23% to 24% more; on about 6 kg CO2e for a conventional US bird, about 0.6 kg a bird (0.25 to 1.7). At the site's climate conversion this is about 7% of the bird's welfare gain (about 20% at 1.7 kg), which lowers this model's result by about 3% (9% at 1.7 kg). No other broiler model counts it, so it is left out here too and proposed as a shared fact for every model that moves broilers to the Better Chicken Commitment's breeds (.claude/skills/build-cea/templates/proposals/2026-12-01-broiler-breed-emissions.md). Lowers the result by a few percent."
     },
     {
       "what": "Extra housing and energy for chickens given more space alone",
@@ -126,7 +126,7 @@
       "actor": "US shoppers' AI agents; grocery platforms",
       "outcome": "hen-years out of battery cages",
       "sign": "good",
-      "share": 0.04,
+      "share": 0.12,
       "decision": "modelled",
       "rows": [
         "egg_animals_per_year",
@@ -135,27 +135,27 @@
         "sads_2024",
         "egg_outcome"
       ],
-      "note": "About +31,000 chicken-equivalent days over the budget at the defaults."
+      "note": "About +13,900 chicken-equivalent days over the budget at the defaults."
     },
     {
       "route": "Harm: cage-free hens' extra feed emissions",
       "actor": "egg producers",
       "outcome": "tonnes of CO2e",
       "sign": "harm",
-      "share": 0.05,
+      "share": 0.01,
       "decision": "modelled",
       "rows": [
         "tco2e_total",
         "ced_from_tco2e"
       ],
-      "note": "About -36,500 chicken-equivalent days: the egg branch nets about -5,500 at the defaults."
+      "note": "About -720 chicken-equivalent days (5% of the hens' gain): the egg branch nets about +13,200 at the defaults."
     },
     {
       "route": "Shoppers' agents buy chicken from higher-welfare certified farms",
       "actor": "US shoppers' AI agents; grocery platforms",
       "outcome": "broilers raised under certified standards",
       "sign": "good",
-      "share": 0.06,
+      "share": 0.45,
       "decision": "modelled",
       "rows": [
         "chk_animals_per_year",
@@ -165,14 +165,14 @@
         "sads_2025",
         "chk_outcome"
       ],
-      "note": "About +46,500 chicken-equivalent days: it carries the result."
+      "note": "About +53,400 chicken-equivalent days: it carries four fifths of the result."
     },
     {
       "route": "Harm: conventional eggs and chickens still sold to other buyers (market leakage)",
       "actor": "producers and other buyers",
       "outcome": "welfare gain lost",
       "sign": "harm",
-      "share": 0.02,
+      "share": 0.15,
       "decision": "modelled",
       "rows": [
         "se_leakage_share",
@@ -185,7 +185,7 @@
       "actor": "procurement agents",
       "outcome": "the same changes, other buyers",
       "sign": "good",
-      "share": 0.015,
+      "share": 0.08,
       "decision": "catch-all",
       "rows": [
         "procurement_share"
@@ -197,9 +197,9 @@
       "actor": "companies with unfulfilled pledges; those who check them",
       "outcome": "pledged broilers moved to the pledged standard sooner",
       "sign": "good",
-      "share": 0.008,
+      "share": 0.06,
       "decision": "left-out",
-      "note": "Sized at about +15% of the result (6,000 chicken-equivalent days: two billion pledged broilers not yet moved, to check, × one in a hundred thousand more moved a year × the model's adjustments), with no anchor for readability's effect on fulfilment, so left out rather than carried as a share. Different birds from the shoppers' route (pledged supply chains, not shoppers' own purchases); the cage-free part nets about zero at the defaults."
+      "note": "Sized at about +10% of the result (6,900 chicken-equivalent days, broilers only: two billion pledged broilers not yet moved, to check, × one in a hundred thousand more moved a year × the model's adjustments), with no anchor for readability's effect on fulfilment, so left out rather than carried as a share. Different birds from the shoppers' route (pledged supply chains, not shoppers' own purchases); the cage-free part nets about 95% of the hens' gain at the defaults and is not sized."
     },
     {
       "route": "AI models' knowledge of animal welfare facts once the data is crawlable",
@@ -232,20 +232,20 @@
       "actor": "producers",
       "outcome": "more animals farmed, with their suffering and emissions",
       "sign": "harm",
-      "share": 0.69,
+      "share": 0.09,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-01-leakage-extra-animals.md",
-      "note": "About -0.29 chicken-equivalent days per dollar on the model's own leakage (the result would be about -3e-5 years per $1,000), the largest route by far; the result's sign rests on it. No model with a market leakage counts these animals yet, and the other view (inputs shared across welfare tiers, so conventional supply falls nearly one for one) would make it small, so it waits for the site-wide rule the proposal asks for."
+      "note": "About -0.13 chicken-equivalent days per dollar before the model's adjustments (about -0.005 after them) on the model's own leakage, or about 3e-5 years per $1,000, a sixth of the result: the largest effect not counted, but the result stays positive. No model with a market leakage counts these animals yet, and the other view (inputs shared across welfare tiers, so conventional supply falls nearly one for one) would make it small, so it waits for the site-wide rule the proposal asks for."
     },
     {
       "route": "Extra greenhouse gases of slower-growing chicken breeds",
       "actor": "producers",
       "outcome": "tonnes of CO2e",
       "sign": "harm",
-      "share": 0.12,
+      "share": 0.02,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-01-broiler-breed-emissions.md",
-      "note": "About 25,000 credited birds of slower breeds × 0.36 to 0.66 kg CO2e more each at this model's climate bridge: -66,000 to -122,000 chicken-equivalent days, 1.6 to 3 times the result, enough to turn it negative. No broiler model counts it yet, so it waits for the shared figure the proposal asks for."
+      "note": "About 25,000 credited birds of slower breeds × 0.36 to 0.66 kg CO2e more each at this model's climate bridge: about -1,300 to -2,400 chicken-equivalent days (after the model's adjustments), 2% to 4% of the result. No broiler model counts it yet, so it waits for the shared figure the proposal asks for."
     },
     {
       "route": "Extra housing and energy for chickens given more space alone",
@@ -277,7 +277,7 @@
       "outcome": "pledges kept",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "At the defaults the cage-free part nets to about zero against emissions, so it is weaker than the shopping version; its Better Chicken Commitment part is the route left out above."
+      "note": "At the defaults the cage-free part nets to about 95% of the hens' gain, so it counts; the version is weaker than the shopping version because nothing anchors readability's effect on pledges kept (the route left out above)."
     }
   ],
   "sections": [
@@ -315,7 +315,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity opening welfare data to AI shopping agents would let agents switch purchases covering up to **{1000 * animals_affected_per_year / cost_total} hens and chickens a year** to better farms, if the charity keeps going; the hens' extra greenhouse gases cancel their gain, so the result rests on the chickens; counting slower-growing breeds' extra emissions, or the extra chickens still raised for other buyers, could turn it negative.",
+    "sentence": "$1,000 to a new charity opening welfare data to AI shopping agents would let agents switch purchases covering up to **{1000 * animals_affected_per_year / cost_total} hens and chickens a year** to better farms, if the charity keeps going; the hens' extra greenhouse gases take about 5% of their gain, so the chickens carry most of the result; counting slower-growing breeds' extra emissions, or the extra chickens still raised for other buyers, would lower it by about a sixth.",
     "questions": {
       "ai_purchase_share": "What share of eggs and chicken will AI agents pick for shoppers in the early 2030s?",
       "share_reached": "How many of those agents will read the data the charity opens?",

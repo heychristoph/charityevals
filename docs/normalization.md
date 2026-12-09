@@ -173,12 +173,13 @@ healthy years                      = chicken-equivalent days × $chicken_vs_pers
   value a hen-year out of a battery cage: shoppers pay about €25 a year more for a hen's cage-free eggs, against
   €100,000 for a person's healthy year, so about 10,000 such hen-years (4,000 to 16,000) are worth one healthy
   year. This weight multiplies days of disabling pain, not hen-years: a year out of a cage spares a hen
-  17.49 / 0.463966 = 37.70 days (`@sad_factors.sads_per_hen_year_cage_to_aviary` over `@aim_sads.chicken_2024`),
-  each `$daly_per_sad` = 0.0011416 healthy years at the default. So the spending gives
-  `$chicken_vs_person` = 1 / (10,000 × 37.70 × 0.0011416) = 0.0023237 (0.0014523–0.0058095 for 16,000–4,000).
-  Until then the default was 1/10,000 itself, which valued the hen-year at 1/232,000 of a healthy year, 23 times
-  less than the spending shows. The default is a number (sliders have no formulas): it holds at the default
-  `$daly_per_sad` and the 2024 hen figure, and a change to either should restate it.
+  16.9 days on Ambitious Impact's 2026 SADs (battery cage 29.5, cage-free 12.6; `@sad_factors.sads_per_hen_year_cage_to_aviary`
+  7.841 over `@aim_sads.chicken_2024`, the "2026 basis" below), each `$daly_per_sad` = 0.0011416 healthy years at
+  the default. So the spending gives `$chicken_vs_person` = 1 / (10,000 × 16.9 × 0.0011416) = 0.0051832
+  (0.0032395–0.012958 for 16,000–4,000). From 3 to 9 December 2026 it was anchored on the 2024 figure (37.70 days,
+  0.0023237); before that the default was 1/10,000 itself. The default is a number (sliders have no formulas): it
+  holds at the default `$daly_per_sad` and the hen figure, and a change to either should restate it
+  (src/engine/chicken-calibration.test.ts checks it).
 - Dogs and cats (November 2026, companion-animal models): Rethink Priorities publishes no figure, so
   `@welfare_ranges.dog_vs_chicken` and `cat_vs_chicken` are a ranged judgment anchored on Rethink's
   pig, the mammal it estimated (as cattle already are), labelled as ours.
@@ -261,6 +262,30 @@ SADs (its 28.94 SADs per caged hen is 62.38 intensity-weighted days × the 2024 
 So, on shrimp, AIM puts a shrimp at 0.199 / 0.332 = 0.60 of a chicken and RP at 0.093: 6.4 times
 less. Rebasing multiplies shrimp SADs by 0.093 × 0.332 / 0.199 = **0.156**.
 
+**2026 basis (rule sads-v2, owner 2026-12-09).** One SAD method everywhere: Ambitious Impact's v2 (April 2026), as
+ACE's 2026 SADs summary gives it per animal (<https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit>).
+Every shared fact that sat on 2024 or 2025 SADs (`sad_factors`, `lives.sads_per_*`, `aim_wp.pain_days_per_wp_year`) is
+restated as v2 days and stored in its stated basis (v2 days × the AIM weight of that version), so each row that divides
+it by that weight yields v2 days and no model formula changes. v2 cut chronic low-level states and fish most (a
+battery-caged hen 62.4 days on the 2024 basis, 29.5 on v2; a farmed fish 299 days as ACE's 2024 salmon stand-in, 13–44 on
+v2; a wild-caught fish's capture and death 68 days on 2024, 0.027 on v2), so the chicken slider is re-anchored on the
+v2 hen-year (above): cage-free results hardly move, figures built in v2 days (traps, labs, fur, insects, tail docking)
+count 2.2 times more than before, and diet change counts much less.
+
+*Replaced meal.* Rebuilt from a person-year of the average diet (ACE's 105 vertebrates a year) on v2 days per animal,
+over 1,095 meals: wild-caught fish 78.77 eaten plus those caught for fishmeal and oil (56% of wild finfish by number,
+Mood & Brooke 2024) plus 25% unrecorded catch and discards, about 224 a year × 0.027 days; farmed fish 13.82 × 14 days
+(tilapia, pangasius and catfish 10–14, carps taken alike, salmon 44); birds 10.97 broilers × 5.2 and 0.65 hens × 24.4;
+mammals 0.61 (pigs with their sows' share, dairy cows 852.9 days a life, beef cattle 76.5, sheep 8.8). That is about 288
+days a person-year, 0.09 SADs (2024 units) a meal, 56% fish, 34% chickens, 10% mammals (`sad_factors.sads_per_meal_replaced`
+and `meal_sads_share_*`; `lives.sads_per_person_year` 98.4). Farmed shrimp are not in the mix yet (about +10% on the fish part).
+
+*Broiler breeders (rule broiler-breeders, 2026-12-09).* `sads_per_broiler_bcc` adds the parent stock's chronic hunger, which slower-growing breeds' parents are largely spared (Welfare Footprint, broilers ch. 6: at least about 1,800 h disabling and 2,700 h hurtful a breeder female, 130 broilers each, 0.79 days a broiler on v2 weights), to the broiler's own 1.4 days. The space-only, alarm and selection facts stay on the broiler's own part.
+
+*Not restated:* the 2025-basis shrimp stunning figure (v2 has no shrimp slaughter row; 2025 SADs sit close to v2 for the
+species v2 covers), AIM's 2025-basis per-animal figures inside AIM imports (alt-protein, supermarket ratio, keel bones:
+within ±30% of v2 except cattle), and ACE's own pig constants in its 2025 Sinergia sheet (reproduced as published).
+
 **Counts that aren't SADs** (bridges): fill the first line of the recipe yourself, by species
 (`ced_s = disabling_days_s * @welfare_ranges.s_vs_chicken`). "Animals spared" becomes animals
 spared by species × days each would have lived × intensity, never a single all-species ratio.
@@ -341,16 +366,42 @@ evaluator counts deaths beside its tonnes). They are added per tonne at the air-
 tonnes' wait and credit steps, move with the value of a life and not with `$deaths_per_tco2e` (a waiver records that
 for INV-10). The row is taken per year brought forward, so it reads no shared value (INV-2b).
 
-**Damage beyond deaths (15 Nov 2026, owner).** Lost labour, crops, energy and coasts add 0.6 times the heat deaths'
-value (`@climate.nondeath_damages_vs_deaths`, 0.3–1.1): EPA's 2023 social cost of carbon split by impact category
-(Table 3.1.4), non-mortality over mortality in its two sectoral damage modules together, the range the two modules
-(DSCIM 0.30, GIVE after Rennert et al. 2022 1.11). A side effect (2.16): the conversion reads it as
+**Damage beyond deaths (15 Nov 2026, owner; growth and other routes 9 Dec 2026).** `@climate.nondeath_damages_vs_deaths`,
+2.05 (0.38–6.8) times the heat deaths' value, is three facts (a test keeps them equal):
+
+- Lost output as the standard models count it (`@climate.market_damages_vs_deaths`, 0.6, 0.3–1.1): labour, crops,
+  energy and coasts, from EPA's 2023 social cost of carbon split by impact category (Table 3.1.4), non-mortality over
+  mortality in its two sectoral damage modules together (DSCIM 0.30, GIVE 1.11). A level loss: the economy grows on
+  from the lower point.
+- Times its persistence (`@climate.growth_persistence_multiplier`, 3, 1–10, judgment): part of a hot year's loss
+  lasts and compounds. Nath, Ramey & Klenow (2025) find losses three to six times the level estimates (effects that
+  last but fade); we take the low end because Newell, Prest & Sexton (2021) find no significant effect on growth (the
+  low end, 1). High: Bilal & Känzig's global-shock estimate (a social cost above $1,200 from output alone) is about
+  14 times the level loss (10 against GIVE's $115, 22 against DSCIM's $54); we cap the high end at 10 because it is one
+  contested study. Kotz et al. (2024) is retracted and not used. Rethink Priorities' Model 2+ uses 2 (conservative)
+  and 5 ("mid-upper range") on its whole figure.
+- Plus deaths and harm the models leave out (`@climate.other_damages_vs_deaths`, 0.25, 0.08–0.8, judgment):
+  undernutrition, malaria and diarrhoea (WHO 2014: 203,000 a year by 2030 besides heat, mostly young children), about
+  a tenth as many deaths as the heat count, at about twice the value each (young children's deaths), 0.2; conflict
+  (Mach et al. 2019) about 0.03; storms' and floods' deaths about 0.02. Migration is a response to the other damages,
+  whose cost they carry, so not added.
+
+Ends: the low end takes every part's low (the smaller module with no persistence is one coherent view, Newell et
+al.'s); the high end takes the high multiplier on the middle level loss, because Bilal & Känzig's figure is a total
+output loss, not a multiple of one module. Cross-check (2030 tonnes, 2%): about $140 of mortality damage a tonne in
+EPA's modules × 3.05 is about $430 a tonne (low about $195, a little under EPA's own $230 for a 2030 tonne; high about
+$1,100, under Bilal & Känzig's about $1,600 with their mortality); Moore et al.'s (2024) synthesis of 147 studies has a
+mean of $283 for a 2020 tonne (5–95%: $32–874). Limitation: the parts are ratios of EPA's dollars (deaths at a value of
+a statistical life scaled by income, no weighting of poorer people's losses), read on the site's scale as multiples of
+the heat deaths' value; the site values deaths alike everywhere and income by its log, so the ratio in its own units
+could differ either way (poor countries bear more of both the output loss and the deaths). A side effect (2.16): the conversion reads it as
 `1 + $side_effect_weight × ratio` on the heat part, the one place it enters (every tonne and every tco2e bridge copy
-alike); before, 0. Years per $1,000 at the defaults: ×1.6 for models without smoke (Carbon180 0.00012 → 0.00019,
-SilverLining 0.12 → 0.19, Woodland Trust 0.00089 → 0.0014), ×1.2–1.5 with it (Clean Air Task Force 0.0041 → 0.0062,
-Earthjustice 0.0017 → 0.0023, EDF's climate 0.0014 → 0.0020, Sierra Club Foundation 0.0058 → 0.0071, UCS's climate
-0.0014 → 0.0018, Evergreen 0.0026 → 0.0035, Project Drawdown 0.0020 → 0.0029), less for models where tonnes are a
-part (Good Food Institute ×1.07, TerraPraxis ×1.04).
+alike); air-pollution deaths are not multiplied. Before 15 November 2026, 0; until 9 December 2026, 0.6 (the level
+loss alone). Healthy years per $1,000 at the defaults, 0.6 → 2.05: a tonne with no smoke ×1.9 (SilverLining 0.064 →
+0.11, Woodland Trust 0.0014 → 0.0026; Carbon180 ×3.6, its net of costs and tonnes), with smoke ×1.15–1.75 (Clean Air
+Task Force 0.0025 → 0.0039, EDF's climate 0.00071 → 0.0011, Earthjustice 0.00083 → 0.0013, Sierra Club Foundation
+0.0020 → 0.0029, UCS's climate 0.00049 → 0.00079, Evergreen 0.00083 → 0.0014), less where tonnes are a part (diet
+change ×1.05–1.2, cage-free a little lower since cage-free hens emit more: inventory/rule-changes/climate-growth-damages.md).
 
 **Judgments, labelled.** A cost per tonne that is an
 organisation's past budget over its past wins is an average; a model built that way multiplies tonnes per dollar
@@ -383,8 +434,8 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
   model, counted to 2300 without discounting) plus fossil-fuel air-pollution deaths (1.46)
   (Clare & Vargas 2026, facts `climate.deaths_per_tco2e*`; Rethink's undiscounted figure stays the
   default and the source). Range 0.43 (heat only, Rethink's own scenario) to 5.1 (the tops of
-  Rethink's two 95% intervals; about what Rethink's whole-damages "ethically weighted" social cost
-  of carbon, CG$1,600/t, comes to in lives at 32 healthy years each).
+  Rethink's two 95% intervals, deaths only: damage beyond deaths is the separate fact
+  `@climate.nondeath_damages_vs_deaths`, so the high end is no longer read as a stand-in for all damage).
 - `$climate_heat_share` (fixed, 0.2279): Rethink's heat deaths over heat plus air-pollution deaths.
   It splits the slider into deaths that come late (heat) and deaths that come at once (air pollution:
   fuel not burned saves them the same year, so they aren't discounted).
@@ -401,10 +452,9 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
 - `$life_value_multiplier` makes climate move with the same weight on lives as GiveWell's and HLI's
   models (decision 8's lever, here applied in the conversion because no evaluator's climate model
   counts deaths).
-- At the defaults: a tonne with `air_pollution_weight` 0 = 0.00015 healthy years (about 1.3 hours),
-  so $1 a tonne = 0.15 healthy years per $1,000; each 0.1 of weight adds 0.0005 (0.53 per $1,000 at
-  $1 a tonne), up to 0.0055 (about 2 days, 5.5 per $1,000) at weight 1. Undiscounted (0%) the ends
-  are 0.0016 and 0.0070.
+- At the defaults (9 December 2026: tipping, species and damage beyond deaths at 2.05 in): a tonne with
+  `air_pollution_weight` 0 = 0.00036 healthy years (about 3.2 hours), so $1 a tonne = 0.36 healthy years per
+  $1,000; each 0.1 of weight adds 0.0003, up to 0.0034 (about 1.2 days, 3.4 per $1,000) at weight 1.
 - Cross-checks, not read by models: the social cost of carbon, $185/t (Rennert et al. 2022), of which
   $90 is the same heat deaths valued at income-weighted, 2%-discounted prices (Rethink Priorities' re-run; a cross-check, no longer stored as a fact since no model reads it);
   Giving What We Can's 2016 estimate, 258,200 tonnes per life (a cross-check, no longer stored as a fact),
@@ -420,12 +470,12 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
   of the conversion (its bridge rows) carries the factor; applied by scripts/_ecosystem-earth-systems.py. A model
   that counts tipping-event deaths in channels of its own (2.28) multiplies its tonnes by
   `(1 + tipping − tail) / (1 + tipping)`, so those deaths count once.
-- What it leaves out: damage the social cost of carbon's sectors don't cover (migration, conflict), growth
-  effects (Rethink's Model 2+ multiplies its whole-damages figure by 2.5 to 6) and the tipping points not in the
+- What it leaves out: deaths that lower incomes cause in turn (Bilal, Känzig & Lisiecki 2026 find most of
+  warming's mortality runs through the economy; the output loss is valued as income, not as these deaths), except
+  children's undernutrition when harvests fail, counted in `other_damages_vs_deaths`, and the tipping points not in the
   factor above (hydrates at the best guess; Amazon dieback's carbon, +0.1% in Dietz, below materiality).
   Biodiversity is counted per hectare, not per tonne (2.28). Air pollution per
-  tonne differs by fuel and place; each model's `air_pollution_weight` carries that. Methane is valued by its own timing and ozone (Methane, above). At the slider's high end
-  (a stand-in for all damage) the 23% heat share undercounts what tonnes with a low `air_pollution_weight` carry.
+  tonne differs by fuel and place; each model's `air_pollution_weight` carries that. Methane is valued by its own timing and ozone (Methane, above).
 - **The wait is discounted.** Most tonnes are avoided years after the grant (a policy that takes
   effect later, plants re-powered later, trees growing for decades). Every climate model has a row
   `years_until_avoided` in its `ours` section (from the evaluator's own dates, or a labelled judgment,
@@ -914,8 +964,9 @@ benefit of a win = per year once in effect × fulfilment × credit
   field's spending until help arrives.
 - **Diet change**: every meals-replaced or animals-spared path multiplies by `@sad_factors.production_response`
   (0.76, `published` 1), as charityevals' own diet template does, and, outside Latin America, by
-  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure is Sinergia's Latin American
-  canteen meal. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
+  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure was Sinergia's Latin American
+  canteen meal until rule sads-v2 (December 2026) made it the world's average-diet meal on the 2026 SADs (2.4); the
+  ratios below were judged against the old one and are within the new one's range. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
   only their ratio is used: US meals 1.5 (0.75–3); Denmark, Germany and China 1 (0.5–2), a labelled judgment.
 - **ACE 2016 hens and broilers** read the shared SADs figures (decision 3): a cage-free hen-year 17.49 SADs (ACE 2016:
   its proportional improvement 0.105 × 28.9 = 3.03), a broiler under better standards 0.64 in 2025 SADs (ACE 2016:
@@ -1468,7 +1519,22 @@ the charity, one event under several funding bars, drawn so the likelier happens
 does); a model's scenarios split one draw (`{ one_of }`). A miss is drawn as a vanishing chance and a hit
 as all but certain, so a cost per success (1/p) or scenarios given no failure (1/(1 − p)) stay numbers.
 The risk factor divides by the middle of the same draws with each chance at its value (`middle`); the
-unstable test reads those smooth draws too. `RISK_OFF` (−1) turns the factor off: a model read by another
+unstable test reads those smooth draws too. **Rare events** (December 2026, rule rare-long-shots): a key whose least likely event has a chance under 2%
+(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: half the draws fall where that event happens (below its chance in that draw, so
+every draw where it happens is in the stratum),
+each draw weighted back to its chance (weighted quantiles, average and risk weighting), on a random stream of
+its own so the other draws stay as they were. Its stored simulation takes 100,000 draws (`RARE_STORED_DRAWS`;
+10,000 when a page re-simulates after the reader's edits), so a 1-in-360 long shot is seen in about 50,000
+of them, not about 3 of 1,000, and its long-tailed payoff and harm tail settle: at 10,000 draws with a tenth
+in the stratum the page figure moved by a fifth from one seed to another. A rare
+event's chance is read from each draw's own rows, so a range on it (or on the inputs its formula reads) enters
+the simulation; other events still read their chance at its best guess. Its anchor is the middle of the smooth draws with the rare events missed, over the best guess with
+them missed (only the events under 2%: a likely event sharing their key, such as the success a long shot needs first, stays), so a positive long shot adds its weighted value to the headline and never lowers it (anchored on
+the middle with it at its chance, a long shot whose payoff varies on its own lowered the headline: the best
+guess and the middle both carried it). Where the rest is next to nothing (the long shot is all of the result)
+the anchor is the middle as before. December 2026: two models carry one (Ambitious Impact's growth-policy
+advocacy and Centre for Effective Aid Policy sheets, each a 1% chance of success); their best guesses are
+unchanged and their page figures move with the better-sampled draws. `RISK_OFF` (−1) turns the factor off: a model read by another
 (`#id`), the simulation's own runs and the waterfall's start. Not marked: yearly rates (a law passing
 anyway each year, a chance per year), and shares across many grants or companies. November 2026: 343 rows in
 30 models. Where a model is a ratio of expected good to expected cost
@@ -2030,6 +2096,8 @@ not. Its "albedo" and "warming-induced emissions" pathways are warming, already 
 | Permafrost feedback, and about 1.6% for tipping-event deaths | the tonne, through `@climate.tipping_feedback_vs_heat_deaths` | the heat channel of a model with tail channels: it takes the 1.6% back out (`heat_tail_excluded`; the factor scales the tonne's species term too, about 0.04% of SilverLining's result, left because the split would need the heat-death value a model row may not read, INV-2b) |
 | AMOC famine and monsoon deaths, sea-level displacement deaths | the tail channels of models that change their chance directly | ecosystem P, R |
 | Sea-level property damage | the tonne's damage beyond deaths (`@climate.nondeath_damages_vs_deaths`) | the tail channels, which count deaths only |
+| Lost output, its persistence (growth effects), storm and flood damage to property | the tonne's damage beyond deaths (`market_damages_vs_deaths` × `growth_persistence_multiplier`) | ecosystem P (a collapse of services, per hectare), the tail channels |
+| Deaths by other routes than heat (children's undernutrition, malaria, diarrhoea, conflict, storms and floods) | the tonne's damage beyond deaths (`other_damages_vs_deaths`) | the tail channels' AMOC famine (a collapse, not gradual warming); the pandemic step (disease from habitat loss). The conversion multiplies the tipping factor's 1.6% for AMOC and sea-level deaths by the damage beyond deaths too, so famine and flood deaths there take the 0.25 again: about 0.4% of a tonne's heat value, left (below materiality) |
 | Amazon dieback: carbon released | the tonne (Dietz: +0.1%, inside the 0.10's range) | ecosystem rows |
 | Amazon dieback: lost services, rain and income | ecosystem R only, per Amazon hectare, with the land-use share applied; the climate-driven share is not counted per tonne (a stated exclusion, below materiality) | the tonne, the tail channels |
 | Boreal forest, coral reefs, other biomes | not counted: `eco_other_biome_uov_per_intact_ha`, a row at 0 | |

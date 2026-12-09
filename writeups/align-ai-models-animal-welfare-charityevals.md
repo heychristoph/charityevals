@@ -61,7 +61,7 @@ A model trained in an environment that rewards care for animals answers some que
 - the missing-data discount (shared);
 - how many food answers change at all, and whether any developer adopts.
 
-At the defaults the animals are over half of the result, the greenhouse gases about a quarter, the eaters' health about a seventh and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about a twentieth, so the weight of an animal against a person matters most here.
+At the defaults the greenhouse gases are about two fifths of the result, the animals about three tenths, the eaters' health about a fifth and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about a fourteenth.
 
 Most draws of the simulation are zero: the new charity closes (about one in five), or no developer adopts within the years counted.
 

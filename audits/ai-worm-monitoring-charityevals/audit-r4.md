@@ -2,7 +2,7 @@
 Result: 0.06246 daly/$ = 0.0625 years of healthy life per 1,000 dollars (range 0.000–0.826, 21% of draws at or below zero, as audit-model prints them); cause median as audit-model prints it. Verdict: pass.
 Verdict: pass
 Model-sha: 37b3ba1331f4f9a2f06298e04308af6920bf55ae32abcfe58e07dc4658fc8a5a
-Rules: 0.10.1
+Rules: 0.11.1
 Scope: scoped verification of the owner's story-wording change (2026-12-09, /tmp/fixnotes/story-fix.md): "if the charity succeeds" became "counting the chance the new charity fails"; no row, input or result changed.
 Preflight: pass (blocking: none). Lows only: stale generated/distributions.json and simulation-spread notes, pre-existing.
 Previous round: round 3 passed; no open high or medium.

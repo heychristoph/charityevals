@@ -1,6 +1,6 @@
 ### Summary
 
-Animal Policy International campaigns for rules that imported eggs and pork meet the welfare standards of the country that imports them. No such rule has been won yet. This model counts what its 2025 work adds to the chance of three: in the EU, the UK and New Zealand. At the site's default weight of a chicken's pain against a person's, it comes to about **{{result}} years of healthy life per 1,000 dollars**, a net harm. The hens and sows spared are outweighed by what shoppers would pay for dearer eggs and pork. The result turns positive only with chickens weighed about two hundred times higher.
+Animal Policy International campaigns for rules that imported eggs and pork meet the welfare standards of the country that imports them. No such rule has been won yet. This model counts what its 2025 work adds to the chance of three: in the EU, the UK and New Zealand. At the site's default weight of a chicken's pain against a person's, it comes to about **{{result}} years of healthy life per 1,000 dollars**, a net gain. The hens and sows spared outweigh what shoppers would pay for dearer eggs and pork. The result turns into a net harm only with chickens weighed about four times lower.
 
 ### What the charity does
 

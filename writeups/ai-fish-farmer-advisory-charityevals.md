@@ -1,6 +1,6 @@
 ### Summary
 
-This is an idea, not a charity. It is the AI-first version of farm-level fish welfare work: a new charity in Andhra Pradesh, India, would give carp farmers an adviser on WhatsApp, in Telugu and by voice, that reads the water tests they take at dawn and tells them at once how to correct low oxygen and poor water, with a few field officers who recruit farms and check a sample instead of visiting every farm each month. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. **This is filed as an animal welfare idea, but at the site's default weights almost all of that figure is people's income: {{row:farmers_share_of_result}} is the carp farmers' income gain and only {{row:fish_share_of_result}} is the fish's suffering averted.** The fish's own result is {{row:sads_per_dollar}} suffering-adjusted days averted per dollar (the model's native unit); it would dominate only at a far higher weight of a fish's suffering against a person's than the site's default. Almost every number is a judgment: no one runs this yet, and no study measures how much better pond water spares a farmed carp.
+This is an idea, not a charity. It is the AI-first version of farm-level fish welfare work: a new charity in Andhra Pradesh, India, would give carp farmers an adviser on WhatsApp, in Telugu and by voice, that reads the water tests they take at dawn and tells them at once how to correct low oxygen and poor water, with a few field officers who recruit farms and check a sample instead of visiting every farm each month. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. **This is filed as an animal welfare idea, but at the site's default weights the figure is about evenly split: {{row:farmers_share_of_result}} is the carp farmers' income gain and {{row:fish_share_of_result}} the fish's suffering averted.** The fish's own result is {{row:sads_per_dollar}} suffering-adjusted days averted per dollar (the model's native unit); the farmers' income would dominate at a lower weight of a fish's suffering against a person's. Almost every number is a judgment: no one runs this yet, and no study measures how much better pond water spares a farmed carp.
 
 ### What the idea is
 
@@ -32,7 +32,9 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Spread to shrimp and other states | ruled out | — | plausibly ×1.5 to 2.5, but no anchor for losses advice can avert: its own idea model |
 | Version: poorer smallholders (Bangladesh, Nigeria), where a dollar of income weighs more | ruled out | — | higher value per dollar of income, no evidence base: unsized |
 
-**The version modelled.** Carp farmers in Andhra Pradesh, where Fish Welfare Initiative's published water-quality ranges give the fish figure. At the site's default weights the model is mostly a farm-income programme, so the version that does the most good is the one with the largest avertable loss per poor household. A shrimp version or one for poorer smallholders elsewhere might do more, but nothing anchors the losses advice could avert there; each would need its own model.
+These shares are the route audit's quick estimates; since the 2026 SADs rule the fish are about half of the result.
+
+**The version modelled.** Carp farmers in Andhra Pradesh, where Fish Welfare Initiative's published water-quality ranges give the fish figure. At the site's default weights the model is about half a farm-income programme, so the version that does the most good is the one with the largest avertable loss per poor household. A shrimp version or one for poorer smallholders elsewhere might do more, but nothing anchors the losses advice could avert there; each would need its own model.
 
 **Counting each change once, and the ceiling.** The fish and the farmers share the same farms and practice, each counted once in its own unit with its own credit share. A partner's distribution would count only farms beyond the charity's own. The farms served ({{row:animals_affected_per_year}} fish a year) are a small fraction of the state's carp farming.
 
@@ -48,7 +50,7 @@ What the AI changes:
 
 What it may lose: farmers may act less on a bot's advice than a visitor's, and a wrong answer can harm fish. Both are explicit rows below.
 
-Farmers also gain: fewer fish lost to oxygen crashes and disease, fewer emergency harvests sold at under half price. That gain is counted too, and at the site's default weights it is most of the result.
+Farmers also gain: fewer fish lost to oxygen crashes and disease, fewer emergency harvests sold at under half price. That gain is counted too, and at the site's default weights it is about half of the result.
 
 ### How the model works
 
@@ -64,6 +66,7 @@ Farmers also gain: fewer fish lost to oxygen crashes and disease, fewer emergenc
 
 ### What drives the result
 
+- the suffering better water spares a carp (about half the result at the defaults);
 - the missing-data discount (shared);
 - the share of the crop poor water costs an ordinary farm, and how much of it testing saves;
 - the share of the state's carp farms the charity signs up;
@@ -77,7 +80,7 @@ About one draw in five of the simulation is zero, where the new charity closes.
 
 - **How much better water spares a fish.** No study measures it; the shared figure runs from 0.3 to 10 suffering-adjusted days a fish-year.
 - **Whether farmers act on a bot.** The trials compare phone and app advice with in-person extension for crops, not fish, and generative advisers are new; one trial of an AI mentor found it helped stronger businesses and hurt weaker ones.
-- **The farmers' gain.** No study measures what Andhra Pradesh carp farms lose to poor water; the model builds it from the FAO survey's harvest weights, emergency-harvest prices and pumping costs. The crop-advice trials (yields up about 4% on average, none in a voice-hotline trial in India) are averages over all farmers offered advice and only context. This decides most of the result at the default weights.
+- **The farmers' gain.** No study measures what Andhra Pradesh carp farms lose to poor water; the model builds it from the FAO survey's harvest weights, emergency-harvest prices and pumping costs. The crop-advice trials (yields up about 4% on average, none in a voice-hotline trial in India) are averages over all farmers offered advice and only context. This decides about half of the result at the default weights.
 - **Reach.** Whether about four field officers can sign up some {{row:farms_reached}} farms that keep testing is a guess.
 
 ### What isn't modelled

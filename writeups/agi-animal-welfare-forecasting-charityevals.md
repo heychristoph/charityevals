@@ -22,9 +22,9 @@ Every route by which the idea could do good or harm, with its decision. The shar
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Funders and leaders move spending to strategies that hold up across AGI scenarios | modelled | 7% (+3.2 units of value) | the source's own plan |
-| AI-safety and longtermist funders move money to animal work from their own cause (a harm) | modelled | 65% (-27 units of value) | a fifth or more; a grantmaker's money all shifted, by the shared rule |
-| Animal funders move part of the spending changed to general AI-safety work | modelled | 27% (+11 units of value) | a fifth or more; the same rule, the other way |
+| Funders and leaders move spending to strategies that hold up across AGI scenarios | modelled | 81% (+105 units of value) | the source's own plan |
+| AI-safety and longtermist funders move money to animal work from their own cause (a harm) | modelled | 11% (-14 units of value) | about a tenth; a grantmaker's money all shifted, by the shared rule |
+| Animal funders move part of the spending changed to general AI-safety work | modelled | 8.5% (+11 units of value) | under a tenth; the same rule, the other way |
 | Scenarios read by AI labs, policymakers and forecasters; responses prepared early | catch-all | 1% | no measure of what outside readers do |
 | Wild-animal and other non-farmed animal funders informed | catch-all | under 1% | a pool about a tenth the size |
 | People drawn into AI x animals careers | left out | 1% | no anchor for how many careers such work changes |
@@ -62,7 +62,7 @@ A large funder deciding how much of next year's budget goes to corporate campaig
 - the years a won change counts, through the animal charities read live (shared);
 - whether a shift made on the forecasts is an improvement.
 
-The result is the difference between two large flows of opposite sign, the harm about twice the gains at the best guesses, so draws fall on both sides of zero.
+The result is the difference between two large flows of opposite sign, the gains about seven times the harm at the best guesses, so most draws are positive (13% at or below zero).
 
 ### Biggest uncertainties
 
@@ -70,7 +70,7 @@ The result is the difference between two large flows of opposite sign, the harm 
 - **Whether the shift is an improvement.** The essays the field reads put AGI anywhere from a few years away (by 2030, in one) to much later if progress plateaus, and one (Simon Eckerström Liedholm, 2026) estimates about a 30% chance that AGI going well for humans also goes well for animals. A shift toward short-payoff work or AI-related programmes that AGI's path doesn't reward can be worth less than the plan it replaced, a harm the model doesn't draw (its evidence step only shrinks the gain); testing strategies across many scenarios, as the source proposes, is what keeps the expected gain positive.
 - **What a shift is worth if AGI arrives.** The model values money shifted at today's animal charities' results. If AGI changes which interventions work, a well-timed shift could be worth far more than that, or a wrong one cost more; the site has no way yet to value a dollar conditional on AI scenarios.
 
-- **Which way the money between causes goes.** The sign rests on three judgments: the share of the Survival and Flourishing Fund's animal round the scenarios add from its AI-safety grants ({{row:outside_share_from_scenarios}}), the share of the movement's money held by donors who fund both causes and set both budgets themselves ({{row:dual_funder_share}}), and how often their changed decisions switch cause ({{row:cause_change_share}}). The result turns positive only at about half the first or twice the reverse flow those last two set. SFF's 2025 grants had no animal line ([its 2025 funding by cause](https://ea.greaterwrong.com/posts/vhw6R5P52qJr6opou/)), so the round is new and nothing shows how far grantees' work moves its size.
+- **Which way the money between causes goes.** The sign rests on three judgments: the share of the Survival and Flourishing Fund's animal round the scenarios add from its AI-safety grants ({{row:outside_share_from_scenarios}}), the share of the movement's money held by donors who fund both causes and set both budgets themselves ({{row:dual_funder_share}}), and how often their changed decisions switch cause ({{row:cause_change_share}}). The result turns negative only at about eight times the first, or at a high chance of an AI catastrophe. SFF's 2025 grants had no animal line ([its 2025 funding by cause](https://ea.greaterwrong.com/posts/vhw6R5P52qJr6opou/)), so the round is new and nothing shows how far grantees' work moves its size.
 
 ### What isn't modelled
 

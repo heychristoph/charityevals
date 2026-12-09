@@ -24,8 +24,8 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Companies pledge better chicken welfare because public pressure rattles them before corporate campaigners ask | modelled | 20% | its theory of change for companies; the pressure lands through others' corporate asks |
-| People who see the campaigns cut meat, fish, eggs or dairy: animals spared | modelled | 44% | Slingshot asks no one to change their diet, but tracks sales as a sign the pressure lands |
+| Companies pledge better chicken welfare because public pressure rattles them before corporate campaigners ask | modelled | 51% | its theory of change for companies; the pressure lands through others' corporate asks |
+| People who see the campaigns cut meat, fish, eggs or dairy: animals spared | modelled | 15% | Slingshot asks no one to change their diet, but tracks sales as a sign the pressure lands |
 | The same meals: greenhouse gases avoided | modelled | 20% | counted as in every diet-change model on the site |
 | The same meals: eaters' health | modelled | 12% | the shared per-kg health figures |
 | The same meals: species that can live on the land the meat would have used | modelled | 6% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |

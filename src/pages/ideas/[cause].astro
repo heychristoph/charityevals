@@ -1,0 +1,13 @@
+---
+// One cause's ideas: the Ideas page filtered to that cause. A cause label on an idea's row links here, so
+// a reader browsing ideas stays among ideas instead of landing on the cause's rankings (/causes/<cause>).
+import IdeasPage from "../../components/IdeasPage.astro";
+import { lib } from "../../lib/data";
+import { ideaCauses } from "../../engine/site-links";
+
+export function getStaticPaths() {
+  return ideaCauses(lib).map((cause) => ({ params: { cause } }));
+}
+---
+
+<IdeasPage cause={Astro.params.cause!} />

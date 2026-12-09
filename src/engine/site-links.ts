@@ -6,8 +6,20 @@
 import type { Library } from "./model";
 import { primaryModel, rankingPlan } from "./ranking";
 
+/** The causes that have at least one idea (a purely theoretical model) with a result: each has an Ideas
+ * subpage, /ideas/<cause> (src/pages/ideas/[cause].astro). */
+export function ideaCauses(lib: Library): string[] {
+  const out = new Set<string>();
+  for (const m of lib.models.values()) {
+    if (!m.theoretical || m.kind === "template" || !m.output) continue;
+    const cause = lib.charities.get(m.charity)?.cause;
+    if (cause) out.add(cause);
+  }
+  return [...out];
+}
+
 /** Every path the build makes from the library: charity and model pages with their history pages, and
- * the cause and evaluator hubs (mirrors the getStaticPaths of src/pages). Static pages are passed in. */
+ * the cause and evaluator hubs and the Ideas subpages (mirrors the getStaticPaths of src/pages). Static pages are passed in. */
 export function sitePaths(lib: Library, staticPages: string[]): Set<string> {
   const paths = new Set<string>(["/", ...staticPages]);
   const primary = new Map<string, string | undefined>();
@@ -26,6 +38,7 @@ export function sitePaths(lib: Library, staticPages: string[]): Set<string> {
     if (primaryId(m.charity) === m.id) continue;
     paths.add(`/${m.charity}/${m.id}`).add(`/${m.charity}/${m.id}/history`);
   }
+  for (const cause of ideaCauses(lib)) paths.add(`/ideas/${cause}`);
   return paths;
 }
 
