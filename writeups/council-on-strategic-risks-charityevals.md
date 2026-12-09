@@ -44,10 +44,10 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. From about 4.5 to 55.
+- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. From about 4.2 to 55.
 - **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years.
-- **How the Nolan Center's spending splits between biological and nuclear work.** From 45% to 80% biological, which moves the result from about 9.7 to 8.3.
-- **How many fellows work on these risks because of the fellowships.** 10%, from 3% to 25%; no alumni survey is published. The result runs from about 4.8 to 18.
+- **How the Nolan Center's spending splits between biological and nuclear work.** From 45% to 80% biological, which moves the result from about 9.5 to 7.9.
+- **How many fellows work on these risks because of the fellowships.** 10%, from 3% to 25%; no alumni survey is published. The result runs from about 5.1 to 16.9.
 - **How much a dollar of pandemic work cuts the risk.** Also ten times either way.
 
 ### What isn't modelled
@@ -59,7 +59,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit checked every source and found the figures right. Its one high finding was that the years a fellow stays in the work had been typed into many models. That figure is now one shared figure that every catastrophic-risk model reads, with the same value. Its smaller findings were fixed too. The Nolan Center's biological share was set from the grant's arithmetic (65% to 60%). The lab's climate-nuclear project got its own, lower multiplier. The climate-security budgets are now those of 2025. Round 2 passed. Its smaller findings were fixed: the branch shares are now given after each branch's adjustments, and the switched-off policy branch values pandemic deaths at the same age mix as the biological work. A verification round checked those fixes. A later round moved the fellowships' credit: the employers who pay the fellows are no longer counted as co-funders, only under the shared mobiliser setting, which raised the result and made the fellowships its largest part. The rounds are in audits/council-on-strategic-risks-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
 
 ### Sources
 
