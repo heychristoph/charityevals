@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes tracking what illicit actors can actually do with AI (the tools, services and prices on dark-web forums and Telegram markets) to give governments and labs ground truth on misuse instead of speculation. This model fills it in as a small US or UK team of threat-intelligence analysts and AI evaluators that samples those markets and the uncensored open-weight models and Tor-hosted assistants illicit actors use, tests the tools it finds and publishes an open, independent series, counting only what commercial threat-intelligence firms, labs' own threat reports and academics don't already cover. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: most of what these markets sell is ordinary fraud and malware, commercial firms already cover them, and publishing what works can advertise it; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: the site's owner proposes tracking what illicit actors can actually do with AI (the tools, services and prices on dark-web forums and Telegram markets) to give governments and labs ground truth on misuse instead of speculation. This model fills it in as a small US team that automates the work: agents and pipelines crawl and classify the markets and the uncensored open-weight models and Tor-hosted assistants illicit actors use and test the tools they find against ordinary models, while a few analysts review the output and counsel reviews what is bought and published; it publishes an open, independent series, counting only what commercial threat-intelligence firms, labs' own threat reports and academics don't already cover. The owner's time is counted at fair value, and no one is paid a fee out of the project. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: most of what these markets sell is ordinary fraud and malware, commercial firms already cover them, publishing what works can advertise it, and how much of the work agents can really do is a judgment (40% to 90%). A confidential variant that briefs only labs and AI security institutes is modelled separately as an alternative to this one; one or the other would be founded, not both. With no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Dark-web AI-capability monitoring, an idea for a new charity (2026)",
@@ -153,6 +153,16 @@
       "what": "How ground truth on criminals' AI capabilities reduces catastrophic risk",
       "handling": "stand-in",
       "note": "No study measures it: the cut per dollar is Rethink Priorities' typical small AI misuse project, scaled by the share of findings that bear on catastrophe (markets and open models, each its own share) and a judged uptake multiplier (ai_evidence_adj). The chain could go either way by a factor of several."
+    },
+    {
+      "what": "Alternative version: confidential briefings for labs and AI security institutes only, no public series",
+      "handling": "left-out",
+      "note": "Modelled separately as darkweb-ai-misuse-briefings-charityevals, an ALTERNATIVE to this idea, not an addition: one or the other would be founded. Not counted here."
+    },
+    {
+      "what": "Agents running criminal tools and reading criminal sites: safety of the test environment, and providers' safeguards refusing the content",
+      "handling": "stand-in",
+      "note": "Isolated test environment and hosting are in hosting_per_year; refusals push work to self-hosted models (the high end of compute_per_year) or back to analysts (the low end of automation_share). A breach of the isolation or an agent leaking a tool is not modelled; under 1% by a quick estimate, no anchor."
     }
   ],
   "routes": [
@@ -322,11 +332,12 @@
       "share": 0.0
     },
     {
-      "route": "Version: confidential briefings for governments and labs only, no public series",
+      "route": "Alternative version: confidential briefings for labs and AI security institutes only, no public series",
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: less advertising hazard, but governments and labs already buy commercial threat intelligence, so the counterfactual would be about half (a quick estimate: about −40% of the value net of the smaller hazard); and the owner's pitch is public ground truth."
+      "note": "version, modelled as its own idea, an ALTERNATIVE to this one (one or the other would be founded, never both; the results are not additive): darkweb-ai-misuse-briefings-charityevals. Restricted sharing lowers the advertising and prompt-leak harms, but labs and governments already buy commercial intelligence, so its counterfactual is lower and the open-data benefits go. The owner's pitch is the public version, which this model keeps. Modelled: the confidential variant comes to about 0.058 years per $1,000 against this version's 0.087 (a third less), a judgment-heavy difference well inside both ranges.",
+      "share": 0.33
     },
     {
       "route": "Version: extend the monitoring to illicit markets for biological and chemical help",
@@ -334,6 +345,21 @@
       "sign": "good",
       "decision": "ruled-out",
       "note": "version: no sources found of such AI services sold on these markets; a smaller cost share could go to watching for them, at the pandemic cut, but with nothing to find yet it would mostly be the information value above. Under +5% by a quick estimate."
+    },
+    {
+      "route": "Delivery: automated crawling, classification and tool testing by agents and pipelines, with analysts only to review and for legal",
+      "outcome": "delivery",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "automation_share",
+        "review_fte",
+        "automation_efficiency",
+        "automated_quality",
+        "compute_per_year"
+      ],
+      "note": "version, the owner's plan: the cost rows are built from roles, pay, compute and hosting; automation_share is a judgment (40% to 90%, best 70%, the owner's 'mostly automated' at the high end); review, maintenance and compute are costs; output per dollar and quality are adjusted in ai_evidence_adj.",
+      "share": 0.0
     }
   ],
   "story": {
@@ -344,7 +370,8 @@
       "detection_uptake_adj": "How far do labs and governments act on its findings, against a typical AI safety project?",
       "attr_misuse": "What share of the credit for its findings is the monitor's?",
       "hazard_harm_share": "How much harm does publishing what works and what it costs do?",
-      "open_weight_relevant_share": "What share of what it finds on uncensored open models bears on catastrophe?"
+      "open_weight_relevant_share": "What share of what it finds on uncensored open models bears on catastrophe?",
+      "automation_share": "How much of the crawling, classifying and tool testing can agents do without analysts?"
     },
     "steps": [
       {
@@ -422,131 +449,274 @@
       "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
     },
     {
-      "id": "founding_team_fte",
-      "domain": "positive",
+      "id": "analyst_median_wage",
       "section": "cost",
-      "label": "Full-time staff in the first year",
-      "format": "number",
-      "value": {
-        "low": 1.5,
-        "best": 2,
-        "high": 3
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "charityevals, Ideas: the owner's AI safety project ideas (dark-web AI-capability monitoring), December 2026",
-        "url": "https://charityevals.org/ideas",
-        "quote": "track what illicit actors can actually do with AI (tools, services, prices) to give governments and labs ground truth on misuse capabilities instead of speculation",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "Two founders, full time for the year: a cybercrime threat-intelligence analyst who has worked underground forums and Telegram markets (at a commercial intelligence firm or in law enforcement) and an AI evaluator who tests what the tools found can actually do; 1.5 if one starts part-way through, 3 if a first analyst joins in the year. Our judgment; the owner's pitch names no team."
+      "label": "Median pay of an information security analyst in the US (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.analyst_median_wage",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.analyst_median_wage), with its source, range and reasoning there: {{row:analyst_median_wage}}."
     },
     {
-      "id": "infrastructure_year_1",
+      "id": "engineer_median_wage",
+      "section": "cost",
+      "label": "Median pay of a software developer in the US (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.engineer_median_wage",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.engineer_median_wage), with its source, range and reasoning there: {{row:engineer_median_wage}}."
+    },
+    {
+      "id": "lawyer_median_wage",
+      "section": "cost",
+      "label": "Median pay of a lawyer in the US (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.lawyer_median_wage",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.lawyer_median_wage), with its source, range and reasoning there: {{row:lawyer_median_wage}}."
+    },
+    {
+      "id": "employer_cost_load",
+      "section": "cost",
+      "label": "Employer costs on top of pay (benefits, payroll taxes), as a multiple",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.employer_cost_load",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.employer_cost_load), with its source, range and reasoning there: {{row:employer_cost_load}}."
+    },
+    {
+      "id": "pay_premium",
+      "section": "cost",
+      "label": "Specialist pay against the median (multiple)",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.pay_premium",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.pay_premium), with its source, range and reasoning there: {{row:pay_premium}}."
+    },
+    {
+      "id": "analyst_cost",
+      "section": "cost",
+      "label": "A full-time analyst year, at fair value with employer costs (US dollars)",
+      "format": "usd",
+      "formula": "analyst_median_wage * pay_premium * employer_cost_load",
+      "explainer": "Median information security analyst pay × specialist premium × employer costs: {{row:analyst_cost}}. The owner's and founders' unpaid time counts at this."
+    },
+    {
+      "id": "engineer_cost",
+      "section": "cost",
+      "label": "A full-time engineer year, at fair value with employer costs (US dollars)",
+      "format": "usd",
+      "formula": "engineer_median_wage * pay_premium * employer_cost_load",
+      "explainer": "Median software developer pay × specialist premium × employer costs: {{row:engineer_cost}}."
+    },
+    {
+      "id": "legal_cost",
+      "section": "cost",
+      "label": "A full-time legal year, at fair value with employer costs (US dollars)",
+      "format": "usd",
+      "formula": "lawyer_median_wage * employer_cost_load",
+      "explainer": "Median lawyer pay × employer costs: {{row:legal_cost}}. Bought as a fraction of a year (legal_fte_year_1, legal_fte_later), no premium."
+    },
+    {
+      "id": "owner_build_share",
+      "section": "cost",
+      "label": "The owner's time in the first year (build, pilot), in full-time years",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.owner_build_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.owner_build_share), with its source, range and reasoning there: {{row:owner_build_share}}."
+    },
+    {
+      "id": "owner_run_share",
+      "section": "cost",
+      "label": "The owner's time in each later year (direction, review of the series), in full-time years",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.owner_run_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.owner_run_share), with its source, range and reasoning there: {{row:owner_run_share}}."
+    },
+    {
+      "id": "owner_time_year_1",
+      "section": "cost",
+      "label": "The owner's time in the first year, at fair value (US dollars)",
+      "format": "usd",
+      "formula": "owner_build_share * engineer_cost",
+      "explainer": "The in-kind cost of his build year: {{row:owner_time_year_1}}. Not his pay, which is none."
+    },
+    {
+      "id": "owner_time_later",
+      "section": "cost",
+      "label": "The owner's time in a later year, at fair value (US dollars)",
+      "format": "usd",
+      "formula": "owner_run_share * engineer_cost",
+      "explainer": "The in-kind cost of his running time: {{row:owner_time_later}} a year."
+    },
+    {
+      "id": "engineer_fte_year_1",
+      "section": "cost",
+      "label": "Engineers hired in the first year (full-time)",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.engineer_fte_year_1",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.engineer_fte_year_1), with its source, range and reasoning there: {{row:engineer_fte_year_1}}."
+    },
+    {
+      "id": "analyst_fte_year_1",
+      "section": "cost",
+      "label": "Analysts hired in the first year (full-time)",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.analyst_fte_year_1",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.analyst_fte_year_1), with its source, range and reasoning there: {{row:analyst_fte_year_1}}."
+    },
+    {
+      "id": "legal_fte_year_1",
       "domain": "positive",
       "section": "cost",
-      "label": "Data access, test purchases and legal costs in the first year (US dollars)",
-      "format": "usd",
+      "label": "Legal review in the first year (full-time years)",
+      "format": "number",
       "value": {
-        "low": 30000,
-        "best": 80000,
-        "high": 200000
+        "low": 0.05,
+        "best": 0.12,
+        "high": 0.3
       },
       "kind": "judgment",
-      "source": {
-        "title": "The Register (25 November 2025), Lifetime access to AI-for-evil WormGPT 4 costs just $220 (on Palo Alto Networks Unit 42's research)",
-        "url": "https://www.theregister.com/2025/11/25/wormgpt_4_evil_ai_lifetime_cost_220_dollars/",
-        "quote": "Lifetime access to AI-for-evil WormGPT 4 costs just $220",
-        "note": "Subscriptions from $50 a month; Unit 42 found the tool hadn't turned attacks into a fully automated pipeline.",
-        "retrieved": "2026-12-08"
+      "explainer": "Counsel on buying from criminal markets (in the UK the Computer Misuse Act's offence of obtaining tools for misuse), on what may be published and on the team's safety: about 250 hours at the best guess. Our judgment, no quote. {{row:legal_fte_year_1}}, from {{low:legal_fte_year_1}} to {{high:legal_fte_year_1}}."
+    },
+    {
+      "id": "legal_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Legal review in each later year (full-time years)",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.08,
+        "high": 0.25
       },
-      "explainer": "A pilot's costs beyond staff: access to dark-web and Telegram collections (a commercial intelligence platform's research licence, or the crawling and secure storage to build one), an isolated lab to test tools, small test purchases of the services themselves (WormGPT 4 sells at $50 a month or $220 for life, the source; AI-built ransomware kits at $400 to $1,200, Anthropic's August 2025 report), and legal advice on buying from and publishing about criminal markets. No published price list: about $80,000, our judgment, $30,000 to $200,000, most of it data access."
+      "kind": "judgment",
+      "explainer": "Review of each publication and of test purchases once running: about 170 hours a year at the best guess. Our judgment. {{row:legal_fte_later}}, from {{low:legal_fte_later}} to {{high:legal_fte_later}}."
+    },
+    {
+      "id": "manual_work_fte",
+      "section": "cost",
+      "label": "Analysts and evaluators the same output would need if done by hand (full-time)",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.manual_work_fte",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.manual_work_fte), with its source, range and reasoning there: {{row:manual_work_fte}}."
+    },
+    {
+      "id": "automation_share",
+      "section": "cost",
+      "label": "Share of the collection, classification and tool testing that agents and pipelines do",
+      "format": "percent",
+      "formula": "@darkweb_ai_misuse.automation_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.automation_share), with its source, range and reasoning there: {{row:automation_share}}."
+    },
+    {
+      "id": "review_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Human review, error correction and maintenance of the automated output (full-time analysts)",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1.0
+      },
+      "kind": "judgment",
+      "explainer": "Automated does not mean free of people: someone checks the classifier's labels on a sample each month (at 90% precision about one in ten flagged items is wrong), reads what the agents report about each tool before it is published, corrects errors and keeps the validation sample current as forums change. Our judgment, no published ratio: half an analyst at the best guess, from a quarter to a full analyst. {{row:review_fte}}, from {{low:review_fte}} to {{high:review_fte}}."
+    },
+    {
+      "id": "analyst_fte_later",
+      "section": "cost",
+      "label": "Analysts once running (full-time)",
+      "format": "number",
+      "formula": "manual_work_fte * (1 - automation_share) + review_fte",
+      "explainer": "The work agents do not do plus the review of what they do: {{row:analyst_fte_later}} analysts a year at the best guess (the earlier plan had three analysts and evaluators plus operations staff)."
+    },
+    {
+      "id": "engineer_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Engineers once running: keeping the crawlers, classifiers and test harness working (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1.0
+      },
+      "kind": "judgment",
+      "explainer": "Reference class: scraper and pipeline maintenance in small data-journalism and threat-intelligence teams, where one engineer typically keeps many collectors running (no published ratio); this one has hostile, changing sites, so more than a typical scraper. Crawlers break when sites change and the test harness needs each new model and tool added: half an engineer at the best guess, from a quarter to a full engineer. Our judgment. {{row:engineer_fte_later}}, from {{low:engineer_fte_later}} to {{high:engineer_fte_later}}."
+    },
+    {
+      "id": "compute_year_1",
+      "section": "cost",
+      "label": "AI compute for the build and first runs (US dollars)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.compute_year_1",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.compute_year_1), with its source, range and reasoning there: {{row:compute_year_1}}."
+    },
+    {
+      "id": "compute_per_year",
+      "section": "cost",
+      "label": "AI compute once running (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.compute_per_year",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.compute_per_year), with its source, range and reasoning there: {{row:compute_per_year}}."
+    },
+    {
+      "id": "hosting_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Hosting, crawling infrastructure, isolated test lab and security (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 8000,
+        "best": 25000,
+        "high": 80000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, no published price list: servers and storage for the crawlers, proxies and account upkeep for hostile sites, an isolated environment in which agents run criminal tools safely, backups and security review of data that includes criminals' posts. {{row:hosting_per_year}}, from {{low:hosting_per_year}} to {{high:hosting_per_year}}."
+    },
+    {
+      "id": "data_licences_per_year",
+      "section": "cost",
+      "label": "Commercial data access where crawling is not enough (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.data_licences_per_year",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.data_licences_per_year), with its source, range and reasoning there: {{row:data_licences_per_year}}."
+    },
+    {
+      "id": "test_purchases_per_year",
+      "section": "cost",
+      "label": "Test purchases of the services themselves (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.test_purchases_per_year",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.test_purchases_per_year), with its source, range and reasoning there: {{row:test_purchases_per_year}}."
+    },
+    {
+      "id": "independent_evaluation_per_year",
+      "section": "cost",
+      "label": "Third-party review of the series' methods and its release rules (US dollars a year)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.independent_evaluation_per_year",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.independent_evaluation_per_year), with its source, range and reasoning there: {{row:independent_evaluation_per_year}}."
     },
     {
       "id": "budget_year_1",
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "founding_team_fte * @catastrophe.cost_per_work_year + infrastructure_year_1",
-      "explainer": "The first year: the founding team at the shared cost of a year of full-time work on catastrophic risks, overheads included (facts: catastrophe.cost_per_work_year, $250,000, $150,000 to $400,000), plus the pilot's infrastructure. The new-charity figures the site shares (facts: new_charity.budget_year_1, $130,000) come from charities incubated to deliver programmes in low-income countries on stipend-level founder pay; they can't pay a threat-intelligence analyst and an AI evaluator in the US or the UK, where this team would be hired, so this idea prices its team at the cost of a work-year in its own field instead (build-idea-cea I2: the idea's own plan as an input). Check against comparable organisations' early accounts: Palisade Research, an AI-security research group, spent $119,876 in its first year (2023) and $1,508,831 in its second (Form 990s via ProPublica); Sentinel Bio, a grantmaker, $1,534,257 in its first seven and a half months, mostly grants (its Form 990 for 2024), a weak comparable. This first year sits between Palisade's first and second."
-    },
-    {
-      "id": "core_team_fte",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Core staff once running: founders, operations and legal (full-time)",
-      "format": "number",
-      "value": {
-        "low": 2.5,
-        "best": 3,
-        "high": 4
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Palisade Research Inc (EIN 93-1591014), Form 990 extracts, via ProPublica Nonprofit Explorer",
-        "url": "https://projects.propublica.org/nonprofits/organizations/931591014",
-        "quote": "Total expenses $119,876 (2023); $1,508,831 (2024)",
-        "retrieved": "2026-12-02"
-      },
-      "explainer": "The staff the organisation needs whatever its reach: the two founders and about one person for operations, legal and security work (analysts who work criminal forums need operational security, and every purchase and publication needs legal review). Our judgment, 2.5 to 4, anchored on small AI-security research groups such as Palisade Research ($1.5 million in its second year, the source)."
+      "formula": "owner_time_year_1 + engineer_fte_year_1 * engineer_cost + analyst_fte_year_1 * analyst_cost + legal_fte_year_1 * legal_cost + compute_year_1 + hosting_per_year + (data_licences_per_year + test_purchases_per_year) * 0.5 + independent_evaluation_per_year",
+      "explainer": "The first year, from the write-up's own plan (a small automated team, not the shared new-charity budget of facts: new_charity.budget_year_1, which comes from charities in low-income countries on stipend pay): the owner's build time at fair value, an engineer and an analyst by the fractions above, counsel, compute, hosting, half a year of data access and test purchases, and the first third-party review: {{row:budget_year_1}}."
     },
     {
       "id": "fixed_costs_at_scale",
       "section": "cost",
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
-      "formula": "core_team_fte * @catastrophe.cost_per_work_year",
-      "explainer": "The core staff at the shared cost of a year of full-time work on catastrophic risks, overheads (office, travel, administration) included (facts: catastrophe.cost_per_work_year). The site's shared fixed costs of a new charity (facts: new_charity.fixed_costs_at_scale, $400,000) come from incubated charities in low-income countries and would pay about one and a half of these staff, so the idea's own team is used instead (build-idea-cea I2)."
-    },
-    {
-      "id": "added_staff_fte",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Analysts and engineers added once running (full-time)",
-      "format": "number",
-      "value": {
-        "low": 2,
-        "best": 3,
-        "high": 5
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "KELA, 2025 AI Threat Report (press release, 25 March 2025)",
-        "url": "https://prnewswire.co.uk/news-releases/kela-cyber-finds-200-surge-in-cybercriminals-seeking-ai-to-launch-attacks-302410479.html",
-        "quote": "revealing a 200% increase in mentions of malicious AI tools on cybercrime forums in 2024",
-        "note": "A 200% rise in mentions of malicious AI tools on cybercrime forums in 2024 and a 52% rise in jailbreak discussions, from KELA's own monitoring.",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "The staff that grow with the work: analysts who read Russian-, Chinese- and English-language forums and Telegram markets and track offerings, prices and buyers' feedback over time, and evaluators who test the tools against frontier and open-weight baselines. Three, our judgment, 2 to 5. Anchor for the load: the commercial firms that cover these markets track a fast-growing volume (KELA counted a 200% rise in mentions of malicious AI tools on cybercrime forums in 2024, the source), and the public report needs sampling, not complete coverage."
-    },
-    {
-      "id": "infrastructure_per_year",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Data access, test purchases and legal costs per year once running (US dollars)",
-      "format": "usd",
-      "value": {
-        "low": 80000,
-        "best": 200000,
-        "high": 450000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "The Register (25 November 2025), Lifetime access to AI-for-evil WormGPT 4 costs just $220 (on Palo Alto Networks Unit 42's research)",
-        "url": "https://www.theregister.com/2025/11/25/wormgpt_4_evil_ai_lifetime_cost_220_dollars/",
-        "quote": "Lifetime access to AI-for-evil WormGPT 4 costs just $220",
-        "note": "Subscriptions from $50 a month; Unit 42 found the tool hadn't turned attacks into a fully automated pipeline.",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "Dark-web and Telegram collection (licensed or built), the test lab and model use for the evaluations, test purchases, secure storage and legal review. No published price list: a judgment, about $200,000 a year, $80,000 to $450,000 (the high end with two commercial intelligence licences). Test purchases themselves are cheap (WormGPT 4 at $220 for life, the source); data access is the main cost."
+      "formula": "owner_time_later + legal_fte_later * legal_cost + hosting_per_year + independent_evaluation_per_year",
+      "explainer": "What the organisation needs whatever its reach, from the write-up's own plan (not the shared fixed costs of facts: new_charity.fixed_costs_at_scale): the owner's running time, counsel, hosting and the third-party review: {{row:fixed_costs_at_scale}}."
     },
     {
       "id": "variable_costs_later_years",
       "section": "cost",
-      "label": "Yearly costs that grow with the work, years 2 to 5 (US dollars)",
+      "label": "Yearly programme costs at full size, years 2 to 5 (US dollars)",
       "format": "usd",
-      "explainer": "The analysts and evaluators added once running, at the shared cost of a work-year on catastrophic risks, plus the data access, test purchases and legal costs.",
-      "formula": "added_staff_fte * @catastrophe.cost_per_work_year + infrastructure_per_year"
+      "formula": "analyst_fte_later * analyst_cost + engineer_fte_later * engineer_cost + compute_per_year + data_licences_per_year + test_purchases_per_year",
+      "explainer": "The costs that grow with the work: the review analysts, the engineer who keeps the pipeline running, AI compute, data access and test purchases."
     },
     {
       "id": "later_years_scale_share",
@@ -562,7 +732,31 @@
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the core staff plus the analysts, evaluators and data costs) times the later years' average size: about {{row:later_year_budget}} a year, beside Palisade Research's second year ($1,508,831), a comparable young AI-security research group's early accounts (budget_year_1)."
+      "explainer": "The full-size budget (fixed costs plus the review analysts, engineer, compute and data costs) times the later years' average size: about {{row:later_year_budget}} a year. Palisade Research, an AI-security research group with human researchers, spent $1,508,831 in its second year; a mostly automated team costs less, which is the point of the plan."
+    },
+    {
+      "id": "manual_equivalent_budget",
+      "section": "cost",
+      "label": "Full-size yearly budget if the same output were produced by hand (US dollars)",
+      "format": "usd",
+      "formula": "fixed_costs_at_scale + manual_work_fte * analyst_cost + data_licences_per_year + test_purchases_per_year",
+      "explainer": "The same fixed costs, data and test purchases, with the manual_work_fte analysts and evaluators doing all the work and no pipeline engineer or compute: {{row:manual_equivalent_budget}}."
+    },
+    {
+      "id": "automation_efficiency",
+      "section": "cost",
+      "label": "Output per dollar of the automated team against doing the same work by hand",
+      "format": "number",
+      "formula": "manual_equivalent_budget / (fixed_costs_at_scale + variable_costs_later_years)",
+      "explainer": "What automation changes for a donor's dollar: the same findings for less (or, at a low automation share, for more, since the engineer and compute are added to the analysts still needed). Hand-done cost over automated cost at full size: {{row:automation_efficiency}}. It follows from automation_share and the cost rows, so its range is theirs."
+    },
+    {
+      "id": "automated_quality",
+      "section": "effect",
+      "label": "Quality of automated findings against analysts' own, as a multiple",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.automated_quality",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.automated_quality), with its source, range and reasoning there: {{row:automated_quality}}."
     },
     {
       "id": "total_expenses",
@@ -702,7 +896,7 @@
       "format": "number",
       "formula": "$win_years_counted",
       "unit": "years",
-      "explainer": "The site's one answer (docs/normalization.md 2.9): work, a won policy or a trained person's career brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it."
+      "explainer": "The site's one answer (docs/normalization.md 2.9): work, a won policy or a trained person's career brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it. Here {{row:years_of_impact}} years, your slider; the lag from a finding to its effect is a separate row (detection_to_effect_years)."
     },
     {
       "id": "ai_extinction_per_year",
@@ -829,7 +1023,7 @@
         "note": "Criminal use of AI early but accelerating; recommends an AI Crime Taskforce in the National Crime Agency to track criminal AI use.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "From a report on criminals' AI capabilities to the change it brings: a lab adjusting its safeguards or misuse evaluations can follow within months; a government's policy (law-enforcement priorities, rules on model release) takes a year or more (the Alan Turing Institute's centre recommended an AI Crime Taskforce in March 2025, the source). A year, our judgment, half a year to two and a half; discounted at the shared rate."
+      "explainer": "From a report on criminals' AI capabilities to the change it brings: a lab adjusting its safeguards or misuse evaluations can follow within months; a government's policy (law-enforcement priorities, rules on model release) takes a year or more (the Alan Turing Institute's centre recommended an AI Crime Taskforce in March 2025, the source). A year, our judgment, half a year to two and a half; discounted at the shared rate. Timing in all, stated once: the money is spent about {{row:spend_wait_years}} years after the gift on average, a finding then takes {{row:detection_to_effect_years}} years to change what labs and governments do (this row), and the change counts for {{row:years_of_impact}} years, the slider's \"years a won change would have happened anyway\" (default 5, from 1 to 20), not 1."
     },
     {
       "id": "ai_years_until_effect",
@@ -1505,65 +1699,27 @@
     },
     {
       "id": "catastrophe_relevant_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of the market findings that bear on catastrophic risk",
       "format": "percent",
-      "value": {
-        "low": 0.02,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "CXOToday (7 October 2026), Hackers on the Dark Web are Shopping for AI Tools: Halcyon Report (on Halcyon's Ransomware Research Center, as shared by Axios)",
-        "url": "https://cxotoday.com/cybersecurity/hackers-on-the-dark-web-are-shopping-for-ai-tools-halcyon-report/",
-        "retrieved": "2026-12-08",
-        "quote": "their researchers did not find any evidence of criminals selling AI systems capable of running fully autonomous attacks",
-        "note": "Close to 4,000 posts across 77 Telegram channels, 20 dark-web forums and five underground markets, October 2025 to May 2026; ads for AI tools rose from under 50 a month to about 1,400 by February 2026."
-      },
-      "explainer": "The value counted is a cut in catastrophes that kill over a tenth of the world (Rethink Priorities' misuse preset), so the question is what share of what the market monitoring finds bears on an outcome that large. Only evidence that low-skill actors gain autonomous or self-propagating attack capability, or chemical or biological help, does; ransomware against hospitals and infrastructure, fraud, phishing and commodity malware are serious crime, not steps toward catastrophe, and their harm is in unmodelled_benefits_adj. Count of cases: none of the published market studies shows either. Halcyon's study of about 4,000 posts on 102 venues found no AI system sold that could run fully autonomous attacks (the source); Trend Micro found criminals reselling jailbreaks of mainstream models rather than training their own; Unit 42 found WormGPT 4 short of an automated attack pipeline; of the cases in Anthropic's August 2025 threat report (data extortion of 17 organisations run largely by Claude Code, North Korean employment fraud, ransomware sold for $400 to $1,200, fraud agents, an attempt on Vietnamese telecoms), one or two show attacks automated by an agent and none chemical or biological help. So the share is the chance the series catches the first such offering in its years, plus what its null findings tell misuse evaluators. 10%, our judgment, 2% to 30%, against a typical misuse project whose findings bear on catastrophe directly."
+      "formula": "@darkweb_ai_misuse.catastrophe_relevant_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.catastrophe_relevant_share), with its source, range and reasoning there: {{row:catastrophe_relevant_share}}."
     },
     {
       "id": "open_weight_effort_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of the work on openly distributed uncensored models and Tor-hosted assistants",
       "format": "percent",
-      "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Resecurity (18 December 2025), DIG AI: uncensored darknet AI assistant at the service of criminals and terrorists",
-        "url": "https://www.resecurity.com/en/blog/article/dig-ai-uncensored-darknet-ai-assistant-at-the-service-of-criminals-and-terrorists",
-        "quote": "DIG AI doesn't require an account and can be accessed via the Tor browser in just a few clicks.",
-        "note": "Identified on 29 September 2025; use by malicious actors rose in the fourth quarter of 2025.",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "The version modelled tracks what illicit actors can do with AI in both the places they get it: the paid tools on dark-web and Telegram markets, and the openly distributed uncensored and fine-tuned open-weight models (abliterated models) and free Tor-hosted assistants that they use: DIG AI (the source) is one of the latter, a free assistant on Tor that by its author's account runs on a commercial model, so nearer the market tools than an open-weight model; Resecurity's report also describes open-source models fine-tuned and jailbroken for illegal content, the open-weight case, without naming them. The owner's pitch, \"what illicit actors can actually do with AI\", covers both. The open part needs no test purchases (less legal risk, no payments to criminals) and is where chemical or biological uplift would show first. A third of the work, our judgment, 15% to 50%: the markets stay the core, since that is where offerings, prices and buyers can be tracked over time."
+      "formula": "@darkweb_ai_misuse.open_weight_effort_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.open_weight_effort_share), with its source, range and reasoning there: {{row:open_weight_effort_share}}."
     },
     {
       "id": "open_weight_relevant_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of the findings on uncensored open-weight models and Tor-hosted assistants that bear on catastrophic risk",
       "format": "percent",
-      "value": {
-        "low": 0.03,
-        "best": 0.15,
-        "high": 0.4
-      },
-      "kind": "judgment",
-      "explainer": "The same question as catastrophe_relevant_share for the open part: what share of what is found about the uncensored models and assistants illicit actors use bears on catastrophes that kill over a tenth of people. Anchored on a count: of the documented uncensored assistants and maliciously fine-tuned open models, none shows chemical, biological or autonomous-attack help. DIG AI, the free Tor-hosted assistant Resecurity documents, offers explosives, fraud and abuse-material help, and by its author's account runs on a commercial model (\"ChatGPT Turbo\"); Resecurity's report describes open-source models fine-tuned and jailbroken for illegal content, not for weapons; and OpenAI's worst-case malicious fine-tuning of its open-weight gpt-oss for biology and cyber (the source) found it below its High threshold and not substantially beyond other open-weight models. So parity with the markets' 10%, plus a premium for being nearer the frontier and a fatter upper tail if an uncensored open model does give such help: 15%, our judgment, 3% to 40%.",
-      "source": {
-        "title": "Wallace et al. (OpenAI, 2025), Estimating Worst-Case Frontier Risks of Open-Weight LLMs, arXiv:2508.03153",
-        "url": "https://arxiv.org/abs/2508.03153",
-        "quote": "MFT gpt-oss underperforms OpenAI o3, a model that is below Preparedness High capability level for biorisk and cybersecurity. Compared to open-weight models, gpt-oss may marginally increase biological capabilities but does not substantially advance the frontier.",
-        "retrieved": "2026-12-08"
-      }
+      "formula": "@darkweb_ai_misuse.open_weight_relevant_share",
+      "explainer": "Read from the figures the two alternative versions of this idea share (facts: darkweb_ai_misuse.open_weight_relevant_share), with its source, range and reasoning there: {{row:open_weight_relevant_share}}."
     },
     {
       "id": "detection_uptake_adj",
@@ -1590,8 +1746,8 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "The share of findings that bear on catastrophe, the markets' (catastrophe_relevant_share) and the open models' (open_weight_relevant_share) weighted by the work on each (open_weight_effort_share), times how far those findings are taken up against Rethink Priorities' typical small misuse project (detection_uptake_adj): about {{row:ai_evidence_adj}}.",
-      "formula": "((1 - open_weight_effort_share) * catastrophe_relevant_share + open_weight_effort_share * open_weight_relevant_share) * detection_uptake_adj"
+      "explainer": "The share of findings that bear on catastrophe, the markets' (catastrophe_relevant_share) and the open models' (open_weight_relevant_share) weighted by the work on each (open_weight_effort_share), times how far those findings are taken up against Rethink Priorities' typical small misuse project (detection_uptake_adj), times what automation does to output per dollar (automation_efficiency: that project is staffed by people; this team does the same work for the cost in the cost rows) and to its quality (automated_quality): about {{row:ai_evidence_adj}}.",
+      "formula": "((1 - open_weight_effort_share) * catastrophe_relevant_share + open_weight_effort_share * open_weight_relevant_share) * detection_uptake_adj * automation_efficiency * automated_quality"
     },
     {
       "id": "bio_evidence_adj",
@@ -1801,7 +1957,7 @@
         "note": "Eight backend models and 182 jailbreak prompts found behind the services.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The new charity's share among those who produce the same findings alongside it, each by their resources: unpaid co-authors' and reviewers' time, at cost. Vendors' data the charity licenses is its own purchase (in infrastructure_per_year, so in the cost), and the vendors', labs' and academics' own reports are netted in misuse_counterfactual and open_weight_counterfactual, so they are not in this share too. Journalists who report the series are its channel to the adopters, not co-producers. 90%, our judgment, 75% to 100%. The labs and governments that change safeguards or policy because of it, and the police who act on it, are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share."
+      "explainer": "The new charity's share among those who produce the same findings alongside it, each by their resources: unpaid co-authors' and reviewers' time, at cost. Vendors' data the charity licenses is its own purchase (in data_licences_per_year, so in the cost), and the vendors', labs' and academics' own reports are netted in misuse_counterfactual and open_weight_counterfactual, so they are not in this share too. Journalists who report the series are its channel to the adopters, not co-producers. 90%, our judgment, 75% to 100%. The labs and governments that change safeguards or policy because of it, and the police who act on it, are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share."
     },
     {
       "id": "ai_attribution_share_shared",
