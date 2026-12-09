@@ -4,7 +4,7 @@ This is an idea, not a charity: no one runs it yet. It is the misuse-only versio
 
 ### What the idea is
 
-The owner's pitch is that safety evaluations assume models stay fixed after evaluation, and that nobody measures the drift once they change. The [continual-learning evaluations idea](/continual-learning-evals-charityevals) takes that in every kind of evaluation (dispositions such as deception, memory, learned skills, learning in the weights). Its own model found that almost all of its value comes from the small part of its work, about 8%, that re-checks misuse safeguards on hosted systems, because on this site's shared figures a typical dollar against misuse cuts far more of the risk than a dollar against misalignment. This idea is that part alone.
+The owner's pitch is that safety evaluations assume models stay fixed after evaluation, and that nobody measures the drift once they change. The [continual-learning evaluations idea](/continual-learning-evals) takes that in every kind of evaluation (dispositions such as deception, memory, learned skills, learning in the weights). Its own model found that almost all of its value comes from the small part of its work, about 8%, that re-checks misuse safeguards on hosted systems, because on this site's shared figures a typical dollar against misuse cuts far more of the risk than a dollar against misalignment. This idea is that part alone.
 
 **The problem is real now, with no premise to wait for.** Hosted systems change after release without learning in their weights:
 - the model behind a name is updated every few months, and the "same" chat model changed markedly within months ([Chen, Zaharia and Zou, 2023](https://arxiv.org/abs/2307.09009));
