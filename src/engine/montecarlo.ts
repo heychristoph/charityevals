@@ -91,18 +91,32 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const values = compute(lib, m, av, edits);
   const u = uncertainty(lib, m, values, av, "charityevals", edits);
   // The inputs that carry 99.9% of the variance, value judgments and the reader's edits left out.
-  const drivers = u.drivers
-    .filter((d) => d.source !== "assumption" && !(keyOf(d) in edits))
-    // Largest first; contributions equal to 9 digits by key, so a last-digit difference between machines
-    // never swaps two inputs' places in the draw order (each takes the next normal draw).
-    .sort((a, b) => sig(b.contribution) - sig(a.contribution) || keyOf(a).localeCompare(keyOf(b)));
-  const total = drivers.reduce((s, d) => s + d.contribution, 0);
-  const kept: Driver[] = [];
-  let acc = 0;
-  for (const d of drivers) {
-    if (total > 0 && acc >= total * 0.999) break;
-    kept.push(d);
-    acc += d.contribution;
+  const topDrivers = (ds: Driver[], skip: Record<string, number> = {}): Driver[] => {
+    const sorted = ds
+      .filter((d) => d.source !== "assumption" && !(keyOf(d) in edits) && !(d.scope === "row" && d.id in skip))
+      // Largest first; contributions equal to 9 digits by key, so a last-digit difference between machines
+      // never swaps two inputs' places in the draw order (each takes the next normal draw).
+      .sort((a, b) => sig(b.contribution) - sig(a.contribution) || keyOf(a).localeCompare(keyOf(b)));
+    const total = sorted.reduce((s, d) => s + d.contribution, 0);
+    const out: Driver[] = [];
+    let acc = 0;
+    for (const d of sorted) {
+      if (total > 0 && acc >= total * 0.999) break;
+      out.push(d);
+      acc += d.contribution;
+    }
+    return out;
+  };
+  const kept = topDrivers(u.drivers);
+  // An exploration's candidates (build-idea-cea I11, `<b>_pick_weight` rows): one ranked last at the best
+  // guesses has weight 0 there, so its inputs carry no variance at the best guesses, yet a draw can rank it
+  // first. The drivers are also read with every candidate weighted equally, and those added after the rest.
+  const pickRows = m.rows.filter((r) => r.node && /_pick_weight$/.test(r.id) && !(r.id in edits)).map((r) => r.id);
+  if (pickRows.length > 1) {
+    const equal = Object.fromEntries(pickRows.map((id) => [id, 1 / pickRows.length]));
+    const seen = new Set(kept.map(keyOf));
+    const more = topDrivers(uncertainty(lib, m, compute(lib, m, av, { ...edits, ...equal }), av, "charityevals", { ...edits, ...equal }).drivers, equal);
+    for (const d of more) if (!seen.has(keyOf(d))) kept.push(d);
   }
   // Inputs with a published range (rows by id, shared facts by "@key"): what they can do, they may.
   const published = new Set(kept.filter((d) => d.published).map((d) => (d.scope === "fact" ? `@${d.id}` : d.id)));

@@ -1,4 +1,5 @@
 # Audit: ai-fish-farmer-advisory-charityevals, round 7 (scoped verification of rules sads-v2 and broiler-breeders)
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 7 on main, renumbered.)
 Result: 0.003159 years of healthy life per $1,000 (range 0.000 – 0.03119 as the page shows it; 21% of draws at zero or below), before 0.002194. 52% the fish's suffering averted (2026 SADs, unchanged), 48% the farmers' income gain. Verdict: fail.
 Verdict: fail
 Model-sha: da879e4d646f3a217975d92c2a74356237d4b15d3ccf0b902a1c842891119b55

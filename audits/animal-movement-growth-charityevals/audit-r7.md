@@ -1,22 +1,19 @@
-# Audit: animal-movement-growth-charityevals, round 7 (scoped verification of rules sads-v2 and broiler-breeders)
-Result: 6.348e-5 uov/$ = 0.001243 years of healthy life per $1,000 (range 3.533e-4 – 0.004204, 0% of draws at or below zero, as audit-model prints them: about twelvefold, "about tenfold" in the summary); main was 6.061e-5 uov/$ = 0.001187 (+4.7%). Composition at the defaults: the apprentices' work in the funded roles 91%, career changes 9%.
+# Audit: animal-movement-growth-charityevals, round 7
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 6 on main, renumbered.)
+Result: 6.061e-5 uov/$ = 0.001187 years of healthy life per 1,000 dollars (range 3.374e-4 to 0.004015, 0% of draws at or below zero) (as audit-model prints it). Verdict: pass.
 Verdict: pass
 Model-sha: ea4f89429f8e4e453935e1f8fd24a61257632517219e11dc880258fffe0e7ac3
-Rules: 0.11.1
-Scope: what the two rules changed in this model. `git diff 6ca6ece6..HEAD` on the model file and write-up is empty. It reads no SADs fact; it values the work at the animal-welfare portfolio live (`value_destinations` = `#cause:animal-welfare`, 0.0008005 -> 0.0008383) and the prior dollar (`prior_dollar_value` 2.348e-5 -> 2.482e-5), which moved with the portfolio's models (the chicken slider and the restated facts). Every row the inventory lists (`value_destinations`, `moved_dollar_value`, `prior_dollar_value`, `moved_dollar_net_value`, `career_employer_value`, `career_change_value`, `placement_work_value`, `careers_value`, `outcome_total` and the rows after) is a function of those.
-Preflight: two blocking lines, both pre-existing and not touched by the rules (the file did not change since main): "no gaps list" and "no routes list" (highs; the builder's: the model has neither). No new blocking line. audit-model: no finding (0 high, medium or low).
+Rules: 0.10.1
+Scope: unchanged. Idea model (theoretical). Scoped verification of the follow-up fix to the story figure (/tmp/fixnotes/story-fix.md, "Follow-up"): the figure is now multiplied by `success_adj`. No row, input or result changed.
+Preflight: pre-existing blocking lines only (no gaps list, no routes list), out of scope this round; low: generated simulation out of date
+Previous round: round 5 had one open medium (story figure conditional on success).
 
-## Checks
-- **The move is the rules' and goes the way they say**: +4.7% in step with the portfolio (+4.7% on `value_destinations`); nothing else moved.
-- **Judgments anchored on an old shared figure**: none; the model types no SADs constant, meal or hen figure.
-- **Text**: summary and write-up type no number the rules changed ("about tenfold" is the range, 12x).
+No open high or medium.
 
-| # | Severity | Category | Row | Finding | Fix | Effect on result |
-|---|---|---|---|---|---|---|
-| none | | | | No finding from the rules. Pre-existing and not caused by them: no `gaps` and no `routes` list (preflight highs). | List the gaps and routes (templates.md Convention 14; impact-routes.md). | none |
+Checked: story.sentence and steps carry 1000 * apprentices_funded * placement_years * 365 * success_adj / cost_total. success_adj multiplies both branches of the result (careers_value and placement_work_value), so the days of work figure is the unconditional expectation. In each case the shared `success_adj` is the one the result uses once (no second success factor), the ratio step divides by the same product so the chain ends at `result`, and the words "counting the chance the new charity fails" are true of the figure.
 
 ## Sources checked
-No sourced number changed; none re-fetched.
+None needed: no number or source changed.
 
 ## Drivers
-missing_data_discount, mobiliser_share, win_years_counted, daly_per_sad, placement_productivity: unchanged.
+Unchanged from the previous round.
