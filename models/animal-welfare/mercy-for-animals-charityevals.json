@@ -619,6 +619,20 @@
       "explainer": "Our judgment, a ceiling on the flow the stock formula implies. United States: the whole cage-free flock grew from about 18 million hens (6% of about 300 million) in 2015 to about 126 million in December 2024, about 12 million a year, 11 million in 2025; of that, pledge-driven switching is about 7 million a year (the Humane World for Animals farm-animal model's accountability rows: 11 million x 0.65), and The Humane League counts 7.5 million hens switched worldwide in 2025 under pressed commitments. Canada, sourced: Egg Farmers of Canada's 2025 annual report (March 2026) has 39.5% of the national flock still in conventional housing, down from 42% in 2024 (52.9% in 2021), about 2.5 points of a flock of roughly 30 million: under a million hens a year, and the industry's own 2036 plan, not corporate pledges, drives most of it. Brazil: only an estimated 1.5% to 5% of eggs come from cage-free hens in 2025, with about 95% still caged despite some 180 company pledges (Reuters, May 2025; Forbes Brasil), so a million or two a year at most (a rough reading, no hen count found). Mexico and India: no source found, not sourced. The best guess is the US 7 million plus Canada, Brazil, Mexico and India at about 8 million together, rounded to 15 million with the unsourced countries making up the wide range. 15 million, from 8 million to 25 million."
     },
     {
+      "id": "hen_us_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the hens credited that are in the US",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.7,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, the share the model's beneficiaries field already uses: MFA's 125 million hens are about the size of the US cage-free flock, mostly US, with its affiliates' wins in Brazil and Mexico (about 9% each) and a little in Canada and India. 70%, from 55% to 85%."
+    },
+    {
       "id": "hen_touch_share",
       "domain": "share",
       "section": "reach",
@@ -1095,17 +1109,11 @@
     },
     {
       "id": "hen_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
-      "label": "Share of the hens' switches not due to state laws or demand that would have come anyway",
+      "label": "Share of the hens' switches not due to state laws (the US part), the rest abroad in full",
       "format": "percent",
-      "value": {
-        "low": 0.35,
-        "best": 0.55,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: US cage-free hens rose from about 6% of the flock in 2015 to about 40% in 2024; some were cage-free for premium and organic brands before any pledge, and state laws (California, Massachusetts, Washington, Oregon, Colorado, Michigan, Nevada, Arizona, Utah, about a quarter of Americans) require cage-free sales, so part of the switching would have come without corporate pledges. The years a switch brings forward are the years counted (Convention 5). 55%, from 35% to 80%."
+      "formula": "hen_us_share * @cage_free_counterfactual.pledge_not_law_share_us + (1 - hen_us_share)",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the one question of the pledge stage, would a state law rather than the pledge have brought the switch, answered for the hens' countries: the US part by the share of pledged hens outside states with cage-free sales laws (@cage_free_counterfactual.pledge_not_law_share_us, 77%), the hens in Brazil, Mexico, Canada and India (no such laws counted) in full. That a switch would have come later anyway, from premium and organic brands or demand, is the years counted (Convention 5), not cut here. Before: a typed 55% (35% to 80%) cutting for laws, brands and timing together."
     },
     {
       "id": "br_counterfactual_adj",
@@ -1159,17 +1167,11 @@
     },
     {
       "id": "hen_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "MFA's share among the groups that campaigned for the cage-free policies",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.2,
-        "high": 0.35
-      },
-      "kind": "judgment",
-      "explainer": "Credit by share of resources (Convention 2): MFA's share of the spending of the groups behind the same policies. The US cage-free pledges of 2015-2017 were won by Humane World for Animals (then HSUS), The Humane League, MFA, Compassion in World Farming, Animal Equality and others, and the Open Wing Alliance's members abroad; MFA's corporate spending was perhaps a fifth of theirs (its whole budget was $4-12 million a year in 2015-2018, beside The Humane League's and HSUS's farm-animal teams of similar or larger size). Its affiliates led in Brazil and Mexico. 20%, from 10% to 35%. Each group's credit is its own share, so the groups' models together never count a hen more than once."
+      "formula": "@coalition_credit.us_cage_free_pledges_mercy_for_animals",
+      "explainer": "Rule coalition-credit (9 Dec 2026): reads its share of the one credit for the US cage-free pledges that Humane World for Animals, The Humane League, Compassion in World Farming, Animal Equality and others also claim (@coalition_credit: 20%, from 10% to 30%, the groups' shares adding to 100%), applied to the hens in Brazil and Mexico too. Before: a typed 20% (10% to 35%) from the same budgets. Each group's credit is its own share, so the groups' models together never count a hen more than once."
     },
     {
       "id": "br_attribution_share_shared",
@@ -1187,17 +1189,11 @@
     },
     {
       "id": "shr_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "MFA's share among the groups behind the shrimp policies",
       "format": "percent",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: MFA ran the Tesco campaign and reports working with Albert Heijn; the Shrimp Welfare Project's technical work on stunning, and Dutch and UK groups, also pressed retailers. Half, from 25% to 80%."
+      "formula": "@coalition_credit.tesco_shrimp_stunning_mercy_for_animals",
+      "explainer": "Rule coalition-credit (9 Dec 2026): reads its share of the one credit for Tesco's August 2024 shrimp stunning policy that Aquatic Life Institute and Shrimp Welfare Project also claim (@coalition_credit: 40%, 20%, 40%, adding to 100%), 40% from 20% to 60%, applied to the Albert Heijn shrimp as well. Before: a typed 50% (25% to 80%) among the groups behind the shrimp policies."
     },
     {
       "id": "tf_attribution_share_shared",

@@ -1,7 +1,7 @@
 # Audit: humane-society-of-the-united-states-charityevals-farm-animals, round 4 (scoped verification)
 
 Result: 9.752e-4 years of healthy life per $1,000 (range 1.674e-4 – 0.006019, as audit-model prints it); headline 0.000868 → 0.0009752 (+12%), matching the inventory (0.3676 ced/$). Verdict: **pass** (0 high, 0 medium, 3 low).
-Model-sha: f2279294ff2c19b0f5c84531e5be884d7690dd25382d4595c115852e06de71e2
+Model-sha: 7c43d74d8ae69c7a05e8509048a5d745b338c73c41c2c71e42678021c40124bd
 Rules: 0.8.2
 Scope: rule double-counting-2026-12 (6427708d, docs/normalization.md 4 December 2026: 2.10, 2.12, 2.24; build-cea templates Convention 5). Rows changed: int_counterfactual_adj (restated, 45% → 70%, 20-75% → 45-90%) and def_evidence_adj (judgment 0.9 → formula 1).
 Previous round: round 3 passed (no open high or medium).
@@ -15,3 +15,5 @@ Previous round: round 3 passed (no open high or medium).
 - **Preflight.** The only blockers are the `gaps` list and (low) the out-of-date simulation; the model has no `gaps` field at 6427708d~1 either, so it is pre-existing, not this change's. audit-model exits with no high finding from the change.
 
 Re-stamped (8 Dec 2026), rule ecosystem-earth-systems: ecosystem breakdown per intact hectare, Earth-systems tipping and species for their own sake (normalization 2.28, issue 37); the model reads the shared rows. Mechanical: headline 0.0009752 → 0.0009737 (−0.16%), 2 rows changed, against 844622f8.
+
+Re-stamped (9 Dec 2026), rule coalition-credit: groups that claim the same outcome read one split of it (Brazil's school meals, US institutional meals, Tesco's shrimp stunning, US cage-free pledges), and the cage-free counterfactuals are one value each (state-law share at the pledge stage, 0.2 for accountability). Mechanical: headline unchanged, against the tree before the rule.

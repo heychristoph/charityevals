@@ -395,9 +395,47 @@
     },
     {
       "id": "attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Humane World for Animals' share among the groups pressing for the same changes",
+      "format": "percent",
+      "formula": "(us_meals_committed * us_new_share * us_meal_mix * us_attribution_share_shared + intl_meals_committed * intl_attribution_share_shared) / (us_meals_committed * us_new_share * us_meal_mix + intl_meals_committed)",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the US meals' share and the meals abroad's, weighted by their SADs (the US meal mix). Before: one typed 60% (35% to 85%) for everything."
+    },
+    {
+      "id": "us_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Humane World for Animals' share among the groups pressing US institutions for the same menus",
+      "format": "percent",
+      "formula": "@coalition_credit.us_institutional_meals_humane_world",
+      "explainer": "Rule coalition-credit (9 Dec 2026): its share of the one credit for US institutional menus that Greener by Default (an ACE import, credited in our view at its share) and others (the Better Food Foundation, the Good Food Institute, campus groups, Mercy For Animals' contracts) also claim (@coalition_credit: 45%, 25%, 30%), 45% from 22% to 68%. Before: a typed 60% for every meal."
+    },
+    {
+      "id": "intl_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Humane World for Animals' share among the groups behind the plant-based meals abroad",
+      "format": "percent",
+      "formula": "intl_brazil_share * @coalition_credit.brazil_school_meals_humane_world + (1 - intl_brazil_share) * intl_other_attribution_share_shared",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the Brazilian part of the 2.3 million meals abroad at its share of the one credit for Brazilian school meals (@coalition_credit: 20%, with Sociedade Vegetariana Brasileira, Mercy For Animals and Sinergia), the rest at the typed share below."
+    },
+    {
+      "id": "intl_brazil_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Brazil's share of the meals a year abroad",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the 2.3 million meals are in Brazil, Canada, India, South Africa, Thailand, the UK and Viet Nam; the charity gives no split. Brazil is the one with school meals, taken as a fifth, from a tenth to two fifths (the model's beneficiaries field puts about 1% of its result in Brazil)."
+    },
+    {
+      "id": "intl_other_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Humane World for Animals' share among the groups behind the meals abroad outside Brazil",
       "format": "percent",
       "value": {
         "low": 0.35,
@@ -405,7 +443,7 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Our judgment: other groups work with the same institutions (Greener by Default, the Better Food Foundation, the Good Food Institute's and others' food service work, campus groups), but the commitments counted are those it engaged directly. 60%, 35% to 85%."
+      "explainer": "Our judgment, as before the shared split: other groups work with the same institutions, but the commitments counted are those it engaged directly. 60%, 35% to 85%."
     },
     {
       "id": "mobiliser_share",

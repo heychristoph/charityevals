@@ -320,17 +320,11 @@
     },
     {
       "id": "acc_counterfactual_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of switches under pressed commitments that wouldn't have come yet without the pressure",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, one question per switch: would it have come this year anyway? The anchor, pressed pledges kept at 92% (the Open Wing Alliance's tracker, 2025 Fair and Fowl report) against 77% for all due cage-free pledges (the site's shared rate), gives (0.92 - 0.77) / 0.92, about 0.16, for an average pressed pledge. The switches credited here come from companies that had stalled or gone silent (Subway, Walmart, Ahold Delhaize; REWE dropped its deadline), where pressure matters more than for a pledge already on track (THL UK's switches under passed UK deadlines take 0.2), so 0.3 (0.1-0.6). Each switch credited counts the shared years."
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the one value for every cage-free accountability branch (@cage_free_counterfactual: 0.2, from 0.05 to 0.45): one question per switch, would it have come this year anyway. Pressed pledges are kept at 92% (the Open Wing Alliance's tracker, 2025 Fair and Fowl report) against 77% for all due cage-free pledges, (0.92 - 0.77) / 0.92, about 0.16, for an average pressed pledge; the switches credited here come from companies that had stalled or gone silent (Subway, Walmart, Ahold Delhaize; REWE dropped its deadline), where pressure matters more. Before: 0.3 (0.1 to 0.6), against 0.2 for Humane World's and the UK's. Each switch credited counts the shared years."
     },
     {
       "id": "counterfactual_adj",
@@ -342,17 +336,40 @@
     },
     {
       "id": "thl_acc_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "THL's share of all groups' resources behind the switches at companies it pressed itself",
       "format": "percent",
+      "formula": "thl_us_cost_share * @coalition_credit.us_cage_free_pledges_the_humane_league + (1 - thl_us_cost_share) * thl_global_share",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the US part of the work (by cost, 0.68) at its share of the one credit for the US cage-free pledges that Humane World for Animals, Mercy For Animals, Compassion in World Farming, Animal Equality and others also claim (@coalition_credit: 25%, adding to 100%), the global part at ACE's: other groups contribute 15% of The Humane League's global accountability work, and Alliance members press the same companies. The switches at companies Alliance members pressed and THL UK's are taken out of the pool, so what is left is THL's own campaigns. Before: ACE's 87% for both parts, which with Humane World's 25% and Mercy For Animals' 20% for the same pledges (Subway among them) added to more than 100%."
+    },
+    {
+      "id": "thl_us_cost_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of The Humane League's cage-free accountability cost that is the US programme",
+      "format": "percent",
+      "value": 0.678,
+      "kind": "observed",
+      "source": {
+        "title": "Animal Charity Evaluators, The Humane League review: cage-free accountability programmes' costs",
+        "url": "https://animalcharityevaluators.org/charity-review/the-humane-league/",
+        "note": "US $3,372,446 and global $1,604,910 a year: 3.37 / 4.98."
+      },
+      "explainer": "The two programmes' costs as ACE lists them, the weights of the US and global shares of the work."
+    },
+    {
+      "id": "thl_global_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The Humane League's share among the groups on the global accountability work",
+      "format": "percent",
       "value": {
         "low": 0.7,
-        "best": 0.87,
+        "best": 0.85,
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "ACE's estimates for the same campaigns: other groups contribute 11% of THL's US and 15% of its global accountability work (5-20% by ACE's bounds), so THL's share, weighted by the two programmes' costs ($3.37 million US, $1.60 million global), is about 0.87; the low end, 0.7, allows for Alliance members' part in THL's global campaigns. The switches at companies Alliance members pressed and THL UK's are taken out of the pool, so what is left is THL's own campaigns."
+      "explainer": "ACE's estimate: other groups contribute 15% of the global accountability work (5-20% by ACE's bounds), so The Humane League's share is 0.85; the low end, 0.7, allows for Alliance members' part in its global campaigns."
     },
     {
       "id": "core_volunteers",

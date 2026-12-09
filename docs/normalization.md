@@ -1683,6 +1683,27 @@ that only mentions the companies is fine. `scripts/audit-model.ts` notes every s
 import (`credit-adopters`, low: a heuristic for the auditor, src/engine/lint.ts `importCreditNotes`), and
 the audit checklist asks for it.
 
+**Shared credit among co-advocates (9 December 2026).** Groups that claim the same outcome read one split of
+it, never each their own typed share. England's cage ban already worked this way
+(`@farm_animal_laws.england_cage_ban_year_share_all_groups`, read by Compassion in World Farming and The
+Humane League UK); `facts/coalition_credit.json` now holds four more pools, each a set of shares that adds to at
+most 100% (`src/engine/coalition-credit.test.ts` checks the sums, and that each model reads its own group's row):
+Brazil's plant-based school meals (Sociedade Vegetariana Brasileira 35%, Mercy For Animals 30%, Humane World for
+Animals 20%, Sinergia 10%, others 5%), US institutional meals (Humane World 45%, Greener by Default 25%, others
+30%), Tesco's shrimp stunning (Mercy For Animals 40%, Aquatic Life Institute 20%, Shrimp Welfare Project 40%) and
+the US cage-free pledges (Humane World 25%, The Humane League 25%, Mercy For Animals 20%, Compassion in World
+Farming 10%, Animal Equality 10%, others 10%, provisional). An evaluator's import with no share of its own takes
+its row in our view only (`published` 1 keeps the evaluator's view); where it has one (ACE's 87% for The Humane
+League's US accountability, 24% for Aquatic Life Institute at Tesco) our row replaces it in our view and the
+figure stays in `published`. Ideas are theoretical and never ranked: they keep their typed shares and would
+share the pool. A new group working an outcome in a pool adds its row and takes the shares from "others"; the
+test fails while a pool adds to more than 100%. The cage-free counterfactuals are shared the same way
+(`facts/cage_free_counterfactual.json`): at the pledge stage a model cuts only for state sales laws, by the
+share of pledged hens outside the states that have them (`pledge_not_law_share_us`, 77%, abroad 1; a model
+weights the two by its own countries), because timing and demand are the years counted (Convention 5); every
+accountability branch asks one question, would the switch have come this year anyway
+(`cage_free_accountability_counterfactual`, 0.2).
+
 Funging stays under "Give each funder credit for its share" (checked 4 December 2026). Funging asks
 whether other funders would have paid for the same delivery, a counterfactual among funders. The toggle
 replaces exactly that counterfactual among funders with a split by what each actually spent, so with the
