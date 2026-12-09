@@ -1,7 +1,7 @@
 # Audit: bulletin-of-the-atomic-scientists-charityevals, round 10 (scoped verification: staff-alumni animal harm from unweighted future years)
 Result: 5.381 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 0.6544-43.63 as audit-model prints it). Verdict: pass.
 Verdict: pass (0 high, 0 medium)
-Model-sha: e3ed922c389a5c7aae6cc8e79b0b7469858fc5f6f0bdbb185ac50b5ac88fac01
+Model-sha: ebfb656d618f529ca3ba8cd6a0837769c11857756547db2951867d1d127a348b
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
 Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
@@ -15,3 +15,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | presentation | generated | Stale simulation. | preflight | Run npx tsx scripts/summaries.ts. | none |
+
+Re-stamped (9 Dec 2026), rule ai-harms-healthy-years: AI models count their own harms in healthy years: no backfire step in the AI cuts; speedup from the capabilities investment a dollar of the work is worth, safety-washing and regulation-grounding rows; results can go below zero. Mechanical: headline 5.381 → 5.399 (+0.33%), 43 rows changed, against the tree before the rule.

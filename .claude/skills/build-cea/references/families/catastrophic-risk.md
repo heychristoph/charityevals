@@ -55,7 +55,7 @@ Why this shape:
 |---|---|---|
 | `nuclear_`/`bio_` `extinction_by_2100`, `_catastrophe_by_2100` | experts' medians; superforecasters the low end | Existential Risk Persuasion Tournament (Karger et al. 2023, Tables 2–3; pandemics from its post-tournament survey) |
 | `$ai_catastrophe_chance`, `$bio_catastrophe_chance`, `$nuclear_catastrophe_chance` (sliders), `ai_catastrophe_vs_extinction` | 5%, 1.01%, 0.55% by 2100; AI ×4 | the same tournament (owner decision 2026-11-04) |
-| `<a>_extinction_cut_per_million`, `_catastrophe_cut_per_million` | AI misalignment 7.7e-7 / 2.7e-7 (90% of extinction, 32% of survivable catastrophes' deaths), `ai_misuse_` 1.0e-6 / 1.2e-4 (10%, 68%); pandemics 1.3e-4 / 2.3e-4; nuclear 2.0e-4 / 3.6e-4 | Rethink Priorities' cross-cause model, small-project presets × its backfire step 0.772; range ×10 either way, ours |
+| `<a>_extinction_cut_per_million`, `_catastrophe_cut_per_million` | AI misalignment 1.0e-6 / 3.6e-7 (90% of extinction, 32% of survivable catastrophes' deaths), `ai_misuse_` 1.3e-6 / 1.6e-4 (10%, 68%); pandemics 1.3e-4 / 2.3e-4; nuclear 2.0e-4 / 3.6e-4 | Rethink Priorities' cross-cause model, small-project presets; pandemics and nuclear × its backfire step 0.772, AI without it (each AI model counts its own harms); range ×10 either way, ours |
 | `<a>_catastrophe_death_share` | nuclear 45%, pandemics 15%, AI 25% | judgments; nuclear from Xia et al. 2022's famine deaths |
 | `pandemic_probability_covid_scale`, `covid_excess_deaths` | 2% a year; 14.9M | Marani 2021; WHO |
 | `world_population_now`, `life_expectancy_now`, `world_population_long_run` | 8.14bn; 73.5; 10.2bn | World Bank 2024; UN WPP 2024 |
@@ -75,8 +75,15 @@ A smaller AI or nuclear size needs a sourced forecast in facts/, else a named sh
 ## Pitfalls
 
 - **Thin**: every branch takes `$missing_data_discount`.
-- **Don't count a typical project's backfire twice**: it is in the shared cut. `speedup_harm_share` and
-  `hazard_harm_share` (side effects) are only for work clearly riskier than typical (capabilities-
-  adjacent research, dangerous-capability evaluations, published threat analyses).
+- **AI harms are the charity's own, in healthy years** (rule ai-harms-healthy-years, December 2026): the AI
+  cuts carry no backfire step. Every AI model has the speedup block (copy it from `metr-charityevals`):
+  `capabilities_dollars_per_dollar` (a shared `@catastrophe.capabilities_per_dollar_*` for its kind of work, or
+  typed with reasoning), its base (spending, AI share, or running years for an idea), the safety work lost
+  (× `ai_safety_effort_per_year` / `ai_capabilities_investment_per_year` × `speedup_preparation_multiplier`),
+  valued at the field's misuse mix and added at `outcome_total` as `speedup_dalys`, so the result can go below
+  zero. Evals and audits that labs cite add `safety_washing_share` (shared facts); work laws are written on adds
+  `regulation_grounding_share`. No `speedup_harm_share` in AI models. Pandemic and nuclear cuts keep the
+  backfire step; there `speedup_harm_share` and `hazard_harm_share` are only for work clearly riskier than
+  typical (dangerous-capability evaluations, published threat analyses).
 - **Don't** type a funder's dollars-per-basis-point bar, an evaluator's value of the future or a
   premium for a catastrophe's size; compare in the write-up only.

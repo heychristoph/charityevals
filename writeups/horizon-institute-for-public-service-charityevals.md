@@ -55,7 +55,7 @@ The adjustments:
 | Horizon's share of the programme's resources | {{row:fb_attribution_share_shared}} | it pays the fellows; the host offices and later employers are credited through the site's mobiliser setting, {{row:mobiliser_share}} by default |
 | Missing data | {{row:missing_data_adj}} | nothing about the fellows' effect on the risk is measured |
 
-Funging by large funders is 1, counted once in the next-dollar figure. Side effects: other benefits {{row:unmodelled_benefits_adj}} (the career guides, and government handling of AI and outbreaks below catastrophe), {{row:speedup_harm_share}} for speeding up AI and {{row:backlash_harm_share}} for the backlash below.
+Funging by large funders is 1, counted once in the next-dollar figure. Side effects: other benefits {{row:unmodelled_benefits_adj}} (the career guides, and government handling of AI and outbreaks below catastrophe), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years for speeding up AI and {{row:backlash_harm_share}} for the backlash below.
 
 Horizon ended 2024 with net assets of $19.9 million, about 3.8 years of that year's spending, after a $7.8 million surplus. It grew fast in 2025, so the reserve is perhaps two years of its new spending, but money is not its main constraint. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 

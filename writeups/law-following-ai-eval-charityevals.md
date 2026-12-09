@@ -78,7 +78,7 @@ Every route by which the charity could do good or harm was listed before the cha
   - *The site's missing-data discount.*
   - *The success step:* the charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. The shared figure is kept: no study of small, low-spend charities' closure rates by team size was found that would move it.
 - **Staff who go on to other AI-safety jobs.** The site's rule for the family (9 December 2026) counts the staff of a research organisation who later do field work elsewhere, but only the counterfactual uplift the job causes: {{row:fb_staff_work_dollars}} of added field work over about {{row:fb_people}} people, {{row:fb_share_working}} of their later work-years (the rest is their next employer's), valued at this model's own mix of work, not the field's typical mix. The value is capped at {{row:alumni_cap_share}} of the value before it ({{row:fb_counterfactual_adj}} is the multiplier that applies the cap). Uncapped it would be about four times the rest, so the cap binds and sets it at about a quarter of the result.
-- **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from easier deployment of capable agents of {{row:speedup_harm_share}}, and from the scenarios themselves of {{row:hazard_harm_share}}.
+- **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from easier deployment of capable agents of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years, and from the scenarios themselves of {{row:hazard_harm_share}}.
 
 ### Owner's assumptions and evidence
 

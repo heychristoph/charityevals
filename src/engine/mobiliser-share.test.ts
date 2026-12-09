@@ -98,6 +98,13 @@ const NET_HARM = [
   "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy",
   "ai-welfare-lobbying-charityevals",
 ];
+// Below zero from a harm the charity causes itself, not through what it mobilises: AI work that pushes
+// capabilities more than it makes AI safer (rule ai-harms-healthy-years, December 2026). The good falls with
+// the share and the harm doesn't, so these behave as any other result: never rising as the share falls.
+const OWN_HARM = [
+  "ai-adoption-benchmark-charityevals", "ai-research-work-benchmark-charityevals", "ai-risk-insurance-data-charityevals",
+  "law-following-ai-eval-charityevals", "registry-verification-grants-charityevals", "social-manipulation-evals-charityevals",
+];
 // Mixed: money this one shifts earns only the gain over where it would have gone (V − V_before, 2.8), and
 // the recipients' own value V falls with the share too (chains compound), so the gain can change sign.
 // None since income was calibrated on life satisfaction (2026-12-02): project-drawdown-charityevals's shifted money
@@ -120,7 +127,7 @@ describe("every headline over the share's range", () => {
 
   it("a result that isn't net harm never rises as the share falls", () => {
     const skip = new Set([...NET_HARM, ...MIXED]);
-    expect([...grid].filter(([id, h]) => !skip.has(id) && (h[0] < 0 || rises(h))).map(([id]) => id)).toEqual([]);
+    expect([...grid].filter(([id, h]) => !skip.has(id) && ((h[0] < 0 && !OWN_HARM.includes(id)) || rises(h))).map(([id]) => id)).toEqual([]);
   });
 
   it("net harm stays below zero and never grows as the share falls; the lists hold only what needs them", () => {
@@ -130,6 +137,7 @@ describe("every headline over the share's range", () => {
       expect(rises(h.map((x) => -x)), id).toBe(false);
     }
     for (const id of MIXED) expect(rises(grid.get(id)!), id).toBe(true);
+    for (const id of OWN_HARM) expect(grid.get(id)![0] < 0, id).toBe(true);
   });
 });
 

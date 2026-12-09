@@ -1564,7 +1564,8 @@ survives are `<area>_catastrophe_by_2100` less the slider, at least 0). **Sizes*
 `<area>_catastrophe_death_share`, nuclear 45% after Xia et al.'s famine estimates, pandemics 15%, AI 25%); smaller
 ones where a shared forecast exists (a COVID-scale pandemic, 2% a year). **The cut**: Rethink Priorities'
 cross-cause model's typical small project per area, as a relative cut per $1 million (expected value, its
-backfire step × 0.772 included), counted `$win_years_counted` years (2.9) in place of Rethink's 15-25 years of
+backfire step × 0.772 included for pandemics and nuclear; AI without it since December 2026, each AI model
+counting its own harms in healthy years: speedup from the capabilities investment its work is worth, safety-washing), counted `$win_years_counted` years (2.9) in place of Rethink's 15-25 years of
 persistence, the wait discounted; the charity's own outputs enter through `evidence_adj`, a specific win through
 the policy branch, people trained through their work-years at `cost_per_work_year`. **Value**: deaths by the
 world's age split (`@death_ages.population_world_*`) at the one value of a death, losses beyond deaths a fact set
