@@ -1520,11 +1520,13 @@ does); a model's scenarios split one draw (`{ one_of }`). A miss is drawn as a v
 as all but certain, so a cost per success (1/p) or scenarios given no failure (1/(1 − p)) stay numbers.
 The risk factor divides by the middle of the same draws with each chance at its value (`middle`); the
 unstable test reads those smooth draws too. **Rare events** (December 2026, rule rare-long-shots): a key whose least likely event has a chance under 2%
-(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: a tenth of the draws fall where that event happens (below its chance in that draw, so
+(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: half the draws fall where that event happens (below its chance in that draw, so
 every draw where it happens is in the stratum),
 each draw weighted back to its chance (weighted quantiles, average and risk weighting), on a random stream of
-its own so the other draws stay as they were; such a model takes 10,000 draws (`RARE_DRAWS`), so a 1-in-360
-long shot is seen in about 1,000 of them, not about 3 of 1,000, and its long-tailed payoff settles. A rare
+its own so the other draws stay as they were. Its stored simulation takes 100,000 draws (`RARE_STORED_DRAWS`;
+10,000 when a page re-simulates after the reader's edits), so a 1-in-360 long shot is seen in about 50,000
+of them, not about 3 of 1,000, and its long-tailed payoff and harm tail settle: at 10,000 draws with a tenth
+in the stratum the page figure moved by a fifth from one seed to another. A rare
 event's chance is read from each draw's own rows, so a range on it (or on the inputs its formula reads) enters
 the simulation; other events still read their chance at its best guess. Its anchor is the middle of the smooth draws with the rare events missed, over the best guess with
 them missed (only the events under 2%: a likely event sharing their key, such as the success a long shot needs first, stays), so a positive long shot adds its weighted value to the headline and never lowers it (anchored on

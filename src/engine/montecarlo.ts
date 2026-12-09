@@ -74,7 +74,7 @@ function spec(d: Driver, best: number, interval: number | undefined, shape: stri
 }
 
 /** What a simulation needs: the inputs to draw and the result to compare with. */
-type Plan = { lib: Library; m: ResolvedModel; av: Record<string, number>; edits: Record<string, number>; central: number; specs: Spec[]; bounds: string[]; events: { id: string; p: number; key: string; one_of: boolean }[]; rare: Record<string, number>; rareRandom: () => number; centralOff: number; groups: Set<string>; gauss: () => number; random: () => number };
+type Plan = { lib: Library; m: ResolvedModel; av: Record<string, number>; edits: Record<string, number>; central: number; specs: Spec[]; bounds: string[]; events: { id: string; p: number; key: string; one_of: boolean }[]; rare: Record<string, number>; rareRandom: () => number; centralOff: number; rowsRead: string[]; groups: Set<string>; gauss: () => number; random: () => number };
 
 const sig = (x: number) => Number(x.toPrecision(9));
 const keyOf = (d: Driver) => (d.scope === "fact" ? `@${d.id}` : d.id);
@@ -217,7 +217,9 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const groups = new Set(specs.flatMap((s) => (s.group ? [s.group] : [])));
   // Its own stream, so stratifying a rare event leaves every other draw as it would be without it.
   const rareRandom = rng(hash(m.id) ^ 0x9e3779b9);
-  return { lib, m, av, edits, central, specs, bounds, events, rare, rareRandom, centralOff, groups, gauss, random };
+  // Every event sharing a rare key reads its chance from the draw (the success a long shot needs first too).
+  const rowsRead = [...bounds, ...events.filter((e) => e.key in rare).map((e) => e.id)];
+  return { lib, m, av, edits, central, specs, bounds, events, rare, rareRandom, centralOff, rowsRead, groups, gauss, random };
 }
 
 /** A miss is drawn as a vanishing chance rather than 0, a hit as all but certain: a model that divides by
@@ -262,7 +264,7 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
   let redrawn = 0;
   for (let i = 0; i < n; i++) {
     let inputs: Record<string, number> = {};
-    let y = NaN;
+    let y = NaN, rows: Record<string, number> = {};
     for (let k = 0; k < REDRAWS; k++) {
       inputs = { ...p.edits };
       // Rows drawn together take one z per group (the group's own row included).
@@ -272,8 +274,9 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
         const g = s.group ?? (grouped.has(s.key) ? s.key : undefined);
         inputs[s.key] = s.draw(g ? (zs[g] ??= p.gauss()) : p.gauss());
       }
-      const h = headlineAndRows(p.lib, p.m, p.av, inputs, "charityevals", p.bounds);
-      y = h.value / p.central;
+      // The rows the bounds check, and the rare events' chances (read below), come with the headline.
+      const h = headlineAndRows(p.lib, p.m, p.av, inputs, "charityevals", p.rowsRead);
+      (y = h.value / p.central), (rows = h.rows);
       if (inBounds(p, h.rows)) break;
       redrawn++;
       y = NaN;
@@ -287,7 +290,7 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       const rareIds = p.events.filter((e) => e.key in p.rare && e.p < RARE).map((e) => e.id);
       // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
       // so its own range enters the simulation.
-      const drawnChance: Record<string, number> = rareIds.length ? compute(p.lib, p.m, p.av, inputs) : {};
+      const drawnChance = rows;
       const chance = (e: { id: string; p: number }) => { const d = inputs[e.id] ?? drawnChance[e.id]; return d >= 0 && d <= 1 ? d : e.p; };
       // A rare key's uniform draw is stratified: below its least chance p0 in this draw (so every draw where
       // the long shot happens falls in the stratum) in RARE_SHARE of the draws, each weighted back.
@@ -298,7 +301,8 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
         u[key] = hit ? p.rareRandom() * p0 : p0 + p.rareRandom() * (1 - p0);
         w *= hit ? p0 / RARE_SHARE : (1 - p0) / (1 - RARE_SHARE);
       }
-      const yOff = rareIds.length ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
+      // Its middle settles long before the long shot's tail does: the first RARE_DRAWS draws carry it.
+      const yOff = rareIds.length && off.length < RARE_DRAWS ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
       for (const e of p.events) {
         const x = (u[e.key] ??= p.random()), q = e.key in p.rare ? chance(e) : inputs[e.id] ?? e.p;
         if (e.one_of) {
@@ -310,7 +314,8 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       const x = headline(p.lib, p.m, p.av, inputs) / p.central;
       if (Number.isFinite(x) && Number.isFinite(y)) {
         xs.push(x), smooth.push(y);
-        if (rareIds.length) ws.push(w), off.push(yOff);
+        if (rareIds.length) ws.push(w);
+        if (Number.isFinite(yOff)) off.push(yOff);
       }
     } else xs.push(y);
   }
@@ -327,10 +332,15 @@ const MAX_IMPOSSIBLE = 0.75;
 const round = (x: number, scale = 1) => (Math.abs(x) < 1e-6 * Math.abs(scale) ? 0 : Number(x.toPrecision(4)));
 /** Rare events: a key whose least likely event is below this chance is drawn by stratifying. */
 export const RARE = 0.02;
-/** The share of draws a rare key spends where its least likely event happens. */
-const RARE_SHARE = 0.1;
-/** Draws for a model with a rare event (its long shot's payoff, in a tenth of them, needs more to settle). */
+/** The share of draws a rare key spends where its least likely event happens: half, since a long shot's
+ * payoff (and its harm tail, which the cautious settings weigh most) is most of what needs settling. */
+const RARE_SHARE = 0.5;
+/** Draws for a model with a rare event re-simulated on a page (the reader's edits), and for its stored
+ * simulation: a long shot's payoff varies wildly, and at 10,000 draws its weighted tail still moved the page
+ * figure by a fifth from one seed to another; 100,000, half of them in the stratum, settle it within about 5%
+ * (about 20 seconds a model). */
 const RARE_DRAWS = 10000;
+export const RARE_STORED_DRAWS = 100000;
 
 /** Weighted quantiles (draws of a stratified simulation): the value at which the weight below reaches each
  * of QUANTILES, each draw's weight centred on its place. */
@@ -452,8 +462,8 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
 export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Record<string, number>, edits: Record<string, number> = {}): Distribution | undefined {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
-  // A rare long shot's payoff is drawn in only a tenth of the draws: more draws, so its average settles.
-  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
+  // A rare long shot's payoff varies wildly: many more draws, so its weighted average and tail settle.
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_STORED_DRAWS);
   const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
   const redrawn = drawInto(p, draws, xs, smooth, ws, off);
   return summarise(xs, smooth, draws, p.central, redrawn, convOf(p), ws, off, p.centralOff / p.central);
