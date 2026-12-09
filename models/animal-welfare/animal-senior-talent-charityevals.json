@@ -880,7 +880,7 @@
       "section": "careers",
       "label": "Share of the career changes the charity caused, the versions' average weighted by careers and the chance each is picked",
       "format": "percent",
-      "formula": "(industry_pick_weight * industry_careers_changed * industry_career_counterfactual_share + south_pick_weight * south_careers_changed * south_career_counterfactual_share + food_pick_weight * food_careers_changed * food_career_counterfactual_share) / careers_changed",
+      "formula": "if(careers_changed <> 0, (industry_pick_weight * industry_careers_changed * industry_career_counterfactual_share + south_pick_weight * south_careers_changed * south_career_counterfactual_share + food_pick_weight * food_careers_changed * food_career_counterfactual_share) / careers_changed, industry_pick_weight * industry_career_counterfactual_share + south_pick_weight * south_career_counterfactual_share + food_pick_weight * food_career_counterfactual_share)",
       "explainer": "The versions' shares caused, averaged over their career changes and the chance each is picked."
     },
     {
@@ -966,7 +966,7 @@
       "section": "careers",
       "label": "Backfire and side effects on the careers' value, the versions' average weighted by the value each causes and the chance it is picked",
       "format": "multiple",
-      "formula": "1 + senior_hire_backfire_share + senior_hire_side_benefits + food_backfire_extra * food_pick_weight * food_careers_changed * food_career_counterfactual_share * food_career_forgone_pay / (careers_changed * career_counterfactual_share * career_forgone_pay)",
+      "formula": "if(careers_changed * career_counterfactual_share * career_forgone_pay <> 0, 1 + senior_hire_backfire_share + senior_hire_side_benefits + food_backfire_extra * food_pick_weight * food_careers_changed * food_career_counterfactual_share * food_career_forgone_pay / (careers_changed * career_counterfactual_share * career_forgone_pay), 1 + senior_hire_backfire_share + senior_hire_side_benefits + food_backfire_extra * food_pick_weight)",
       "explainer": "One plus the shared backfire and side effects, plus the food version's own backfire at that version's share of the pick-weighted pay given up caused (careers × share caused × pay), so careers_value below stays exactly the pick-weighted sum of the versions' values."
     },
     {
