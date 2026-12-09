@@ -26,13 +26,15 @@ The model has two branches.
 - **Training.** It counts the scholars who go on to work on AI risk because of MATS: 25%. MATS says 75% of its alumni work in AI safety, and many would have got there anyway. Each stays five years, and the work is valued at a typical dollar of AI safety work. MATS gets credit as the training's share among those who paid for it: its own cost against the stipends, mentors' time and donated compute, about 42%. The alumni's employers, who pay for the work itself, count only through the site's setting for work others commit because of a charity, {{row:mobiliser_share}} by default. The scholars' own research during the ten weeks counts here too, at a quarter of a typical work-year's value.
 - **Extension research**, valued as typical AI safety research at 0.8 of a typical project, because it is early-career work.
 
-Training gives nearly all of the result, about 98%. Each adjustment is set branch by branch and weighted by the healthy years each branch gives: These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+Training gives nearly all of the result, about 98%. Each adjustment is set branch by branch and weighted by the healthy years each branch gives.
 
 | Adjustment | Extension research | Training |
 |---|---|---|
 | How far a typical project's effect applies | 0.9 × 0.8 (catastrophe share × uptake) | 1 |
 | Work no one else would have done now | 0.6 | 0.85 |
 | MATS's share of the resources | 0.5 | 0.42 |
+
+These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
 
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to both branches: nothing about MATS's effect on the risk is measured, and its alumni survey has no comparison group.
 
@@ -65,7 +67,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. No audit round found a high-severity problem. The first showed that the scholars' own research during the ten weeks was undervalued by the model's own arithmetic, and corrected several sources: the stipends, the research tracks and the next-dollar quote. The second moved that research out of other benefits into the training branch, where the branch's own adjustments apply. A later round checked the changes. The audit rounds are in audits/mats-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
 
 ### Sources
 
