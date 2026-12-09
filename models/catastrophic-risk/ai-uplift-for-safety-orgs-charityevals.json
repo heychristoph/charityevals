@@ -1888,19 +1888,19 @@
       }
     },
     {
-      "id": "fb_staff_career_years",
+      "id": "fb_staff_work_years",
       "domain": "positive",
       "section": "effect",
       "label": "Staff alumni: years of later field work counted",
       "format": "number",
-      "value": {
+      "formula": "@catastrophe.field_work_years",
+      "unit": "years",
+      "explainer": "The years of field work after leaving that the added share applies to: the shared figure for how long the added work of someone a fellowship, course or placement brings into field work lasts, {{row:fb_staff_work_years}} years, range {{range:fb_staff_work_years}}. It is the same fact the family's other models use for their trained people's work (fb_work_years there); here fb_work_years is the coached staff's own lead, so the shared figure has its own row. Only the uplift share of these years counts (fb_staff_share_working). Not the shared staff_years_until_effect, a different quantity (the wait before the work).",
+      "range": {
         "low": 2,
-        "best": 3,
-        "high": 8
-      },
-      "kind": "judgment",
-      "explainer": "The years of field work after leaving that the added share applies to. Judgment, set below a full career because the rule counts only the uplift. Reference class: the field-building rows of the family's other models (a trained person's years in field work: GovAI's fellows, MATS scholars), where careers of 4 to 10 years are counted; here only the years after the support job and below a full career, because only the uplift counts: 3, from 2 to 8 (not the shared staff_years_until_effect, 4, a different quantity: the wait before the work, not the years of work; audit round 7, H1).",
-      "unit": "years"
+        "high": 10,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fb_years_until_effect",
@@ -1937,7 +1937,7 @@
       "section": "effect",
       "label": "Staff alumni: their added later work, in dollars of typical work",
       "format": "usd",
-      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_staff_career_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_staff_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
       "explainer": "People x the extra share of their later work-years x the discounted years x what a year of such work costs, after the wait: about {{row:fb_staff_work_dollars}}."
     },
     {

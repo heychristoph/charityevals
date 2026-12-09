@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes a rigorous case for pluralism as a safety strategy, that many imperfect AI agents checking each other are more resilient than one misaligned monopoly. We model the neutral version, a study that tests that claim rather than arguing it: a small US research group that measures how far models from different developers fail together (shared errors, jailbreaks that transfer, shared misbehaviour), tests whether checking one model with others catches what same-family checks miss, and publishes the answer whichever way it comes out, with no case for open-source diversity (the pluralism question is the hypothesis tested, not the pitch). The team is costed role by role at fair pay, with coding agents doing part of the engineering under review. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws: small and uncertain even in sign, because the good of better cross-checks and safeguards against misuse is set against a smaller harm, that the findings are cited for releasing ever more capable open models, which raises the risk of misuse. How much the research moves company practice and open-model policy decides the result, and no study measures it. The version that argues the case for open-source diversity, as the pitch frames it, scores about half as much by the same model (about 0.02).",
+  "summary": "An idea, not a charity: the site's owner proposes a rigorous case for pluralism as a safety strategy, that many imperfect AI agents checking each other are more resilient than one misaligned monopoly. We model the neutral version, a study that tests that claim rather than arguing it: a small US research group that measures how far models from different developers fail together (shared errors, jailbreaks that transfer, shared misbehaviour), tests whether checking one model with others catches what same-family checks miss, and publishes the answer whichever way it comes out, with no case for open-source diversity (the pluralism question is the hypothesis tested, not the pitch). The team is costed role by role at fair pay, with coding agents doing part of the engineering under review. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws: small and uncertain even in sign, because the good of better cross-checks and safeguards against misuse is set against a smaller harm, that the findings are cited for releasing ever more capable open models, which raises the risk of misuse. How much the research moves company practice and open-model policy decides the result, and no study measures it. The version that argues the case for open-source diversity, as the pitch frames it, scores lower by the same model: its push share is higher (1.5%) and its racing and multi-agent harms larger, so the harm takes back more of the good.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: A neutral AI oversight study, an idea for a new charity (2026)",
@@ -213,14 +213,14 @@
       "actor": "open-weight developers and their advocates; officials setting open-model policy",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.101,
+      "share": 0.35,
       "decision": "modelled",
       "rows": [
         "proliferation_push_share",
         "proliferation_uptake_adj",
         "proliferation_harm_share"
       ],
-      "note": "Its own harm row at the misuse cut, with its own uptake by those deciding about open weights, not the good's relevance and uptake; at 0.5% of that influence (the advocacy version: 1.5%) it takes back about a seventh of the good.",
+      "note": "Its own harm row at the misuse cut, with its own uptake by those deciding about open weights, not the good's relevance and uptake; at 1.0% of that influence (the advocacy version: 1.5%) it takes back about a third of the good (see proliferation_take_back).",
       "overlap": "A different change from the published-jailbreak harm: more capable open weights in use, not attackers learning which jailbreaks transfer; each has its own row and is counted once."
     },
     {
@@ -320,7 +320,7 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: by this model with the pitch's framing (push 1.5% from -1% to 5%, uptake 0.5, racing and multi-agent harms at -3% and -2.5%, the case against dominance +10%) the result is about 0.020 against 0.044 for the neutral study, so about half: the advocacy framing is read as a stated conclusion by the companies it hopes to move and cited by open-weight advocates. It is the owner's headline, but the owner's change list asks for the neutral oversight study as the main version, and it does more good."
+      "note": "version: by this model with the pitch's framing (push 1.5% from -1% to 5%, uptake 0.5, racing and multi-agent harms at -3% and -2.5%, the case against dominance +10%) the result is lower than the neutral study's, because the harm route is larger and the racing and multi-agent harms double: the advocacy framing is read as a stated conclusion by the companies it hopes to move and cited by open-weight advocates. It is the owner's headline, but the owner's change list asks for the neutral oversight study as the main version, and it does more good."
     },
     {
       "route": "Staff who go on to other AI-safety jobs",
@@ -2621,6 +2621,14 @@
       "format": "percent",
       "formula": "-proliferation_push_share * proliferation_uptake_adj / ai_evidence_adj * misuse_value_per_million / ((1 - ai_misuse_cost_share) * misalign_value_per_million + ai_misuse_cost_share * misuse_value_per_million)",
       "explainer": "The push share above, with its own uptake (proliferation_uptake_adj), valued at the misuse cut, as a share of the work's modelled value per dollar (its own mix of misalignment and misuse work). The harm is a share of the modelled value, which has already been multiplied by the good's relevance and uptake (ai_evidence_adj), so it is divided by that factor to take the good's own cuts off the harm; it keeps the counterfactual, credit and success steps, which apply to both. Because a typical dollar against misuse cuts far more of the risk of a survivable catastrophe, a small push carries a large weight: about {{row:proliferation_harm_share}}."
+    },
+    {
+      "id": "proliferation_take_back",
+      "section": "adjustments",
+      "label": "Harm: share of the good that the stronger case for open models takes back",
+      "format": "percent",
+      "formula": "-proliferation_harm_share / (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share + jailbreak_hazard_share)",
+      "explainer": "The route's harm as a share of the value the work would have without it (the value before this harm but after the other benefits and harms): {{row:proliferation_take_back}} at the best guesses. Shown so the write-up and routes cannot go stale when the push share moves."
     },
     {
       "id": "jailbreak_recipe_share",
