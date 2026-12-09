@@ -24,7 +24,7 @@ The model has two branches.
 - **Research and policy engagement**, valued as typical AI safety work. About a fifth of it is about US competitiveness and ordinary national security rather than catastrophes; it counts as a share of other benefits. None of the measures it worked on had become law or rule by the end of 2025, so there is no policy-win branch.
 - **The fellowship.** It counts the fellows who go on to work on AI risk because of it (20%), the years they stay (5), and the fellowship's share among those who trained the same people (all of it at the default: no other programme is known to have trained the same fellows). The employers who pay for the alumni's work are not in that share: their work is mobilised, and the site's one mobiliser setting covers it.
 
-The fellowship gives most of the result (about 85% at the defaults), the research and policy work the rest. Each adjustment is set branch by branch and weighted by the healthy years each branch gives: These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+The fellowship gives most of the result (about 85% at the defaults, as a share of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result), the research and policy work the rest. Each adjustment is set branch by branch and weighted by the healthy years each branch gives:
 
 | Adjustment | Research | Fellowship |
 |---|---|---|
@@ -61,7 +61,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. The first audit round found no high-severity problem. It raised the share of work counted as misuse from 15% to 20%, since two of the year's eight major items are cyber work. It also corrected the fellowship's source and narrowed the range of the sponsor's central costs so none are counted twice. Two verification rounds checked the changes. A later round (credit rule 2.24) took the employers out of the fellowship's pro-rata share and re-checked the branch shares. The audit rounds are in audits/institute-for-ai-policy-and-strategy-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 6).
 
 ### Sources
 
