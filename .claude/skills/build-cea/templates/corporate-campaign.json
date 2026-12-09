@@ -178,6 +178,23 @@
       "explainer": "TEMPLATE: the shared figure for the change (facts/sad_factors.json: battery cage to aviary 2024 SADs; enriched cage to aviary, broiler BCC, shrimp stunned 2025 SADs). A new change gets a new fact with sources and a `change` note; never put a SAD figure inline or adapt the shared one. Set the species section to match, with the ced row's version the figure's."
     },
     {
+      "id": "payer_consumption",
+      "section": "effect",
+      "label": "Spending per person of the people who pay",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "TEMPLATE: spending per person of the shoppers who pay the dearer eggs, valued on their scale (docs/normalization.md 2.21): the US figure here; Europe @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr; low- and middle-income @survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median (with the cost scaled by @compliance_costs.cost_price_level_lmic)."
+    },
+    {
+      "id": "compliance_uov_per_hen_year",
+      "section": "effect",
+      "label": "A pledge's compliance cost per hen-year, in units of value (negative)",
+      "format": "number",
+      "unit": "uov / hen-year",
+      "formula": "-@compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "TEMPLATE: a pledge's compliance cost (docs/normalization.md 2.21, as for a won law: customers pay): the shared cost of a cage-free hen-year (battery-cage hens at @compliance_costs.cage_free_battery_cost_ratio times the enriched-cage gap; enriched-cage hens at 1), on the payers' scale. A broiler campaign uses @compliance_costs.broiler_ecc_cost_per_bird_eur per bird instead; a shrimp or other change gets its own sourced fact."
+    },
+    {
       "id": "years_of_impact",
       "section": "effect",
       "label": "Years a won reform counts before it would have come anyway",
@@ -328,29 +345,29 @@
       "explainer": "The product of the adjustments above."
     },
     {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "animals_affected_per_year * discounted_years * compliance_uov_per_hen_year * cost_adj * (1 + unmodelled_benefits_adj)",
+      "unit": "uov",
+      "explainer": "The hen-years credited, carrying every step their benefit carries but the evidence adjustment (cost_adj), times the cost of each; leakage and substitution scale the cost as they scale the hens' gain."
+    },
+    {
+      "id": "cost_adj",
+      "section": "adjustments",
+      "label": "Adjustments the cost carries (all but the evidence adjustment)",
+      "format": "percent",
+      "formula": "counterfactual_adj * attribution_share * implementation_adj * missing_data_adj",
+      "explainer": "The cost of the hen-years credited follows the same credit, counterfactual, delivery and missing-data steps as their benefit, but not the evidence adjustment, which is about how far the benefit per hen holds up (docs/normalization.md 2.21)."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "SADs averted",
       "format": "number",
       "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
-    },
-    {
-      "id": "payer_consumption",
-      "section": "outcome",
-      "label": "Spending per person of the people who pay",
-      "format": "usd",
-      "formula": "@united_states.ce_expenditure_per_person_2024",
-      "explainer": "TEMPLATE: spending per person of the shoppers who pay the dearer eggs, valued on their scale (docs/normalization.md 2.21): the US figure here; Europe @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr; low- and middle-income @survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median (with the cost scaled by @compliance_costs.cost_price_level_lmic)."
-    },
-    {
-      "id": "compliance_uov",
-      "section": "outcome",
-      "label": "Pledges' compliance costs, units of value (negative)",
-      "format": "number",
-      "unit": "uov",
-      "formula": "-animals_affected_per_year * discounted_years * total_adj / evidence_adj * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + unmodelled_benefits_adj)",
-      "explainer": "TEMPLATE: a pledge's compliance cost (docs/normalization.md 2.21, as for a won law: customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (battery-cage hens at @compliance_costs.cage_free_battery_cost_ratio times the enriched-cage gap; enriched-cage hens at 1), on the payers' scale. A broiler campaign uses @compliance_costs.broiler_ecc_cost_per_bird_eur per bird instead; a shrimp or other change gets its own sourced fact."
     },
     {
       "id": "sads_per_dollar",
@@ -429,7 +446,8 @@
       "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
       "format": "small",
       "unit": "uov / $",
-      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average",
+      "explainer": "The cost per programme dollar carried to the dollar you give by the same donor steps as the animals' days (the donor's share of the cost and the next dollar)."
     },
     {
       "id": "ced_from_uov",
