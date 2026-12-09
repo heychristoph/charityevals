@@ -1,0 +1,68 @@
+{
+  "id": "staff_alumni",
+  "label": "Staff alumni: the counterfactual career uplift a research job gives, and its cap (catastrophic-risk family rule of 9 December 2026)",
+  "rows": [
+    {
+      "id": "years_per_person",
+      "label": "Years a person works on a research organisation's team",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 1.5,
+        "best": 2.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Years a person stays on the team inside the years counted: turns the programme's work-years into the people employed, each of whom can go on to work elsewhere once. A judgment, 1.5 to 4 years. Reference class: fixed-term research posts and early-career roles at small nonprofits, where people move on after about two to four years (no tenure survey of AI-safety organisations found; the Bureau of Labor Statistics' employee-tenure release, https://www.bls.gov/news.release/tenure.nr0.htm, refused automated fetches: to check against the page). The family's own field_work_years (about five years in the field as a whole) is longer because it counts moves between organisations."
+    },
+    {
+      "id": "share_working",
+      "label": "Staff alumni: share of their later field work-years the job adds",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "GovAI, Annual Report 2025 (published early 2026): the closest published alumni follow-up, for a fellowship",
+        "url": "https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf",
+        "page": "p. 11, Talent Development",
+        "quote": "Recent data shows that about 60% of our alumni have settled into a longer-term role in AI governance a year after their fellowship ended",
+        "retrieved": "2026-12-09",
+        "note": "A fellowship's alumni, selected from thousands of applicants for a few dozen places to launch careers, not staff of a research nonprofit; no source measures what a job at a small research nonprofit adds to a person's later work against their other options."
+      },
+      "explainer": "Only the counterfactual career uplift a research job causes: the extra years of work on these risks the people on the team do later, beyond what they would have done anyway. Most staff are hired from the field already and would work in it whatever they did here, and the rest of their later work is their next employer's, which that employer's model credits (nothing is counted twice). So set well below the family's share for people a training programme places (fb_share_working, 20%, 5% to 40%), where the programme launches careers: 10%, 3% to 25%, a judgment. Reference class: GovAI's fellowship alumni (source above: about 60% settled in AI governance a year after, which the site's fellowship models turn into a credited share of 7% to 35%), a programme built to place people, so an upper bound for a job."
+    },
+    {
+      "id": "years_until_effect",
+      "label": "Staff alumni: years from the gift until they start the later work",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 7
+      },
+      "kind": "judgment",
+      "explainer": "Years from the gift until the alumni begin the added field work: the average dollar of a new charity's first five years is spent about two years in, then each person stays about two to three years before moving on (years_per_person). 2 to 7 years, a judgment. Reference class: the same arithmetic as the family's spending-wait rows (the average wait from the gift to the spending, about 2 years for a five-year budget) plus a stay of years_per_person."
+    },
+    {
+      "id": "cap_share",
+      "label": "Staff alumni: the most the route can add, as a share of the result without it",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "The owner's decision of 9 December 2026: count the staff of AI-safety research organisations who go on to field work elsewhere only at a small cap. The route adds at most this share of a model's value without it. A judgment, 10% to 50%: most staff are hired from the field already, so what the job adds to their later work is the least certain route of any model, and uncapped (valued at a model's own mix) it would be larger than the model's own work in several of them. Reference class: the family's other left-out or catch-all routes, which the models hold at +5% to +45% of their result. Read by every model that counts staff alumni (alumni_cap_share)."
+    }
+  ]
+}

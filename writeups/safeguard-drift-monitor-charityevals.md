@@ -45,7 +45,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: the owner's continual-learning idea | ruled out here, an alternative modelled on its own page | — | about a seventh of this result; not added |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | safeguards of open models can be removed on purpose for cents (Qi et al., 2023) |
 | Version: only testing providers' per-fine-tune gates | ruled out | — | a part of this work; alone a smaller reach |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 30% | about +45% by a quick estimate; waits for the family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 2.0 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +352% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** Daily outside testing of hosted systems' misuse safeguards, with test fine-tunes. Memory and per-user drift are not tested: an attacker can shape his own memory on purpose, so drift there adds nothing to misuse, the same reason the sibling idea counts it at the misalignment cut.
 
@@ -62,6 +62,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 - **Adjustments**: the share of the tests that bear on catastrophes, {{row:catastrophe_relevant_share}}; the share that holds given how far hosted systems change, {{row:misuse_learning_deployed_share}}; uptake against a typical project, {{row:eval_uptake_adj}}; the share no one else would do, {{row:ai_counterfactual_adj}}; the charity's share of the credit, {{row:ai_attribution_share_shared}}; the mobiliser's share for the providers' own patches; the site's missing-data discount.
 - **Success**: the charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, and a running one reaches {{row:scale_share_if_running}} of the hoped-for scale; the success step is {{row:success_adj}}. No evidence was found on closure rates by team size or burn, so the shared figure stands.
 - **Side effects**: a net {{row:unmodelled_benefits_adj}} for other evaluators reusing the tests and what the field learns, less false assurance and Goodhart; {{row:speedup_harm_share}} for faster shipping; {{row:hazard_harm_share}} for attack recipes.
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 **Whose figures these are.** The owner's planning assumptions and the evidenced ones:
 
@@ -93,6 +94,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - it does not rest on uptake or the counterfactual: both ideas take the same 0.9 and 25%, so they cancel (an earlier quick estimate that gave "still twice at low uptake" assumed lower uptake for the monitor, for which there is no evidence);
 - the monitor's own judgments pull it down: a catastrophe-relevant share of 0.5 against 0.65, a larger harm from publishing which updates break safeguards (-4% against -2.5%), a larger false-assurance harm, offset by a shorter wait (one year against two);
 - it depends on the shared misuse cut, about 450 times the misalignment cut for survivable catastrophes, a Rethink Priorities placeholder. At the low end of that fact the monitor scores about three and a half times the sibling.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +352% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 So "about seven times" stands as a result of the shared figures and the work split, not of this idea's merits, and the owner's wider idea would catch up only if the part it spends on misuse were larger.
 
 ### Biggest uncertainties
@@ -111,11 +113,13 @@ So "about seven times" stands as a result of the shared figures and the work spl
 - **The share of misuse risk that runs through hosted safeguards**: no separate cut (see above); lowers the result.
 - **Memory, dispositions and learning in the weights**: the owner's wider idea covers them; not added (an alternative).
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site.
-- **Staff who go on to other AI-safety jobs** (about +45% by a quick estimate): left out because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them family-wide.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+352% of the result without the route at the best guess) is left out, which lowers the result.
 
 ### How this model was checked
 
 Built on 9 December 2026 with the build-idea-cea skill from the continual-learning idea's model (the catastrophic-risk template plus the idea rows), with the same structure and the same shared figures; the monitor's own plan, judgments and side effects are typed in rows of their own. The builder did the research without a separate research subagent. Preflight passes; independent audit pending.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

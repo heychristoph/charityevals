@@ -35,10 +35,10 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Companies find or are shown a loyalty and fix the model, or add principal-specific tests to their own audits | modelled | 5% | the owner's own reason; one uptake judgment |
-| Open-weight models audited in full; governments and firms that deploy them avoid or fix a loyal one | modelled | 2% | needs no consent; inside the same uptake judgment |
-| AI security institutes adopt the method in pre-deployment testing | modelled | 1% | inside the same uptake judgment |
-| Delivery: the charity is a contracted auditor for CAISI and the institutes, so closed-model access comes through their agreements | modelled | 1% | raises the share of closed-model audits access allows, inside the same uptake judgment; the owner's version of how to reach closed models |
+| Companies find or are shown a loyalty and fix the model, or add principal-specific tests to their own audits | modelled | 38% | the owner's own reason; one uptake judgment |
+| Open-weight models audited in full; governments and firms that deploy them avoid or fix a loyal one | modelled | 15% | needs no consent; inside the same uptake judgment |
+| AI security institutes adopt the method in pre-deployment testing | modelled | 8% | inside the same uptake judgment |
+| Delivery: the charity is a contracted auditor for CAISI and the institutes, so closed-model access comes through their agreements | modelled | 8% | raises the share of closed-model audits access allows, inside the same uptake judgment; the owner's version of how to reach closed models |
 | Insiders and states deterred from planting a loyalty by standing outside audits | modelled | under 1% | about +10% to +25% of the routes above, inside the same uptake judgment |
 | Audits written into procurement or law | left out | under 1% | no measure proposed; about +5% by a quick estimate |
 | Everyday favouritism found; trust in models governments buy | in a catch-all | under 1% | about +5%, in the benefits share |
@@ -51,7 +51,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Acting before AI automates training (timing) | ruled out | — | the same change as the company routes |
 | Version: audit companies' pipelines instead | ruled out | — | the separate investigations idea, an alternative to this one, not additive, and not the owner's pitch |
 | Version: closed frontier models only | ruled out | — | about a third lower per dollar: a company whose leaders planted a loyalty would refuse access |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 90% | about +900% by a quick estimate for the smaller team, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 5.1 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +204% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** Audits of the models, open-weight ones in full and closed ones where access is granted. The open-weight audits need no one's consent, which matters most where the threat is a company's own leaders.
 
@@ -75,6 +75,7 @@ A loyalty planted in a widely used model could let whoever controls it steer dec
   - the site's missing-data discount, a shared setting read here as {{row:missing_data_adj}} of the research's suggestion (at the default the unmeasured part of the result counts at that share).
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: a net {{row:unmodelled_benefits_adj}} for good outside the modelled routes (everyday favouritism found, trust in models governments buy, what miss rates tell the field, methods reused for other hidden behaviours) less false assurance from clean audits and race dynamics fed by findings about Chinese models; {{row:hazard_harm_share}} for what published methods teach an attacker; {{row:speedup_harm_share}} for speed-up.
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 **The contracted-auditor route, a delivery route inside the model.** The owner's way to reach closed models: the charity is a contracted auditor for CAISI and the AI security institutes. CAISI has pre-deployment agreements with OpenAI and Anthropic (2024) and, by May 2026, Google DeepMind, Microsoft and xAI (from search summaries of secondary pages; to check against NIST's announcement), so access comes through agreements that exist. The model gives it {{row:contract_share}} of the closed-model audits ({{low:contract_share}} to {{high:contract_share}}, the owner's plan at the top: no source says any institute buys loyalty audits from an outside charity), a chance of access under contract of {{row:access_contract}} ({{low:access_contract}} to {{high:access_contract}}; direct requests {{row:access_direct}}), and {{row:contract_keep}} of the value kept where findings stay with the institute. The owner's view that the route solves access is the high end, not the best guess: the agreements are voluntary and a company whose leaders planted a loyalty refuses an institute as it refuses anyone. Contract fees are not netted off the cost. At the best guesses the route lifts access from about 72% to {{row:access_adj}} of full access, at a contract overhead of {{row:contract_admin_per_year}} a year at full use, so the earlier "about the same per dollar" holds. The institutes' own adoption of the method is a separate route, not added.
 
@@ -91,6 +92,7 @@ A loyalty planted in a widely used model could let whoever controls it steer dec
 - how well the audits find loyalties and how far companies act on them ({{row:eval_uptake_adj}}, from {{low:eval_uptake_adj}} to {{high:eval_uptake_adj}} times a typical project);
 - whether any of the work counts against misuse ({{row:ai_misuse_cost_share}}, up to {{high:ai_misuse_cost_share}}): a typical dollar against misuse cuts far more of the risk of a survivable catastrophe, so the high end multiplies the result about tenfold;
 - the share of the work no one else would do, and the charity's share of the credit.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +204% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -112,7 +114,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Overlap with the secret-loyalties investigations idea**: an alternative, not additive; neither runs, so nothing is taken out.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 - **Contract fees from institutes**: they would pay part of the cost; not netted, as public money with other uses, so leaving them in lowers the result.
-- **Staff who go on to other AI-safety jobs** (about +900% by a quick estimate for the smaller team): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+204% of the result without the route at the best guess) is left out, which lowers the result.
 
 ### How this model was checked
 
@@ -123,6 +125,8 @@ A self-review by the builder (audit-cea's checklist for idea models, sources fet
 Round 1 of the independent audit (a separate reviewer, audit-cea) found two high, one medium and seven low problems, now fixed. (1) The same outside groups were cut twice, in the share no one else would do and again in the credit share; they now sit in the first only, and the credit share is taken among those whose work feeds the charity's own audits ({{row:ai_attribution_share_shared}}). (2) Formation Research's September 2026 grant to build and deploy loyalty audits was missing; the share no one else would do is now {{row:ai_counterfactual_adj}}. (3) Deterrence of would-be planters was not named; it is now a route inside the uptake judgment, raised to {{row:eval_uptake_adj}}. The lows: information value, method transfer and race dynamics added to the side-effect share, procurement counted once (left out), the positive grey-box result and AuditBench's black-box finding cited, the misuse share's reasoning quoted from the position paper, a contracted-auditor version ruled out, and the sources aligned with the rows. Round 2 (a scoped check of these fixes) is pending.
 
 Reworked on 9 December 2026 to the owner's new plan: delivery is automated audit tooling plus a small team (about {{row:staff_fte}} research staff beside the founders, against {{row:hand_work_fte}} by hand), built from typed role-by-salary rows with the founders at fair value; the contracted-auditor version for CAISI and the institutes is now a delivery route inside the model (access, contract share and overhead) instead of ruled out; the missing-data discount is named with its value; independent audit pending.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 
