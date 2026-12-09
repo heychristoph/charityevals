@@ -39,13 +39,13 @@ The Association has under nine months of reserves and ran deficits in both of th
 
 ### What drives the result
 
-Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 44. Nearly all the Association's work is on nuclear risk, none of it is grants that another funder might have paid for, and its smaller reserves make the next dollar count for more.
+Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 55. Nearly all the Association's work is on nuclear risk, none of it is grants that another funder might have paid for, and its smaller reserves make the next dollar count for more.
 
 Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from 2.2 to 110.
+- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from 2.5 to 126.
 - **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years.
 - **How likely and how deadly a nuclear war is.** The superforecasters put the chance at half the experts' figure. The share who die in a war the world survives runs from 15% to 85%.
 - **How far the Association's work beats or trails a typical project.** Nothing about it is measured.
@@ -59,7 +59,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed with six small findings, all fixed: a worked count of the unpaid time behind the work and a better source for the absence of a policy win. It also checked that Ploughshares' grants to the Association are not counted twice. A verification round checked the fixes. The rounds are in audits/arms-control-association-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the staff-alumni verification round of that date was done (audits/arms-control-association-charityevals/audit-r5.md); its findings were fixed.
 
 ### Sources
 

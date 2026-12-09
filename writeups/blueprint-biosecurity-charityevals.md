@@ -52,10 +52,10 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **The discount rate.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 25; at an 8% discount rate it is about 1.4.
-- **The years a cut counts.** At one year the result is 0.34; at twenty it is 4.9.
-- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the extinction figure alone moves the result from 0.89 to 8.7.
-- **How much the next dollar does.** From 13.5% to 79% of the past average, the result moves from 0.58 to 3.4.
+- **The discount rate.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 32; at an 8% discount rate it is about 1.5.
+- **The years a cut counts.** At one year the result is 0.39; at twenty it is 5.5.
+- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the extinction figure alone moves the result from 1.0 to 9.8.
+- **How much the next dollar does.** From 13.5% to 79% of the past average, the result moves from 0.65 to 3.8.
 - **Whether far-UVC works and is safe in real buildings.** This is what Blueprint is funding studies to find out; the far-UVC uptake runs from 0.4 to 1.2.
 
 ### What isn't modelled
@@ -69,7 +69,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed, with two medium findings and three low ones, all fixed. A policy memo citing the respirator work turned out to be written by Blueprint's own staff, so that work's uptake fell from 1 to 0.8. The next-dollar figure now cites the right grant records and Founders Pledge's assessment, and rose from 35% to 37%. Two verification rounds checked the changes and passed. Independent audits are in audits/blueprint-biosecurity-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the staff-alumni verification round of that date was done (audits/blueprint-biosecurity-charityevals/audit-r6.md); its findings were fixed.
 
 ### Sources
 
