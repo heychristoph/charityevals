@@ -2,7 +2,7 @@
 Result: 0.07406 years of healthy life per 1,000 dollars (range 0.000–1.016, 21% of draws at or below zero, as audit-model prints them); cause median 0.2985 (×0.248); cause median as audit-model prints it. Verdict: pass.
 Verdict: pass
 Model-sha: a315cb13eb4b073ea8b399f38e6459b7bda9c3f9c375003dd276f8d1042a6979
-Rules: 0.10.1
+Rules: 0.11.0
 Scope: scoped verification of the 2026-12-09 story-wording change (/tmp/fixnotes/story-fix.md): "if the charity succeeds" became "counting the chance the new charity fails"; no row, input or result changed.
 Preflight: passes (no blocking problem)
 Previous round: no open high or medium in round 3.
