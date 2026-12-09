@@ -101,7 +101,9 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
   the biggest uncertainty. `source.url` `https://charityevals.org/<idea-id>`.
 - **Charity record** `charities/<idea-id>.json`: `id`, `name` `"<Title> (idea)"`, `cause`, `summary`
   ("An idea for a new charity, not yet founded: …", and who proposes it). No website, donate link,
-  `spending` or `lines`: there are no accounts. It has its pages and its row on the Ideas page, but stays
+  `spending` or `lines`: there are no accounts, and no logo (an idea has no organisation; its pages show
+  initials, and `npm run check` exempts ideas). Once a charity runs the idea it gets a record of its own,
+  with its logo (build-cea). It has its pages and its row on the Ideas page, but stays
   out of the lists of charities (`isIdeaCharity`, src/engine/model.ts: llms.txt, similar charities); the
   full data files (/llms-full.txt, /data/charities.json) keep every record, the idea's summary saying what it is.
 - `beneficiaries`: OURS in scripts/beneficiary-countries.ts, from the place the programme is set.
@@ -111,7 +113,7 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
   idea is, How the impact would happen, How the model works, What drives the result, Biggest
   uncertainties, What isn't modelled, How this model was checked, Sources. The summary's first sentence
   says it is an idea no one runs yet; the result is a live figure, never compared with a charity.
-- **Story** (docs/story.md): "$1,000 to a new charity …, if the charity succeeds".
+- **Story** (docs/story.md): "$1,000 to a new charity …, counting the chance the new charity fails" (the figure is an expectation that already carries the shared success step; never "if the charity succeeds", which reads as conditional; owner decision 2026-12-09).
 - `gaps` (build-cea Convention 14): every part of the idea, outcome or cost the model leaves out,
   carries in a catch-all share or models with a stand-in, matching the write-up's "What isn't modelled"
   and every route of step 2b left out or in a catch-all.

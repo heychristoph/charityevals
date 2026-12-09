@@ -7,6 +7,7 @@ import { pickValue, type ResolvedModel } from "../engine/model";
 import { formulaText } from "../engine/derive";
 import { formatAssumption, formatValue } from "../lib/format";
 import { filledLabel, plain } from "../lib/labels";
+import { flatTerms, termValue, type Term } from "./terms";
 
 /** A row, followed through rows that only pass another row along (`a = b`, the same number by another id). */
 export function resolve(model: ResolvedModel, id: string): string {
@@ -93,22 +94,39 @@ function tokButton(ctx: Ctx, key: string, t: Token, i: number) {
   return <button key={i} type="button" className={`wk-tok num ${ctx.open.has(k) ? "open" : ""}`} aria-expanded={ctx.open.has(k)} onClick={() => ctx.toggle(k)}>{t.text}</button>;
 }
 
-/** A formula with every number named. A plain sum or product (`a + b + c`, `a × b ÷ c`) is one number a
- * line, each with what it is; anything else is the formula, then each number it reads with what it is. */
+/** `1 − b` or `1 + b` as shown, in b's own format. */
+function shifted(ctx: Ctx, t: Term, key: string): string {
+  const id = key.slice(2);
+  if (key.startsWith("a:")) {
+    const a = lib.assumptions.rows.find((x) => x.id === id)!;
+    return formatAssumption(a, termValue(t, ctx.av[id]));
+  }
+  if (key.startsWith("f:")) {
+    const f = lib.facts.get(id)!;
+    return formatValue(termValue(t, pickValue(f.value)), f.format);
+  }
+  const r = ctx.model.byId.get(id)!;
+  return formatValue(termValue(t, ctx.values[id]), r.format === "integer" ? "number" : r.format);
+}
+
+/** A formula with every number named. A chain of named numbers (`a + b + c`, `a × b ÷ c`, `a × (1 − b)`:
+ * terms.ts) is one number a line, each with what it is; anything else is the formula, then each number
+ * it reads with what it is. */
 function formulaBody(ctx: Ctx, key: string, formula: string): ReactNode {
-  const ts = tokens(formula, ctx.model, ctx.values, ctx.av);
-  const ops = ts.filter((_, i) => i % 2 === 0).map((t) => t.text.trim());
-  const operands = ts.filter((_, i) => i % 2 === 1);
-  const flat = operands.length > 1 && operands.every((t) => t.key) && ops[0] === "" && ops[ops.length - 1] === "" &&
-    (ops.slice(1, -1).every((o) => o === "+" || o === "-") || ops.slice(1, -1).every((o) => o === "×" || o === "÷"));
-  if (flat)
+  const lines = flatTerms(formula)?.map((t) => ({ t, tok: tokens(formulaText(t.ref), ctx.model, ctx.values, ctx.av)[1] }));
+  if (lines?.every((l) => l.tok?.key))
     return (
       <ul className="wk-factors wk-terms">
-        {operands.map((t, i) => (
-          <li key={i}><span className="wk-op">{i ? ops[i].replace("-", "−") : "="}</span> {tokButton(ctx, key, t, i)} <span className="wk-src">{labelOf(ctx, t.key!)}</span></li>
+        {lines.map(({ t, tok }, i) => (
+          <li key={i}>
+            <span className="wk-op">{t.op ?? "="}</span>{" "}
+            {tokButton(ctx, key, t.shift ? { ...tok, text: shifted(ctx, t, tok.key!) } : tok, i)}{" "}
+            <span className="wk-src">{t.shift && <>1 {t.shift} <span className="num">{tok.text}</span> </>}{labelOf(ctx, tok.key!)}</span>
+          </li>
         ))}
       </ul>
     );
+  const ts = tokens(formula, ctx.model, ctx.values, ctx.av);
   const seen = new Set<string>();
   const named = ts.filter((t) => t.key && !seen.has(t.key) && seen.add(t.key));
   return (

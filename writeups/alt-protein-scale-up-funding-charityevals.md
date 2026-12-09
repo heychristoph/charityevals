@@ -48,7 +48,7 @@ At the defaults the greenhouse gases avoided are about two thirds of the good an
 - **Other places**: the other countries the report suggests, and EU-level money, would each need a model.
 - **Crowding in and copying**: private money the plants pull in beyond the loans counted, and other governments copying a UK programme, would raise the result; neither is counted, as for every won policy on the site.
 - **The money's other uses**: the good the displaced spending would have done is not valued separately; the shared cost of public funds runs down to money shifted from other spending.
-- **Other effects of less livestock farming**: land use, biodiversity, antibiotic resistance and pandemic risk have no shared figure and are not counted.
+- **Other effects of less livestock farming**: antibiotic resistance and pandemic risk have no shared figure and are not counted. The species that can live on the land the meat would have used are counted since 8 December 2026, for their own sake, at a value the reader sets.
 - **Jobs and industry in the UK** from domestic plants are mostly moved from elsewhere and paid for by the same public money; not counted.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 

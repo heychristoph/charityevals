@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { buildLibrary, assumptionValues, compute, comparable, isIdeaCharity } from "../src/engine/model";
 import { checkModel } from "../src/engine/check-model";
+import { attributionErrors } from "../src/engine/attribution";
 import { checkCharityStory, checkStory, storyValueSets } from "../src/engine/story";
 import { primaryModel, rankingPlan } from "../src/engine/ranking";
 import { sensitivity } from "../src/engine/sensitivity";
@@ -50,6 +51,9 @@ for (const m of lib.models.values()) {
   const vals = compute(lib, m, av);
   const { errors: own, matched } = checkModel(lib, m, (id) => existsSync(join(root, "writeups", `${id}.md`)), av);
   errors.push(...own);
+  // Credit only where it is due (an evaluator's label only on an import of its own estimate), and every idea a
+  // short name on the Ideas page (src/engine/attribution.ts).
+  errors.push(...attributionErrors(lib, m));
   // A story's steps chain to the model's own result, at the defaults and at other values (src/engine/story.ts).
   // Every model leads its page with a story (docs/story.md); variants inherit their parent's.
   if (!m.story && m.output) errors.push(`${m.id}: no story (docs/story.md; npx tsx scripts/story.ts ${m.id})`);
@@ -150,6 +154,21 @@ for (const m of lib.models.values()) {
     ...dir("giving/lists").map((f) => ({ file: `giving/lists/${f.intermediary}.json`, checked: f.checked as string })),
   ].filter((f) => ageInDays(f.checked, today) > RECHECK_DAYS);
   if (stale.length) console.warn(`\n${stale.length} giving file(s) not checked for over ${RECHECK_DAYS} days (npx tsx scripts/giving-links.ts --stale):\n` + stale.map((f) => `  ! ${f.file} (${f.checked})`).join("\n"));
+}
+
+// Logos (scripts/fetch-logos.ts, generated/logos.json): every charity that isn't an idea, and every
+// evaluator with a website, shows its own logo. Without one its rankings row and page fall back to
+// initials, which is how 35 charities added between 2026-11-18 and 2026-12-03 went out (docs/logos.md).
+{
+  const logos = read(join(root, "generated/logos.json")) as Record<string, { file: string }>;
+  const hint = (id: string) => `npx tsx scripts/fetch-logos.ts --only ${id}, or --source ${id}=<logo url> when its site blocks the fetch`;
+  const missing = (id: string) => !logos[id] || !existsSync(join(root, "public", logos[id].file));
+  for (const c of lib.charities.values()) {
+    if (isIdeaCharity(lib, c.id)) continue;
+    if (missing(c.id)) errors.push(`${c.id}: no logo in generated/logos.json (${hint(c.id)})`);
+  }
+  for (const o of read(join(root, "owners.json")) as { id: string; url?: string }[])
+    if (o.url && missing(`owner-${o.id}`)) errors.push(`owners.json ${o.id}: no logo (${hint(`owner-${o.id}`)})`);
 }
 
 if (errors.length) {

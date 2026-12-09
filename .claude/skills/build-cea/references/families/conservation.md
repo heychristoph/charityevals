@@ -1,8 +1,8 @@
 # conservation (tco2e, uov, WELLBYs, DALYs, ced → daly; unit_cost, past_average for campaigns)
 
 Land and water protection, restoration, species and habitat work, ocean and fisheries campaigns. A
-species saved or a hectare protected isn't on the site's scale; what it does for people and animals
-is. Each branch the evidence supports is counted in its own unit and bridged into healthy years
+hectare protected counts for what it does for people and animals and for its species (the Nature slider,
+2.28). Each branch the evidence supports is counted in its own unit and bridged into healthy years
 (normalization.md 2.6); a branch without evidence stays at 0 with the reason.
 
 ## The chain
@@ -15,6 +15,11 @@ livelihoods    livelihood_people × ln_gain_per_person_year × years × $uov_per
 catastrophe    catastrophe_deaths × annual_risk_reduction × years × catastrophe_value_per_death
 future         annual_risk_reduction × years × future_share_lost × @catastrophe.world_population_long_run
                × future_years_per_person                         (DALYs, counted directly)
+ecosystems     eco_intact_ha_kept = hectares kept from conversion × eco_intactness_lost (@ecosystem, GLOBIO)
+               × S  eco_service_dalys_per_intact_ha (pollination)              → ecosystem_dalys → dalys_direct
+               × κ × (P collapse of services + R Amazon dieback × eco_amazon_share)  → ecosystem_uov
+species        species_kept = eco_intact_ha_kept × eco_species_per_intact_ha (@nature × eco_species_richness_weight)
+               × $species_existence_value (the Nature slider)                  → existence_dalys → dalys_direct
                                                                 → uov_bridged → dalys_from_uov
 wellbeing      nature_people × ls_gain_per_person_year × years  → wellbys_bridged → dalys_from_wellby
 wild animals   wild_animal_years × wild_pain_days_per_animal_year × years × @welfare_ranges.<s>_vs_chicken
@@ -38,6 +43,22 @@ bridge applies the shared deaths per tonne, heat-death delay and value of a deat
   (2.25).
 - `$uov_per_ln_consumption`, `@wellby_factors.wellbys_per_sd_year`, `@gbd_disability_weights.*`,
   `@welfare_ranges.*` (only in `ced_<s>`), `$discount_rate` on every year.
+- `@ecosystem.*` (intactness lost by land use, pollination, the collapse and dieback chances and harms, the
+  fragility multiplier, 1), `@nature.*` (species per hectare, richness by biome) and `$species_existence_value` in the
+  fixed ecosystem and species rows.
+
+## Ecosystem breakdown and species (normalization.md 2.28)
+
+Copy the fixed ecosystem and species rows from an existing forest model. The model sets only:
+
+- `eco_intact_ha_kept`: hectares that would have been converted (× each branch's credit) × `eco_intactness_lost`
+  (the `@ecosystem.intactness_lost_*` fact for the would-be use); 0 for water or unchanged land use.
+- `eco_amazon_share`: the hectares' Amazon share, else `@ecosystem.amazon_share_of_tropical_forest`.
+- `eco_service_weight`: the remote-forest fact, up to 3 in farmland, **0 where a local service is counted**.
+- `eco_species_richness_weight`: the biome's `@nature.richness_*` fact, or a mix.
+
+Take biodiversity, ecosystem services and counted water out of `unmodelled_benefits_adj`. Never add disease
+risk, a dieback's carbon or wild animals' welfare (0) here. Diet models' land spared: 2.28.
 
 ## Evidence to look for
 

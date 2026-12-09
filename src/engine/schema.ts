@@ -149,6 +149,13 @@ export type RowPatch = z.infer<typeof RowPatch>;
 
 export const Cause = z.enum(["global-health", "animal-welfare", "catastrophic-risk", "climate"]);
 
+/** Where a charity is filed on the site: a cause, or `meta` for an organisation whose good comes through
+ * others' work (money moved, careers changed, evaluations and research others act on: Giving What We Can,
+ * 80,000 Hours, GiveWell). Display only: its models keep the cause their value is counted in (`Model.cause`,
+ * a cause-split mover's shares), and `#cause:x` portfolios name their charities in assumptions. */
+export const CharityCause = z.enum([...Cause.options, "meta"]);
+export type CharityCause = z.infer<typeof CharityCause>;
+
 /** Intervention families for charityevals' own models (the build-cea skill). Each prescribes a row
  * structure, so models of the same family can be compared row by row. */
 export const TemplateFamily = z.enum(["direct-health", "cash-income", "wellbeing", "corporate-campaign", "diet-change", "policy-research-meta", "domestic-services", "humanitarian-relief", "medical-research", "companion-animals", "conservation", "rights-advocacy", "catastrophic-risk"]);
@@ -172,7 +179,12 @@ export const Owner = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string(),
+    /** The label beside each of its models on the rankings and the Ideas page. Never "CE" or "AIM" for
+     * anyone but Ambitious Impact: both read as Ambitious Impact (formerly Charity Entrepreneurship). */
     short: z.string(),
+    /** The label inside its dot on a rankings row with several evaluators, where `short` is too long to fit
+     * (about five characters at most); `short` when unset. */
+    mark: z.string().optional(),
     /** None for an umbrella owner, such as charities' own analyses. */
     url: z.string().url().optional(),
     kind: z.enum(["evaluator", "charityevals"]),
@@ -192,7 +204,7 @@ export const Charity = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string(),
-    cause: Cause,
+    cause: CharityCause,
     /** A narrower area within the cause (ai, biosecurity, nuclear, democracy, livelihoods), for a money
      * mover's split that names one: `#cause:<area>` averages it like a cause (docs/normalization.md 2.8). */
     area: z.enum(["ai", "biosecurity", "nuclear", "democracy", "livelihoods"]).optional(),

@@ -1,6 +1,6 @@
 {
   "id": "animal-talent-placements-charityevals",
-  "name": "Talent placements outside of direct animal orgs: a placement fellowship for government, food-company, research and finance roles in the UK and EU (charityevals idea model, 2026)",
+  "name": "Talent placements beyond animal groups (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
   "beneficiaries": "destinations",
@@ -112,7 +112,7 @@
     }
   ],
   "story": {
-    "sentence": "A new charity placing people who care about farm animals in government, food companies, research and finance would place one person in such a role for about **{cost_total / careers_changed|$}** donated, if it succeeds.",
+    "sentence": "A new charity placing people who care about farm animals in government, food companies, research and finance would place one person in such a role for about **{cost_total / (careers_changed * success_adj)|$}** donated, counting the chance the new charity fails.",
     "questions": {
       "career_forgone_pay": "How much pay does a placed person give up for the cause?",
       "career_counterfactual_share": "How many of the placements would have happened anyway?",
@@ -126,15 +126,15 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "÷ {cost_total / careers_changed|$}",
+        "op": "÷ {cost_total / (careers_changed * success_adj)|$}",
         "text": "per person placed"
       },
       {
-        "total": "1000 * careers_changed / cost_total",
+        "total": "1000 * careers_changed * success_adj / cost_total",
         "text": "people placed in roles with levers on farm animal welfare"
       },
       {
-        "op": "× {result / (1000 * careers_changed / cost_total)}",
+        "op": "× {result / (1000 * careers_changed * success_adj / cost_total)}",
         "text": "years of healthy life for each, from the pay they give up for the cause over the years they stay, after the share the charity caused, its share of the credit and the chance it succeeds"
       },
       {
