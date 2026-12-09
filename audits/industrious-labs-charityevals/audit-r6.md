@@ -2,7 +2,7 @@
 
 Result: 0.005284 t CO₂e/$ = 0.001366 years of healthy life per $1,000 (range 2.614e-4 – 0.007209, 0% of draws at or below zero, as audit-model prints them); cause median 7.074e-4 (x1.931). Main was 0.00134 (+1.9%). Composition at the defaults: native tonnes 19% of the net (heat about 87% of a tonne); the rules' health and compliance bridge 81%.
 Verdict: pass
-Model-sha: c6d1f8190a0d06eebabb07563f51897519881c8b19b9c4e9c90b793744db214e
+Model-sha: 228426ef88ec62abfb1af8f8b131a6a5b838e0a8506b327a2a2579073131b8db
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, one row: the `tco2e_from_*` bridge formula, plus the rows that read it): the tipping factor (1 + @climate.tipping_feedback_vs_heat_deaths) on the heat part and the species term (tcre_c_per_tco2 x extinction_share_per_c x species_total x the tonne's discounting x $species_existence_value x $uov_per_daly) in this model's copy of the tonne conversion; the summary, write-up and routes text that quote the result or its composition. Programmes, reach, cost and effect are as in the previous round and not re-audited.
 Preflight: no new blocking line (high gaps gaps: no gaps list: name every programme, outcome or cost the model leaves out, ; the diff touches neither routes nor gaps, so any listed line is pre-existing on main). audit-model: no high finding, all normalization invariants hold.
@@ -32,3 +32,5 @@ No open high or medium from this rule. Findings marked pre-existing are on main 
 The rule adds two shared judgments to this model's tonne: the tipping factor (0.10, range 0 to 0.25) and `$species_existence_value` (400, range 4 to 50,000; at 0 the result falls by the species part above, +2.2% per tonne). The result's own top drivers are unchanged from the previous round (see the tornado in audit-model).
 
 Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline unchanged, against b36c2df4.
+
+Re-stamped (9 Dec 2026), rule climate-growth-damages: Summary/write-up figures restated for the climate-growth-damages rule (shared fact 0.6 -> 2.05); rows unchanged; audited under that rule change's round 1. Mechanical: headline 0.001366 → 0.001567 (+15%), 13 rows changed, against e2c8e91f.

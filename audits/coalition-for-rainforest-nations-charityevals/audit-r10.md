@@ -2,7 +2,7 @@
 
 Result: -0.0003633 years of healthy life per $1,000 (range -0.05241 – 0.03769, 49% of draws at or below zero, as audit-model prints them). Main (844622f8) was -0.0005944: the harm is 39% smaller. Composition at the defaults (outcome -1.77 healthy years a year before cost): the finance goal's net harm as before; the forest branches' species +0.81 (about a third of the harm taken off, as the summary and write-up say), pollination +0.04 and breakdown risk +0.02 (ecosystem_uov 1.2 units of value); the tipping factor and the tonne's species term move the tonnes a few percent.
 Verdict: pass
-Model-sha: 6340b65b50d7c4b4b338d51c61ae87196331a437d3f65f42fa358841730c8103
+Model-sha: fbca9ac9f6e547f9bfc556636fa6f1c5b848b4f12067166ce415f004ad1cfc1a
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, 39 rows): the tipping factor and species term in `dalys_from_tco2e`; the conservation rows (`eco_intactness_lost`, `rbf_intact_ha`, `itmo_intact_ha`, `rbf_amazon_share`, `itmo_amazon_share`, `eco_intact_ha_kept`, `eco_amazon_intact_ha_kept`, S/P/R rows, `species_kept`, `existence_dalys`), their sums into `uov_bridged` and `dalys_direct`, the branch weights `rbf_dalys_raw`/`itmo_dalys_raw`, the summary and the write-up bullet. Programmes, reach, cost and the finance branch are as in round 9 and not re-audited.
 Preflight: 1 blocking line (gaps: no gaps list), pre-existing on main, out of scope. No new blocking line.
@@ -28,3 +28,5 @@ Checks (all pass unless a finding says otherwise):
 The result's sign is still the finance goal's (`fin_new_aid_share` first in the tornado). `$species_existence_value` is now second (at 50,000 the result turns positive, 0.022). The ecosystem inputs this model sets (Amazon shares, intactness class) move the result under 1%.
 
 Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline unchanged, against b36c2df4.
+
+Re-stamped (9 Dec 2026), rule climate-growth-damages: Summary/write-up figures restated for the climate-growth-damages rule (shared fact 0.6 -> 2.05); rows unchanged; audited under that rule change's round 1. Mechanical: headline -0.0003633 → 0.00005316 (+1.1e+2%), 29 rows changed, against e2c8e91f.

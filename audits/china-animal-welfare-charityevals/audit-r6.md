@@ -1,7 +1,7 @@
 # Audit: china-animal-welfare-charityevals, round 6
 Result: 0.1160 ced/$ = 3.077e-4 years of healthy life per 1,000 dollars (unchanged from round 5). Verdict: **pass** (no high or medium open; four lows).
 Model-sha: dafb3634c788814a10b9c0b4b980c52fdbc09f71a3cdcc20107ab03f218a79ef
-Rules: 0.11.4
+Rules: 0.12.1
 Scope: this round checks round 5's only medium (two stale write-up figures), whether any other write-up number contradicts the model, and whether anything in the model changed since round 5 (commit f9fb8f7c). It covers commits 79a6ae6a (the write-up wording) and 64662cf7 (the site data regenerated after a merge).
 Preflight: pass. Two lows, both known: generated/distributions.json is stale, and the prose types "$60,000". `npx tsx scripts/headlines.ts china-animal-welfare-charityevals` prints 0.000307652.
 

@@ -82,7 +82,7 @@ The [model](/the-nature-conservancy) follows the site's conservation template. E
 
 ### What drives the result
 
-At the defaults the Pará cattle rule gives nearly two fifths of the result (the species its forest holds and the pandemic-risk step), PRANA about a third, Chaco soy about a seventh and the Ecuador deal about a fifteenth. Protection policy, restoration and land bought give a little each; adaptation, local incomes, the fisheries rules, siting maps, foodscapes and mine-land solar almost nothing.
+At the defaults the Pará cattle rule gives nearly two fifths of the result (the species its forest holds and the pandemic-risk step), PRANA about three tenths, Chaco soy about a seventh and the Ecuador deal about a fifteenth. Protection policy, restoration and land bought give a little each; adaptation, local incomes, the fisheries rules, siting maps, foodscapes and mine-land solar almost nothing.
 
 The biggest swings:
 
