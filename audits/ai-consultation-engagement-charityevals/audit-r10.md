@@ -1,0 +1,17 @@
+# Audit: ai-consultation-engagement-charityevals, round 10 (scoped verification of rule cattle-transport)
+Result: -0.006132 ced/$ = -0.00003628 years of healthy life per 1,000 dollars (range -0.2224 – 0.03703, 51% of draws at or below zero, as audit-model prints them); cause median 0.001863 (×-0.019). Verdict: fix needed.
+Model-sha: 96ec50e6dc1aba8ff872b0a3f25150673a7d177e57cfafca8e7d6b19c7b53675
+Rules: 0.17.0
+Scope: only what rule cattle-transport changed for this model. The model file and write-up are byte-identical to round 9 (same Model-sha); the headline moved 0.00003051 → -0.00003628 through shared rows only: `$uov_per_ln_consumption`'s lives-added term (`animal_dalys_per_person_year_*`, reading `lives.sads_per_person_year` 98.35 → 95.03 and the restated meal shares), which changes `compliance_uov`, `people_uov`, `people_uov_per_donor_dollar`, `ced_from_uov`.
+Preflight: not re-run beyond the check that nothing in the model changed (round 9: pass).
+Previous round (r9): pass, no open high or medium.
+
+Checks:
+1. The move is the rule's: no row, value or text of the model changed; the shift comes from the lives-added channel, as the record says. Direction right: a person-year of income now carries less animal harm, so the money the farms and shoppers lose to the won reforms counts as more of a loss, and the near-cancelling net turns negative.
+2. Applied as it says: no. The rule moved the meal's ruminant part out of `meal_sads_share_pig` into `meal_sads_share_cattle` but the five `animal_dalys_per_person_year_*` rows read only the fish, chicken and pig shares, so a person-year's cattle suffering is dropped from the channel (rule audit, inventory/rule-changes/cattle-transport-audit-r1.md, finding 1). In a scratch copy with the cattle term added, this model comes to -0.00002134, not -0.00003628: the sign flip stands, its size is 41% smaller.
+3. Text: the summary and write-up read the result and the loss-to-gain multiple live (`{{result}}`, `{{row:sign_turn_weight_multiple}}`), say "close to zero" and "about half of the draws at or below zero" (51%): not stale. The story sentence ("but cost the farms and shoppers … more") matches a negative result.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | high | normalization | shared `animal_dalys_per_person_year_*` (assumptions/default.json), read through `$uov_per_ln_consumption` in `payer_uov_per_dollar` | The lives-added channel drops the person-year's cattle share (shares read sum to 0.972), cutting the animal harm of a person-year 10.4% in chicken days instead of about 5.6%; this model's move is overstated. | Scratch copy with `+ @sad_factors.meal_sads_share_cattle … @welfare_ranges.cattle_vs_chicken …` added to the five rows: -0.00003628 → -0.00002134. | The shared fix in the rule audit's finding 1 (cattle term with `lives.bovine_supply_*` in each of the five rows); no edit to this model. Then a verification round on the new headline. | +41% (-0.0000363 → -0.0000213), sign unchanged |
+| 2 | low | presentation | write-up, "The version modelled" | "about 0.018 years of healthy life per 1,000 dollars at the ratio's low end" is stale from an earlier rule: audit-model's tornado gives 0.0246 at `step_vs_reform_cost_ratio` 0.3. Not this rule's. | Tornado line for `step_vs_reform_cost_ratio`. | "about 0.025" (or read it live). | Text only |

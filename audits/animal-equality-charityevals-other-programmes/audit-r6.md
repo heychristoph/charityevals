@@ -1,5 +1,5 @@
 # Audit: animal-equality-charityevals-other-programmes, round 6
-Model-sha: 279f7847832d67454fc85eccbb3add65e44480850f3739524379a551dc1741e7
+Model-sha: 22b7a824082bd97abe6e6953941cf731fcac1c946ac66aa9b0883935daa9b1ff
 Rules: 0.16.1
 Verdict: pass (no open high or medium)
 Result: 0.2435 ced/$ = 0.001441 years of healthy life per $1,000 (range 4.938e-5 - 0.01539, 0% of draws at or below zero).
@@ -17,3 +17,5 @@ Checked and fine:
 - Text: the explainer and the write-up paragraph both say "on: money's share of money plus volunteers' time; off, the default: the money takes the whole credit" and agree with each other and with the formula; the "{{row:cash_credit_share}}" placeholder now shows 100% at the default, matching "the money takes the whole credit". The media-branch "about 2%" remark is unchanged and applies with the switch on.
 - Engine change #135 (every single event drawn at its chance in that draw): no change in this model's structure; the tornado order is unchanged from round 5 for the top drivers. Preflight passes (no blocking line); the medium `shared-fact us_meal_mix` is as in rounds 1-4 (judged acceptable, a low for the owner).
 - No new high or medium.
+
+Re-stamped (10 Dec 2026), rule cattle-transport: Rule cattle-transport (and its fixes) applied onto main after this model merged: the cattle species term. Mechanical: headline 0.001441 → 0.001437 (−0.26%), 21 rows changed, against 5f749f17.

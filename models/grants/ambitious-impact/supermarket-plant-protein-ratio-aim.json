@@ -190,7 +190,8 @@
   "species": [
    "chicken",
    "fish",
-   "pig"
+   "pig",
+   "cattle"
   ]
  },
  "theoretical": {
@@ -198,7 +199,7 @@
   "url": "https://zenodo.org/records/16314128",
   "checked": "2026-12-01"
  },
- "story": {"sentence":"$1,000 pays for **{1000 / cost_per_success|%} of a successful campaign** for Australian supermarkets to sell 60% of their protein from plants, sparing farm animals **{1000 * (ced_chicken + ced_fish + ced_pig)} days of disabling pain** (counted as a chicken's) and keeping **{1000 * tco2e_bridged} tonnes of greenhouse gases** out of the air.","questions":{"scenario_factor":"How much more or less than Ambitious Impact's main estimate does the campaign achieve, between its conservative and optimistic scenarios?","years_counted":"How many years sooner do supermarkets reach the 60:40 protein ratio because of the campaign?","mobiliser_share":"How much of the good done by the supermarkets that change counts as the campaign's own?","health_dalys_per_kg_meat":"How many healthy years do eaters gain for each kilogram of meat they don't eat?","methane_share":"How much of the greenhouse gas from these animal products is methane?","production_response":"When shoppers buy one kilogram less of meat, how much less is produced?","discount_rate":"How much less does good done next year count than good done today?","cut_reaches_eaters":"When supermarkets shift their protein sales toward plants, how much of the shift is people eating less meat, fish, eggs and milk, rather than more plant protein sold or meat bought elsewhere?"},"steps":[{"total":"1000|$","text":"given to a new charity campaigning for supermarket protein commitments in Australia"},{"op":"÷ {cost_per_success|$}","text":"the cost of one successful campaign in today's money, counting the failed attempts expected for each success"},{"total":"1000 / cost_per_success|%","text":"of a successful campaign"},{"op":"× {cost_per_success * (ced_chicken + ced_fish + ced_pig)}","text":"days of disabling pain a successful campaign spares farm animals, counted as a chicken's, in today's terms, after the share of the shift that is less animal food eaten and the share of good credited to the supermarkets"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig)","text":"days of a chicken's disabling pain spared"},{"op":"× {result * (ced_chicken + ced_fish + ced_pig) / ced_per_donor_dollar / (1000 * (ced_chicken + ced_fish + ced_pig))}","text":"years of healthy life for each, weighing a chicken's pain with your values"},{"total":"result * (ced_chicken + ced_fish + ced_pig) / ced_per_donor_dollar|y","text":"years of healthy life from the animals"},{"op":"+ {result * ced_from_tco2e / ced_per_donor_dollar|y}","text":"from the greenhouse gases the animal products would have released"},{"op":"+ {result * ced_from_daly / ced_per_donor_dollar|y}","text":"from eaters' health, eating less meat and fish"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for **{1000 / cost_per_success|%} of a successful campaign** for Australian supermarkets to sell 60% of their protein from plants, sparing farm animals **{1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)} days of disabling pain** (counted as a chicken's) and keeping **{1000 * tco2e_bridged} tonnes of greenhouse gases** out of the air.","questions":{"scenario_factor":"How much more or less than Ambitious Impact's main estimate does the campaign achieve, between its conservative and optimistic scenarios?","years_counted":"How many years sooner do supermarkets reach the 60:40 protein ratio because of the campaign?","mobiliser_share":"How much of the good done by the supermarkets that change counts as the campaign's own?","health_dalys_per_kg_meat":"How many healthy years do eaters gain for each kilogram of meat they don't eat?","methane_share":"How much of the greenhouse gas from these animal products is methane?","production_response":"When shoppers buy one kilogram less of meat, how much less is produced?","discount_rate":"How much less does good done next year count than good done today?","cut_reaches_eaters":"When supermarkets shift their protein sales toward plants, how much of the shift is people eating less meat, fish, eggs and milk, rather than more plant protein sold or meat bought elsewhere?"},"steps":[{"total":"1000|$","text":"given to a new charity campaigning for supermarket protein commitments in Australia"},{"op":"÷ {cost_per_success|$}","text":"the cost of one successful campaign in today's money, counting the failed attempts expected for each success"},{"total":"1000 / cost_per_success|%","text":"of a successful campaign"},{"op":"× {cost_per_success * (ced_chicken + ced_fish + ced_pig + ced_cattle)}","text":"days of disabling pain a successful campaign spares farm animals, counted as a chicken's, in today's terms, after the share of the shift that is less animal food eaten and the share of good credited to the supermarkets"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)","text":"days of a chicken's disabling pain spared"},{"op":"× {result * (ced_chicken + ced_fish + ced_pig + ced_cattle) / ced_per_donor_dollar / (1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle))}","text":"years of healthy life for each, weighing a chicken's pain with your values"},{"total":"result * (ced_chicken + ced_fish + ced_pig + ced_cattle) / ced_per_donor_dollar|y","text":"years of healthy life from the animals"},{"op":"+ {result * ced_from_tco2e / ced_per_donor_dollar|y}","text":"from the greenhouse gases the animal products would have released"},{"op":"+ {result * ced_from_daly / ced_per_donor_dollar|y}","text":"from eaters' health, eating less meat and fish"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_costs_year_1",
@@ -3382,10 +3383,17 @@
    "format": "percent"
   },
   {
-   "id": "meal_share_mammals",
-   "label": "Share of a meat or fish meal's SADs on cattle, sheep and pigs",
+   "id": "meal_share_pigs",
+   "label": "Share of a meat or fish meal's SADs on pigs",
    "section": "meals",
-   "formula": "(sads_total_beef_cows + sads_total_sheep + sads_total_pigs) / meat_fish_sads_sheet",
+   "formula": "sads_total_pigs / meat_fish_sads_sheet",
+   "format": "percent"
+  },
+  {
+   "id": "meal_share_ruminants",
+   "label": "Share of a meat or fish meal's SADs on beef cattle and sheep",
+   "section": "meals",
+   "formula": "(sads_total_beef_cows + sads_total_sheep) / meat_fish_sads_sheet",
    "format": "percent"
   },
   {
@@ -3514,10 +3522,10 @@
   },
   {
    "id": "sads_pig",
-   "label": "SADs averted per dollar you give: pigs and other mammals",
+   "label": "SADs averted per dollar you give: pigs",
    "section": "species",
-   "formula": "sads_per_donor_dollar * (meat_fish_sads * meal_share_mammals + dairy_sads) / meal_sads_per_year",
-   "explainer": "Pigs, beef cattle, sheep and dairy cows, counted as pigs as in every meal model.",
+   "formula": "sads_per_donor_dollar * meat_fish_sads * meal_share_pigs / meal_sads_per_year",
+   "explainer": "The meat and fish meals' SADs times the pigs' share of Ambitious Impact's meat and fish SADs.",
    "format": "number"
   },
   {
@@ -3538,17 +3546,33 @@
   },
   {
    "id": "ced_pig",
-   "label": "Chicken-equivalent pain days averted per dollar you give: pigs and other mammals",
+   "label": "Chicken-equivalent pain days averted per dollar you give: pigs",
    "section": "species",
    "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
    "explainer": "The SADs for pigs and other mammals with the pig weight built into the 2024 SADs (63.3% of a person's) taken out, and Rethink Priorities' estimate of how much pigs can suffer relative to a chicken put in.",
    "format": "number"
   },
   {
+   "id": "sads_cattle",
+   "label": "SADs averted per dollar you give: cattle, sheep and goats",
+   "section": "species",
+   "formula": "sads_per_donor_dollar * (meat_fish_sads * meal_share_ruminants + dairy_sads) / meal_sads_per_year",
+   "explainer": "The meat and fish meals' SADs times beef cattle's and sheep's share of Ambitious Impact's meat and fish SADs, plus the dairy servings' SADs (the shared dairy figure, at the 2024 cattle weight).",
+   "format": "number"
+  },
+  {
+   "id": "ced_cattle",
+   "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+   "section": "species",
+   "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+   "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4).",
+   "format": "number"
+  },
+  {
    "id": "ced_per_donor_dollar",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "section": "species",
-   "formula": "ced_chicken + ced_fish + ced_pig + ced_from_tco2e + ced_from_daly",
+   "formula": "ced_chicken + ced_fish + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly",
    "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain.",
    "format": "number"
   }

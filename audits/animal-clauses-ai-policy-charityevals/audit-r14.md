@@ -1,6 +1,6 @@
 # Audit: animal-clauses-ai-policy-charityevals, round 14 (verification of rule reform-speedup)
 Result: 0.00003466 years of healthy life per 1,000 dollars (range -2.7e-10 – 42672, as the page shows it). Verdict: pass.
-Model-sha: 5afe9521d4495ec47c8e226927b0c3bac74368b9fac84a26f37b65b1e5ebe66b
+Model-sha: 14e711edb137aead26bde7deaa5de05d209c0352ffca58380689430846d12a21
 Rules: 0.15.1
 Scope: scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9): rows that read the removed $win_years_counted now read @reform_speedup.<kind>. `git diff 95314ddc..HEAD` on the model and write-up: only the rule's changes (formula to @reform_speedup.catastrophic_policy, reworded explainers/notes naming the slider); no other row changed. Kind used: catastrophic_policy.
 Previous round (r13): pass.
@@ -13,3 +13,5 @@ Checks:
 No open high or medium.
 
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main (#130-#132) into the reform-speedup branch: both sides' changes combined. Mechanical: headline 0.00003466 → 0.0002105 (+5.1e+2%), 9 rows changed, against 8b6a06ab.
+
+Re-stamped (10 Dec 2026), rule cattle-transport: Cattle get their own suffering figures and welfare range, and live transport is counted: the replaced meal, its species shares (a new cattle, sheep and goats share at Ambitious Impact's 2024 cattle weight), the alternative-protein meal, the dairy serving and the person-year are rebuilt on the shared dairy, calf, veal and beef figures and the per-journey transport figures (facts built by scripts/_cattle-transport-facts.py); welfare_ranges.cattle_vs_chicken becomes cattle's own judgment (the pig's range times Ambitious Impact's cattle-to-pig sentience ratio); every model that counted cattle in its pig row gets sads_cattle and ced_cattle; Compassion in World Farming's other campaigns get a live-export branch (Stena Line's end of calf shipments from Ireland to France) in place of part of their catch-all. Mechanical: headline 0.0002105 → 0.0002099 (−0.25%), 19 rows changed, against the tree before the rule.

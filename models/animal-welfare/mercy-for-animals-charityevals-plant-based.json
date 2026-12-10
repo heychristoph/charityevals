@@ -1540,10 +1540,10 @@
     {
       "id": "sads_pig",
       "section": "species",
-      "label": "SADs averted per dollar you give: pigs and other mammals (dairy cows included)",
+      "label": "SADs averted per dollar you give: pigs and other mammals",
       "format": "number",
-      "formula": "sads_per_donor_dollar * (meal_share_of_sads * @sad_factors.meal_sads_share_pig + (1 - meal_share_of_sads))",
-      "explainer": "The meals' mammal share plus the dairy servings (mammals counted as pigs, as the shared dairy figure is)."
+      "formula": "sads_per_donor_dollar * meal_share_of_sads * @sad_factors.meal_sads_share_pig",
+      "explainer": "The meals' share for pigs and other non-ruminant mammals."
     },
     {
       "id": "ced_pig",
@@ -1552,6 +1552,22 @@
       "format": "number",
       "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
       "explainer": "The standard species step (normalization.md 2.4); don't edit it."
+    },
+    {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * (meal_share_of_sads * @sad_factors.meal_sads_share_cattle + (1 - meal_share_of_sads))",
+      "explainer": "The meals' ruminant share plus the dairy servings (dairy cows and their calves; the shared dairy figure is stored at the 2024 cattle weight)."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
       "id": "mix_meal_years",
@@ -1661,7 +1677,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence + ced_from_uov",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence + ced_from_uov",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days, plus the tonnes, the eaters' health and the institutions' savings through their bridges."
     }
@@ -1677,7 +1693,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   }
 }

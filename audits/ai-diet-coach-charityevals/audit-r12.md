@@ -2,7 +2,7 @@
 
 Result: 0.3576 ced/$ = 0.002116 years of healthy life per $1,000 (range 0 - 0.01704, 18% of draws at or below zero, as audit-model prints them), unchanged by the fix. Composition at the defaults, recomputed from the rows (ced_* over ced_per_donor_dollar 0.35760): tonnes 50.7%, health 17.8%, animals 21.7% (fish 6.7%, chickens 11.2%, pigs 3.8%), species on freed land 9.8%.
 Verdict: pass
-Model-sha: e587ca4431f0efbd57c4e3a0da221d87e2a15a3ef1705b6ea2b35f4f62e9d4b7
+Model-sha: 2492ba553bd9d976de52e036c065bc7069f29aa8fd89d3c4f83f89dc0deb615f
 Rules: 0.11.1
 Scope: the findings of round 11 and the text-only changes made for them (`git diff 38123601..df130819` on the model and write-up: summary, two explainers, the species-split gap note, the four route shares and notes, the write-up route table and species-split bullet); each typed share and composition word recomputed from the rows.
 Preflight: `npx tsx scripts/preflight.ts ai-diet-coach-charityevals`: passes; the only line is low 'simulation out of date' (restamped at the build), which main shows too. audit-model: result as in round 11, one low finding (spread), pre-existing.
@@ -29,3 +29,5 @@ No new high or medium from the fix: no row value or formula changed (sha differs
 As in round 11: `species_existence_value`, `missing_data_discount`, `tail_years`, `evidence_adj`, `rel_reduction_3m`. Nothing numeric changed.
 
 Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.002116 → 0.01298 (+5.1e+2%), 5 rows changed, against 9fde95c3.
+
+Re-stamped (10 Dec 2026), rule cattle-transport: Cattle get their own suffering figures and welfare range, and live transport is counted: the replaced meal, its species shares (a new cattle, sheep and goats share at Ambitious Impact's 2024 cattle weight), the alternative-protein meal, the dairy serving and the person-year are rebuilt on the shared dairy, calf, veal and beef figures and the per-journey transport figures (facts built by scripts/_cattle-transport-facts.py); welfare_ranges.cattle_vs_chicken becomes cattle's own judgment (the pig's range times Ambitious Impact's cattle-to-pig sentience ratio); every model that counted cattle in its pig row gets sads_cattle and ced_cattle; Compassion in World Farming's other campaigns get a live-export branch (Stena Line's end of calf shipments from Ireland to France) in place of part of their catch-all. Mechanical: headline 0.01298 → 0.01296 (−0.20%), 14 rows changed, against the tree before the rule.

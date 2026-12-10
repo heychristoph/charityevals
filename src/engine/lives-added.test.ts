@@ -136,17 +136,45 @@ describe("the lives a result adds", () => {
     expect(at({ pain_free_time_good: 1 })).toBeCloseTo(2 * sads, 9);
     // By hand: the farmed birds and pigs among the animals of the world's average diet, their days alive
     // less their days of pain, a day at 1/365 of a healthy year, in the meal's own suffering days.
-    const chicken = fact("aim_sads.chicken_2024"), pig = fact("aim_sads.pig_2024"), fish = fact("aim_sads.fish_2024");
+    const chicken = fact("aim_sads.chicken_2024"), pig = fact("aim_sads.pig_2024"), fish = fact("aim_sads.fish_2024"), cattle = fact("aim_sads.cattle_2024");
     const birdDays = (fact("lives.lifespan_days_broiler") - fact("lives.sads_per_broiler") / chicken + fact("lives.lifespan_days_laying_hen") - fact("lives.sads_per_laying_hen") / chicken) / 2;
     const pigDays = (fact("lives.lifespan_days_pig") - fact("lives.sads_per_piglet") / pig) * fact("welfare_ranges.pig_vs_chicken");
     const goodDays = (fact("lives.farmed_birds_per_person_year") * birdDays + fact("lives.farmed_mammals_per_person_year") * pigDays) / fact("lives.animals_per_person_year");
-    const cedPerSad = (fact("sad_factors.meal_sads_share_fish") / fish) * fact("welfare_ranges.fish_vs_chicken") + fact("sad_factors.meal_sads_share_chicken") / chicken + (fact("sad_factors.meal_sads_share_pig") / pig) * fact("welfare_ranges.pig_vs_chicken");
+    const cedPerSad = (fact("sad_factors.meal_sads_share_fish") / fish) * fact("welfare_ranges.fish_vs_chicken") + fact("sad_factors.meal_sads_share_chicken") / chicken + (fact("sad_factors.meal_sads_share_pig") / pig) * fact("welfare_ranges.pig_vs_chicken") + (fact("sad_factors.meal_sads_share_cattle") / cattle) * fact("welfare_ranges.cattle_vs_chicken");
     const good = (fact("sad_factors.animals_spared_per_meal_replaced") * goodDays) / (365 * av.daly_per_sad) / cedPerSad;
     expect(at({ never_started_weight: 1, pain_free_time_good: 1 })).toBeCloseTo(2 * (sads - good), 6);
     expect(at({ never_started_weight: 0.5, pain_free_time_good: 0.2 })).toBeCloseTo(2 * (sads - 0.1 * good), 6);
     // Counted in full, a spared animal's good days outweigh its pain: sparing it is then a loss.
     expect(good).toBeGreaterThan(sads);
     expect(at({ never_started_weight: 1, pain_free_time_good: 1 }, "evaluator")).toBeCloseTo(2 * sads, 9);
+  });
+
+  it("count every species of the person-year in the animals a person eats, scaled by the group's own meat", () => {
+    // By hand from the facts (rule cattle-transport-fixes): fish, chickens, pigs and cattle, sheep and goats, each
+    // share at its 2024 weight taken out and its welfare range put in, scaled by the group's supply over the world's.
+    const quiet = { ...av, never_started_weight: 0 };
+    const species = [
+      ["fish", "fish", "fish"],
+      ["chicken", "poultry", "chicken"],
+      ["pig", "pig", "pig"],
+      ["cattle", "bovine", "cattle"],
+    ] as const;
+    const shares = species.reduce((s, [sp]) => s + fact(`sad_factors.meal_sads_share_${sp}`), 0);
+    expect(shares).toBeCloseTo(1, 3);
+    for (const g of ["low_income", "lower_middle_income", "upper_middle_income", "high_income", "world"]) {
+      const ced = species.reduce((s, [sp, supply, wr]) => {
+        const ratio = g === "world" ? 1 : fact(`lives.${supply}_supply_${g}`) / fact(`lives.${supply}_supply_world`);
+        return s + (fact(`sad_factors.meal_sads_share_${sp}`) * ratio) / fact(`aim_sads.${sp}_2024`) * fact(`welfare_ranges.${wr}_vs_chicken`);
+      }, 0);
+      const byHand = av.chicken_vs_person * av.daly_per_sad * fact("sad_factors.production_response") * fact("lives.sads_per_person_year") * ced;
+      const probe = toy(`probe-${g.replace(/_/g, "-")}`, { USA: 1 }, [{ id: "out", label: "out", formula: `$animal_dalys_per_person_year_${g}` }]);
+      const l = buildLibrary([probe], { ...assumptions, common: { ...assumptions.common, benchmark: probe.id } }, facts);
+      expect(l.errors, g).toEqual([]);
+      expect(compute(l, l.models.get(probe.id)!, quiet).out, g).toBeCloseTo(byHand, 9);
+      // The cattle term is in it: without it the figure would be lower by the cattle share's part.
+      const cattle = fact("sad_factors.meal_sads_share_cattle") * (g === "world" ? 1 : fact(`lives.bovine_supply_${g}`) / fact("lives.bovine_supply_world")) / fact("aim_sads.cattle_2024") * fact("welfare_ranges.cattle_vs_chicken");
+      expect(cattle / ced, g).toBeGreaterThan(0.01);
+    }
   });
 
   it("never reach the evaluator view, nor what a row itself is said to read", () => {
