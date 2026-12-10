@@ -91,10 +91,11 @@ describe("views", () => {
 // coalition-for-rainforest-nations-charityevals left it and automated-violation-reporting-charityevals joined it when a
 // tonne's damage beyond its heat deaths came to count growth persistence and other death routes (2026-12-09,
 // climate-growth-damages, docs/normalization.md 2.5): the forest's tonnes now outweigh the finance goal's net harm, and
-// the longer-stored manure's methane outweighs the small air gain.
+// the longer-stored manure's methane outweighs the small air gain. animal-equality-charityevals-policy (2026-12-10):
+// Italy's in-ovo sexing cost, paid by egg buyers, outweighs the chicks' gain at the defaults.
 const NET_HARM = [
   "animal-law-enforcement-charityevals", "automated-violation-reporting-charityevals", "headache-services-advocacy-aim",
-  "drug-policy-alliance-charityevals",
+  "drug-policy-alliance-charityevals", "animal-equality-charityevals-policy",
   "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy",
   "ai-welfare-lobbying-charityevals",
 ];
