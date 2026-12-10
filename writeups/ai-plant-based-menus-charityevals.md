@@ -19,7 +19,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Municipal networks serve a plant-based day: fewer animals farmed | modelled | 4% | the owner's idea; about 4% of the result |
 | The meat not bought: farm and land-use emissions and farm air pollution avoided | modelled | 73% | about 73% of the result, mostly Brazilian beef's land-use carbon |
 | Pupils eat less red and processed meat: later health | modelled | 7% | about 7% of the result |
-| The same meals: species that can live on the land the meat would have used | modelled | 16% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
+| The same meals: species that can live on the land the meat would have used | modelled | 89% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | Municipal food budgets save money on plant-based days | left out | 0 | nothing anchors a saving: programmes report no added cost, and a costed comparison found no change in public spending |
 | State school networks, hospitals, universities and community kitchens | in a catch-all | 8% | about +10% with no anchor for a state network's adoption |
 | Other programmes use the charity's tools to serve more networks | in a catch-all | 6% | about +8%, others' networks only |

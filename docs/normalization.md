@@ -1990,7 +1990,8 @@ of them (languages, heritage, wilderness); species are the only one so far. It i
 effective altruists would set it near 0, since a species is not a being that can suffer. The owner values
 biodiversity mainly for itself (round 2, 8 December 2026), so the default is not 0.
 
-- **Default 400 healthy years** (range 4 to 50,000; slider 0 to 1 million, log), between two anchors a thousand
+- **Default 20,000 healthy years since 10 December 2026** (range 480 to 1.2 million; slider 0 to 10 million, log;
+  the decision of that date, below). Until then 400 (range 4 to 50,000), between two money anchors a thousand
   times apart. Both use the site's rate for income spread thinly (2.26: `$uov_per_ln_consumption ÷ $uov_per_daly`
   = 0.0283 healthy years a year of income) and high-income countries' income per person ($37,232 in 2016); the
   figures are facts (`@nature.downlisting_cost_usd_per_year`, `@nature.threatened_species_2012`, `@nature.wtp_*`)
@@ -2012,7 +2013,7 @@ biodiversity mainly for itself (round 2, 8 December 2026), so the default is not
   4, 28 at 125, 91 at 400 and 917 at 4,022. Only a value near the cost anchor, about 4, passes; any higher value
   expresses a stronger stance that species count in themselves, not what people would pay for all of them.
   (Over the 20,219 listed species alone the stated anchor already comes to about two years.)
-- **Why 400.** It lies between the anchors, nearer the stated one: a hundred times the cost and a tenth of the
+- **Why 400 (until 10 December 2026).** It lay between the anchors, nearer the stated one: a hundred times the cost and a tenth of the
   stated figure. Over the pool it is about 91 years of those households' income, so it is a strong
   intrinsic-value stance, not a sum anyone would pay. It is the round-3 default, pending the owner's choice
   among 4, 400 and 4,000.
@@ -2515,3 +2516,23 @@ later work-years; a wait; valued at the charity's own mix of areas, not the fiel
 before the route)`, cap 0.3 (0.1 to 0.5, judgment); only the missing-data step and the mobiliser share apply (the later employers pay for the work). Expected size +10%
 to +50% of a model's result. Applied to the running research and policy organisations (verification audit
 pending); idea models follow in their own reworks.
+
+### Decided 2026-12-10 (owner): a species is worth 20,000 healthy years by default; Nature and climate in one group
+
+`$species_existence_value` defaults to 20,000 healthy years (was 400), range 480 to 1.2 million, slider to 10
+million. Money-based routes (what keeping a species costs, about 4; what people say they would pay, about 4,000)
+are one family and cannot add up over 8.7 million species; routes that don't go through money meet near 20,000:
+studies trading species against human health (UNEP GLAM weights, Subaşı et al. 2024, 3,198 people: about 16,000
+to 38,000 a species when the question is a share of all species; LIME3, Itsubo et al. 2015, 6,400 people: 330,000
+to 870,000 when it is about 100 extinctions a year; Pegg et al. 2024: 77,000 to 1.07 million; one named person
+against a species, Woinarski et al. 2024: about 9), one healthy day per year of a species' unique evolutionary
+history (6.36 million years: 17,400) and all other life together worth half of what the site counts for
+humanity's extinction (about 19,000). The range runs from all other life at 1% of that (480) to as much with the
+future at the 0.1% discount floor (1.2 million). The slider's note gives the quotes; docs/species-value-approaches.md
+has every route tried, with ranges. The money anchors stay facts and in the note (2.28 above). Over the pool the
+default comes to about 4,600 years of the high-income households' whole income: an intrinsic-value stance, not
+a sum anyone would pay. One place: `SPECIES_DEFAULT` in scripts/_species-intrinsic-value.py.
+
+The value group "Nature" becomes "Nature and climate" and sits after Animals, before Near and far and
+Catastrophic risks; the climate settings join it (`$deaths_per_tco2e`, `$climate_heat_death_delay` from
+Evidence, `$climate_catastrophe_chance` from Catastrophic risks). No result moves by the regrouping.
