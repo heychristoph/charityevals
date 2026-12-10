@@ -1,0 +1,1240 @@
+{
+ "id": "original-power-charityevals",
+ "name": "Original Power (charityevals)",
+ "kind": "charity",
+ "cause": "climate",
+ "beneficiaries": {
+  "world": 0.97,
+  "AUS": 0.03
+ },
+ "beneficiaries_note": "Our build: by share of the result at the defaults. The tonnes (the Beetaloo gas a delay would keep in the ground, the Marlinja microgrid's fuel saved) spare people everywhere, spread by world population (97%); the Marlinja households' lower power bills (about 3%) are in Australia's Northern Territory.",
+ "template": "policy-research-meta",
+ "estimate_basis": "past_average",
+ "charity": "original-power",
+ "owner": "charityevals",
+ "summary": "Original Power, an Aboriginal-led Australian charity, resources First Nations communities to decide what happens on their Country: it supports Traditional Owners opposing gas fracking (above all in the Northern Territory's Beetaloo Basin), builds community-owned solar (the Marlinja microgrid, June 2024) and founded the First Nations Clean Energy Network. This model counts all its work of July 2021 to June 2024 (A$4.38M spent in the latest year): a small chance that the opposition it supports delays the Beetaloo's full development, net of the gas other suppliers would replace and of the value lost with it, and the microgrid's fuel savings and its households' lower power bills. At the defaults it comes to {{result}} years of healthy life per $1,000, almost all from the Beetaloo chance. The biggest uncertainties are that chance, Original Power's small share of the opposition and how much gas the basin would produce; both branches are discounted for missing data, since no tonne is measured.",
+ "source": {
+  "publisher": "charityevals",
+  "title": "charityevals' estimate: Original Power",
+  "url": "https://charityevals.org/original-power",
+  "published": "2026-12-10",
+  "retrieved": "2026-12-10"
+ },
+ "resources": [
+  {
+   "title": "ACNC Annual Information Statement data, 2022-2024 (data.gov.au): Original Power Ltd, ABN 98627048373",
+   "url": "https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data",
+   "type": "data"
+  },
+  {
+   "title": "Original Power (2024), Marlinja Solar Microgrid: a case study in community energy",
+   "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+   "type": "charity"
+  },
+  {
+   "title": "Giving Green (2021), Original Power: Australian Climate Nonprofit Evaluation",
+   "url": "https://www.givinggreen.earth/research/original-power-top-australian-climate-nonprofit-evaluation",
+   "type": "evaluation"
+  },
+  {
+   "title": "RepuTex Energy (2021), Analysis of Northern Territory gas basin emissions and carbon costs",
+   "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+   "type": "study"
+  },
+  {
+   "title": "Prest, Fell, Gordon & Conway (2024), Estimating the Emissions Reductions from Supply-side Fossil Fuel Interventions (RFF)",
+   "url": "https://www.rff.org/documents/4416/Prest_Fell_Gordon_Conway_2024_Updated_-_Combined.pdf",
+   "type": "study"
+  }
+ ],
+ "sections": [
+  {
+   "id": "cost",
+   "title": "Cost",
+   "explainer": "What Original Power spent: its latest year with published figures (July 2023 to June 2024) and the three financial years since July 2021 whose work the branches below count."
+  },
+  {
+   "id": "reach",
+   "title": "Reach",
+   "explainer": "What the work bears on: the Beetaloo Basin's gas, if fully developed, and the Marlinja microgrid's output and the households it serves."
+  },
+  {
+   "id": "effect",
+   "title": "Effect per unit",
+   "explainer": "The chance that the opposition Original Power supports delays the basin, the years a delay counts, and the microgrid's years of use, discounted."
+  },
+  {
+   "id": "adjustments",
+   "title": "Adjustments",
+   "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+  },
+  {
+   "id": "conversion",
+   "title": "Air pollution these tonnes carry",
+   "kind": "ours",
+   "explainer": "Every tonne avoids its heat deaths; a tonne from burning less fossil fuel near people also avoids air-pollution deaths. These rows say how much of the shared air-pollution rate applies to this charity's tonnes (docs/normalization.md 2.5); the rates themselves stay shared."
+  },
+  {
+   "id": "bridges",
+   "title": "Other outcomes, in this model's unit",
+   "kind": "ours",
+   "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+  },
+  {
+   "id": "outcome",
+   "title": "Outcome",
+   "explainer": "The outcome in the family's shared unit, per dollar."
+  },
+  {
+   "id": "donor",
+   "title": "Your dollar's share",
+   "kind": "ours",
+   "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+  }
+ ],
+ "story": {
+  "sentence": "$1,000 backs Traditional Owners against a gas basin and builds community solar, cutting **{1000 * (outcome_total - tco2e_from_uov) / cost_per_period_year} tonnes of CO₂** in expectation, with the gas's lost value and the households' savings counted too.",
+  "questions": {
+   "gas_p_delay": "How likely is the opposition to delay the Beetaloo gas basin?",
+   "gas_attribution_share_shared": "How much of that opposition is Original Power's doing?",
+   "gas_tonnes_per_year": "How much greenhouse gas would the basin's gas make a year?",
+   "gas_net_share": "How much of the gas left unproduced is replaced from elsewhere?",
+   "gas_period_share": "How much of Original Power's part in the fight was done in these three years?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to Original Power"
+   },
+   {
+    "op": "× {(outcome_total - tco2e_from_uov) / cost_per_period_year}",
+    "text": "tonnes of CO₂ cut per dollar, in expectation"
+   },
+   {
+    "total": "1000 * (outcome_total - tco2e_from_uov) / cost_per_period_year",
+    "text": "tonnes of CO₂ cut"
+   },
+   {
+    "op": "+ {1000 * tco2e_from_uov / cost_per_period_year}",
+    "text": "tonnes' worth of households' savings less the gas's lost value"
+   },
+   {
+    "total": "1000 * outcome_total / cost_per_period_year",
+    "text": "tonnes of CO₂, net"
+   },
+   {
+    "op": "× {result / (1000 * outcome_total / cost_per_period_year)}",
+    "text": "years of healthy life per tonne, from fewer heat and smoke deaths, with your values and the next dollar's share"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "what": "The First Nations Clean Energy Network's policy work (one of the four programmes)",
+   "handling": "catch-all",
+   "note": "Carried by unmodelled_benefits_adj (10%, 0 to 35%) with the other uncounted work: the Commonwealth's First Nations Clean Energy Strategy (December 2024) and its A$70 million came after the period, are mostly advice grants and two pilots, buy few tonnes per dollar, and their cost to taxpayers would be netted against them; its share of the credit among the many who pressed for it is small. Raises the result a little.",
+   "share": 0.05,
+   "of": "result"
+  },
+  {
+   "what": "Other Defence of Country fights (underground coal gasification at Leigh Creek, Queensland and Western Australian projects, cultural heritage laws)",
+   "handling": "catch-all",
+   "note": "In unmodelled_benefits_adj: none was won in the period in a way we can put tonnes on (the Leigh Creek trial ended in 2019 and the company turned to other plans; the others are support for Traditional Owners' own negotiations). Raises the result a little.",
+   "share": 0.03,
+   "of": "result"
+  },
+  {
+   "what": "Health and wellbeing of the Marlinja households beyond their lower bills (fewer prepaid-meter disconnections in 45°C heat, food and medicines not spoiled)",
+   "handling": "left-out",
+   "note": "No study sizes the health effect of fewer disconnections; the region's prepaid homes were cut off 41 times a year on average. Raises the result, likely by little against the basin branch."
+  },
+  {
+   "what": "Self-determination, culture and Country protected for their own sake (sacred sites, water, the native title holders' say over their land)",
+   "handling": "left-out",
+   "note": "Not on the site's scale except through the tonnes and money counted; the Self Determination programme's trainings and gatherings are counted only through the fights and projects they feed. Raises the result."
+  },
+  {
+   "what": "Royalties and jobs the native title holders would get from gas development",
+   "handling": "partial",
+   "note": "The value lost with gas not produced (gas_cost_uov) is valued at rich-country payers' consumption; the part that would have gone to native title holders as royalties, at far lower incomes, counts for more on the log scale. Lowers the result slightly."
+  },
+  {
+   "what": "Tennant Creek's prepaid-meter rooftop solar (one public-housing home, 2021) and the Mumathumburru (West Island) upgrade (July 2024)",
+   "handling": "catch-all",
+   "note": "In unmodelled_benefits_adj: one home's panels are tiny next to the microgrid; the West Island upgrade came after the period. Raises the result very slightly.",
+   "share": 0.001,
+   "of": "result"
+  }
+ ],
+ "rows": [
+  {
+   "id": "expenses_aud_2024",
+   "domain": "positive",
+   "section": "cost",
+   "label": "Total expenses, year to 30 June 2024 (Australian dollars)",
+   "format": "number",
+   "unit": "AUD",
+   "value": 4378761,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Charities and Not-for-profits Commission, 2024 Annual Information Statement data (data.gov.au), Original Power Ltd, ABN 98627048373",
+    "url": "https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data",
+    "page": "datadotgov_ais24.csv, row for ABN 98627048373 (financial year 01/07/2023 to 30/06/2024)",
+    "quote": "total expenses = 4378761 (employee expenses 1668783, all other expenses 2709978)",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Everything Original Power spent in its latest year with published figures (financial year 1 July 2023 to 30 June 2024), from its Annual Information Statement to the charities regulator (general-purpose financial statements, a large charity). The statement gives no split by programme or between programmes and administration, so this model covers all of it: its four programmes (Defence of Country, Powering Alternatives, First Nations Clean Energy, Self Determination, as its statement lists them) and its overheads."
+  },
+  {
+   "id": "expenses_aud_2023",
+   "domain": "positive",
+   "section": "cost",
+   "label": "Total expenses, year to 30 June 2023 (Australian dollars)",
+   "format": "number",
+   "unit": "AUD",
+   "value": 2782560,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Charities and Not-for-profits Commission, 2023 Annual Information Statement data (data.gov.au), Original Power Ltd, ABN 98627048373",
+    "url": "https://data.gov.au/data/dataset/acnc-2023-annual-information-statement-ais-data",
+    "page": "datadotgov_ais23.csv, row for ABN 98627048373 (financial year 01/07/2022 to 30/06/2023)",
+    "quote": "total expenses = 2782560",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "The year before, same source."
+  },
+  {
+   "id": "expenses_aud_2022",
+   "domain": "positive",
+   "section": "cost",
+   "label": "Total expenses, year to 30 June 2022 (Australian dollars)",
+   "format": "number",
+   "unit": "AUD",
+   "value": 1516445,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Charities and Not-for-profits Commission, 2022 Annual Information Statement data (data.gov.au), Original Power Ltd, ABN 98627048373",
+    "url": "https://data.gov.au/data/dataset/acnc-2022-annual-information-statement-ais-data",
+    "page": "datadotgov_ais22.csv, row for ABN 98627048373 (financial year 01/07/2021 to 30/06/2022)",
+    "quote": "total expenses = 1516445",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Two years before, same source."
+  },
+  {
+   "id": "usd_per_aud_fy2024",
+   "section": "cost",
+   "label": "US dollars per Australian dollar, July 2023 to June 2024",
+   "format": "number",
+   "formula": "0.5 * (@fx.usd_per_aud_2023 + @fx.usd_per_aud_2024)",
+   "explainer": "The financial year is half in 2023 and half in 2024: the average of the two IRS yearly averages (facts: fx)."
+  },
+  {
+   "id": "total_expenses",
+   "section": "cost",
+   "label": "Total expenses, year to 30 June 2024 (US dollars)",
+   "format": "usd",
+   "formula": "expenses_aud_2024 * usd_per_aud_fy2024"
+  },
+  {
+   "id": "program_expenses",
+   "section": "cost",
+   "label": "Programme expenses, year to 30 June 2024 (US dollars; all spending)",
+   "format": "usd",
+   "formula": "total_expenses",
+   "explainer": "The regulator's statement splits spending only into employee and other expenses, not by function, so programme spending is taken as all spending and the overhead ratio is 1: administration and fundraising are in the cost either way."
+  },
+  {
+   "id": "program_spend",
+   "section": "cost",
+   "label": "Spending on the modelled programmes (all of Original Power's work), year to 30 June 2024",
+   "format": "usd",
+   "formula": "program_expenses",
+   "explainer": "The model covers all four programmes; their wins are its branches below."
+  },
+  {
+   "id": "overhead_ratio",
+   "section": "cost",
+   "label": "Overhead multiplier (total ÷ programme expenses)",
+   "format": "multiple",
+   "formula": "total_expenses / program_expenses",
+   "explainer": "1 here: overheads are already inside the total."
+  },
+  {
+   "id": "cost_total",
+   "section": "cost",
+   "label": "Cost of the modelled programmes, including overhead",
+   "format": "usd",
+   "formula": "program_spend * overhead_ratio"
+  },
+  {
+   "id": "period_years",
+   "domain": "positive",
+   "section": "cost",
+   "label": "Financial years whose work is counted (July 2021 to June 2024)",
+   "format": "number",
+   "unit": "years",
+   "value": 3,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Charities and Not-for-profits Commission, 2024 Annual Information Statement data (data.gov.au), Original Power Ltd, ABN 98627048373",
+    "url": "https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data",
+    "page": "datadotgov_ais24.csv, row for ABN 98627048373 (financial year 01/07/2023 to 30/06/2024)",
+    "quote": "fin report from = 01/07/2023; fin report to = 30/06/2024",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "The three financial years with published figures, July 2021 to June 2024 (the regulator's 2022, 2023 and 2024 data): the wins and chances below are what that work did, set against its spending."
+  },
+  {
+   "id": "cpi_fy2022",
+   "section": "cost",
+   "label": "Australian consumer prices, July 2021 to June 2022 (2010 = 100)",
+   "format": "number",
+   "formula": "0.5 * (@cpi.aus_2021 + @cpi.aus_2022)",
+   "explainer": "Half of each calendar year's index (facts: cpi, World Bank)."
+  },
+  {
+   "id": "cpi_fy2023",
+   "section": "cost",
+   "label": "Australian consumer prices, July 2022 to June 2023 (2010 = 100)",
+   "format": "number",
+   "formula": "0.5 * (@cpi.aus_2022 + @cpi.aus_2023)"
+  },
+  {
+   "id": "cpi_fy2024",
+   "section": "cost",
+   "label": "Australian consumer prices, July 2023 to June 2024 (2010 = 100)",
+   "format": "number",
+   "formula": "0.5 * (@cpi.aus_2023 + @cpi.aus_2024)"
+  },
+  {
+   "id": "average_spend_vs_year",
+   "section": "cost",
+   "label": "Average spending of the three years, in the latest year's prices, ÷ the latest year's",
+   "format": "multiple",
+   "formula": "(expenses_aud_2022 * cpi_fy2024 / cpi_fy2022 + expenses_aud_2023 * cpi_fy2024 / cpi_fy2023 + expenses_aud_2024) / period_years / expenses_aud_2024",
+   "explainer": "A past average's cost and wins come from the same period (templates.md Convention 11): each year's spending in 2023-24 prices, averaged and divided by the latest year's. Original Power grew fast (A$1.5M to A$4.4M), so a typical year of the period cost about two thirds of the latest one."
+  },
+  {
+   "id": "cost_per_period_year",
+   "section": "cost",
+   "label": "Cost of a typical year of July 2021 to June 2024, in 2023-24 dollars",
+   "format": "usd",
+   "formula": "cost_total * average_spend_vs_year"
+  },
+  {
+   "id": "gas_tonnes_per_year",
+   "section": "reach",
+   "label": "Beetaloo shale gas: lifecycle tonnes of CO₂e a year once developed",
+   "format": "integer",
+   "unit": "t CO₂e / year",
+   "formula": "@climate.beetaloo_lifecycle_tco2e_per_year",
+   "explainer": "The shared figure (facts: climate.beetaloo_lifecycle_tco2e_per_year): RepuTex's middle development scenario, 24 million tonnes a year from producing, moving and burning 1,000 TJ of gas a day, with its low (5 million) and high (89 million, mostly exported as LNG) scenarios as the range. The Beetaloo Sub-basin lies under the native title lands of the Mudburra, Jingili, Alawa and other peoples whose Traditional Owners Original Power supports."
+  },
+  {
+   "id": "mar_kw",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja microgrid: solar capacity installed (June 2024)",
+   "format": "number",
+   "unit": "kW",
+   "value": 100,
+   "kind": "observed",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 2, Marlinja microgrid fast facts",
+    "quote": "100kw 5B Maverick Solar PV"
+   },
+   "explainer": "A 100 kW solar array (donated or subsidised by 5B) with a 136 kWh battery, connected at low voltage downstream of the community's transformer: Australia's first First Nations-owned, grid-connected community microgrid, commissioned in June 2024. Original Power ran it from feasibility study (2019) to fundraising, design, the commercial deal with the retailer and installation."
+  },
+  {
+   "id": "mar_kwh_per_kw_year",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja microgrid: solar electricity used a year per kW installed",
+   "format": "integer",
+   "unit": "kWh / kW / year",
+   "value": {
+    "low": 900,
+    "best": 1300,
+    "high": 1650
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "WhySolar, Solar in Tennant Creek 0860 NT (modelled yield)",
+    "url": "https://www.whysolar.com.au/locations/tennant-creek-0860-nt",
+    "note": "10,597 kWh a year for a 6.6 kW system (about 1,600 kWh per kW), from 5.5 kWh per m² a day (Bureau of Meteorology solar exposure) at 80% system efficiency.",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "The Barkly gets about 5.5 kWh of sunlight per m² a day, about 1,600 kWh a year per kW of panels. The microgrid is 'zero export': it may not send power back up the line to the Elliott power station, so what the 16 homes can't use or the battery can't store is spilled, and the low-tilt 5B arrays yield a little less than tilted rooftop panels. No metered output is published. Our judgment, 1,300 kWh per kW used (900 if much is spilled, 1,650 if nearly all is used)."
+  },
+  {
+   "id": "mar_grid_tco2_per_mwh",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja microgrid: CO₂e per MWh of the Elliott power station's output it replaces",
+   "format": "number",
+   "unit": "t CO₂e / MWh",
+   "value": {
+    "low": 0.55,
+    "best": 0.75,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 1",
+    "quote": "the community’s 60 residents and 18 households access electricity services at the end of a 25km feeder line from a diesel/gas hybrid Elliott township"
+   },
+   "explainer": "Every kWh the community takes from its own solar is one the Elliott station, a small diesel and gas plant run by Power and Water, does not burn fuel for. Small reciprocating gas engines emit about 0.55-0.65 t of CO₂e per MWh and diesel generators about 0.7-0.9 (about 3.3-3.8 kWh per litre at 2.7 kg of CO₂ a litre). Our judgment, 0.75 (0.55 if gas carries most of the load, 0.95 for diesel run at part load)."
+  },
+  {
+   "id": "mar_years_of_use",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja microgrid: years the solar array runs",
+   "format": "number",
+   "unit": "years",
+   "value": {
+    "low": 12,
+    "best": 20,
+    "high": 25
+   },
+   "kind": "judgment",
+   "explainer": "Solar panels are warranted for 25 years; remote sites with heat, dust and cyclone-season storms, inverters and the battery replaced midway, and an asset owned by a small community make a shorter life likely. Our judgment, 20 years (12 to 25)."
+  },
+  {
+   "id": "mar_households",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja microgrid: households that take its power",
+   "format": "number",
+   "value": 16,
+   "kind": "observed",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 2, fast facts",
+    "quote": "Participating Households        16 residential customers"
+   },
+   "explainer": "16 of the community's 18 households."
+  },
+  {
+   "id": "mar_residents",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja: residents",
+   "format": "number",
+   "value": 60,
+   "kind": "observed",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 1",
+    "quote": "the community’s 60 residents and 18 households"
+   },
+   "explainer": "Mudburra and Jingili people living at Marlinja, 25 km from Elliott in the Barkly region."
+  },
+  {
+   "id": "mar_all_households",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja: households",
+   "format": "number",
+   "value": 18,
+   "kind": "observed",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 1",
+    "quote": "the community’s 60 residents and 18 households"
+   }
+  },
+  {
+   "id": "mar_people_served",
+   "section": "reach",
+   "label": "Marlinja microgrid: people in the households it serves",
+   "format": "number",
+   "formula": "mar_households * mar_residents / mar_all_households",
+   "explainer": "16 households at the community's average of 3.3 people each."
+  },
+  {
+   "id": "mar_power_bill_aud",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Marlinja: a household's power spending a year before the microgrid (2024 Australian dollars)",
+   "format": "integer",
+   "unit": "AUD / year",
+   "value": {
+    "low": 1500,
+    "best": 2500,
+    "high": 5200
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "ABC News (7 June 2024), How every resident in the remote community of Marlinja has reduced their power bill by 70 per cent",
+    "url": "https://www.abc.net.au/news/2024-06-07/nt-marlinja-solar-grid-first-indigenous-owned-connected-/103948054",
+    "retrieved": "2026-12-10",
+    "quote": "I was putting $100 a week, and some of my family were putting in $50 or $20 that would only last them half a day"
+   },
+   "explainer": "Power is bought on prepaid meters, topped up when there is money. One resident told the ABC she put in $100 a week (A$5,200 a year, the top of the range), others $20-50 at a time; the Northern Territory's uniform tariff charges remote homes the same price as Darwin's. Our judgment, A$2,500 a year for a typical household (A$1,500 to A$5,200)."
+  },
+  {
+   "id": "mar_bill_saving_share",
+   "domain": "share",
+   "section": "reach",
+   "label": "Marlinja microgrid: share of households' power bills it saves",
+   "format": "percent",
+   "value": {
+    "low": 0.4,
+    "best": 0.7,
+    "high": 0.8
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "ABC News (7 June 2024), How every resident in the remote community of Marlinja has reduced their power bill by 70 per cent",
+    "url": "https://www.abc.net.au/news/2024-06-07/nt-marlinja-solar-grid-first-indigenous-owned-connected-/103948054",
+    "retrieved": "2026-12-10",
+    "quote": "The project is expected to reduce residents' power costs by 70 per cent."
+   },
+   "explainer": "Original Power's projection at the launch: the retailer, Jacana Energy, credits each household's prepaid meter daily in proportion to what the community's array produces, under a first-of-its-kind deal. A projection, not a measured result, and Original Power's case study says the zero-export design and the battery the grid connection required made it choose between paying back the investment and cutting residents' bills. Range 40% (less sun used, a smaller credit) to 80%."
+  },
+  {
+   "id": "hh_income_aud_week_2021",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Median weekly household income, Aboriginal and Torres Strait Islander households in very remote Northern Territory, 2021 (Australian dollars)",
+   "format": "number",
+   "unit": "AUD / week",
+   "value": 1103,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Bureau of Statistics, 2021 Census Aboriginal and/or Torres Strait Islander people QuickStats: Very Remote Australia (NT)",
+    "url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/IQSRA74",
+    "retrieved": "2026-12-10",
+    "quote": "Median weekly household income | $1,103"
+   },
+   "explainer": "The 2021 Census for the people Marlinja's households are among: Aboriginal households in very remote parts of the Territory. Household survey income, the consumption baseline the site uses where no consumption survey of the people served exists (docs/normalization.md 2.14); for households this poor, spending is close to income."
+  },
+  {
+   "id": "hh_size_2021",
+   "section": "reach",
+   "label": "People per household, Aboriginal and Torres Strait Islander households in very remote Northern Territory, 2021",
+   "format": "number",
+   "formula": "@household_size.australia_nt_very_remote_aboriginal",
+   "explainer": "The shared figure (facts: household_size), 4.8 people, from the same Census tables."
+  },
+  {
+   "id": "income_per_person_aud",
+   "section": "reach",
+   "label": "Income per person a year in those households, in 2024 prices (Australian dollars)",
+   "format": "integer",
+   "unit": "AUD / year",
+   "formula": "hh_income_aud_week_2021 * 52 / hh_size_2021 * @cpi.aus_2024 / @cpi.aus_2021",
+   "explainer": "Weekly household income × 52 weeks ÷ people per household, moved from 2021 to 2024 prices by Australian consumer prices (facts: cpi)."
+  },
+  {
+   "id": "mar_gain_share",
+   "section": "reach",
+   "label": "Marlinja microgrid: bill saving as a share of a person's income",
+   "format": "percent",
+   "formula": "mar_power_bill_aud * mar_bill_saving_share * mar_all_households / mar_residents / income_per_person_aud",
+   "explainer": "A household's saving divided among its members (3.3 people on average at Marlinja), over income per person."
+  },
+  {
+   "id": "p_success",
+   "section": "effect",
+   "label": "Share of a won climate policy due to advocacy at all (all groups together)",
+   "format": "percent",
+   "formula": "@climate.advocacy_share_of_policy_win",
+   "explainer": "The family's shared figure, kept for reading: this model has no won policy of the period to apply it to. The Beetaloo branch below takes its own chance that the opposition changes the basin's development, and the microgrid branch is delivered work."
+  },
+  {
+   "id": "gas_p_delay",
+   "domain": "share",
+   "section": "effect",
+   "label": "Beetaloo: chance that Traditional Owners' and others' opposition keeps the basin's development smaller or later",
+   "format": "percent",
+   "value": {
+    "low": 0.03,
+    "best": 0.1,
+    "high": 0.25
+   },
+   "kind": "judgment",
+   "single_event": true,
+   "source": {
+    "title": "The Conversation (September 2022), In a win for Traditional Owners, Origin is walking away from the Beetaloo Basin. But the fight against fracking is not over",
+    "url": "https://theconversation.com/in-a-win-for-traditional-owners-origin-is-walking-away-from-the-beetaloo-basin-but-the-fight-against-fracking-is-not-over-190906",
+    "note": "Origin Energy sold its Beetaloo interests (to Tamboran) in 2022 after a campaign by Traditional Owners with Original Power, Lock the Gate, GetUp and others; the Northern Territory government approved production in May 2023 (ABC News, 3 May 2023) and Tamboran's pilot project has been drilling since.",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "One chance, not a share of many (normalization.md 2.18): that opposition by the native title holders (the Nurrdalinji Native Title Aboriginal Corporation and others Original Power supports), campaign groups and landholders together keeps the basin's full development smaller or later than it would otherwise be, by enough to count as a delay of the years below. Reference class, Australian onshore gas fights of 2014-2024: Victoria's ban (2017), Western Australia's ban over 98% of the state (2018) and Queensland's ban on the Lake Eyre Basin's floodplains (2023) were won before production started; the Territory's moratorium (2016-2018) was lifted, and Narrabri (NSW) was approved after years of delay. The Beetaloo is further along: production was approved in 2023 with strong government backing, and Origin's exit in 2022 handed its stake to a keener developer, cutting no tonnes. Our judgment, 10% (3% to 25%)."
+  },
+  {
+   "id": "years_of_impact",
+   "section": "effect",
+   "label": "Years a delay of the basin counts (years a won climate policy comes earlier)",
+   "format": "number",
+   "unit": "years",
+   "formula": "@reform_speedup.climate_policy",
+   "explainer": "The site's answer for a won climate or energy policy (docs/normalization.md 2.9), used here for how long a won delay or scaling-down of the basin lasts before its gas would come anyway."
+  },
+  {
+   "id": "years_until_avoided",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Beetaloo: years from the period's work until the basin's full-production tonnes would start",
+   "format": "number",
+   "unit": "years",
+   "value": {
+    "low": 3,
+    "best": 6,
+    "high": 10
+   },
+   "kind": "judgment",
+   "explainer": "From the middle of the period (early 2023) to the full development the tonnes describe: Tamboran's pilot supplies the Territory market from about 2026, and a pipeline and processing for 1,000 TJ a day would take several more years. Our judgment, 6 years (3 to 10)."
+  },
+  {
+   "id": "wait_discount",
+   "section": "effect",
+   "label": "Beetaloo: discount for the wait until the tonnes are avoided",
+   "format": "percent",
+   "formula": "(1 + $discount_rate) ^ -years_until_avoided",
+   "explainer": "The wait discounted at the shared rate."
+  },
+  {
+   "id": "discounted_years",
+   "section": "effect",
+   "label": "Beetaloo: discounted years of impact",
+   "format": "number",
+   "unit": "years",
+   "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * wait_discount",
+   "explainer": "The years a delay lasts, discounted at the shared rate after the wait; the unit's conversion then discounts the heat deaths from the year each tonne is avoided, so nothing is discounted twice."
+  },
+  {
+   "id": "gas_net_share",
+   "section": "effect",
+   "label": "Beetaloo: net cut in world emissions per tonne of its lifecycle emissions not produced",
+   "format": "percent",
+   "formula": "@climate.fossil_supply_curtailment_net_share",
+   "explainer": "Other gas fields and imported LNG replace part of what the basin doesn't produce, and part is simply not used: the shared figure (facts: climate.fossil_supply_curtailment_net_share, 45%, after Prest et al. 2024)."
+  },
+  {
+   "id": "gas_downstream",
+   "section": "effect",
+   "label": "Beetaloo: expected net tonnes averted before adjustments",
+   "format": "number",
+   "unit": "t CO₂e",
+   "formula": "gas_tonnes_per_year * gas_net_share * gas_p_delay * discounted_years"
+  },
+  {
+   "id": "mar_years_until_avoided",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Marlinja microgrid: years from the period's work until it ran",
+   "format": "number",
+   "unit": "years",
+   "value": {
+    "low": 1,
+    "best": 1.5,
+    "high": 2
+   },
+   "kind": "judgment",
+   "explainer": "From the middle of the period (early 2023) to commissioning in June 2024; the work started in 2019, delayed by the housing department's refusal of rooftop panels, a heritage assessment and a long wet season."
+  },
+  {
+   "id": "mar_discounted_years",
+   "section": "effect",
+   "label": "Marlinja microgrid: discounted years of use",
+   "format": "number",
+   "unit": "years",
+   "formula": "pv_annuity_due(1, $discount_rate, mar_years_of_use) * (1 + $discount_rate) ^ -mar_years_until_avoided"
+  },
+  {
+   "id": "mar_tonnes_per_year",
+   "section": "effect",
+   "label": "Marlinja microgrid: tonnes of CO₂e a year it avoids",
+   "format": "number",
+   "unit": "t CO₂e / year",
+   "formula": "mar_kw * mar_kwh_per_kw_year * mar_grid_tco2_per_mwh / 1000",
+   "explainer": "kW × kWh used per kW ÷ 1,000 kWh per MWh × tonnes per MWh."
+  },
+  {
+   "id": "mar_downstream",
+   "section": "effect",
+   "label": "Marlinja microgrid: tonnes avoided over its life, discounted, before adjustments",
+   "format": "number",
+   "unit": "t CO₂e",
+   "formula": "mar_tonnes_per_year * mar_discounted_years"
+  },
+  {
+   "id": "downstream_value",
+   "section": "effect",
+   "label": "Expected tonnes averted before adjustments, per year of the period",
+   "format": "number",
+   "unit": "t CO₂e",
+   "formula": "(gas_downstream + mar_downstream) / period_years"
+  },
+  {
+   "id": "gas_expected_tonnes",
+   "section": "conversion",
+   "label": "Beetaloo branch: expected net tonnes a year once in effect, after its own adjustments (weights only)",
+   "format": "number",
+   "unit": "t CO₂e / year",
+   "formula": "gas_tonnes_per_year * gas_net_share * gas_p_delay * gas_counterfactual_adj * gas_attribution_share_shared * gas_period_share",
+   "explainer": "Weights the smoke factor and methane share by branch, before waits and years counted, which can't feed a conversion row (docs/normalization.md 2.5)."
+  },
+  {
+   "id": "mar_expected_tonnes",
+   "section": "conversion",
+   "label": "Microgrid branch: tonnes a year, after its own adjustments (weights only)",
+   "format": "number",
+   "unit": "t CO₂e / year",
+   "formula": "mar_tonnes_per_year * mar_counterfactual_adj * mar_attribution_share_shared"
+  },
+  {
+   "id": "gas_combustion_share",
+   "domain": "share",
+   "section": "conversion",
+   "label": "Beetaloo: share of its lifecycle tonnes from burning the gas",
+   "format": "percent",
+   "value": {
+    "low": 0.7,
+    "best": 0.79,
+    "high": 0.85
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "RepuTex Energy (October 2021), Analysis of Northern Territory gas basin emissions and carbon costs (for Lock the Gate Alliance)",
+    "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+    "retrieved": "2026-12-10",
+    "page": "Figure 6, p. 10",
+    "quote": "Mid scenario (use of gas in Australia) 5 19 24 368",
+    "note": "Upstream 5 Mt, combustion 19 Mt, total 24 Mt a year in the middle scenario; the high scenario 64 of 89 (72%), the low 4 of 5 (80%)."
+   },
+   "explainer": "Combustion 19 of the middle scenario's 24 million tonnes (79%); the rest is upstream: processing, compression, venting and leaks."
+  },
+  {
+   "id": "gas_ch4_share",
+   "domain": "share",
+   "section": "conversion",
+   "label": "Beetaloo: share of its lifecycle tonnes that is methane",
+   "format": "percent",
+   "value": {
+    "low": 0.04,
+    "best": 0.08,
+    "high": 0.15
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "RepuTex Energy (October 2021), Analysis of Northern Territory gas basin emissions and carbon costs (for Lock the Gate Alliance)",
+    "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+    "retrieved": "2026-12-10",
+    "page": "p. 10",
+    "quote": "around 20%, of emissions from shale gas occur ‘upstream’, largely associated with the compression of gas during processing, fugitive methane emissions vented during well completions, and operational leakage during gas transport."
+   },
+   "explainer": "About a fifth of the lifecycle tonnes are upstream, of which compression and processing is CO₂ from burning gas and the rest methane vented and leaked. Our judgment, 8% of the total (4% to 15%: shale gas leakage rates measured in the US run well above inventories)."
+  },
+  {
+   "id": "gas_smoke_factor",
+   "domain": "positive",
+   "section": "conversion",
+   "label": "Air-pollution deaths per tonne of Beetaloo gas burned, relative to the fossil-fuel average",
+   "format": "number",
+   "value": {
+    "low": 0.015,
+    "best": 0.03,
+    "high": 0.06
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Markandya & Wilkinson (2007), Electricity generation and health, The Lancet 370(9591), 979-990",
+    "url": "https://doi.org/10.1016/S0140-6736(07)61253-7",
+    "page": "Table 2: deaths per TWh from air pollution and accidents, Europe (lignite 32.6, coal 24.6, oil 18.4, gas 2.8)",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Gas power killed 2.8 people per TWh in Markandya & Wilkinson's European figures, at about 0.45-0.5 tonnes of CO₂ per MWh: about 6 per million tonnes, 0.04 of the shared 146 (climate.deaths_per_tco2e_air_pollution). Australian gas is burned in power stations, industry and homes far from dense populations, and exported LNG in north Asian cities. Our judgment, 0.03 (0.015 to 0.06)."
+  },
+  {
+   "id": "mar_smoke_factor",
+   "domain": "positive",
+   "section": "conversion",
+   "label": "Air-pollution deaths per tonne of Elliott power-station fuel, relative to the fossil-fuel average",
+   "format": "number",
+   "value": {
+    "low": 0.005,
+    "best": 0.025,
+    "high": 0.08
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Markandya & Wilkinson (2007), Electricity generation and health, The Lancet 370(9591), 979-990",
+    "url": "https://doi.org/10.1016/S0140-6736(07)61253-7",
+    "page": "Table 2: deaths per TWh from air pollution and accidents, Europe (lignite 32.6, coal 24.6, oil 18.4, gas 2.8)",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Oil-fired power killed 18.4 per TWh in Markandya & Wilkinson's European figures (about 0.16 of the shared average per tonne), gas 2.8 (0.04); the Elliott station burns both, beside a town of a few hundred people in open country, where far fewer breathe each tonne's smoke than in Europe. Our judgment, 0.025 (0.005 to 0.08)."
+  },
+  {
+   "id": "fuel_share",
+   "section": "conversion",
+   "label": "Share of these tonnes from burning less fossil fuel near people",
+   "format": "percent",
+   "formula": "(gas_expected_tonnes * gas_combustion_share + mar_expected_tonnes) / (gas_expected_tonnes + mar_expected_tonnes)",
+   "explainer": "The microgrid's tonnes are all fuel the power station no longer burns; the basin's are its combustion share. Weighted by each branch's expected tonnes a year."
+  },
+  {
+   "id": "fuel_smoke_factor",
+   "section": "conversion",
+   "label": "Air-pollution deaths per tonne of these fuels, relative to the fossil-fuel average",
+   "format": "number",
+   "formula": "(gas_expected_tonnes * gas_combustion_share * gas_smoke_factor + mar_expected_tonnes * mar_smoke_factor) / (gas_expected_tonnes * gas_combustion_share + mar_expected_tonnes)",
+   "explainer": "The two branches' smoke factors, weighted by the tonnes they burn."
+  },
+  {
+   "id": "air_pollution_weight",
+   "section": "conversion",
+   "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+   "format": "number",
+   "formula": "fuel_share * fuel_smoke_factor",
+   "explainer": "Read by the tco2e unit's conversion (docs/normalization.md 2.5)."
+  },
+  {
+   "id": "extra_deaths_per_tco2e",
+   "section": "conversion",
+   "label": "Air-pollution deaths averted per tonne, counted directly (none here)",
+   "format": "small",
+   "formula": "0",
+   "explainer": "No source counts these tonnes' deaths directly; the smoke is in air_pollution_weight, so nothing is counted twice."
+  },
+  {
+   "id": "methane_share",
+   "section": "conversion",
+   "label": "Share of these tonnes that are methane",
+   "format": "percent",
+   "formula": "gas_expected_tonnes * gas_ch4_share / (gas_expected_tonnes + mar_expected_tonnes)",
+   "explainer": "The basin's methane share, weighted by expected tonnes a year before waits; the microgrid's tonnes are CO₂ from burning fuel."
+  },
+  {
+   "id": "evidence_adj",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Evidence adjustment: how far the modelled tonnes should be trusted",
+   "format": "multiple",
+   "value": {
+    "low": 0.5,
+    "best": 0.8,
+    "high": 1.0
+   },
+   "kind": "judgment",
+   "explainer": "Both branches' tonnes are estimates, not measurements: the basin's from an opponent's analysis of development scenarios, the microgrid's from capacity and judged yields with no metered output published. Our judgment, 0.8 (0.5 to 1). Applied to both branches and to the microgrid's bill savings."
+  },
+  {
+   "id": "gas_counterfactual_adj",
+   "section": "adjustments",
+   "label": "Beetaloo branch: share of a won delay that wouldn't have happened anyway",
+   "format": "percent",
+   "formula": "1",
+   "explainer": "1: the chance row already is the chance that opposition changes the basin's development (one question per adjustment, Convention 5); what markets and governments would do anyway is in it and in the shared net-cut share."
+  },
+  {
+   "id": "gas_attribution_share_shared",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Beetaloo branch: Original Power's share of the opposition's resources",
+   "format": "percent",
+   "value": {
+    "low": 0.02,
+    "best": 0.05,
+    "high": 0.12
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "University of Melbourne, Find an Expert (2022), In a win for Traditional Owners, Origin is walking away from the Beetaloo Basin",
+    "url": "https://findanexpert.unimelb.edu.au/news/52556-in-a-win-for-traditional-owners--origin-is-walking-away-from-the--beetaloo-basin.-but-the-fight-against-fracking-is-not-over",
+    "note": "Describes Original Power as an organisation 'involved in supporting Traditional Owners in the Beetaloo who wish to protect Country'.",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Original Power resources the native title holders' own organising (the Nurrdalinji Native Title Aboriginal Corporation's submissions are published on its site), runs trainings and gatherings and joined GetUp, Lock the Gate and Seed in the 2022 campaign against Origin. The opposition is far larger: Lock the Gate Alliance, the Environment Centre NT, the Protect Country Alliance, the Australian Marine Conservation Society, the Environmental Defenders Office and Environmental Justice Australia (court cases), The Australia Institute, pastoralists and the Traditional Owners themselves. Original Power spends about A$4 million a year across all its work and several of these groups more on this fight alone. Our judgment, 5% (2% to 12%)."
+  },
+  {
+   "id": "gas_period_share",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Beetaloo branch: share of Original Power's work on the fight done in the period",
+   "format": "percent",
+   "value": {
+    "low": 0.2,
+    "best": 0.3,
+    "high": 0.5
+   },
+   "kind": "judgment",
+   "explainer": "The fight began with the Territory's fracking inquiry (2016-2018) and will run until full development is decided, likely around 2030; the three years counted here are about a third of Original Power's part of it, more since it grew. Our judgment, 30% (20% to 50%)."
+  },
+  {
+   "id": "mobiliser_share",
+   "section": "adjustments",
+   "label": "This charity's share of the good done with money, work or budgets it brings in",
+   "format": "percent",
+   "formula": "$mobiliser_share",
+   "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the governments and companies whose decisions would delay or shrink the basin. The charity is credited this share of the good done with them; the rest stays with those who decide. Fixed."
+  },
+  {
+   "id": "gas_attribution_share",
+   "section": "adjustments",
+   "label": "Beetaloo branch: share of credit used",
+   "format": "percent",
+   "formula": "gas_attribution_share_shared * mobiliser_share",
+   "credit": "win",
+   "explainer": "The share among the opponents times the mobiliser's share (docs/normalization.md 2.24)."
+  },
+  {
+   "id": "mar_counterfactual_adj",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Microgrid branch: share of its output that wouldn't have come anyway",
+   "format": "percent",
+   "value": {
+    "low": 0.5,
+    "best": 0.8,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "explainer": "Without Original Power, Marlinja might still have got solar within the array's life: the Territory's Solar Energy Transformation Program put solar into about 25 remote communities' power stations in 2014-2019, and Power and Water plans more renewables at remote stations, which would cut the same fuel. Our judgment, 80% (50% to 95%)."
+  },
+  {
+   "id": "mar_attribution_share_shared",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Microgrid branch: Original Power's share of the money and goods that built it",
+   "format": "percent",
+   "value": {
+    "low": 0.5,
+    "best": 0.7,
+    "high": 0.9
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Original Power (1 June 2024), Marlinja Solar Microgrid: a case study in community energy",
+    "url": "https://assets.nationbuilder.com/originalpower/pages/94/attachments/original/1722912942/Marlinja_Case_Study_Final.pdf?1722912942=",
+    "retrieved": "2026-12-10",
+    "page": "p. 3, commercial barriers",
+    "quote": "Without generous assistance in the form of donations and subsidised componentry from project partners 5B, providing 100kw of Maverick solar arrays and Goodwe donating inverters, the project was unlikely to be economically viable given the community’s limited resources"
+   },
+   "explainer": "Original Power raised about A$750,000 from benefactors (ABC) of a project of about A$1 million in cash, which counts as its own spending; 5B donated or subsidised the arrays, Goodwe donated the inverters, and the community raised money and gave its land and time. Our judgment, 70% (50% to 90%), by the value each put in."
+  },
+  {
+   "id": "mar_attribution_share",
+   "section": "adjustments",
+   "label": "Microgrid branch: share of credit used",
+   "format": "percent",
+   "formula": "mar_attribution_share_shared",
+   "credit": "delivery",
+   "explainer": "Original Power's own delivery, credited at its share among the co-funders (Convention 2)."
+  },
+  {
+   "id": "gas_missing_data_adj",
+   "section": "adjustments",
+   "label": "Beetaloo branch: counted less where the outcome isn't measured for this charity",
+   "format": "percent",
+   "formula": "$missing_data_discount",
+   "explainer": "The shared missing-data step (docs/normalization.md 2.12): the chance of a delay and Original Power's part in it are judgments, and no tonne is measured."
+  },
+  {
+   "id": "mar_missing_data_adj",
+   "section": "adjustments",
+   "label": "Microgrid branch: counted less where the outcome isn't measured for this charity",
+   "format": "percent",
+   "formula": "$missing_data_discount",
+   "explainer": "The shared missing-data step (docs/normalization.md 2.12): the installation is counted, but the electricity used, the fuel saved and the bill savings are judgments and a projection; no metered output or billing data is published."
+  },
+  {
+   "id": "gas_total_adj",
+   "section": "adjustments",
+   "label": "Beetaloo branch: all adjustments combined",
+   "format": "multiple",
+   "formula": "evidence_adj * gas_counterfactual_adj * gas_attribution_share * gas_period_share * gas_missing_data_adj"
+  },
+  {
+   "id": "mar_total_adj",
+   "section": "adjustments",
+   "label": "Microgrid branch: all adjustments combined",
+   "format": "multiple",
+   "formula": "evidence_adj * mar_counterfactual_adj * mar_attribution_share * mar_missing_data_adj"
+  },
+  {
+   "id": "counterfactual_adj",
+   "section": "adjustments",
+   "label": "Share of the tonnes that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
+   "format": "percent",
+   "formula": "(gas_downstream * gas_counterfactual_adj + mar_downstream * mar_counterfactual_adj) / (gas_downstream + mar_downstream)",
+   "explainer": "The branches' own rows apply; this is their average, weighted by each branch's expected tonnes before adjustments, for reading only."
+  },
+  {
+   "id": "attribution_share_shared",
+   "section": "adjustments",
+   "label": "Original Power's share among those who did or paid for the work (outcome-weighted average of the branches, for reading only)",
+   "format": "percent",
+   "formula": "(gas_downstream * gas_counterfactual_adj * gas_attribution_share_shared + mar_downstream * mar_counterfactual_adj * mar_attribution_share_shared) / (gas_downstream * gas_counterfactual_adj + mar_downstream * mar_counterfactual_adj)",
+   "explainer": "For reading only; each branch applies its own share."
+  },
+  {
+   "id": "attribution_share",
+   "section": "adjustments",
+   "label": "Share of credit used (outcome-weighted average of the branches, for reading only)",
+   "format": "percent",
+   "formula": "(gas_downstream * gas_counterfactual_adj * gas_attribution_share + mar_downstream * mar_counterfactual_adj * mar_attribution_share) / (gas_downstream * gas_counterfactual_adj + mar_downstream * mar_counterfactual_adj)",
+   "explainer": "For reading only; each branch applies its own."
+  },
+  {
+   "id": "missing_data_adj",
+   "section": "adjustments",
+   "label": "Counted less where the outcome isn't measured (outcome-weighted average of the branches, for reading only)",
+   "format": "percent",
+   "formula": "(gas_downstream * gas_missing_data_adj + mar_downstream * mar_missing_data_adj) / (gas_downstream + mar_downstream)",
+   "explainer": "Both branches are thin and take $missing_data_discount; this average is for reading only."
+  },
+  {
+   "id": "total_adj",
+   "section": "adjustments",
+   "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
+   "format": "multiple",
+   "formula": "(gas_downstream * gas_total_adj + mar_downstream * mar_total_adj) / (gas_downstream + mar_downstream)",
+   "explainer": "The branches' own combined adjustments apply; this is their average, weighted by each branch's expected tonnes before adjustments, for reading only."
+  },
+  {
+   "id": "unmodelled_benefits_adj",
+   "domain": "signed",
+   "section": "adjustments",
+   "label": "Other work of the period not modelled, as a share of the modelled tonnes",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.1,
+    "high": 0.35
+   },
+   "kind": "judgment",
+   "side_effect": "added",
+   "source": {
+    "title": "Giving Green (December 2021), Original Power: Australian Climate Nonprofit Evaluation",
+    "url": "https://www.givinggreen.earth/research/original-power-top-australian-climate-nonprofit-evaluation",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Work of the period with no counted tonnes: the First Nations Clean Energy Network, which Original Power founded (2021) and ran as one of its programmes, pressed for the Commonwealth's First Nations Clean Energy Strategy (released December 2024, with A$70 million over three years from 2025-26, mostly advice grants and two pilot projects: few tonnes per dollar, and the money's cost to taxpayers nets much of it); the first prepaid-meter solar credit in the Territory (Tennant Creek, 2021), a precedent for thousands of prepaid households; the Mumathumburru (West Island) solar and storage upgrade (July 2024, after the period); support for the Adnyamathanha people against underground coal gasification at Leigh Creek and for Traditional Owners in Queensland and Western Australia; and the Self Determination programme's trainings, which feed all of these. Our judgment, 10% of the modelled tonnes (0 to 35%)."
+  },
+  {
+   "id": "mar_bill_uov",
+   "section": "adjustments",
+   "label": "Microgrid branch: households' bill savings, units of value",
+   "format": "number",
+   "unit": "uov",
+   "formula": "mar_people_served * ln(1 + mar_gain_share) * $uov_per_ln_consumption * mar_discounted_years * mar_total_adj",
+   "explainer": "A gain of a share x of a person's consumption for a year is ln(1 + x) of log-consumption (docs/normalization.md 2.26), for each person in the 16 households, over the array's discounted years of use, with the branch's adjustments (the savings rest on the same output, co-funders and counterfactual). The retailer's lost sales are more than made up by the fuel it no longer burns (the Territory's remote power costs far more to make than the uniform tariff charges), so no payer's loss is netted. The households' fewer disconnections (41 a year on average in the region, over six hours each: food and medicines spoiled, homes without cooling in 45°C heat) are not counted: no estimate of their health effect exists."
+  },
+  {
+   "id": "gas_lost_value_aud_per_gj",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Beetaloo branch: net value lost per gigajoule of gas not produced (2024 Australian dollars)",
+   "format": "number",
+   "unit": "AUD / GJ",
+   "value": {
+    "low": 0.25,
+    "best": 1.5,
+    "high": 4
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "RepuTex Energy (October 2021), Analysis of Northern Territory gas basin emissions and carbon costs (for Lock the Gate Alliance)",
+    "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+    "retrieved": "2026-12-10",
+    "page": "p. 5, estimated costs of resource extraction",
+    "quote": "Estimated costs of resource extraction in the Beetaloo Sub-basin, commissioned by the Australian Energy Market Operator (AEMO), conducted by Core Energy, indicate a range between A$7-$10/GJ"
+   },
+   "explainer": "Gas not produced is value lost to the developers, the Territory (royalties) and the users who pay a little more for replacement gas. Extraction costs of A$7-10 per GJ (AEMO's consultants) plus pipelines to market leave a thin margin against east-coast prices of about A$10-14 per GJ, and RepuTex finds the basin unlikely to be economic once its emissions must be offset. Our judgment, A$1.5 per GJ (0.25 to 4) of net value lost, before other supply replaces part of it."
+  },
+  {
+   "id": "gas_mid_tj_per_day",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Beetaloo, RepuTex's middle scenario: gas produced a day",
+   "format": "number",
+   "unit": "TJ / day",
+   "value": 1000,
+   "kind": "observed",
+   "source": {
+    "title": "RepuTex Energy (October 2021), Analysis of Northern Territory gas basin emissions and carbon costs (for Lock the Gate Alliance)",
+    "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+    "retrieved": "2026-12-10",
+    "page": "p. 10",
+    "quote": "At 1,000 TJ/day, our Mid scenario is calculated to result in approximately 24 Mt p.a."
+   },
+   "explainer": "The production behind the middle scenario's tonnes."
+  },
+  {
+   "id": "gas_mid_tco2e_per_year",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Beetaloo, RepuTex's middle scenario: lifecycle tonnes a year at that production",
+   "format": "integer",
+   "unit": "t CO₂e / year",
+   "value": 24000000,
+   "kind": "observed",
+   "source": {
+    "title": "RepuTex Energy (October 2021), Analysis of Northern Territory gas basin emissions and carbon costs (for Lock the Gate Alliance)",
+    "url": "https://d3n8a8pro7vhmx.cloudfront.net/lockthegate/pages/7497/attachments/original/1633654864/REPUTEX_Analysis_of_Beetaloo_Gas_Basin_Emissions_and_Carbon_Costs_Oct21F.pdf?1633654864=",
+    "retrieved": "2026-12-10",
+    "page": "Figure 6, p. 10",
+    "quote": "Mid scenario (use of gas in Australia) 5 19 24 368"
+   },
+   "explainer": "The scenario's 24 Mt a year, for the tonnes per GJ below."
+  },
+  {
+   "id": "gas_tco2e_per_gj",
+   "section": "adjustments",
+   "label": "Beetaloo branch: lifecycle tonnes of CO₂e per GJ of gas produced",
+   "format": "small",
+   "unit": "t CO₂e / GJ",
+   "formula": "gas_mid_tco2e_per_year / (gas_mid_tj_per_day * 1000 * 365)",
+   "explainer": "RepuTex's middle scenario: 24 million tonnes a year from 1,000 TJ a day (365,000 TJ a year): 0.066 t per GJ."
+  },
+  {
+   "id": "rich_payer_uov_per_dollar",
+   "section": "adjustments",
+   "label": "Value lost per dollar by those who bear the lost gas value, units of value",
+   "format": "small",
+   "unit": "units of value / $",
+   "formula": "$uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr)",
+   "explainer": "Money lost valued on the log scale (docs/normalization.md 2.21): those who bear it (shareholders, Territory taxpayers, gas users in Australia and north Asia) at the shared payer multiple times UK consumption per person on the survey scale, the site's figure for rich-country payers (Australia's consumption per person is close to the UK's)."
+  },
+  {
+   "id": "gas_cost_uov",
+   "section": "adjustments",
+   "label": "Beetaloo branch: value lost with the gas not produced, units of value (negative)",
+   "format": "number",
+   "unit": "uov",
+   "formula": "-gas_tonnes_per_year / gas_tco2e_per_gj * gas_lost_value_aud_per_gj * @fx.usd_per_aud_2024 * rich_payer_uov_per_dollar * gas_p_delay * discounted_years * gas_total_adj",
+   "explainer": "The gas a delay keeps in the ground (the basin's gross tonnes ÷ tonnes per GJ) × the net value lost per GJ, in dollars, valued as money lost by its rich-country payers, over the same chance, years and adjustments as the tonnes (docs/normalization.md 2.21)."
+  },
+  {
+   "id": "uov_per_year",
+   "section": "adjustments",
+   "label": "Money effects, units of value per year of the period",
+   "format": "number",
+   "unit": "uov",
+   "formula": "(mar_bill_uov + gas_cost_uov) / period_years",
+   "explainer": "The microgrid households' savings less the value lost with the gas not produced, per year of the period, in the main chain."
+  },
+  {
+   "id": "tco2e_from_uov",
+   "section": "bridges",
+   "label": "The money effects, in tonnes of CO₂e",
+   "format": "number",
+   "unit": "t CO₂e / year",
+   "formula": "uov_per_year / (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly)",
+   "explainer": "Units of value into tonnes by the site's fixed bridge (docs/normalization.md 2.6). Fixed."
+  },
+  {
+   "id": "outcome_total",
+   "section": "outcome",
+   "label": "Tonnes of CO₂e averted per year of the period, with the money effects in tonnes",
+   "format": "number",
+   "unit": "t CO₂e / year",
+   "formula": "(gas_downstream * gas_total_adj + mar_downstream * mar_total_adj) / period_years * (1 + unmodelled_benefits_adj) + tco2e_from_uov",
+   "explainer": "Each branch's expected tonnes × its own adjustments, summed and spread over the period's three years, with the other work added as a share; then the money effects in tonnes."
+  },
+  {
+   "id": "tco2e_per_dollar",
+   "section": "outcome",
+   "label": "Tonnes of CO₂e averted per dollar",
+   "format": "small",
+   "unit": "t CO₂e / $",
+   "formula": "outcome_total / cost_per_period_year"
+  },
+  {
+   "id": "employee_aud_2024",
+   "domain": "positive",
+   "section": "donor",
+   "label": "Employee expenses, year to 30 June 2024 (Australian dollars)",
+   "format": "number",
+   "unit": "AUD",
+   "value": 1668783,
+   "kind": "observed",
+   "source": {
+    "title": "Australian Charities and Not-for-profits Commission, 2024 Annual Information Statement data (data.gov.au), Original Power Ltd, ABN 98627048373",
+    "url": "https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data",
+    "page": "datadotgov_ais24.csv, row for ABN 98627048373 (financial year 01/07/2023 to 30/06/2024)",
+    "quote": "employee expenses = 1668783",
+    "retrieved": "2026-12-10"
+   },
+   "explainer": "Wages and on-costs of its staff (9 full-time and 9 part-time)."
+  },
+  {
+   "id": "staff_cost_share",
+   "section": "donor",
+   "label": "Staff pay as a share of total cost",
+   "format": "percent",
+   "formula": "employee_aud_2024 / expenses_aud_2024",
+   "explainer": "From the charity's own statement ({{row:staff_cost_share}})."
+  },
+  {
+   "id": "salary_gap",
+   "section": "donor",
+   "label": "Pay gap versus comparable jobs elsewhere",
+   "format": "percent",
+   "formula": "@staff_pay.gap_advocacy",
+   "explainer": "The shared gap for campaigners and negotiators: most staff are organisers, campaigners and community energy coordinators."
+  },
+  {
+   "id": "salary_sacrifice",
+   "section": "donor",
+   "label": "Salary forgone by staff (in-kind donation)",
+   "format": "usd",
+   "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+  },
+  {
+   "id": "marginal_vs_past_average",
+   "section": "donor",
+   "label": "How much the next dollar does compared with the average dollar so far",
+   "format": "percent",
+   "formula": "@next_dollar.original_power",
+   "published": 1,
+   "explainer": "Original Power's own figure (facts: next_dollar.original_power, docs/normalization.md 2.10): room × use × run. This model's cost per tonne is the charity's past spending over what it did, so the next dollar is valued as a share of the average."
+  },
+  {
+   "id": "donor_cost_share",
+   "section": "donor",
+   "label": "Share of the full cost paid by cash donations",
+   "format": "percent",
+   "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+  },
+  {
+   "id": "tco2e_per_donor_dollar",
+   "section": "donor",
+   "label": "Tonnes of CO₂e averted per dollar you give",
+   "format": "small",
+   "unit": "Tonnes of CO₂e averted / $",
+   "formula": "tco2e_per_dollar * donor_cost_share * marginal_vs_past_average"
+  }
+ ],
+ "output": {
+  "row": "tco2e_per_donor_dollar",
+  "unit": "tco2e",
+  "label": "Tonnes of CO₂e averted per dollar you give",
+  "native": {
+   "row": "tco2e_per_dollar",
+   "unit": "tco2e"
+  }
+ }
+}
