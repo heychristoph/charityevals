@@ -618,6 +618,39 @@
         "retrieved": "2026-11-27"
       },
       "explainer": "14 per 100,000 a year: the mean over US states and months, 2018-2024, of the CDC's national vital statistics (8,800 deaths at 15 to 24 in 2024, p. 1). The range (11 to 16) covers years and the lower rates at 13 and 14, for programmes serving 13- to 24-year-olds. Read by both charityevals models of The Trevor Project."
+    },
+    {
+      "id": "acs_per_capita_income_2020_2024",
+      "domain": "positive",
+      "label": "Income per person, United States, 2020-2024 (American Community Survey, US$)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 44673,
+      "kind": "observed",
+      "source": {
+        "title": "US Census Bureau, American Community Survey 2020-2024 5-year estimates, table B19301 (per capita income in the past 12 months), United States, via the Census Reporter API",
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B19301&geo_ids=01000US",
+        "quote": "01000US United States B19301001: 44673.0 (release acs2024_5yr)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The household survey's income per person for the US. Over it, the Consumer Expenditure Survey's spending per person (ce_expenditure_per_person_2024, 32,723: 0.73 of it) scales the same survey's income of a place outside the expenditure survey to the site's survey consumption scale (puerto_rico_survey_consumption_per_person_2024)."
+    },
+    {
+      "id": "puerto_rico_survey_consumption_per_person_2024",
+      "domain": "positive",
+      "label": "Consumption per person, Puerto Rico, on the household-survey scale (US$)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 13171,
+      "kind": "estimate",
+      "source": {
+        "title": "US Census Bureau, American Community Survey 2020-2024 (table B19301, Puerto Rico and United States), and BLS, Consumer Expenditures in 2024",
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B19301&geo_ids=04000US72,01000US",
+        "quote": "04000US72 Puerto Rico B19301001: 17981.0; 01000US United States B19301001: 44673.0 (release acs2024_5yr)",
+        "note": "17,981 × 32,723 / 44,673 = 13,171: Puerto Rico's income per person (@puerto_rico.acs_per_capita_income_2020_2024) times the US ratio of the Consumer Expenditure Survey's spending per person (ce_expenditure_per_person_2024, 32,723) to the same household survey's income per person (acs_per_capita_income_2020_2024, 44,673), 0.73. Recompute if either input changes.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The site's survey-scale consumption for Puerto Rico, a US territory (docs/normalization.md 2.14), the one figure for any model valuing money to people there: the territory is outside the Consumer Expenditure Survey that sets the rest of the US's consumption (ce_expenditure_per_person_2024), so its own household-survey income (@puerto_rico.acs_per_capita_income_2020_2024) is put on that scale by the US ratio of spending to income in the two surveys."
     }
   ]
 }

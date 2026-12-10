@@ -1,0 +1,153 @@
+{
+  "id": "puerto_rico",
+  "label": "Puerto Rico",
+  "rows": [
+    {
+      "id": "acs_per_capita_income_2020_2024",
+      "domain": "positive",
+      "label": "Income per person, Puerto Rico, 2020-2024 (American Community Survey, US$)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 17981,
+      "kind": "observed",
+      "source": {
+        "title": "US Census Bureau, American Community Survey 2020-2024 5-year estimates, table B19301 (per capita income in the past 12 months), Puerto Rico, via the Census Reporter API",
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B19301&geo_ids=04000US72",
+        "quote": "04000US72 Puerto Rico B19301001: 17981.0 (release acs2024_5yr, ACS 2024 5-year, 2020-2024)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The household survey's income per person for the whole of Puerto Rico. The territory is outside the US Consumer Expenditure Survey, so its survey-scale consumption (@united_states.puerto_rico_survey_consumption_per_person_2024) is this figure times the US ratio of the expenditure survey's spending per person to the same survey's income per person (@united_states.ce_expenditure_per_person_2024 / @united_states.acs_per_capita_income_2020_2024)."
+    },
+    {
+      "id": "adjuntas_per_capita_income_2020_2024",
+      "domain": "positive",
+      "label": "Income per person, Adjuntas municipality, Puerto Rico, 2020-2024 (American Community Survey, US$)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 9682,
+      "kind": "observed",
+      "source": {
+        "title": "US Census Bureau, American Community Survey 2020-2024 5-year estimates, table B19301 (per capita income), Adjuntas Municipio, via the Census Reporter API",
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B19301,B19013,B17001&geo_ids=05000US72001",
+        "quote": "05000US72001 Adjuntas Municipio, PR B19301001: 9682.0; B19013001 (median household income): 19549.0; B17001: 10,915 of 17,925 below the poverty level (release acs2024_5yr)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Income per person in Adjuntas, the mountain town where Casa Pueblo works: 54% of Puerto Rico's (17,981), with 61% of its people below the federal poverty line. The anchor for the consumption of the people Casa Pueblo's solar systems serve."
+    },
+    {
+      "id": "population_2020_2024",
+      "domain": "positive",
+      "label": "Population, Puerto Rico, 2020-2024 (American Community Survey)",
+      "unit": "people",
+      "format": "integer",
+      "value": 3234309,
+      "kind": "observed",
+      "source": {
+        "title": "US Census Bureau, American Community Survey 2020-2024 5-year estimates, table B01003 (total population), Puerto Rico, via the Census Reporter API",
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B01003&geo_ids=04000US72",
+        "quote": "04000US72 B01003001: 3234309.0 (release acs2024_5yr)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Puerto Rico's population, the denominator for island-wide rates per person, such as the excess deaths of a grid collapse."
+    },
+    {
+      "id": "maria_excess_deaths",
+      "domain": "positive",
+      "label": "Excess deaths in Puerto Rico after Hurricane María (September 2017 to early 2018)",
+      "unit": "deaths",
+      "format": "integer",
+      "value": {
+        "low": 2658,
+        "best": 2975,
+        "high": 4645
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "George Washington University Milken Institute School of Public Health (Santos-Burgoa et al., 2018), Ascertainment of the estimated excess mortality from Hurricane María in Puerto Rico; Kishore et al. (2018), Mortality in Puerto Rico after Hurricane Maria, New England Journal of Medicine 379:162-170",
+        "url": "https://gwtoday.gwu.edu/node/9876",
+        "quote": "estimates there were 2,975 excess deaths in Puerto Rico due to Hurricane Maria between September 2017 and February 2018",
+        "note": "GWU's 95% interval is 2,658 to 3,290 (the official count since August 2018). Kishore et al. (https://www.nejm.org/doi/full/10.1056/NEJMsa1803972), a household survey: 'We calculated a 62% increase in the mortality rate from September 20 through December 31 in 2017 as compared with the same period in 2016, corresponding to an annual mortality rate of 14.3 deaths (95% CI, 9.8 to 18.9) per 1000 persons and an estimated 4645 excess deaths' (p. 166), quoted in Giving Green's strategy report for Puerto Rico (2026). Best guess GWU's official estimate from death records; GWU's lower bound as the low end and the survey's estimate as the high end. GWU: 'The risk of dying was 60 percent higher for individuals who lived in the poorest municipalities', against 22 percent above expected overall.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The deaths above the expected number in the months the grid was down after Hurricane María, which left the whole island without power for months (Puerto Rico's longest blackout). The anchor for the deaths a grid collapse brings, of which loss of power at home is a part."
+    },
+    {
+      "id": "residential_price_per_kwh_2026",
+      "domain": "positive",
+      "label": "Price of grid electricity to a Puerto Rico household, 2026 (US$ per kWh)",
+      "unit": "usd / kWh",
+      "format": "usd",
+      "value": {
+        "low": 0.25,
+        "best": 0.286,
+        "high": 0.34
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Associated Press, 'Puerto Rico faces record electric rate as demand and costs increase', 1 October 2026",
+        "url": "https://www.news4jax.com/business/2026/10/01/puerto-rico-faces-record-electric-rate-as-demand-and-costs-increase/",
+        "quote": "A residential customer that consumes 800 kilowatt-hours a month will see the monthly bill rise about 18%, from $229 to $271.",
+        "note": "$229 / 800 kWh = $0.286 a kWh before October 2026; $271 / 800 = $0.339 (the record 33.86 cents a kWh) from October to December 2026. Range from the lower prices of 2023-2024 (about 25 cents) to the October 2026 record.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "What a household pays the grid for a kWh, all charges included: the value to a household of a kWh it no longer buys."
+    },
+    {
+      "id": "fuel_purchased_power_per_kwh_2026",
+      "domain": "positive",
+      "label": "Fuel and purchased-power charges in a Puerto Rico power bill, July-September 2026 (US$ per kWh)",
+      "unit": "usd / kWh",
+      "format": "usd",
+      "value": 0.177105,
+      "kind": "observed",
+      "source": {
+        "title": "The San Juan Daily Star, 'LUMA submits fuel, purchased power reconciliations' (June 2026)",
+        "url": "https://www.sanjuandailystar.com/post/luma-submits-fuel-purchased-power-reconciliations",
+        "quote": "LUMA proposed the following factors for July through Sept. 2026: Fuel Charge Adjustment: $0.125935/kWh; a Purchased Power Charge Adjustment: $0.051170/kWh and a Fuel Oil Subsidy: $0.016063/kWh.",
+        "note": "0.125935 + 0.051170 = 0.177105. The fuel-oil subsidy is a separate rider and is left out.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The part of a kWh's price that pays for fuel burned and power bought, which the grid no longer spends when a home makes its own power. The rest of the price pays for the grid's fixed costs, which fall on the other customers when one buys less."
+    },
+    {
+      "id": "grid_nonbaseload_tco2e_per_mwh_2023",
+      "domain": "positive",
+      "label": "Greenhouse gases per MWh of Puerto Rico's non-baseload power, 2023 (t CO₂e per MWh)",
+      "unit": "t CO₂e / MWh",
+      "format": "number",
+      "value": 0.7448,
+      "kind": "observed",
+      "source": {
+        "title": "US EPA, eGRID2023 summary tables (revision 2, June 2025), table 1, subregion output emission rates, PRMS Puerto Rico Miscellaneous",
+        "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+        "page": "p. 2, table 1",
+        "quote": "PRMS Puerto Rico Miscellaneous 1,543.1 0.077 0.012 1,548.5 3.9 4.1 3.695 1,636.7 0.072 0.012 1,642.0 4.4 4.7 4.735",
+        "note": "Non-baseload CO₂e 1,642.0 lb/MWh × 0.000453592 t/lb = 0.7448 t/MWh; the total output rate is 1,548.5 lb/MWh (0.702 t). Generation mix 2023: coal 15.2%, oil 39.0%, gas 43.6%, solar 1.5% (table 2).",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The emissions of the plants that run less when demand falls (eGRID's non-baseload rate), the rate a kWh of rooftop solar displaces on Puerto Rico's oil-, gas- and coal-fired grid."
+    },
+    {
+      "id": "power_smoke_vs_us_power",
+      "domain": "positive",
+      "label": "Air pollution per tonne of CO₂ from Puerto Rico's power plants, relative to US power plants",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 2.5,
+        "best": 4.5,
+        "high": 7
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "US EPA, eGRID2023 summary tables (revision 2, June 2025), table 1, subregion output emission rates",
+        "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+        "page": "p. 2, table 1",
+        "quote": "PRMS Puerto Rico Miscellaneous 1,543.1 0.077 0.012 1,548.5 3.9 4.1 3.695 ... U.S. 767.2 0.057 0.008 770.9 0.5 0.5 0.359",
+        "note": "Per tonne of CO₂: sulfur dioxide 3.695/1,543.1 against 0.359/767.2, 5.1 times the US; nitrogen oxides 3.9/1,543.1 against 0.5/767.2, 3.9 times. Best guess 4.5, between the two; range 2.5 to 7 since deaths follow fine particles, which also depend on where the plants are and who lives downwind.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Puerto Rico burns fuel oil and coal in old plants with few controls, so each tonne of CO₂ comes with several times the soot-forming gases of a US tonne. Times @climate.us_power_smoke_factor, it gives the air-pollution deaths a tonne cut from Puerto Rico's grid carries."
+    }
+  ]
+}
