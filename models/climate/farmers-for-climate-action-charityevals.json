@@ -3,13 +3,16 @@
   "name": "Farmers for Climate Action (charityevals)",
   "kind": "charity",
   "cause": "climate",
-  "beneficiaries": {"world":0.926,"AUS":0.074},
-  "beneficiaries_note": "Our build: shares of the result at the defaults. The vehicle standard's net saving to Australian car buyers (7.4%) is in Australia; the tonnes (92.6%) spare people everywhere, spread by world population, the small Australian vehicle and coal-power smoke share left in the world figure.",
+  "beneficiaries": {
+    "world": 0.83,
+    "AUS": 0.17
+  },
+  "beneficiaries_note": "Our build: shares of the result at the defaults. The vehicle standard's net saving to Australian car buyers (17%) is in Australia; the tonnes (83%) spare people everywhere, spread by world population, the small Australian vehicle and coal-power smoke share left in the world figure.",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "farmers-for-climate-action",
   "owner": "charityevals",
-  "summary": "Farmers for Climate Action is an Australian movement of farmers and rural people that presses governments on climate policy and makes the farm case for wind, solar and transmission in the regions (A$1.9 million spent in 2024-25). This model counts its work of 2021-22 to 2024-25 through two outcomes with published figures, the New Vehicle Efficiency Standard passed in 2024 and the rural acceptance that helps new wind and solar farms get built sooner, and its other work as a share, against the same years' spending. At the defaults that is {{result}} years of healthy life per $1,000: a dollar given averts about 0.0014 tonnes of CO₂e, about two thirds of it through wind and solar, the rest through the vehicle standard and the money it saves car buyers. Each outcome is shared with many other groups (it is credited with 0.5% of the advocacy behind the standard and 8% of the work for rural acceptance), the opposition has pledged to repeal the standard, and no study measures what its work changed; the biggest uncertainties are the discount rate, the credit an advocacy group gets for others' spending and how far its rural work brings farms forward.",
+  "summary": "Farmers for Climate Action is an Australian movement of farmers and rural people that presses governments on climate policy and makes the farm case for wind, solar and transmission in the regions ({{row:total_expenses}} spent in 2024-25). This model counts its work of 2021-22 to 2024-25 through three outcomes with published figures, the New Vehicle Efficiency Standard passed in 2024, the 2023 reform of the Safeguard Mechanism that caps big industrial emitters, and the rural acceptance that helps new wind and solar farms get built sooner, and its other work as a share, against the same years' spending. At the defaults that is {{result}} years of healthy life per $1,000: a dollar given averts about {{row:tco2e_per_donor_dollar}} tonnes of CO₂e, about half of it through the vehicle standard and the money it saves car buyers, a quarter through the Safeguard reform and a fifth through wind and solar. Each outcome is shared with many other groups (it is credited with {{row:nves_attribution_share_shared}} of the advocacy behind the standard, {{row:sgm_attribution_share_shared}} of that behind the Safeguard reform and {{row:ren_attribution_share_shared}} of the work for rural acceptance), the opposition has pledged to repeal both laws, and no study measures what its work changed; the biggest uncertainties are the discount rate, the credit an advocacy group gets for others' spending and how much of a won policy is advocacy's doing.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Farmers for Climate Action",
@@ -18,14 +21,15 @@
     "retrieved": "2026-12-10"
   },
   "story": {
-    "sentence": "$1,000 helps Farmers for Climate Action win support for wind and solar in the bush and cleaner new cars, cutting **{1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year * donor_cost_share * marginal_vs_past_average} tonnes of greenhouse gas**, with savings to car buyers worth **{1000 * tco2e_per_donor_dollar - (1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year * donor_cost_share * marginal_vs_past_average)} tonnes** more.",
+    "sentence": "$1,000 helps Farmers for Climate Action win cleaner new cars, a cap on big industrial emitters and support for wind and solar in the bush, cutting **{1000 * tonnes_counted_per_year / cost_per_period_year * donor_cost_share * marginal_vs_past_average} tonnes of greenhouse gas**, with savings to car buyers worth **{1000 * tco2e_per_donor_dollar - (1000 * tonnes_counted_per_year / cost_per_period_year * donor_cost_share * marginal_vs_past_average)} tonnes** more.",
     "questions": {
-      "ren_years_brought_forward": "By how much of a year does the work of all groups for rural acceptance bring new wind and solar farms forward?",
-      "ren_attribution_share_shared": "How much of the work for rural acceptance of wind and solar is Farmers for Climate Action's?",
       "nves_attribution_share_shared": "How much of the credit for the vehicle standard belongs to Farmers for Climate Action?",
+      "sgm_attribution_share_shared": "How much of the credit for the Safeguard Mechanism reform belongs to Farmers for Climate Action?",
       "nves_implementation_adj": "How much of the vehicle standard survives the opposition's pledge to repeal it?",
+      "sgm_evidence_adj": "How much is a tonne the Safeguard reform counts worth, when about half are offsets?",
+      "ren_attribution_share_shared": "How much of the work for rural acceptance of wind and solar is Farmers for Climate Action's?",
       "marginal_vs_past_average": "How much does a new dollar achieve compared with its past average?",
-      "unmodelled_benefits_adj": "How much do its other wins add, such as the Safeguard Mechanism and farmers' emissions training?"
+      "unmodelled_benefits_adj": "How much do its other wins add, such as farmers' emissions training?"
     },
     "steps": [
       {
@@ -33,11 +37,11 @@
         "text": "given to Farmers for Climate Action"
       },
       {
-        "op": "× {1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year / 1000}",
+        "op": "× {tonnes_counted_per_year / cost_per_period_year}",
         "text": "tonnes of greenhouse gas cut per dollar, after its share of the credit"
       },
       {
-        "total": "1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year",
+        "total": "1000 * tonnes_counted_per_year / cost_per_period_year",
         "text": "tonnes of greenhouse gas cut"
       },
       {
@@ -45,11 +49,11 @@
         "text": "for the next dollar, compared with its past average"
       },
       {
-        "total": "1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year * donor_cost_share * marginal_vs_past_average",
+        "total": "1000 * tonnes_counted_per_year / cost_per_period_year * donor_cost_share * marginal_vs_past_average",
         "text": "tonnes of greenhouse gas cut"
       },
       {
-        "op": "+ {1000 * tco2e_per_donor_dollar - (1000 * (nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) / cost_per_period_year * donor_cost_share * marginal_vs_past_average)}",
+        "op": "+ {1000 * tco2e_per_donor_dollar - (1000 * tonnes_counted_per_year / cost_per_period_year * donor_cost_share * marginal_vs_past_average)}",
         "text": "tonnes' worth of good from the money the vehicle standard saves car buyers"
       },
       {
@@ -68,25 +72,25 @@
   },
   "gaps": [
     {
-      "what": "Its campaign to strengthen the 2023 Safeguard Mechanism reform",
-      "handling": "catch-all",
-      "share": 0.017,
-      "of": "result",
-      "note": "In unmodelled_benefits_adj (about 2% of the modelled value): the government's analysis gives the reform 201 million tonnes to 2029-30, but its hard cap came from the Greens' deal and the opposition pledges repeal, so its part is a sliver. Raises the result."
-    },
-    {
       "what": "Farmer training, webinars, scholarships and toolkits for on-farm emissions cuts",
       "handling": "catch-all",
-      "share": 0.026,
+      "share": 0.024,
       "of": "result",
-      "note": "In unmodelled_benefits_adj (about 3%): over 1,100 farmers reported more knowledge after its 2020-21 training, but no practice change or tonnes are measured. Raises the result."
+      "note": "In unmodelled_benefits_adj (about 3% of the modelled tonnes): over 1,100 farmers reported more knowledge after its 2020-21 training, but no practice change or tonnes are measured. Raises the result."
+    },
+    {
+      "what": "Its work against the opposition's nuclear plan before the 2025 election",
+      "handling": "catch-all",
+      "share": 0.008,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj (about 1%): the report 'Nuclear Power: a new competitor for high-security water?' and farmers in the media; the plan would have slowed the wind and solar build and kept coal longer, but it lost with an election that turned on much else, and its answers to the anti-renewables push are in the wind and solar branch. Raises the result."
     },
     {
       "what": "Its 2022 election campaigning and the farmer-friendly changes to the Emissions Reduction Fund",
       "handling": "catch-all",
-      "share": 0.009,
+      "share": 0.008,
       "of": "result",
-      "note": "In unmodelled_benefits_adj (about 1%). Raises the result."
+      "note": "In unmodelled_benefits_adj (about 1%). The 43% target the 2022 election brought is ruled out as a route of its own (see routes). Raises the result."
     },
     {
       "what": "The National Farmers' Federation's and the Nationals' backing of net zero by 2050 (2021)",
@@ -98,14 +102,19 @@
     {
       "what": "Harm: its part in stopping the carbon-capture trial in the Great Artesian Basin and its defence of farmers' diesel fuel rebate",
       "handling": "catch-all",
-      "share": 0.003,
+      "share": 0.002,
       "of": "result",
       "note": "Netted in unmodelled_benefits_adj (a few tenths of a percent): the trial would have stored about 330,000 tonnes over three years. Lowers the result."
     },
     {
       "what": "Wind and solar: the transmission lines and the farms of other years",
       "handling": "partial",
-      "note": "The branch counts the utility-scale wind and solar built in 2022-2024 at the period's average rate; faster transmission and rooftop solar are not counted separately (rural acceptance matters most for lines, which the years-brought-forward judgment covers in part). Leaving them out lowers the result a little."
+      "note": "The branch counts the utility-scale wind and solar built in 2022-2024 at the period's average rate; faster transmission and rooftop solar are not counted (rural acceptance matters most for lines, whose delays are in the opposition-delay figure's upper end only). Leaving them out lowers the result a little."
+    },
+    {
+      "what": "The Safeguard reform's tonnes after 2030 and their air pollution",
+      "handling": "partial",
+      "note": "The branch averages the impact analysis's tonnes over 2023-24 to 2029-30; the baselines keep falling to 2050, so later years' larger cuts are not counted, and the smoke of the fuel the facilities burn less of is left out. Leaving them out lowers the result a little."
     },
     {
       "what": "Air-pollution deaths from Australian coal power and vehicles",
@@ -119,16 +128,17 @@
       "actor": "Australian Parliament, car makers and buyers",
       "outcome": "Tonnes of CO₂ avoided",
       "sign": "good",
-      "share": 0.27,
+      "share": 0.34,
       "decision": "modelled",
       "rows": [
         "nves_tonnes_per_year",
         "nves_downstream",
+        "nves_evidence_adj",
         "nves_attribution_share_shared",
         "nves_implementation_adj",
         "nves_total_adj"
       ],
-      "overlap": "Ends in tonnes avoided like the wind and solar branch, but from road transport, not electricity: the tonnes are counted net of the electricity the extra electric cars draw (nves_net_of_charging), so no tonne is counted twice.",
+      "overlap": "Ends in tonnes avoided like the other two branches, but from road transport: the tonnes are counted net of the electricity the extra electric cars draw (nves_net_of_charging), and road transport is not under the Safeguard Mechanism, so no tonne is counted twice.",
       "note": "The government's impact analysis: 321 million tonnes over 2025-2050. Its share of the advocacy is small; repeal is pledged."
     },
     {
@@ -136,7 +146,7 @@
       "actor": "Australian car buyers",
       "outcome": "Money saved by households",
       "sign": "good",
-      "share": 0.074,
+      "share": 0.17,
       "decision": "modelled",
       "rows": [
         "nves_compliance_uov",
@@ -144,51 +154,79 @@
         "tco2e_from_uov"
       ],
       "overlap": "A different outcome from the tonnes (money, not emissions), counted in its own unit and bridged once.",
-      "note": "Impact analysis Table 12: a net saving of about A$3.2 billion a year, taxes removed, valued as car buyers' consumption."
+      "note": "Impact analysis Tables 12 and 17: a net saving of about A$5.75 billion a year, undiscounted, taxes removed, valued as car buyers' consumption."
+    },
+    {
+      "route": "Farmers' open letter, delegations, media and meetings with ministers' offices help pass the 2023 Safeguard Mechanism reform, so Australia's biggest industrial emitters cut their net emissions",
+      "actor": "Australian Parliament and large industrial emitters",
+      "outcome": "Tonnes of CO₂e avoided",
+      "sign": "good",
+      "share": 0.28,
+      "decision": "modelled",
+      "rows": [
+        "sgm_tonnes_per_year",
+        "sgm_downstream",
+        "sgm_evidence_adj",
+        "sgm_attribution_share_shared",
+        "sgm_implementation_adj",
+        "sgm_total_adj"
+      ],
+      "overlap": "Industrial facilities' own emissions (mining, gas, manufacturing); grid electricity and road transport are outside it, so no tonne is also in the other branches.",
+      "note": "The government's impact analysis: 205 million tonnes over 2023-24 to 2029-30, net of offsets (about half of the 2030 cut). Its share of the advocacy is small (the Greens' deal decided the hard cap); repeal is pledged."
     },
     {
       "route": "Reports, polling, farmer delegations and landholder guidance build rural acceptance of wind, solar and transmission, so new farms are built sooner",
       "actor": "Regional communities, landholders, state planners and developers",
       "outcome": "Tonnes of CO₂ avoided",
       "sign": "good",
-      "share": 0.62,
+      "share": 0.21,
       "decision": "modelled",
       "rows": [
         "ren_tonnes_per_year",
+        "ren_opposition_delay_years",
+        "ren_curable_share",
         "ren_years_brought_forward",
         "ren_downstream",
         "ren_attribution_share_shared",
         "ren_total_adj"
       ],
-      "overlap": "Electricity tonnes, separate from the vehicle standard's road-transport tonnes (whose charging is netted out).",
-      "note": "About 2.4 GW a year of utility-scale wind and solar (2022-2024); the years the groups' work brings them forward is a judgment anchored on delays from local opposition."
-    },
-    {
-      "route": "Its campaign to strengthen the 2023 Safeguard Mechanism reform",
-      "actor": "Australian Parliament and large emitters",
-      "outcome": "Tonnes of CO₂e avoided",
-      "sign": "good",
-      "share": 0.017,
-      "decision": "catch-all",
-      "note": "See gaps: its part a sliver of a deal made by the Greens."
+      "overlap": "Electricity tonnes, separate from the vehicle standard's road-transport tonnes (whose charging is netted out) and from the Safeguard reform's (grid electricity is under its own sectoral baseline, not in the reform's tonnes).",
+      "note": "About 2.4 GW a year of utility-scale wind and solar (2022-2024); the years brought forward are opposition's delay (Berkeley Lab's developer survey) × the share the cures can remove × the share of a won cure due to advocacy."
     },
     {
       "route": "Farmer training, webinars, scholarships and toolkits for on-farm emissions cuts",
       "actor": "Farmers",
       "outcome": "Tonnes of CO₂e avoided",
       "sign": "good",
-      "share": 0.026,
+      "share": 0.024,
       "decision": "catch-all",
       "note": "See gaps: no practice change measured."
+    },
+    {
+      "route": "Its work against the opposition's nuclear plan before the 2025 election",
+      "actor": "Voters, the federal opposition",
+      "outcome": "Tonnes of CO₂ avoided",
+      "sign": "good",
+      "share": 0.008,
+      "decision": "catch-all",
+      "note": "See gaps: about 1%, the plan lost with the election."
     },
     {
       "route": "Its 2022 election campaigning and the farmer-friendly changes to the Emissions Reduction Fund",
       "actor": "Voters, the Clean Energy Regulator",
       "outcome": "Tonnes of CO₂e avoided",
       "sign": "good",
-      "share": 0.009,
+      "share": 0.008,
       "decision": "catch-all",
       "note": "See gaps."
+    },
+    {
+      "route": "The 43% emissions target of the Climate Change Act 2022, which its 2022 election work backed",
+      "actor": "Australian Parliament",
+      "outcome": "Tonnes of CO₂e avoided",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A target cuts no tonne by itself: its tonnes come through the policies that meet it, the Safeguard reform and the vehicle standard modelled here and others in the catch-all, so counting the target too would count them twice."
     },
     {
       "route": "The National Farmers' Federation's and the Nationals' backing of net zero by 2050 (2021)",
@@ -204,7 +242,7 @@
       "actor": "Queensland regulator, federal government",
       "outcome": "Tonnes of CO₂e not avoided",
       "sign": "harm",
-      "share": 0.003,
+      "share": 0.002,
       "decision": "catch-all",
       "note": "See gaps: a few tenths of a percent, netted in the catch-all."
     },
@@ -245,12 +283,17 @@
     },
     {
       "title": "Australian Government (2023), Reforms to the Safeguard Mechanism, Impact Analysis",
-      "url": "https://oia.pmc.gov.au/published-impact-analyses-and-reports/reforms-safeguard-mechanism",
+      "url": "https://oia.pmc.gov.au/sites/default/files/posts/2023/05/Publish%20Version%20-%20Impact%20Analysis.pdf",
       "type": "study"
     },
     {
       "title": "Clean Energy Council, Clean Energy Australia 2023 and 2025",
       "url": "https://cleanenergycouncil.org.au/getmedia/f40cd064-1427-4b87-afb0-7e89f4e1b3b4/clean-energy-australia-report-2025.pdf",
+      "type": "study"
+    },
+    {
+      "title": "Nilson, Hoen & Rand (2024), Survey of Utility-Scale Wind and Solar Developers Report, Lawrence Berkeley National Laboratory",
+      "url": "https://escholarship.org/uc/item/1w00h67w",
       "type": "study"
     }
   ],
@@ -263,12 +306,12 @@
     {
       "id": "reach",
       "title": "Reach",
-      "explainer": "Tonnes a year of each outcome: the government's estimate for the vehicle standard, and a year's new wind and solar farms from the industry's count."
+      "explainer": "Tonnes a year of each outcome: the government's estimates for the vehicle standard and the Safeguard reform, and a year's new wind and solar farms from the industry's count."
     },
     {
       "id": "effect",
       "title": "Effect per unit",
-      "explainer": "How much of each outcome is advocacy's doing: the share of the won standard due to advocacy and the years it counts, and the time advocacy brings new farms forward; with the waits."
+      "explainer": "How much of each outcome is advocacy's doing: the share of a won law due to advocacy and the years it counts, and the time the cures to rural opposition bring new farms forward; with the waits."
     },
     {
       "id": "adjustments",
@@ -507,7 +550,7 @@
       "label": "Share of the tailpipe tonnes left once the power to charge the extra electric cars is counted",
       "format": "percent",
       "formula": "@climate.au_nves_2024_net_of_charging_share",
-      "explainer": "The shared figure (facts: climate.au_nves_2024_net_of_charging_share, 85%, 70% to 95%): the analysis counts tailpipe CO₂ only."
+      "explainer": "The shared figure (facts: climate.au_nves_2024_net_of_charging_share, {{row:nves_net_of_charging}}, 70% to 95%): the analysis counts tailpipe CO₂ only."
     },
     {
       "id": "nves_tonnes_per_year",
@@ -551,7 +594,7 @@
       "format": "number",
       "formula": "@climate.au_renewables_twh_per_gw_year",
       "unit": "TWh / GW",
-      "explainer": "The shared figure (facts: climate.au_renewables_twh_per_gw_year, 2.4, 2.0 to 2.9): about 28% of full output for the period's mix of wind and solar farms."
+      "explainer": "The shared figure (facts: climate.au_renewables_twh_per_gw_year, {{row:ren_twh_per_gw_year}}, 2.0 to 2.9): about 28% of full output for the period's mix of wind and solar farms."
     },
     {
       "id": "ren_tco2_per_mwh",
@@ -560,7 +603,7 @@
       "format": "number",
       "formula": "@climate.au_renewables_displaced_tco2_per_mwh",
       "unit": "t CO₂ / MWh",
-      "explainer": "The shared figure (facts: climate.au_renewables_displaced_tco2_per_mwh, 0.75, 0.55 to 0.95): mostly coal, some gas."
+      "explainer": "The shared figure (facts: climate.au_renewables_displaced_tco2_per_mwh, {{row:ren_tco2_per_mwh}}, 0.55 to 0.95): mostly coal, some gas."
     },
     {
       "id": "ren_tonnes_per_year",
@@ -572,13 +615,47 @@
       "explainer": "A year's new farms (about 2.4 GW) × the electricity they make × the CO₂ of what they displace (GW × TWh a GW × t a MWh × 1,000,000 MWh a TWh): about 4 million tonnes a year for as long as they run. Bringing them forward by a fraction of a year saves that fraction of a year's tonnes."
     },
     {
+      "id": "sgm_tonnes_total",
+      "section": "reach",
+      "label": "Safeguard Mechanism reform (2023): tonnes of CO₂e it would avert, 2023-24 to 2029-30 (net of offsets)",
+      "format": "integer",
+      "formula": "@climate.au_safeguard_2023_tco2e_2024_2030",
+      "unit": "t CO₂e",
+      "explainer": "The shared figure (facts: climate.au_safeguard_2023_tco2e_2024_2030), the government's impact analysis: 205 million tonnes against the path without the reform. Net emissions: part is met by offsets surrendered, which the branch's evidence row weighs."
+    },
+    {
+      "id": "sgm_first_year",
+      "section": "reach",
+      "label": "Safeguard Mechanism reform: first financial year of its tonnes (ending June)",
+      "format": "integer",
+      "formula": "@climate.au_safeguard_2023_first_year",
+      "unit": "Year"
+    },
+    {
+      "id": "sgm_last_year",
+      "section": "reach",
+      "label": "Safeguard Mechanism reform: last financial year of its tonnes as the analysis counts them (ending June)",
+      "format": "integer",
+      "formula": "@climate.au_safeguard_2023_last_year",
+      "unit": "Year"
+    },
+    {
+      "id": "sgm_tonnes_per_year",
+      "section": "reach",
+      "label": "Safeguard Mechanism reform: tonnes of CO₂e a year",
+      "format": "integer",
+      "formula": "sgm_tonnes_total / (sgm_last_year - sgm_first_year + 1)",
+      "unit": "t CO₂e / year",
+      "explainer": "The analysis's tonnes spread evenly over its seven years (about 29 million a year, rising as the baselines fall). The baselines keep falling after 2030, so the later years' tonnes, which would be larger, are not counted in the average."
+    },
+    {
       "id": "tonnes_per_year_if_won",
       "section": "reach",
-      "label": "Tonnes of CO₂ a year of the two outcomes once in effect (for reading only)",
+      "label": "Tonnes of CO₂ a year of the three outcomes once in effect (for reading only)",
       "format": "integer",
-      "formula": "nves_tonnes_per_year + ren_tonnes_per_year",
+      "formula": "nves_tonnes_per_year + sgm_tonnes_per_year + ren_tonnes_per_year",
       "unit": "t CO₂ / year",
-      "explainer": "The vehicle standard's yearly tonnes and one year's wind and solar build, added for reading; each branch below uses its own."
+      "explainer": "The vehicle standard's and the Safeguard reform's yearly tonnes and one year's wind and solar build, added for reading; each branch below uses its own."
     },
     {
       "id": "p_success",
@@ -586,7 +663,7 @@
       "label": "Share of a won climate policy due to advocacy at all (all groups together)",
       "format": "percent",
       "formula": "@climate.advocacy_share_of_policy_win",
-      "explainer": "The shared share of a won climate policy that is due to advocacy at all (facts: climate.advocacy_share_of_policy_win, 30%, 10% to 60%): the vehicle standard is law, so no chance of winning is needed."
+      "explainer": "The shared share of a won climate policy that is due to advocacy at all (facts: climate.advocacy_share_of_policy_win, {{row:p_success}}, 10% to 60%): the vehicle standard and the Safeguard reform are law, so no chance of winning is needed. The wind and solar branch reads it too, for the share of the cures to rural opposition due to advocacy."
     },
     {
       "id": "years_of_impact",
@@ -595,7 +672,7 @@
       "format": "number",
       "formula": "@reform_speedup.climate_policy",
       "unit": "years",
-      "explainer": "The site's answer for a won climate policy (@reform_speedup.climate_policy, docs/normalization.md 2.9): Australia was among the last rich countries without a vehicle efficiency standard, and one would have come in time."
+      "explainer": "The site's answer for a won climate policy (@reform_speedup.climate_policy, docs/normalization.md 2.9): Australia was among the last rich countries without a vehicle efficiency standard, and its industrial emitters faced baselines that let their emissions grow; both would have come in time."
     },
     {
       "id": "years_pv",
@@ -647,13 +724,62 @@
       "unit": "t CO₂"
     },
     {
+      "id": "sgm_years_until_avoided",
+      "section": "effect",
+      "label": "Safeguard Mechanism reform: years from the law until its tonnes start",
+      "format": "number",
+      "formula": "@climate.au_safeguard_2023_law_to_start_years",
+      "unit": "years",
+      "explainer": "Assent on 11 April 2023; the reformed baselines apply from 1 July 2023 (facts: climate.au_safeguard_2023_law_to_start_years)."
+    },
+    {
+      "id": "sgm_wait_discount",
+      "section": "effect",
+      "label": "Safeguard Mechanism reform: discount for the wait until the tonnes start",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -sgm_years_until_avoided"
+    },
+    {
+      "id": "sgm_discounted_years",
+      "section": "effect",
+      "label": "Safeguard Mechanism reform: discounted years counted, after the wait",
+      "format": "number",
+      "formula": "years_pv * sgm_wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "sgm_downstream",
+      "section": "effect",
+      "label": "Safeguard Mechanism reform: expected tonnes before adjustments",
+      "format": "number",
+      "formula": "sgm_tonnes_per_year * p_success * sgm_discounted_years",
+      "unit": "t CO₂e"
+    },
+    {
+      "id": "ren_opposition_delay_years",
+      "section": "effect",
+      "label": "Wind and solar: years by which local opposition delays the average new farm",
+      "format": "number",
+      "formula": "@climate.au_renewables_opposition_delay_years",
+      "unit": "years",
+      "explainer": "The shared figure (facts: climate.au_renewables_opposition_delay_years, 0.11 years, 0.04 to 0.3), from Berkeley Lab's survey of developers: about 55% of projects delayed 6 months or more, opposition about a fifth of the causes, about a year's delay when it is one."
+    },
+    {
+      "id": "ren_curable_share",
+      "section": "effect",
+      "label": "Wind and solar: share of that delay that benefit-sharing, landholder payments and better consultation can remove at all",
+      "format": "percent",
+      "formula": "@climate.au_renewables_opposition_curable_share",
+      "explainer": "The shared figure (facts: climate.au_renewables_opposition_curable_share, {{row:ren_curable_share}}, 20% to 70%): the cures reach concerns of money, fair process and lost farmland, much less the view and the noise, which developers rank as the commonest root causes."
+    },
+    {
       "id": "ren_years_brought_forward",
       "section": "effect",
       "label": "Wind and solar: share of a year by which the advocacy groups' work for rural acceptance brings the average new farm forward (all groups)",
       "format": "number",
-      "formula": "@climate.au_renewables_social_licence_years_brought_forward",
+      "formula": "ren_opposition_delay_years * ren_curable_share * p_success",
       "unit": "share of a year",
-      "explainer": "The shared figure (facts: climate.au_renewables_social_licence_years_brought_forward, 0.06 years, 0.01 to 0.25): opposition in farming districts delays some farms and lines by years, most by none, and most of the cure lies with governments and developers. A year's build brought forward this much is the outcome; it is what would not have happened anyway, so no separate counterfactual is taken."
+      "explainer": "The delay opposition causes × the share the cures can remove × the share of the cures won due to advocacy at all (the shared advocacy share, as for a won policy: state benefit-sharing schemes, landholder payment guidelines, the Energy Infrastructure Commissioner's Community Engagement Review are mostly governments' and developers' doing). A year's build brought forward this much is the outcome; it is what would not have happened anyway, so no separate counterfactual is taken."
     },
     {
       "id": "ren_years_until_avoided",
@@ -697,15 +823,15 @@
       "section": "effect",
       "label": "Expected tonnes a year of the period, before adjustments",
       "format": "number",
-      "formula": "nves_downstream / period_years + ren_downstream",
+      "formula": "(nves_downstream + sgm_downstream) / period_years + ren_downstream",
       "unit": "t CO₂ / year",
-      "explainer": "The vehicle standard (won once in the period, spread over its four years) and a year's renewable build brought forward."
+      "explainer": "The vehicle standard and the Safeguard reform (each won once in the period, spread over its four years) and a year's renewable build brought forward."
     },
     {
-      "id": "evidence_adj",
+      "id": "nves_evidence_adj",
       "domain": "positive",
       "section": "adjustments",
-      "label": "Evidence adjustment on the tonnes",
+      "label": "New Vehicle Efficiency Standard: evidence adjustment on the projected tonnes",
       "format": "multiple",
       "value": {
         "low": 0.5,
@@ -713,7 +839,43 @@
         "high": 1.1
       },
       "kind": "judgment",
-      "explainer": "The tonnes are ex-ante estimates: the government's impact analysis projects the vehicle standard's cuts from assumed sales of electric and efficient cars, and the wind and solar tonnes assume the average farm's output and the coal and gas it displaces; projections of standards have run ahead of what was delivered before. 0.8 (0.5 to 1.1), our judgment, the figure our other climate-policy builds use. Whether Farmers for Climate Action's own work changed anything is not asked here: no study measures it, which the missing-data step below covers (common-misses 11). How far the standard survives repeal is in its delivered share."
+      "explainer": "How well the impact analysis's projection holds: its tonnes follow from assumed sales of electric and efficient cars running ahead of business as usual, and projections of vehicle standards have run ahead of what was delivered before; it counts no rebound (its distance-travelled assumption, Appendix B, does not rise as driving gets cheaper). 0.8 (0.5 to 1.1), our judgment, the figure our other climate-policy builds use. Whether Farmers for Climate Action's own work changed anything is not asked here: no study measures it, which the missing-data step below covers (common-misses 11). How far the standard survives repeal is in its delivered share."
+    },
+    {
+      "id": "sgm_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: evidence adjustment on the projected net tonnes (offsets' worth)",
+      "format": "multiple",
+      "value": {
+        "low": 0.45,
+        "best": 0.7,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Australian Government, Department of Climate Change, Energy, the Environment and Water (2023), Reforms to the Safeguard Mechanism, Regulatory Impact Analysis",
+        "url": "https://oia.pmc.gov.au/sites/default/files/posts/2023/05/Publish%20Version%20-%20Impact%20Analysis.pdf",
+        "page": "Table 4 (policy options), row 'Domestic offsets: ACCUs'",
+        "quote": "Under all options, including BAU, access to domestic offsets (ACCUs) will remain unchanged",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The 205 million tonnes are net emissions: facilities may surrender Australian carbon credit units instead of cutting their own. The government's 2023 emissions projections (as S&P Global reported them, 30 November 2023) have covered facilities' gross emissions at 121 million tonnes in 2030 against 146 million without the reform (the impact analysis's reference case) and a net 100 million: about 25 of the 46 million tonnes cut in 2030 on site, the rest, about 45%, offsets (the projections put the scheme's demand for credits at 26 million in 2030). An offset is worth less than a tonne cut on site: much of the credit supply is from vegetation projects whose additionality and permanence are disputed (the Independent Review of ACCUs, 2022, found the scheme broadly sound; its critics did not). At half a tonne each, 0.55 + 0.45 × 0.5 ≈ 0.78; less for a projection that, like the vehicle standard's, may run ahead of delivery: 0.7 (0.45 to 0.95), our judgment. Farmers for Climate Action's own part is not asked here: the missing-data step covers it."
+    },
+    {
+      "id": "ren_evidence_adj",
+      "section": "adjustments",
+      "label": "Wind and solar: evidence adjustment",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: no study measures the effect of the groups' work on how soon farms are built; the judgments carry the doubt in their ranges (the opposition delay, the share the cures remove, the output and the coal and gas displaced), and the missing-data step below counts the outcome less for not being measured (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment on the tonnes (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(nves_downstream / period_years * nves_evidence_adj + sgm_downstream / period_years * sgm_evidence_adj + ren_downstream * ren_evidence_adj) / downstream_value"
     },
     {
       "id": "nves_counterfactual_adj",
@@ -766,7 +928,53 @@
       "label": "New Vehicle Efficiency Standard: share of its tonnes delivered",
       "format": "percent",
       "formula": "@climate.au_nves_2024_delivered_share",
-      "explainer": "The shared figure (facts: climate.au_nves_2024_delivered_share, 55%, 25% to 85%): in force with targets to 2029 and a review underway; the opposition has pledged to repeal it."
+      "explainer": "The shared figure (facts: climate.au_nves_2024_delivered_share, 60%, 30% to 90%): in force with targets to 2029 and a review underway; the opposition has pledged to repeal it. The suppliers' flexibilities are already in the analysis's best option, so they take nothing more here."
+    },
+    {
+      "id": "sgm_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: share of the tonnes that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the analysis's tonnes are against the path without the reform, and that a reform would have come later anyway is counted once, in the years a won reform counts (templates.md Convention 5)."
+    },
+    {
+      "id": "sgm_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: Farmers for Climate Action's share of the advocacy behind it",
+      "format": "percent",
+      "value": {
+        "low": 0.0005,
+        "best": 0.0015,
+        "high": 0.005
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Farmers for Climate Action, Annual Report 2022-23",
+        "url": "https://farmersforclimateaction.org.au/wp-content/uploads/2023/10/2022-23-Annual-Report-Farmers-for-Climate-Action.pdf",
+        "page": "pp. 9-10 and 15",
+        "quote": "Media generated by Farmers for Climate Action played a key role in the Safeguard Mechanism debate.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Its part (2022-23 annual report): an open letter from a Western Australian farmer, public calls to limit offsets, farmers taken to Parliament House, several meetings with the offices of the ministers Bowen and Watt, and media both offices said they saw; the report says 'We ran a powerful campaign to strengthen the federal government's proposed Safeguard Mechanism'. Against the vehicle standard's 0.5%: more advocates (the whole climate movement, the Climate Council, the Australian Conservation Foundation, the Investor Group on Climate Change, the Business Council on one side of the design), a reform that was the government's election commitment, and passage decided by the Greens' deal (the hard cap) and the crossbench. 0.15% (0.05% to 0.5%) of all advocates' resources on it, our judgment."
+    },
+    {
+      "id": "sgm_attribution_share",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: share of credit used",
+      "format": "percent",
+      "formula": "sgm_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with the government and the facilities that cut their emissions (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "sgm_implementation_adj",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: share of its tonnes delivered",
+      "format": "percent",
+      "formula": "@climate.au_safeguard_2023_delivered_share",
+      "explainer": "The shared figure (facts: climate.au_safeguard_2023_delivered_share, {{row:sgm_implementation_adj}}, 35% to 90%): in force, covered emissions falling in its first year; the opposition has pledged to remove it."
     },
     {
       "id": "ren_counterfactual_adj",
@@ -812,21 +1020,29 @@
       "label": "Counted less where the outcome isn't measured for this charity",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "The shared missing-data step (docs/normalization.md 2.12): no tonne is measured for Farmers for Climate Action's work; the tonnes are the regulator's projection and the industry's counts, and its part in them a judgment. Both branches take it."
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): no tonne is measured for Farmers for Climate Action's work; the tonnes are the regulators' projections and the industry's counts, and its part in them a judgment. All three branches take it."
     },
     {
       "id": "nves_total_adj",
       "section": "adjustments",
       "label": "New Vehicle Efficiency Standard: all adjustments combined",
       "format": "multiple",
-      "formula": "evidence_adj * nves_counterfactual_adj * nves_attribution_share * nves_implementation_adj * missing_data_adj"
+      "formula": "nves_evidence_adj * nves_counterfactual_adj * nves_attribution_share * nves_implementation_adj * missing_data_adj"
+    },
+    {
+      "id": "sgm_total_adj",
+      "section": "adjustments",
+      "label": "Safeguard Mechanism reform: all adjustments combined",
+      "format": "multiple",
+      "formula": "sgm_evidence_adj * sgm_counterfactual_adj * sgm_attribution_share * sgm_implementation_adj * missing_data_adj",
+      "explainer": "No compliance-cost row: the impact analysis gives the facilities' substantive compliance costs only in words ('a low impact on Safeguard businesses relative to expected annual margin') and their administrative costs at A$4.5 million a year, negligible against these tonnes (docs/normalization.md 2.21)."
     },
     {
       "id": "ren_total_adj",
       "section": "adjustments",
       "label": "Wind and solar: all adjustments combined",
       "format": "multiple",
-      "formula": "evidence_adj * ren_counterfactual_adj * ren_attribution_share * missing_data_adj",
+      "formula": "ren_evidence_adj * ren_counterfactual_adj * ren_attribution_share * missing_data_adj",
       "explainer": "No delivered share: the farms are counted as built and running (the Clean Energy Council's count). No compliance-cost row either: no regulator's analysis gives a cost of bringing farms forward, and new wind and solar are the cheapest new generation in CSIRO's GenCost, so the cost, if any, is likely a saving."
     },
     {
@@ -834,9 +1050,9 @@
       "section": "adjustments",
       "label": "New Vehicle Efficiency Standard: buyers' net cost, units of value (positive: a saving)",
       "format": "number",
-      "formula": "-@compliance_costs.au_nves_2024_net_cost_per_year_aud * @cpi.aus_2025 / @cpi.aus_2024 * @fx.usd_per_aud_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @australia.consumption_per_person_2024 * @survey_consumption.survey_to_na_aus) * nves_downstream / nves_tonnes_per_year * nves_counterfactual_adj * nves_attribution_share * nves_implementation_adj * missing_data_adj",
+      "formula": "-@compliance_costs.au_nves_2024_net_cost_per_year_aud * @cpi.aus_2025 / @cpi.aus_2023 * @fx.usd_per_aud_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @australia.consumption_per_person_2024 * @survey_consumption.survey_to_na_aus) * nves_downstream / nves_tonnes_per_year * nves_counterfactual_adj * nves_attribution_share * nves_implementation_adj * missing_data_adj",
       "unit": "uov",
-      "explainer": "The won rule's compliance costs (docs/normalization.md 2.21): buyers' dearer vehicles, electricity and battery replacements less their fuel and maintenance savings, taxes taken out (facts: compliance_costs.au_nves_2024_net_cost_per_year_aud, a net saving of A$3.2 billion a year, so this row adds value), from the analysis's prices to 2025's and into US dollars, valued as money of those who bear it, car buyers (@public_funds.compliance_cost_payer_multiple, 1.2 times average Australian consumption on the survey scale: facts australia.consumption_per_person_2024 × survey_consumption.survey_to_na_aus), on the log scale; over the same years and wait as the standard's tonnes, with the branch's advocacy share, credit, delivered share and missing-data step, not its evidence adjustment (which is about the tonnes)."
+      "explainer": "The won rule's compliance costs (docs/normalization.md 2.21): buyers' dearer vehicles, electricity and battery replacements less their fuel and maintenance savings, taxes taken out, undiscounted per year (facts: compliance_costs.au_nves_2024_net_cost_per_year_aud, a net saving of A$5.75 billion a year, so this row adds value; discounted here at the site's rate only, through the branch's years), from the analysis's 2023 prices to 2025's and into US dollars, valued as money of those who bear it, car buyers (@public_funds.compliance_cost_payer_multiple, 1.2 times average Australian consumption on the survey scale: facts australia.consumption_per_person_2024 × survey_consumption.survey_to_na_aus), on the log scale; over the same years and wait as the standard's tonnes, with the branch's advocacy share, credit, delivered share and missing-data step, not its evidence adjustment (which is about the tonnes)."
     },
     {
       "id": "uov_counted_per_year",
@@ -852,21 +1068,21 @@
       "section": "adjustments",
       "label": "Share of the tonnes that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(nves_downstream / period_years * nves_counterfactual_adj + ren_downstream * ren_counterfactual_adj) / (nves_downstream / period_years + ren_downstream)"
+      "formula": "(nves_downstream / period_years * nves_counterfactual_adj + sgm_downstream / period_years * sgm_counterfactual_adj + ren_downstream * ren_counterfactual_adj) / downstream_value"
     },
     {
       "id": "attribution_share_shared",
       "section": "adjustments",
       "label": "Farmers for Climate Action's share of the advocacy behind the outcomes (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(nves_downstream / period_years * nves_attribution_share_shared + ren_downstream * ren_attribution_share_shared) / (nves_downstream / period_years + ren_downstream)"
+      "formula": "(nves_downstream / period_years * nves_attribution_share_shared + sgm_downstream / period_years * sgm_attribution_share_shared + ren_downstream * ren_attribution_share_shared) / downstream_value"
     },
     {
       "id": "attribution_share",
       "section": "adjustments",
       "label": "Share of credit used (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(nves_downstream / period_years * nves_attribution_share + ren_downstream * ren_attribution_share) / (nves_downstream / period_years + ren_downstream)",
+      "formula": "(nves_downstream / period_years * nves_attribution_share + sgm_downstream / period_years * sgm_attribution_share + ren_downstream * ren_attribution_share) / downstream_value",
       "credit": "win"
     },
     {
@@ -878,24 +1094,25 @@
       "format": "percent",
       "value": {
         "low": 0.0,
-        "best": 0.06,
-        "high": 0.25
+        "best": 0.05,
+        "high": 0.2
       },
       "kind": "judgment",
       "source": {
-        "title": "Farmers for Climate Action, Annual Report 2022-23 (Goal 1)",
-        "url": "https://farmersforclimateaction.org.au/wp-content/uploads/2023/10/2022-23-Annual-Report-Farmers-for-Climate-Action.pdf",
-        "quote": "We ran a powerful campaign to strengthen the federal government’s proposed Safeguard Mechanism",
+        "title": "Farmers for Climate Action, Annual Report 2024-25",
+        "url": "https://farmersforclimateaction.org.au/wp-content/uploads/2026/01/2024-25-Annual-Report-Final.pdf",
+        "page": "p. 25",
+        "quote": "Nuclear Power: A new competitor for high-security water? authored by Professor Andrew Campbell",
         "retrieved": "2026-12-10"
       },
-      "explainer": "The two branches carry the work of the period with a measurable chain; the rest, each a share of the modelled value at the defaults: its campaign to strengthen the 2023 Safeguard Mechanism reform (201 million tonnes over 2023-24 to 2029-30 in the government's analysis; the hard cap came from the Greens' deal, its part a sliver, and the opposition pledges repeal), about 2%; its farmer training, webinars, scholarships and toolkit for on-farm emissions cuts (over 1,100 farmers reported more knowledge after its training in 2020-21; no measured practice change), about 3%; the National Farmers' Federation's and the Nationals' backing of net zero by 2050 (2021), which experts credited it with in part, since reversed (the Nationals and Liberals dropped net zero in November 2025), about 0; the farmer-friendly changes to the Emissions Reduction Fund (method stacking, tax on carbon-credit income) and its 2022 election campaigning, about 1%. Against them: its part in stopping the carbon-capture trial in the Great Artesian Basin (2024; about 330,000 tonnes over three years, rejected by Queensland's regulator) and its defence of farmers' diesel fuel rebate, a few tenths of a percent. 6% (0% to 25%), our judgment."
+      "explainer": "The three branches carry the work of the period with a measurable chain; the rest, each a share of the modelled value at the defaults: its farmer training, webinars, scholarships and toolkit for on-farm emissions cuts (over 1,100 farmers reported more knowledge after its training in 2020-21; no measured practice change), about 3%; its work against the opposition's nuclear plan before the May 2025 election (the report 'Nuclear Power: a new competitor for high-security water?', farmers in the media), about 1%: the plan would have slowed the wind and solar build and kept coal longer, but it lost with the election, which turned on much else, and its answers to the anti-renewables push of the same months are already in the wind and solar branch; the farmer-friendly changes to the Emissions Reduction Fund (method stacking, tax on carbon-credit income) and its 2022 election campaigning, about 1%; the National Farmers' Federation's and the Nationals' backing of net zero by 2050 (2021), which experts credited it with in part, since reversed (the Nationals and Liberals dropped net zero in November 2025), about 0. Against them: its part in stopping the carbon-capture trial in the Great Artesian Basin (2024; about 330,000 tonnes over three years, rejected by Queensland's regulator) and its defence of farmers' diesel fuel rebate, a few tenths of a percent. 5% (0% to 20%), our judgment."
     },
     {
       "id": "total_adj",
       "section": "adjustments",
       "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nves_downstream / period_years * nves_total_adj + ren_downstream * ren_total_adj) / (nves_downstream / period_years + ren_downstream)"
+      "formula": "(nves_downstream / period_years * nves_total_adj + sgm_downstream / period_years * sgm_total_adj + ren_downstream * ren_total_adj) / downstream_value"
     },
     {
       "id": "coal_share_displaced",
@@ -927,6 +1144,14 @@
       "explainer": "Weighted before waits and discounting, which a conversion row can't read (it reads no shared assumption, INV-2b)."
     },
     {
+      "id": "sgm_expected_tonnes",
+      "section": "conversion",
+      "label": "Safeguard Mechanism reform: expected tonnes a year of the period (weight for the shares below)",
+      "format": "number",
+      "formula": "sgm_tonnes_per_year * p_success * years_of_impact / period_years * sgm_counterfactual_adj * sgm_attribution_share_shared * sgm_implementation_adj",
+      "unit": "t CO₂e / year"
+    },
+    {
       "id": "ren_expected_tonnes",
       "section": "conversion",
       "label": "Wind and solar: expected tonnes a year of the period (weight for the shares below)",
@@ -935,12 +1160,33 @@
       "unit": "t CO₂ / year"
     },
     {
+      "id": "sgm_ch4_fraction",
+      "domain": "share",
+      "section": "conversion",
+      "label": "Safeguard Mechanism reform: share of its tonnes that are methane",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Australian Government, Department of Climate Change, Energy, the Environment and Water (2023), Reforms to the Safeguard Mechanism, Regulatory Impact Analysis",
+        "url": "https://oia.pmc.gov.au/sites/default/files/posts/2023/05/Publish%20Version%20-%20Impact%20Analysis.pdf",
+        "page": "p. 9, Figure 1 (Safeguard facility emissions, sectoral breakdown, 2020-21)",
+        "quote": "Facilities covered by the Safeguard Mechanism account for approximately 28 per cent of Australia's emissions, including facilities in the mining, oil and gas production, manufacturing, transport and waste sectors",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Coal mining is 23% of covered emissions and oil and gas extraction 30% (Figure 1); most of a coal mine's own emissions are methane seeping from the seams, and some of the gas fields' are vented or leaked methane: about a fifth of covered emissions. The cuts made on site likely lean to methane, which is cheap to capture or flare; the offsets surrendered for the rest are mostly vegetation, not methane. About 15% of the branch's net tonnes, our judgment, 5% to 30%."
+    },
+    {
       "id": "fuel_share",
       "section": "conversion",
       "label": "Share of these tonnes from burning less fossil fuel near people",
       "format": "percent",
-      "formula": "1",
-      "explainer": "All of them: petrol and diesel not burned in cars and utes, and coal and gas not burned in power stations. The methane of the coal and oil not mined is left out (a little more value)."
+      "formula": "(nves_expected_tonnes + ren_expected_tonnes) / (nves_expected_tonnes + sgm_expected_tonnes + ren_expected_tonnes)",
+      "explainer": "The vehicle standard's and the wind and solar branch's tonnes: petrol and diesel not burned in cars and utes, and coal and gas not burned in power stations (the methane of the coal and oil not mined left out, a little more value). The Safeguard reform's tonnes are counted with no air pollution: they are cut at remote mines, gas fields and plants or met by offsets, and their smoke, if any, is small (a little more value left out)."
     },
     {
       "id": "fuel_smoke_factor",
@@ -948,7 +1194,7 @@
       "label": "Air-pollution deaths per tonne of these fuel tonnes, relative to the fossil-fuel average",
       "format": "number",
       "formula": "(nves_expected_tonnes * (@climate.us_vehicle_smoke_factor - (1 - nves_net_of_charging) * coal_share_displaced * @climate.au_coal_power_smoke_factor) / nves_net_of_charging + ren_expected_tonnes * coal_share_displaced * @climate.au_coal_power_smoke_factor) / (nves_expected_tonnes + ren_expected_tonnes)",
-      "explainer": "Per fuel and place, weighted by expected tonnes. Cars: US cars' factor (facts: climate.us_vehicle_smoke_factor), the nearest per-fuel evidence, Australian cities' fine-particle levels being similar or lower, less the smoke of the coal power that charges the extra electric cars, per net tonne. Wind and solar: the coal share of the power displaced at Australian coal stations' factor (climate.au_coal_power_smoke_factor), gas's smoke taken as nil."
+      "explainer": "Per fuel and place, weighted by the fuel tonnes' expected size. Cars: US cars' factor (facts: climate.us_vehicle_smoke_factor), the nearest per-fuel evidence, Australian cities' fine-particle levels being similar or lower, less the smoke of the coal power that charges the extra electric cars, per net tonne. Wind and solar: the coal share of the power displaced at Australian coal stations' factor (climate.au_coal_power_smoke_factor), gas's smoke taken as nil."
     },
     {
       "id": "air_pollution_weight",
@@ -971,8 +1217,8 @@
       "section": "conversion",
       "label": "Share of these tonnes that are methane",
       "format": "percent",
-      "formula": "0",
-      "explainer": "0: both branches' tonnes are CO₂ from burning fuel."
+      "formula": "sgm_expected_tonnes * sgm_ch4_fraction / (nves_expected_tonnes + sgm_expected_tonnes + ren_expected_tonnes)",
+      "explainer": "The Safeguard reform's methane share, weighted by its expected tonnes; the vehicle standard's and the wind and solar tonnes are CO₂ from burning fuel."
     },
     {
       "id": "tco2e_from_uov",
@@ -984,13 +1230,22 @@
       "explainer": "Units of value into tonnes by the site's fixed bridge (docs/normalization.md 2.6): the buyers' saving moves with the value of consumption, not with the climate sliders. Fixed."
     },
     {
+      "id": "tonnes_counted_per_year",
+      "section": "outcome",
+      "label": "Tonnes of CO₂e averted per year of the period, before the buyers' saving",
+      "format": "number",
+      "formula": "((nves_downstream * nves_total_adj + sgm_downstream * sgm_total_adj) / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj)",
+      "unit": "t CO₂e / year",
+      "explainer": "Each branch's expected tonnes × its own adjustments (the two laws spread over the period's four years), with the other work added as a share."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Tonnes of CO₂e averted per year of the period",
       "format": "number",
-      "formula": "(nves_downstream * nves_total_adj / period_years + ren_downstream * ren_total_adj) * (1 + unmodelled_benefits_adj) + tco2e_from_uov",
+      "formula": "tonnes_counted_per_year + tco2e_from_uov",
       "unit": "t CO₂e / year",
-      "explainer": "Each branch's expected tonnes × its own adjustments (the vehicle standard spread over the period's four years), with the other work added as a share, plus the standard's net saving to buyers in tonnes."
+      "explainer": "The tonnes above plus the vehicle standard's net saving to buyers in tonnes."
     },
     {
       "id": "tco2e_per_dollar",
@@ -999,6 +1254,56 @@
       "format": "small",
       "formula": "outcome_total / cost_per_period_year",
       "unit": "t CO₂e / $"
+    },
+    {
+      "id": "staff_pay_2022_aud",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Employee expenses, 2021-22 (Australian dollars)",
+      "format": "integer",
+      "value": 816128,
+      "unit": "AUD",
+      "kind": "observed",
+      "source": {
+        "title": "ACNC 2022 Annual Information Statement data, Farmers for Climate Action Limited (ABN 56 617 941 376)",
+        "url": "https://data.gov.au/data/dataset/acnc-2022-annual-information-statement-ais-data",
+        "quote": "employee expenses = 816128",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "staff_pay_2023_aud",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Employee expenses, 2022-23 (Australian dollars)",
+      "format": "integer",
+      "value": 902825,
+      "unit": "AUD",
+      "kind": "observed",
+      "source": {
+        "title": "ACNC 2023 Annual Information Statement data, Farmers for Climate Action Limited",
+        "url": "https://data.gov.au/data/dataset/acnc-2023-annual-information-statement-ais-data",
+        "quote": "employee expenses = 902825",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "staff_pay_2024_aud",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Employee expenses, 2023-24 (Australian dollars)",
+      "format": "integer",
+      "value": 680545,
+      "unit": "AUD",
+      "kind": "observed",
+      "source": {
+        "title": "Farmers for Climate Action, Annual Report 2024-25 (financial statements, year to 30 June 2025)",
+        "url": "https://farmersforclimateaction.org.au/wp-content/uploads/2026/01/2024-25-Annual-Report-Final.pdf",
+        "page": "p. 33 (comparatives)",
+        "quote": "Employee benefits expense (680,545)",
+        "note": "The 2023-24 column of the 2024-25 statements; the ACNC 2024 statement gives the same.",
+        "retrieved": "2026-12-10"
+      }
     },
     {
       "id": "staff_pay_aud",
@@ -1021,10 +1326,10 @@
     {
       "id": "staff_cost_share",
       "section": "donor",
-      "label": "Staff pay as a share of cost",
+      "label": "Staff pay as a share of cost, 2021-22 to 2024-25",
       "format": "percent",
-      "formula": "staff_pay_aud / total_expenses_aud",
-      "explainer": "31% in 2024-25, lower than in earlier years (52-58%) because of the year's national summit and reports, paid as other expenses."
+      "formula": "(staff_pay_2022_aud + staff_pay_2023_aud + staff_pay_2024_aud + staff_pay_aud) / (total_expenses_2022_aud + total_expenses_2023_aud + total_expenses_2024_aud + total_expenses_aud)",
+      "explainer": "Over the period whose cost is counted: 48%, from 52-58% in the first three years to 31% in 2024-25, when the year's national summit and reports were paid as other expenses."
     },
     {
       "id": "salary_gap",
@@ -1048,7 +1353,7 @@
       "format": "percent",
       "formula": "@next_dollar.farmers_for_climate_action",
       "published": 1,
-      "explainer": "The charity's own figure (facts: next_dollar.farmers_for_climate_action, room 0.7 × use 0.6 × run 0.95 = 40%, 16% to 80%, docs/normalization.md 2.10): about nine months of spending in reserve after a loss in 2024-25, and harder ground since the opposition dropped net zero in November 2025. This model's cost per tonne is past spending over past wins (estimate_basis past_average)."
+      "explainer": "The charity's own figure (facts: next_dollar.farmers_for_climate_action, room 0.7 × use 0.6 × run 0.95 = {{row:marginal_vs_past_average}}, 16% to 80%, docs/normalization.md 2.10): about nine months of spending in reserve after a loss in 2024-25, and harder ground since the opposition dropped net zero in November 2025. This model's cost per tonne is past spending over past wins (estimate_basis past_average)."
     },
     {
       "id": "donor_cost_share",
