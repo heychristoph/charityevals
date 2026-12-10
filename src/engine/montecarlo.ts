@@ -217,8 +217,10 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const groups = new Set(specs.flatMap((s) => (s.group ? [s.group] : [])));
   // Its own stream, so stratifying a rare event leaves every other draw as it would be without it.
   const rareRandom = rng(hash(m.id) ^ 0x9e3779b9);
-  // Every event sharing a rare key reads its chance from the draw (the success a long shot needs first too).
-  const rowsRead = [...bounds, ...events.filter((e) => e.key in rare).map((e) => e.id)];
+  // Every event reads its chance from the draw: a formula event (a chance computed from drawn inputs) at
+  // its value in that draw, so the chance it is drawn at matches the expected value the rest of the model
+  // reads (December 2026, rule events-drawn-chance).
+  const rowsRead = [...bounds, ...events.map((e) => e.id)];
   return { lib, m, av, edits, central, specs, bounds, events, rare, rareRandom, centralOff, rowsRead, groups, gauss, random };
 }
 
@@ -288,7 +290,7 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       const u: Record<string, number> = {}, below: Record<string, number> = {};
       // The smooth draw with the rare events missed, for the anchor (summarise).
       const rareIds = p.events.filter((e) => e.key in p.rare && e.p < RARE).map((e) => e.id);
-      // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
+      // An event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
       // so its own range enters the simulation.
       const drawnChance = rows;
       const chance = (e: { id: string; p: number }) => { const d = inputs[e.id] ?? drawnChance[e.id]; return d >= 0 && d <= 1 ? d : e.p; };
@@ -304,7 +306,7 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       // Its middle settles long before the long shot's tail does: the first RARE_DRAWS draws carry it.
       const yOff = rareIds.length && off.length < RARE_DRAWS ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
       for (const e of p.events) {
-        const x = (u[e.key] ??= p.random()), q = e.key in p.rare ? chance(e) : inputs[e.id] ?? e.p;
+        const x = (u[e.key] ??= p.random()), q = chance(e);
         if (e.one_of) {
           const from = below[e.key] ?? 0;
           below[e.key] = from + q;
