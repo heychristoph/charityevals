@@ -1,0 +1,90 @@
+### Summary
+
+Wetlands International is a global nonprofit based in the Netherlands. It restores and protects mangroves, peatlands, rivers and lakes with communities and governments, and runs coalitions such as the Mangrove Breakthrough, the Freshwater Challenge and the new Peatland Breakthrough. Our model of its Global Office's work comes to **{{result}} years of healthy life per $1,000**.
+
+Three things shape this figure:
+
+- Nearly all of the result, about 98% at the default value of a species, is the species that the wetlands kept or restored hold. They are counted for their own sake, at a value the reader sets.
+- Carbon is about 2%. The site values a tonne of CO₂ at little in healthy years, and rewetted peat gives back part of its gain as methane.
+- Wetlands International is one of many parties behind most of its wins. Governments carry out the protections and the EU's rules, and others run the big restoration programmes that use its methods.
+
+By branch, the mangroves it restored itself give about half of the result, and others' restoration and the Mangrove Breakthrough about three eighths. Mangrove protection, the EU's peat target and the freshwater protected areas give a few percent each, and the peatland sites and villagers' incomes almost nothing.
+
+No branch is measured against a comparison, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
+
+Giving Green named Wetlands International a top biodiversity nonprofit for 2025-26 but chose not to estimate its cost-effectiveness. Its evaluation is one of our sources; the model is ours.
+
+### What the charity does
+
+The audited consolidated accounts of the Global Office (Stichting and Vereniging Wetlands International) show 13.6 million euros of spending in 2025, 11.7 million of it on three objectives:
+
+- **Vibrant Coasts & Deltas (6.6 million euros).** Mangrove restoration and protection in Guinea-Bissau, Senegal, Kenya, Tanzania, Indonesia, the Philippines and Panama. Also the Global Mangrove Alliance, the Mangrove Breakthrough and Global Mangrove Watch.
+- **Peatland Treasures (2.6 million euros).** European peatland policy and tools, the Peatland Breakthrough, and site work in Argentina, Peru, Mongolia and Uganda.
+- **Rivers & Lakes (2.5 million euros).** The Freshwater Challenge, management plans for protected floodplains and lakes in South America, and work in the Sahel and East Africa.
+
+Independent network offices in Africa, Asia, Latin America and Europe raise another 6.5 million euros outside these accounts. The results the charity reports are the network's, so the model credits the Global Office its share of the network's money, {{row:go_share}}.
+
+### How the impact happens
+
+The work becomes seven branches. Each counts its outcomes in its own unit, and the site's bridges turn them into healthy years:
+
+- **Its own mangrove restoration.** It reopens the tide to abandoned fish ponds and rice fields so mangroves can seed themselves again: 2,398 hectares restored directly by 2024. Restored mangroves hold species once they have grown back, and take up CO₂ while they grow.
+- **Others' mangroves.** Indonesia's restoration agency and large programmes such as the World Bank's are taking up its ecological methods, which succeed more often than planting. The Mangrove Breakthrough it helped launch had tracked 750 million dollars of mangrove investment by December 2025, and a share of that money is new.
+- **Mangrove protection.** It supported the protection of 75,000 hectares in Panama, better protection of 80,000 hectares in Guinea-Bissau's parks, and the Rufiji-Mafia-Kilwa biosphere reserve in Tanzania.
+- **The EU's peat target.** It helped get a mandatory peatland target into the EU's Nature Restoration Regulation: by 2050, a sixth of the EU's drained farm peat is to be rewetted.
+- **Freshwater protected areas.** It improved management plans for about 1.1 million hectares in Argentina, Peru and Brazil's Pantanal.
+- **Peatland sites.** It supported the Ramsar listing of Península Mitre, at the tip of Tierra del Fuego, which holds most of Argentina's peat. It also works on grazing over 5,600 hectares of High Andean peat.
+- **Livelihoods.** Savings groups, small enterprises and mangrove-friendly rice and fishing for more than 10,000 people in 36 villages in Guinea-Bissau.
+
+### How the model works
+
+The cost is the three objectives' spending with overhead, averaged over 2020-2025 in 2025 money: {{row:cost_total}}. The wins are counted as a yearly average over the same years.
+
+- **Hectares kept.** Protected or better-managed hectares × a yearly loss rate without the work (our judgments, anchored on loss rates at the sites where they exist, such as the Rufiji Delta's 0.5% a year) × the shared protection effect, {{row:protection_effect}} (Wolf et al. 2021). Better management of land already protected counts at the shared weight, {{row:improved_management_weight}}. A protection counts for the shared years a won policy brings forward.
+- **Hectares restored.** Restored hectares count like land kept for good, after the shared restoration lag. For the EU target, the hectares rewetted earlier are a flow of years in nature, each counted at the share of land kept for good that the shared discount rate gives.
+- **Species.** The intact hectares kept or regained × the share of all species a hectare holds (the site's species-area rule) × the richness weight: tropical for mangroves, temperate for peat, a mix for South American floodplains.
+- **Carbon.** Mangrove soil and tree carbon released on clearing (Sanderman et al. 2018), uptake while restored mangroves grow, and drained peat's emissions (Wilson et al. 2016). Rewetted and intact peat emits methane; it is netted out and valued at methane's own timing through a negative methane share, {{row:methane_share}}.
+- **Credit.** Each branch's share among those who paid for or did the work × the Global Office's share of the network's money. Wins that governments or others carry out also take the shared mobiliser's share. Every branch reads the charity's next-dollar figure, {{row:marginal_vs_past_average}}. Its Global Office is short of what it needs for 2026 and its reserves are thin, but an unrestricted gift goes mainly to newer global initiatives.
+
+### What drives the result
+
+At the defaults, its own mangrove restoration gives about half of the result and others' mangroves about three eighths. Mangrove protection gives about 5%, and the EU target and the freshwater areas about 3% each.
+
+The biggest swings:
+
+- **The value of a species kept from extinction.** This is the reader's setting and the widest driver.
+- **Shared settings.** The missing-data discount, the species-area rule, the discount rate, the mobiliser's share and the restoration lag.
+- **The charity's own inputs.** The next-dollar figure, its share of the credit for others' mangroves, how much restoration by others uses its methods, the years its reported hectares cover, and whether its restored mangroves would have grown back anyway and last.
+
+### Biggest uncertainties
+
+- **Whether its restored mangroves are extra and last.** The charity says planting succeeds on 15-20% of sites. Its ecological method is meant to do better, but no study compares its sites with similar sites it did not work on.
+- **Its share of others' restoration.** How much of Indonesia's and the World Bank's restoration follows its methods, and how much more of it succeeds, are our judgments.
+- **The hectares.** They are the charity's own counts, reported as progress to date, so the years they cover are a judgment.
+- **Wetlands that are not forest.** The protection effect comes from forest studies and stands in for peat, marsh and floodplain.
+
+### What isn't modelled
+
+- **The Freshwater Challenge and the Peatland Breakthrough.** No hectare can yet be traced to either. Their cost stays in the cost.
+- **Flood and storm protection, fisheries and water.** These are counted only as small shares of each branch.
+- **Waterbird monitoring, water quality and bird flu.** There is no anchor for these.
+- **The climate effect of restoring freshwater marshes.** These can warm the climate for centuries before they cool it.
+- **Wild animals' welfare.** The sign is unresolved.
+
+The model's gaps list says how each is handled.
+
+### How this model was checked
+
+Built with the build-cea skill on 2026-12-10 as one item of a parallel batch, in a session that could not start subagents. The model passed the mechanical preflight (`scripts/preflight.ts`). The independent audit (audit-cea) has not yet been run.
+
+### Sources
+
+- Wetlands International, [The Source: 2025 Annual Review, Annex](https://www.wetlands.org/download/14801/) (audited consolidated accounts 2025) and [Annex 2024](https://www.wetlands.org/download/12800/).
+- Wetlands International, [Annual Review 2025](https://www.wetlands.org/download/14438/) and [Annual Review 2024](https://www.wetlands.org/download/12658/): hectares, people and wins.
+- Giving Green, [Wetlands International: Top Biodiversity Nonprofit Evaluation](https://www.givinggreen.earth/research/wi-top-biodiversity-nonprofit-evaluation) (December 2025) and [Restoring and Protecting Wetlands](https://www.givinggreen.earth/research/restoring-and-protecting-wetlands).
+- Sanderman et al. (2018), [A global map of mangrove forest soil carbon](https://blueventures.org/wp-content/uploads/2021/03/Sanderman_2018_Environ._Res._Lett._13_055002.pdf), Environmental Research Letters.
+- Wilson et al. (2016), [Greenhouse gas emission factors associated with rewetting of organic soils](https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf), Mires and Peat.
+- van Giersbergen et al. (2025), [Hotspots of greenhouse gas emissions from drained peatlands in the EU](https://www.nature.com/articles/s41467-025-65841-6), Nature Communications.
+- European Parliament Legislative Observatory, [summary of Regulation (EU) 2024/1991](https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1787312) on nature restoration.
+- Ramsar Sites Information Service, [Península Mitre information sheet](https://rsis.ramsar.org/RISapp/files/RISrep/AR2557RIS_2502_es.pdf).
+- Bunting et al. (2022), [Global Mangrove Watch version 3.0](https://doi.org/10.3390/rs14153657), Remote Sensing; Monga et al. (2018), mangrove cover change in the Rufiji Delta.
