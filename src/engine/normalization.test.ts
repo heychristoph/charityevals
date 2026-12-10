@@ -499,7 +499,7 @@ describe("climate conversion", () => {
     expect(species({ ...av, species_existence_value: 0 })).toBe(0);
   });
 
-  it("the value of a species has two anchors, what keeping one costs and what people say they would pay, and the default lies within them (docs/normalization.md 2.28)", () => {
+  it("the value of a species: two money anchors stay facts, and the default, set where the approaches that don't go through money meet, lies above them (docs/normalization.md 2.28)", () => {
     const av = assumptionValues(assumptions);
     const n = (k: string) => { const v = fact(`nature.${k}`) as number | { best: number }; return typeof v === "number" ? v : v.best; };
     const perIncomeYear = av.uov_per_ln_consumption / av.uov_per_daly;
@@ -510,13 +510,15 @@ describe("climate conversion", () => {
     const high = stated(n("wtp_usd_per_household_non_charismatic"));
     expect(Number(cost.toPrecision(1))).toBe(4);
     expect(Number(high.toPrecision(1))).toBe(4000);
-    // The default is the owner's choice between the anchors (4, 400 or 4,000): changing it is one edit, the
-    // constant SPECIES_DEFAULT of scripts/_species-intrinsic-value.py. The range reaches down to the cost anchor.
-    const r = row("species_existence_value").value as unknown as { low: number; best: number; high: number };
-    expect(av.species_existence_value).toBe(r.best);
-    expect(r.best).toBeGreaterThanOrEqual(Number(cost.toPrecision(1))); expect(r.best).toBeLessThanOrEqual(Number(high.toPrecision(1)));
-    expect(r.low).toBe(Number(cost.toPrecision(1)));
-    expect(stated(n("wtp_usd_per_household_mean"))).toBeGreaterThan(r.best); expect(stated(n("wtp_usd_per_household_mean"))).toBeLessThan(r.high);
+    // The default is the owner's choice (10 December 2026: 20,000), one edit: the constant SPECIES_DEFAULT of
+    // scripts/_species-intrinsic-value.py. It lies above both money anchors, inside a range from 480 (all other life
+    // worth 1% of humanity's extinction) to 1.2 million; the slider reaches a healthy year per year of evolution.
+    const r = row("species_existence_value") as unknown as { value: { low: number; best: number; high: number }; slider: { high: number } };
+    expect(av.species_existence_value).toBe(r.value.best);
+    expect(r.value.best).toBe(20000);
+    expect(r.value.low).toBe(480); expect(r.value.high).toBe(1200000);
+    expect(r.value.best).toBeGreaterThan(stated(n("wtp_usd_per_household_mean")));
+    expect(r.slider.high).toBeGreaterThanOrEqual(6.36e6);
     // Adding up: at the stated anchor the species listed as threatened are worth more than a year of the payers'
     // whole income (it fails the test the note states).
     expect(n("threatened_species_2012") * high).toBeGreaterThan(n("wtp_households") * 2.7 * perIncomeYear);

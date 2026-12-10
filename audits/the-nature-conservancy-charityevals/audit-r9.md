@@ -1,7 +1,7 @@
 # Audit: the-nature-conservancy-charityevals, round 9 (re-verification of rule reform-speedup)
 Result: 2.693e-4 years of healthy life per 1,000 dollars (range 7.949e-5 - 0.001073, 0% at or below zero).
 Verdict: pass
-Model-sha: 00b9bac4fc00eb7170cc2d0c5604bcce31fea683c6112a3517a586aa19d1a4e0
+Model-sha: 08dc25ab90f7e6ff565dcf9a7055c32424547ecbd33542c01e53e43abc2380a5
 Rules: 0.15.1
 Scope: `git diff 8014f440..HEAD` on the model, the write-up and scripts/beneficiary-countries.ts (reform-speedup fixes). Text only: the summary and the write-up's two passages now give Para "over a third", PRANA "about a third", Chaco soy "about an eighth", Ecuador "about a sixteenth". Rows (credit zeroed in turn): Para 36.1%, PRANA 34.9%, Chaco 13.3%, Ecuador 6.2%; species 25.6% ("over a quarter"). Preflight at HEAD against main (95314ddc): identical, no blocking line main does not show.
 Previous round (r8): medium 1 (stale): resolved. No new finding.
@@ -13,3 +13,5 @@ Previous round (r8): medium 1 (stale): resolved. No new finding.
 
 ## Sources checked
 No sourced number changed.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main (#130-#132) into the reform-speedup branch: both sides' changes combined. Mechanical: headline 0.0002693 → 0.003677 (+1.3e+3%), 34 rows changed, against 7628e504.

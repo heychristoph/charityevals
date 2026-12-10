@@ -28,7 +28,7 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 | People who see the campaigns cut meat, fish, eggs or dairy: animals spared | modelled | 15% | Slingshot asks no one to change their diet, but tracks sales as a sign the pressure lands |
 | The same meals: greenhouse gases avoided | modelled | 20% | counted as in every diet-change model on the site |
 | The same meals: eaters' health | modelled | 12% | the shared per-kg health figures |
-| The same meals: species that can live on the land the meat would have used | modelled | 6% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
+| The same meals: species that can live on the land the meat would have used | modelled | 75% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | The UK bans CO2 stunning of pigs sooner | modelled | under 1% | its headline claim; anchored on Defra's figures |
 | The ban's cost to slaughterhouses and pork buyers | modelled | −2% | a won rule's compliance cost, counted for every rule |
 | Pork from CO2-stunned pigs imported in place of UK pork | modelled | about 0% | a side effect: the ban raises costs by well under 0.5% of a pig's price |

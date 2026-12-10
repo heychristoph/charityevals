@@ -2,7 +2,7 @@
 
 Result: 0.01018 ced/$ = 6.025e-5 years of healthy life per 1,000 dollars (range 0 - 0.001034, 74% of draws at or below zero). Unchanged by the fix (text and route shares only).
 Verdict: pass
-Model-sha: 733ab03d6fd722da6acb33868605e4bedd3aec857be46b108445193378408f06
+Model-sha: a30f608bca9485a8e9874d959d87c4a58905c7020486c0b706c0d424557223f2
 Rules: 0.11.1
 Scope: the fix of df130819 (summary, the write-up composition sentence, route shares and notes, gaps notes, the explainers of `sads_per_meal` and `meal_mix_vs_reference`); every typed number and share recomputed from the engine rows (`ced_*`, `ced_from_tco2e` 0.004061, `ced_from_daly` 0.002270, `ced_from_existence` 0.000742, total 0.010182). Preflight: passes (no blocking line, as on main).
 Previous round: round 8. Finding 1 (medium, composition): resolved. Computed shares: tonnes 39.9%, animals 30.5%, eaters' health 22.3%, species 7.3%; the summary and write-up now say "about two fifths, about three tenths, about a fifth, about a fourteenth", which match, and the closing "weight of an animal matters most" is gone. Finding 2 (medium, the animals route note and share): resolved; note "0.090 SADs ... about 0.003 ... 30%" and `share` 0.30 match (0.00310 of 0.01018). Other shares restated to match: tonnes 0.40, health 0.22, species 0.07 (notes agree). Findings 3 and 4 (low): resolved; the hen-year note says 7.8 SADs (about 38 ced) against about 18 ced (the emissions' ced fall with the slider; 2.5 kg about 9 ced), "a small gain".
@@ -22,3 +22,6 @@ Previous round: round 8. Finding 1 (medium, composition): resolved. Computed sha
 Unchanged: `share_reached`, `answer_vs_intervention`, `mobiliser_share`, `win_years_counted`, the species' value.
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.00006025 → 0.0002894 (+3.8e+2%), 5 rows changed, against 9fde95c3.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main (#130-#132) into the reform-speedup branch: both sides' changes combined. Mechanical: headline unchanged, against 6ef3a9a8.
