@@ -134,8 +134,8 @@ export function rankingPlan(lib: Library, charity: string): EvaluatorPlan[] {
     if (!programs.has(program)) programs.set(program, m);
   }
   // An evaluator whose estimates model one project rather than the organisation (owners.json
-  // `conditions`) comes after the others, so it never gives the charity its main figure or page.
-  const project = (owner: string) => Number(!!lib.owners.get(owner)?.conditions);
+  // `project_level`) comes after the others, so it never gives the charity its main figure or page.
+  const project = (owner: string) => Number(!!lib.owners.get(owner)?.project_level);
   return [...byOwner].sort(([a], [b]) => project(a) - project(b)).map(([owner, programs]) => ({
     owner,
     parts: [...programs].map(([program, model]) => ({ program, model, weight: c.lines?.find((p) => p.id === program)?.dollars })),

@@ -76,8 +76,8 @@ describe("ranking plan", () => {
     expect(programOf(ea, lib.models.get("evidence-action-india")!)).toBe("iron-folic-acid");
   });
 
-  it("an evaluator whose estimates model one project (owners.json conditions) never gives a charity its main figure", () => {
-    const project = [...lib.owners.values()].filter((o) => o.conditions).map((o) => o.id);
+  it("an evaluator whose estimates model one project (owners.json project_level) never gives a charity its main figure", () => {
+    const project = [...lib.owners.values()].filter((o) => o.project_level).map((o) => o.id);
     expect(project).toContain("giving-green");
     for (const c of lib.charities.keys()) {
       const owners = rankingPlan(lib, c).map((e) => e.owner);

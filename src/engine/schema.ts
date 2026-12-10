@@ -195,12 +195,9 @@ export const Owner = z
     /** Set when the evaluator gave us permission to publish its models (its licence alone doesn't allow
      * it): shown beside the licence on its models' pages and on its evaluator page. */
     permission: z.string().optional(),
-    /** Conditions the evaluator set on our publishing its models, shown wherever they appear. `scope`: its
-     * estimates model a specific project, programme or strategy, not an organisation's overall
-     * cost-effectiveness (a note on each of its model pages, its evaluator page, and a caveat on its
-     * rankings dot); such an owner never gives a charity its main figure while another evaluator ranks
-     * it (rankingPlan). `caveat`: the evaluator's own caveat, shown in the same places. */
-    conditions: z.object({ scope: z.string().min(1), caveat: z.string().min(1) }).strict().optional(),
+    /** Its estimates model a specific project, programme or strategy, not an organisation as a whole: it
+     * never gives a charity its main figure while another evaluator ranks it (rankingPlan). */
+    project_level: z.boolean().optional(),
   })
   .strict();
 export type Owner = z.infer<typeof Owner>;
