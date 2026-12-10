@@ -91,6 +91,11 @@ RULES = {
         ("technical assistance", r"^pallium-india", "Builds palliative care and opioid access through state governments' and hospitals' own services (the model's staff-pay class is research and policy)."),
         ("delivery", r".", "The charity delivers the service or goods itself."),
     ],
+    "giving-green": [
+        ("campaign", r"^industrious-labs", "A corporate campaign: the good is done by the companies (automakers and aluminium buyers) that change what they buy."),
+        ("research", r"^good-food-institute", "Advocacy for public and private funding of alternative-protein research: the good is done by the governments and companies that fund and adopt it."),
+        ("policy", r".", "Policy advocacy: the good is done by the governments and international bodies that adopt the laws and rules, and by those who comply."),
+    ],
     "self": [
         ("policy", r"^lead-exposure-elimination-project", "The good is done by governments' lead paint limits and the manufacturers that reformulate."),
     ],

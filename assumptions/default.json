@@ -11,6 +11,11 @@
       "explainer": "How much animals' suffering counts next to people's. Animal results are counted in days of a chicken's pain; these say what such a day is worth in a person's healthy time."
     },
     {
+      "id": "nature",
+      "title": "Nature and climate",
+      "explainer": "What nature counts for in itself, apart from what it does for people (a species kept from extinction), and what climate change costs: the deaths a tonne of CO₂ causes and when, and the chance climate breakdown ends humanity's future."
+    },
+    {
       "id": "distance",
       "title": "Near and far",
       "explainer": "Whether good counts the same wherever and whenever it happens."
@@ -19,11 +24,6 @@
       "id": "catastrophic-risk",
       "title": "Catastrophic risks",
       "explainer": "How likely each catastrophe is to end humanity's future by 2100."
-    },
-    {
-      "id": "nature",
-      "title": "Nature",
-      "explainer": "What nature counts for in itself, apart from what it does for people: the intrinsic values. One so far, a species kept from extinction."
     },
     {
       "id": "evidence",
@@ -556,7 +556,7 @@
     },
     {
       "id": "deaths_per_tco2e",
-      "section": "evidence",
+      "section": "nature",
       "label": "Deaths caused by one more tonne of CO₂",
       "technical": "Mortality cost of carbon: deaths per tonne of CO₂e, from heat and fossil-fuel air pollution",
       "shown_as": {
@@ -659,7 +659,7 @@
     },
     {
       "id": "climate_catastrophe_chance",
-      "section": "catastrophic-risk",
+      "section": "nature",
       "label": "Chance climate breakdown ends humanity's future by 2100",
       "technical": "Probability that climate change causes extinction or a similarly permanent loss of the future by 2100, read by models of work that could change that chance directly (research on cooling the planet, by the share of the warming it would take away); catastrophes the world survives are the Earth-systems tail channels (@earth_systems), not a ratio of this",
       "format": "percent",
@@ -691,23 +691,23 @@
       "format": "number",
       "unit": "years of healthy life",
       "value": {
-        "low": 4,
-        "best": 400,
-        "high": 50000
+        "low": 480,
+        "best": 20000,
+        "high": 1200000
       },
       "slider": {
         "low": 1,
-        "high": 1000000,
+        "high": 10000000,
         "zero": true
       },
       "kind": "judgment",
       "source": {
-        "title": "Subroy, Gunawardena, Polyakov, Pandit & Pannell, The worth of wildlife: a meta-analysis of global non-market values of threatened species (Ecological Economics 164:106374, 2019)",
-        "url": "https://ideas.repec.org/a/eee/ecolec/v164y2019ic42.html",
-        "retrieved": "2026-12-08",
-        "note": "Two anchors, both at the site's value of income spread thinly (0.02825 healthy years per year of income: uov_per_ln_consumption ÷ uov_per_daly) and both kept in step by src/engine/normalization.test.ts. Cost (McCarthy et al. 2012, Science 338:946): US$4.0 billion a year to move every threatened species one Red List category down ÷ 20,219 species listed as threatened in 2012 = US$197,834 a species a year ÷ US$37,232 income per person = 5.31 years of income a year, paid every year for good and discounted at 4% (× 26) = 3.9 healthy years, about 4 (2012 dollars against 2016 incomes, not adjusted). Stated payments (Subroy et al. 2019): US$106 a household, once, for a species that is not charismatic × 0.5 billion high-income households ÷ US$37,232 = 1.42 million years of income, ÷ 10 for adding up = 4,022 healthy years, about 4,000; at the studies' mean of US$414, 15,709. Adding up, over the pool the slider is applied to: 8.7 million species × the value, in years of the 0.5 billion high-income households' whole income (1.35 billion people at the income rate, 38.1 million healthy years a year): 0.9 years at 4, 29 at 125, 91 at 400 and 917 at 4,022. Only a value near the cost anchor passes; higher values express a stronger stance that species count in themselves, not what anyone would pay for all of them. (Over the 20,219 listed species alone the stated anchor comes to 2.1 years.) The default is 400; the middle of the two anchors on a ratio scale is 125. Range: 4, the cost anchor, to 50,000, above the studies' mean. Facts: nature.downlisting_cost_usd_per_year, nature.threatened_species_2012, nature.wtp_*, nature.species_total."
+        "title": "Subaşı et al., Weighting factors for LCA: a new set from a global survey (International Journal of Life Cycle Assessment, 2024), with Itsubo et al. 2015, Pegg et al. 2024 and Woinarski et al. 2024 (note)",
+        "url": "https://doi.org/10.1007/s11367-024-02330-w",
+        "retrieved": "2026-12-10",
+        "note": "The default since 10 December 2026 (owner), 20,000, is where ways of valuing a species that don't go through money meet (docs/species-value-approaches.md has all of them, with sources). (1) Studies that trade species directly against human health: Subaşı et al. 2024 (Int J LCA, doi 10.1007/s11367-024-02330-w; UNEP GLAM weights, 3,198 people in four income groups): weights \"0.42, 0.31, and 0.26 for human health, ecosystem quality, and natural resources\" for equal shares of \"19days and 55days of healthy life lost per person per year\" and \"12% of terrestrial species at risk of extinction\"; read with both levels lasting (health × 26 at 4%), half of the species at risk lost, 12% of 8.7 million species: about 16,000 to 38,000 a species (600 to 800,000 by other readings). Itsubo et al. 2015 (Int J LCA, doi 10.1007/s11367-015-0881-z; LIME3, 6,400 people in 19 countries), Table 7: \"-4.6E+09\" for \"7.87E+7 DALY\" and \"-3.8E+09\" for \"1.02E+2 EINES\" (extinctions a year): 640,000 a species (G8 870,000, emerging 330,000). Pegg et al. 2024 (Eur J Environ Public Health, doi 10.29333/ejeph/15212; UK pilot, 508 people): \"to have the same effect as 100 saved species from extinction, life expectancy would have to increase by 1.6 years\": 77,000 (births) to 1.07 million (everyone) a species. Woinarski et al. 2024 (Conservation Biology, doi 10.1111/cobi.14230): one named person's life against one species' extinction, a species scored about a quarter of a life: about 9. The fewer species a question names, the more each is worth; the site counts a share of all species, GLAM's framing. (2) One healthy day of a person's life for each year of a species' unique evolutionary history (median 6.36 million years, Guo, McTavish & Rosindell 2025, preprint): 17,400. (3) All other life together worth half of what the site counts for humanity's extinction (8.14 billion deaths at 41 healthy years): about 19,000; as much: 38,000 (48,000 with the future at 4%). Range: 480 (all other life worth 1% of humanity's extinction) to 1.2 million (as much, with the future counted at the 0.1% floor); the slider runs to 10 million, one healthy year per year of evolution at 6.4 million. Over all 8.7 million species the default comes to about 4,562 years of the high-income households' whole income: an intrinsic-value stance, not a sum anyone would pay. The money anchors: two, both at the site's value of income spread thinly (0.02825 healthy years per year of income: uov_per_ln_consumption ÷ uov_per_daly) and both kept in step by src/engine/normalization.test.ts. Cost (McCarthy et al. 2012, Science 338:946): US$4.0 billion a year to move every threatened species one Red List category down ÷ 20,219 species listed as threatened in 2012 = US$197,834 a species a year ÷ US$37,232 income per person = 5.31 years of income a year, paid every year for good and discounted at 4% (× 26) = 3.9 healthy years, about 4 (2012 dollars against 2016 incomes, not adjusted). Stated payments (Subroy et al. 2019): US$106 a household, once, for a species that is not charismatic × 0.5 billion high-income households ÷ US$37,232 = 1.42 million years of income, ÷ 10 for adding up = 4,022 healthy years, about 4,000; at the studies' mean of US$414, 15,709. Adding up, over the pool the slider is applied to: 8.7 million species × the value, in years of the 0.5 billion high-income households' whole income (1.35 billion people at the income rate, 38.1 million healthy years a year): 0.9 years at 4, 29 at 125, 91 at 400 and 917 at 4,022. Only a value near the cost anchor passes; higher values express a stronger stance that species count in themselves, not what anyone would pay for all of them. (Over the 20,219 listed species alone the stated anchor comes to 2.1 years.) The middle of the two on a ratio scale is 125. Facts: nature.downlisting_cost_usd_per_year, nature.threatened_species_2012, nature.wtp_*, nature.species_total."
       },
-      "explainer": "What a species is worth for its own sake: its beauty, its strangeness, the millions of years behind it, apart from anything it does for people. A value judgment, and the main biodiversity setting on the site. Many effective altruists would set it near 0: a species is not a being that can suffer or flourish, only its members are.\n\nTwo anchors lie a thousand times apart: what keeping a species costs, about 4 years of healthy life (McCarthy et al. 2012), and what people say they would pay to keep one, about 4,000 (Subroy et al. 2019, divided by 10). The default, 400, lies between them, a hundred times the cost and a tenth of the stated figure (the exact middle on a scale of ratios is 125). It expresses a strong view that species count in themselves: over all 8.7 million species it comes to about 91 years of the rich world's whole income, where only about 4 a species stays under one. How the anchors are worked out, and why answers about one species don't add up over millions: [the method page](/method#nature).\n\nWhat species do for people (pollination, income, the risk that ecosystems break down) is counted separately and does not move with this."
+      "explainer": "What a species is worth for its own sake: the millions of years of evolution behind it, apart from anything it does for people. A value judgment, and the main biodiversity setting on the site. Many effective altruists would set it near 0: a species is not a being that can suffer, only its members are.\n\nWays of putting a number on it span a million-fold. What people pay or say they would pay comes to 4 to about 4,000. Surveys that trade species directly against human health give about 9 when one named person is at stake, 16,000 to 38,000 when the question is a share of all species (3,198 people in the UN's life-cycle survey) and 300,000 to 1 million when it is 100 species. The default, 20,000, is where these meet: about one healthy day of a person's life for each year of a species' unique evolution (6.4 million years), or all other life together worth half of humanity. The range is 480 to 1.2 million. [How the numbers are worked out](/method#nature).\n\nWhat species do for people (pollination, income, the risk that ecosystems break down) is counted separately and does not move with this."
     },
     {
       "id": "chicken_vs_person",
@@ -805,7 +805,7 @@
     },
     {
       "id": "climate_heat_death_delay",
-      "section": "evidence",
+      "section": "nature",
       "label": "Years until the heat deaths from a tonne of CO₂",
       "technical": "Discount-weighted delay between emitting a tonne of CO₂e and the extra heat deaths it causes",
       "unit": "years",

@@ -90,6 +90,9 @@ const giving = givingOf(charity.id);
 const donatable = !model.theoretical && !isIdeaCharity(lib, charity.id) && !!(charity.donate || giving);
 // When this page's model, write-up or charity last changed (the sitemap and JSON-LD give the same date).
 const updated = updatedOn(modelUrl(lib, model));
+// The project an evaluator's estimate models, from its name ("Charity: the project (Evaluator, year)"), for
+// the note an owner with `conditions` carries.
+const project = owner.conditions ? model.name.match(/^[^:]+:\s*(.+?)\s*\(/)?.[1] : undefined;
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
 ---
 
@@ -142,6 +145,12 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               results. It never ranks.
             </p>
           )}
+        </aside>
+      )}
+      {owner.conditions && (
+        <aside class="theory-note owner-conditions" role="note" aria-label={`${possessive(owner.name)} conditions`}>
+          <p><strong>One project, not the whole organisation.</strong> {owner.conditions.scope}.{project && <> This estimate models {project}.</>}</p>
+          <p><strong>A rough indication.</strong> {owner.conditions.caveat}.</p>
         </aside>
       )}
       {/* A model the browser has only as a summary (lib/browser-models.ts) hydrates once its full file has
@@ -274,6 +283,9 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
   }
   .theory-note p {
     margin: 0;
+  }
+  .owner-conditions p + p {
+    margin-top: 0.4rem;
   }
   .resources summary {
     cursor: pointer;

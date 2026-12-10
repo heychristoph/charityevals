@@ -1,7 +1,7 @@
 # Audit: supermarket-plant-protein-ratio-charityevals, round 6 (re-verification of rules sads-v2 and broiler-breeders)
 Result: 0.01904 years of healthy life per $1,000 (3.218 ced/$; range 0.000 to 0.1566, 19% of draws at or below zero, as audit-model prints them); unchanged by the fix (text only). Composition by chicken pain days (engine rows): animals 0.7449 (23.2%: fish 0.1850, chickens 0.3682, pigs 0.1914), greenhouse gases 1.4392 (44.7%), eaters' health 0.6744 (21.0%), species 0.3598 (11.2%), of 3.2180.
 Verdict: pass
-Model-sha: d255005e42ae6f910176514e310f9b9417e0b1906263e343e43a18883a05c8ca
+Model-sha: 3696a4c9a86eeb5a9b0909f3c1244d87e2cdb9828d5a06f1d0537c78befd56db
 Rules: 0.11.1
 Scope: round 5's medium and low and the fix commit df130819 (`git diff 38123601..df130819`: `summary`, the `meal_mix_vs_reference`, `sads_per_meal`, `sads_per_egg_meal`, `sads_per_dairy_meal` and three species-weight explainers, write-up line 37). Composition words checked against the engine's rows; the explainers' wording against facts/sad_factors.json; preflight run.
 Previous round: round 5, finding 1 (medium, shares typed from the old composition): resolved. Summary and write-up now say about a quarter (23.2%), about 45% (44.7%), about a fifth (21.0%) and about a ninth (11.2%), as round 5 prescribed. Finding 2 (low, "fish carry most of the suffering"): resolved ("a little over half": facts meal_sads_share_fish 0.555; the "feed fish and unrecorded catch" parenthetical matches the shared meal figure's own explainer, which counts wild fish caught for fishmeal and oil and unrecorded catch). The "2024 SADs" labels the fixer reworded to "stored on the 2024 basis" read as the shared fact's explainer does.
@@ -22,3 +22,4 @@ No source or number changed; none re-fetched.
 animal_sales_fall, mobiliser_share, species_existence_value, win_years_counted, missing_data_discount (unchanged by the rules).
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.01904 → 0.1284 (+5.7e+2%), 5 rows changed, against 9fde95c3.

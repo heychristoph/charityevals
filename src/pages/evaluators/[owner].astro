@@ -33,5 +33,6 @@ const host = owner.id === "charityevals" ? undefined : owner.url?.replace(/^http
 >
   <CharityLogo slot="logo" id={`owner-${owner.id}`} name={owner.name} size={40} lazy={false} className="m-logo" />
   {owner.about && <p>{owner.about}{host && <> <a href={owner.url} rel="noopener">{host}</a></>}</p>}
+  {owner.conditions && <p><strong>One project, not the whole organisation.</strong> {owner.conditions.scope}. <strong>A rough indication.</strong> {owner.conditions.caveat}.</p>}
   {owner.permission && <p class="muted">{owner.permission}</p>}
 </HubPage>

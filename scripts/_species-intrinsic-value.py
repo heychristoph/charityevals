@@ -21,11 +21,13 @@ Idempotent: a second run changes nothing.  Run: python3 scripts/_species-intrins
 import glob, json, os, re
 
 # THE DEFAULT of "Value of one species kept from extinction", in healthy years: the one place to change it.
-# 4 (what keeping a species costs), 400 (between the two) or 4000 (what people say they would pay, / 10).
+# 4 (what keeping a species costs), 400 (between the two), 4000 (what people say they would pay, / 10) or
+# 20000 (the owner's choice of 10 December 2026: where the approaches that don't go through money meet;
+# docs/species-value-approaches.md).
 # Then: python3 scripts/_species-intrinsic-value.py && npx tsx scripts/summaries.ts, and the regeneration steps in
 # inventory/rule-changes/ecosystem-earth-systems.md.  The method page reads the value; docs/normalization.md 2.28
 # names it once ("Default 400 healthy years").
-SPECIES_DEFAULT = 400
+SPECIES_DEFAULT = 20000
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 D = "2026-12-08"
@@ -50,6 +52,7 @@ URBAN24_PAR = "https://par.nsf.gov/servlets/purl/10570308"
 IUCN_T1 = {"title": "IUCN Red List version 2016-3, Table 1: Numbers of threatened species by major groups of organisms (1996-2016)", "url": "https://cmsdocs.s3.amazonaws.com/summarystats/2016-3_Summary_Stats_Page_Documents/2016_3_RL_Stats_Table_1.pdf"}
 OWID_PROD = {"title": "FAOSTAT (Production: crops and livestock products), as tabulated by Our World in Data: global meat production by livestock type, World, 2024", "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type?country=~OWID_WRL"}
 BALL = {"title": "Ball, Eyres et al., Food impacts on species extinction risks can vary by three orders of magnitude (Nature Food, 2025), on the LIFE metric (Eyres et al., Philosophical Transactions of the Royal Society B 380:20230327, 2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/"}
+SUBASI = {"title": "Subaşı et al., Weighting factors for LCA: a new set from a global survey (International Journal of Life Cycle Assessment, 2024), with Itsubo et al. 2015, Pegg et al. 2024 and Woinarski et al. 2024 (note)", "url": "https://doi.org/10.1007/s11367-024-02330-w"}
 SUBROY = {"title": "Subroy, Gunawardena, Polyakov, Pandit & Pannell, The worth of wildlife: a meta-analysis of global non-market values of threatened species (Ecological Economics 164:106374, 2019)", "url": "https://ideas.repec.org/a/eee/ecolec/v164y2019ic42.html"}
 
 NATURE = {"id": "nature", "label": "Nature for its own sake: species kept from extinction", "rows": [
@@ -154,7 +157,40 @@ WHY = {
     4: "The default, 4, is the first: the least a species is worth if keeping it is worth its cost, and the only one of the two that adds up over all species.",
     400: "The default, 400, lies between them, a hundred times the cost and a tenth of the stated figure (the exact middle on a scale of ratios is 125). It expresses a strong view that species count in themselves: over all 8.7 million species it comes to about {p400:.0f} years of the rich world's whole income, where only about 4 a species stays under one.",
     4000: "The default, 4,000, is the second: what people say, divided by 10, although over all 8.7 million species it comes to about {p4000:,.0f} years of the rich world's whole income.",
+    20000: None,
 }
+
+# Since 10 December 2026 (owner): the default is set where the approaches that don't go through money meet
+# (docs/species-value-approaches.md), and the range spans them. The money anchors above stay as facts and in the note.
+RANGE = {4: (4, 50000), 400: (4, 50000), 4000: (4, 50000), 20000: (480, 1200000)}
+SLIDER_HIGH = {4: 1000000, 400: 1000000, 4000: 1000000, 20000: 10000000}
+NOTE_20000 = ("The default since 10 December 2026 (owner), 20,000, is where ways of valuing a species that don't go through money meet "
+    "(docs/species-value-approaches.md has all of them, with sources). (1) Studies that trade species directly against human health: "
+    "Subaşı et al. 2024 (Int J LCA, doi 10.1007/s11367-024-02330-w; UNEP GLAM weights, 3,198 people in four income groups): weights "
+    "\"0.42, 0.31, and 0.26 for human health, ecosystem quality, and natural resources\" for equal shares of \"19days and 55days of healthy "
+    "life lost per person per year\" and \"12% of terrestrial species at risk of extinction\"; read with both levels lasting (health × 26 at "
+    "4%), half of the species at risk lost, 12% of 8.7 million species: about 16,000 to 38,000 a species (600 to 800,000 by other readings). "
+    "Itsubo et al. 2015 (Int J LCA, doi 10.1007/s11367-015-0881-z; LIME3, 6,400 people in 19 countries), Table 7: \"-4.6E+09\" for "
+    "\"7.87E+7 DALY\" and \"-3.8E+09\" for \"1.02E+2 EINES\" (extinctions a year): 640,000 a species (G8 870,000, emerging 330,000). "
+    "Pegg et al. 2024 (Eur J Environ Public Health, doi 10.29333/ejeph/15212; UK pilot, 508 people): \"to have the same effect as 100 saved "
+    "species from extinction, life expectancy would have to increase by 1.6 years\": 77,000 (births) to 1.07 million (everyone) a species. "
+    "Woinarski et al. 2024 (Conservation Biology, doi 10.1111/cobi.14230): one named person's life against one species' extinction, a "
+    "species scored about a quarter of a life: about 9. The fewer species a question names, the more each is worth; the site counts a share "
+    "of all species, GLAM's framing. (2) One healthy day of a person's life for each year of a species' unique evolutionary history "
+    "(median 6.36 million years, Guo, McTavish & Rosindell 2025, preprint): 17,400. (3) All other life together worth half of what the site "
+    "counts for humanity's extinction (8.14 billion deaths at 41 healthy years): about 19,000; as much: 38,000 (48,000 with the future at "
+    "4%). Range: 480 (all other life worth 1% of humanity's extinction) to 1.2 million (as much, with the future counted at the 0.1% floor); "
+    "the slider runs to 10 million, one healthy year per year of evolution at 6.4 million. Over all 8.7 million species the default comes to "
+    "about {pool_default:,.0f} years of the high-income households' whole income: an intrinsic-value stance, not a sum anyone would pay. ")
+EXPLAINER_20000 = ("What a species is worth for its own sake: the millions of years of evolution behind it, apart from anything it does for "
+    "people. A value judgment, and the main biodiversity setting on the site. Many effective altruists would set it near 0: a species is "
+    "not a being that can suffer, only its members are.\n\nWays of putting a number on it span a million-fold. What people pay or say "
+    "they would pay comes to 4 to about 4,000. Surveys that trade species directly against human health give about 9 when one named "
+    "person is at stake, 16,000 to 38,000 when the question is a share of all species (3,198 people in the UN's life-cycle survey) and "
+    "300,000 to 1 million when it is 100 species. The default, 20,000, is where these meet: about one healthy day of a person's life for "
+    "each year of a species' unique evolution (6.4 million years), or all other life together worth half of humanity. The range is 480 "
+    "to 1.2 million. [How the numbers are worked out](/method#nature).\n\nWhat species do for people (pollination, income, the risk that "
+    "ecosystems break down) is counted separately and does not move with this.")
 
 def slider():
     a = anchors()
@@ -163,19 +199,26 @@ def slider():
     middle = (a["cost"] * a["wtp"]) ** 0.5
     pool = {v: pool_years(a, v) for v in (4, 125, 400, a["wtp"])}
     assert 1.5 < listed_years < 2.5 and round(middle, -1) in (120, 130) and pool[4] < 1 < pool[125], (listed_years, middle, pool)
-    why = WHY[SPECIES_DEFAULT].format(p400=pool[400], p4000=pool[a["wtp"]])
+    why = (WHY[SPECIES_DEFAULT] or "").format(p400=pool[400], p4000=pool[a["wtp"]])
+    low, high = RANGE[SPECIES_DEFAULT]
+    lead = NOTE_20000.format(pool_default=pool_years(a, SPECIES_DEFAULT)) if SPECIES_DEFAULT == 20000 else ""
     return {
         "id": "species_existence_value", "section": "nature",
         "label": "Value of one species kept from extinction, for its own sake, in healthy years",
         "technical": "Years of healthy life per species-extinction-equivalent kept (a share of all species at risk × @nature.species_total), beyond anything the species does for people; read by the tonne's conversion (climate-driven loss), the conservation models' existence_dalys (habitat kept, per intact hectare) and the diet models' existence_dalys_total (land freed that returns to nature)",
         "format": "number", "unit": "years of healthy life",
-        "value": {"low": 4, "best": SPECIES_DEFAULT, "high": 50000}, "slider": {"low": 1, "high": 1000000, "zero": True}, "kind": "judgment",
-        "source": {**SUBROY, "retrieved": D,
-                   "note": f"Two anchors, both at the site's value of income spread thinly ({a['per_income_year']:.5f} healthy years per year of income: uov_per_ln_consumption ÷ uov_per_daly) and both kept in step by src/engine/normalization.test.ts. Cost (McCarthy et al. 2012, Science 338:946): US$4.0 billion a year to move every threatened species one Red List category down ÷ 20,219 species listed as threatened in 2012 = US${a['cost_usd']:,.0f} a species a year ÷ US$37,232 income per person = {a['cost_usd'] / 37232.2:.2f} years of income a year, paid every year for good and discounted at {a['rate']:.0%} (× {(1 + a['rate']) / a['rate']:.0f}) = {a['cost']:.1f} healthy years, about 4 (2012 dollars against 2016 incomes, not adjusted). Stated payments (Subroy et al. 2019): US$106 a household, once, for a species that is not charismatic × 0.5 billion high-income households ÷ US$37,232 = 1.42 million years of income, ÷ 10 for adding up = {a['wtp']:,.0f} healthy years, about 4,000; at the studies' mean of US$414, {a['wtp_mean']:,.0f}. Adding up, over the pool the slider is applied to: 8.7 million species × the value, in years of the 0.5 billion high-income households' whole income (1.35 billion people at the income rate, {a['income_years'] / 1e6:.1f} million healthy years a year): {pool[4]:.1f} years at 4, {pool[125]:.0f} at 125, {pool[400]:.0f} at 400 and {pool[a['wtp']]:,.0f} at {a['wtp']:,.0f}. Only a value near the cost anchor passes; higher values express a stronger stance that species count in themselves, not what anyone would pay for all of them. (Over the 20,219 listed species alone the stated anchor comes to {listed_years:.1f} years.) The default is {SPECIES_DEFAULT:,}; the middle of the two anchors on a ratio scale is {middle:,.0f}. Range: 4, the cost anchor, to 50,000, above the studies' mean. Facts: nature.downlisting_cost_usd_per_year, nature.threatened_species_2012, nature.wtp_*, nature.species_total."},
-        "explainer": "What a species is worth for its own sake: its beauty, its strangeness, the millions of years behind it, apart from anything it does for people. A value judgment, and the main biodiversity setting on the site. Many effective altruists would set it near 0: a species is not a being that can suffer or flourish, only its members are.\n\nTwo anchors lie a thousand times apart: what keeping a species costs, about 4 years of healthy life (McCarthy et al. 2012), and what people say they would pay to keep one, about 4,000 (Subroy et al. 2019, divided by 10). " + why + " How the anchors are worked out, and why answers about one species don't add up over millions: [the method page](/method#nature).\n\nWhat species do for people (pollination, income, the risk that ecosystems break down) is counted separately and does not move with this.",
+        "value": {"low": low, "best": SPECIES_DEFAULT, "high": high}, "slider": {"low": 1, "high": SLIDER_HIGH[SPECIES_DEFAULT], "zero": True}, "kind": "judgment",
+        "source": {**(SUBASI if SPECIES_DEFAULT == 20000 else SUBROY), "retrieved": "2026-12-10" if SPECIES_DEFAULT == 20000 else D,
+                   "note": lead + f"The money anchors: two, both at the site's value of income spread thinly ({a['per_income_year']:.5f} healthy years per year of income: uov_per_ln_consumption ÷ uov_per_daly) and both kept in step by src/engine/normalization.test.ts. Cost (McCarthy et al. 2012, Science 338:946): US$4.0 billion a year to move every threatened species one Red List category down ÷ 20,219 species listed as threatened in 2012 = US${a['cost_usd']:,.0f} a species a year ÷ US$37,232 income per person = {a['cost_usd'] / 37232.2:.2f} years of income a year, paid every year for good and discounted at {a['rate']:.0%} (× {(1 + a['rate']) / a['rate']:.0f}) = {a['cost']:.1f} healthy years, about 4 (2012 dollars against 2016 incomes, not adjusted). Stated payments (Subroy et al. 2019): US$106 a household, once, for a species that is not charismatic × 0.5 billion high-income households ÷ US$37,232 = 1.42 million years of income, ÷ 10 for adding up = {a['wtp']:,.0f} healthy years, about 4,000; at the studies' mean of US$414, {a['wtp_mean']:,.0f}. Adding up, over the pool the slider is applied to: 8.7 million species × the value, in years of the 0.5 billion high-income households' whole income (1.35 billion people at the income rate, {a['income_years'] / 1e6:.1f} million healthy years a year): {pool[4]:.1f} years at 4, {pool[125]:.0f} at 125, {pool[400]:.0f} at 400 and {pool[a['wtp']]:,.0f} at {a['wtp']:,.0f}. Only a value near the cost anchor passes; higher values express a stronger stance that species count in themselves, not what anyone would pay for all of them. (Over the 20,219 listed species alone the stated anchor comes to {listed_years:.1f} years.) The middle of the two on a ratio scale is {middle:,.0f}. Facts: nature.downlisting_cost_usd_per_year, nature.threatened_species_2012, nature.wtp_*, nature.species_total."},
+        "explainer": EXPLAINER_20000 if SPECIES_DEFAULT == 20000 else "What a species is worth for its own sake: its beauty, its strangeness, the millions of years behind it, apart from anything it does for people. A value judgment, and the main biodiversity setting on the site. Many effective altruists would set it near 0: a species is not a being that can suffer or flourish, only its members are.\n\nTwo anchors lie a thousand times apart: what keeping a species costs, about 4 years of healthy life (McCarthy et al. 2012), and what people say they would pay to keep one, about 4,000 (Subroy et al. 2019, divided by 10). " + why + " How the anchors are worked out, and why answers about one species don't add up over millions: [the method page](/method#nature).\n\nWhat species do for people (pollination, income, the risk that ecosystems break down) is counted separately and does not move with this.",
     }
 
-GROUP_EXPLAINER = "What nature counts for in itself, apart from what it does for people: the intrinsic values. One so far, a species kept from extinction."
+GROUP_TITLE = "Nature and climate"
+GROUP_EXPLAINER = "What nature counts for in itself, apart from what it does for people (a species kept from extinction), and what climate change costs: the deaths a tonne of CO₂ causes and when, and the chance climate breakdown ends humanity's future."
+# Since 10 December 2026 (owner) the group holds the climate settings too and sits after Animals, before Near and far
+# and Catastrophic risks.
+GROUP_ROWS = ["deaths_per_tco2e", "climate_heat_death_delay", "climate_catastrophe_chance"]
+GROUP_ORDER = ["people", "animals", "nature", "distance", "catastrophic-risk", "evidence", "accounting"]
 
 X_TAIL = " + eco_intact_ha_kept * eco_fragility * eco_extinction_chance_per_intact_ha * @catastrophe.world_population_long_run * future_years_per_person"
 # Discounted over the same wait as the heat deaths, methane's tonnes by their own earlier and shorter warming.
@@ -192,7 +235,10 @@ def facts():
 def assumptions():
     a = load("assumptions/default.json")
     for g in a["groups"]:
-        if g["id"] == "nature": g["explainer"] = GROUP_EXPLAINER
+        if g["id"] == "nature": g["title"], g["explainer"] = GROUP_TITLE, GROUP_EXPLAINER
+    a["groups"].sort(key=lambda g: GROUP_ORDER.index(g["id"]) if g["id"] in GROUP_ORDER else len(GROUP_ORDER))
+    for r in a["rows"]:
+        if r["id"] in GROUP_ROWS: r["section"] = "nature"
     a["rows"] = [r for r in a["rows"] if r["id"] != "eco_catastrophe_chance"]
     i = next(i for i, r in enumerate(a["rows"]) if r["id"] == "species_existence_value")
     a["rows"][i] = slider()

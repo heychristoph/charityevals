@@ -2,7 +2,7 @@
 
 Result: 0.001823 years of healthy life per $1,000 (0.3081 ced/$; check.ts prints 0.0018), unchanged by the fix (one explainer). Verdict: **pass** (0 high, 0 medium, 1 low).
 Verdict: pass
-Model-sha: a7216d557590132c18bec712007b823a8e1376d221f300c50e0a40fca43d759d
+Model-sha: 1d7df21b6a7b83a479d9aca600a02cfce14b75422b63f01d9fa767f38e70e442
 Rules: 0.14.0
 Scope: `git diff aa76aa5b..HEAD -- models/animal-welfare/humane-society-of-the-united-states-charityevals-plant-based.json writeups/humane-society-of-the-united-states-charityevals-plant-based.md scripts/beneficiary-countries.ts`: the intl_brazil_share explainer only (the script diff touches other models' rows).
 Previous round: round 8 (pass: 0 high, 0 medium, 1 low).
@@ -18,3 +18,5 @@ Previous round: round 8 (pass: 0 high, 0 medium, 1 low).
 - The model's rows are unchanged since round 8 apart from this explainer; check.ts 0.308 ced/$, 0.0018 years/$1k.
 - Preflight: five blocking lines (four shared-fact lines, `gaps`), the same five main shows; low: distributions.json out of date. No new line.
 - No new high or medium introduced.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.001966 → 0.0111 (+4.6e+2%), 5 rows changed, against 95314ddc.
