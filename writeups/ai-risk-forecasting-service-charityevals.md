@@ -43,7 +43,7 @@ What the service adds to the trackers and the agents: questions on the specific 
 
 What they leave: products that never enter, human firms' track records, buyers' own questions (AI policy rather than a general mix), the claims in sales material, and the forecasts that matter most for AI risk, which resolve years ahead and which no benchmark or audit can score in time.
 
-**Neighbouring ideas.** Three other ideas modelled on this site also brief decision-makers on AI risk (the state of AI risk reviews, the frontier capabilities observatory, the threat modeling institute); the reliability tracker scores public figures' predictions. None is netted while none runs. A separate idea model, **open-forecasting-contributions**, funds AIRO- or Metaculus-style existing platforms to add the open forecaster; it is an alternative to this model's open-source branch, not additive.
+**Neighbouring ideas.** Three other ideas modelled on this site also brief decision-makers on AI risk (the state of AI risk reviews, the frontier capabilities observatory, the threat modeling institute); the reliability tracker scores public figures' predictions. None is netted while none runs. A separate idea model, **ai-forecasting-skill**, is a new, independent organisation whose one product is a free, drop-in forecasting skill for AI agents; it is an alternative to this model's open-source branch, not additive. The earlier idea of funding AIRO or Metaculus to host the forecaster was retired on 10 December 2026.
 
 ### How the impact would happen
 
