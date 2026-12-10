@@ -1549,7 +1549,7 @@ its own so the other draws stay as they were. Its stored simulation takes 100,00
 of them, not about 3 of 1,000, and its long-tailed payoff and harm tail settle: at 10,000 draws with a tenth
 in the stratum the page figure moved by a fifth from one seed to another. A rare
 event's chance is read from each draw's own rows, so a range on it (or on the inputs its formula reads) enters
-the simulation; other events still read their chance at its best guess. Its anchor is the middle of the smooth draws with the rare events missed, over the best guess with
+the simulation; so does every other event's (December 2026, rule events-drawn-chance: before it, an event whose chance is a formula, such as a new charity's `organisation_success` or a ballot measure's vote, was drawn at its best-guess chance while the rows dividing by that chance read its drawn value, so the two disagreed in each draw). Its anchor is the middle of the smooth draws with the rare events missed, over the best guess with
 them missed (only the events under 2%: a likely event sharing their key, such as the success a long shot needs first, stays), so a positive long shot adds its weighted value to the headline and never lowers it (anchored on
 the middle with it at its chance, a long shot whose payoff varies on its own lowered the headline: the best
 guess and the middle both carried it). Where the rest is next to nothing (the long shot is all of the result)

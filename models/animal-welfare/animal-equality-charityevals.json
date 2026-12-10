@@ -1,0 +1,1302 @@
+{
+  "id": "animal-equality-charityevals",
+  "name": "Animal Equality: corporate campaigns (charityevals)",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": {"USA":0.7,"MEX":0.07,"BRA":0.06,"ESP":0.06,"IND":0.03,"ITA":0.03,"GBR":0.03,"DEU":0.02},
+  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. US hens leaving cages under pledges (about seven tenths, Animal Equality's share of the US pool), the switches at companies it pressed elsewhere (under a third: Mexico, Brazil and India, battery cages; Spain, Italy, the UK and Germany, enriched cages; a judgment), and a few sows in the US.",
+  "template": "corporate-campaign",
+  "estimate_basis": "past_average",
+  "charity": "animal-equality",
+  "owner": "charityevals",
+  "summary": "Animal Equality presses food companies to take hens and sows out of cages, in the US and in its other seven countries, backed by undercover investigations; in 2025 its year-long campaign brought Ahold Delhaize (Food Lion, Stop & Shop, Giant, Hannaford) back to a cage-free commitment for 5 to 7 million hens. We model the corporate work at its 2025 cost across the whole network, about {{row:cost_total}} with fundraising, against the year's switches: its shared part ({{row:us_attribution_share_shared}}) of all US hens leaving cages under pledges, of which a fifth wouldn't have switched yet without the pressure, a judged count at the companies it pressed elsewhere, and the sows under new gestation-crate policies, less what the switches cost shoppers and the cage-free hens' extra feed. The result is {{result}} years of healthy life per $1,000. The biggest uncertainties are how many switches the pressure brings forward and Animal Equality's share of the US credit; no branch is measured, so all are discounted for missing data, and the year counts at the charity's next-dollar figure.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Animal Equality, corporate campaigns (2025)",
+    "url": "https://charityevals.org/animal-equality",
+    "published": "2026-12-10",
+    "retrieved": "2026-12-10"
+  },
+  "resources": [
+    {
+      "title": "Animal Equality, audited financial statements 2025 (US)",
+      "url": "https://animalequality.org/app/uploads/2026/08/Animal-Equality-2025-Financial-statements.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, Form 990 for 2025",
+      "url": "https://projects.propublica.org/nonprofits/organizations/472420444",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, 2025 Annual Impact Report",
+      "url": "https://animalequality.org/2025-annual-impact-report/",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Germany, Wirkungsbericht 2025",
+      "url": "https://animalequality.de/app/uploads/2026/07/Wirkungsbericht-AnimalEquality-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Italia, Bilancio Sociale 2024",
+      "url": "https://animalequality.it/app/uploads/2025/06/Bilancio_Sociale_2024_Animal_Equality.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Fundación Igualdad Animal, Memoria social 2024",
+      "url": "https://igualdadanimal.org/app/uploads/2025/09/fundacion-igualdad-animal-memoria-social-2024.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, Ahold Delhaize agreement (3 March 2026)",
+      "url": "https://animalequality.org/news/2026/03/03/campaign-ends-as-ahold-delhaize-agrees-to-improving-standards-for-animals/",
+      "type": "charity"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 to Animal Equality's corporate campaigns presses food companies to take hens and sows out of cages, sparing **{1000 * (ced_chicken + ced_chicken_2025 + ced_pig)} days of a hen's suffering** before what the changes cost shoppers.",
+    "questions": {
+      "us_attribution_share_shared": "What share of the credit for US cage-free pledges and the pressure that keeps them is Animal Equality's?",
+      "us_hens_switched": "How many US hens left cages in 2025 under corporate pledges?",
+      "us_counterfactual_adj": "What share of a year's switches wouldn't have come yet without the pressure?",
+      "intl_hens_switched": "How many hens left cages at the companies Animal Equality pressed outside the US?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Animal Equality's corporate campaigns"
+      },
+      {
+        "op": "× {ced_chicken + ced_chicken_2025 + ced_pig}",
+        "text": "days of hens' and sows' suffering spared per dollar, counted in hens' days, after Animal Equality's share of the credit and what would have come anyway"
+      },
+      {
+        "total": "1000 * (ced_chicken + ced_chicken_2025 + ced_pig)",
+        "text": "days of suffering spared, counted in hens' days"
+      },
+      {
+        "op": "− {-1000 * (ced_from_uov + ced_from_tco2e)}",
+        "text": "less what the switches cost shoppers and the cage-free hens' extra emissions, in the same days"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of suffering spared, net, counted in hens' days"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Investigations' effects beyond the campaigns",
+      "handling": "left-out",
+      "note": "15 investigations in 2025 fed this model's campaigns (the Kansas pig farm for Ahold Delhaize), the policy model's laws and the media; their other effects (prosecutions in Italy and Argentina, Tesco dropping a salmon farm, the RSPCA suspending a site, public attitudes beyond what viewers eat) are not counted, which lowers the result; what viewers and readers eat is counted in the other-programmes model's media branch."
+    },
+    {
+      "what": "Backlash and crowding out",
+      "handling": "left-out",
+      "note": "Not sized: disruptive tactics may harden some companies; leaving it out raises the result a little."
+    },
+    {
+      "what": "Male chicks: Accor Americas' in-ovo commitment (3 million chicks a year by its own count)",
+      "handling": "catch-all",
+      "share": 0.01,
+      "of": "result",
+      "note": "In other_wins_share: an industrial hatchery's small suffering per chick and an uncertain delivery date; it would raise the result slightly."
+    },
+    {
+      "what": "Foie gras, horse slaughter and broiler pressure on companies",
+      "handling": "catch-all",
+      "share": 0.03,
+      "of": "result",
+      "note": "In other_wins_share (with the male chicks, {{row:other_wins_share}} in all): no 2025 company result reported; it would raise the result slightly if any came."
+    },
+    {
+      "what": "Sows' compliance cost",
+      "handling": "left-out",
+      "note": "No shared cost of gestation-crate-free housing; the branch is under 1% of the result, so the missing cost moves it little."
+    },
+    {
+      "what": "Network accounts",
+      "handling": "partial",
+      "note": "Spain's and Italy's 2025 accounts weren't out (2024 carried forward by a judgment); Mexico's, Brazil's and India's own spending is a judgment beside the US grants to them."
+    }
+  ],
+  "routes": [
+    {
+      "route": "US cage-free pledges kept under pressure",
+      "actor": "US food companies (Ahold Delhaize, Aldi, Marriott and the rest of the pledged market)",
+      "outcome": "Hens out of cages",
+      "sign": "good",
+      "share": 0.58,
+      "decision": "modelled",
+      "rows": [
+        "us_hens_switched",
+        "us_attribution_share",
+        "hen_sads_2024",
+        "hen_sads_2025"
+      ],
+      "note": "Animal Equality's shared part ({{row:us_attribution_share_shared}}) of all US switches under pledges, the part brought forward by the pressure.",
+      "overlap": "Only US switches, at Animal Equality's share of the US pool; the other branch counts companies outside the US, so no hen is counted twice."
+    },
+    {
+      "route": "Cage-free switches at companies pressed in Mexico, Brazil, India and Europe",
+      "actor": "Food companies, hotels and retailers outside the US",
+      "outcome": "Hens out of cages",
+      "sign": "good",
+      "share": 0.21,
+      "decision": "modelled",
+      "rows": [
+        "intl_hens_switched",
+        "intl_attribution_share",
+        "hen_sads_2024",
+        "hen_sads_2025"
+      ],
+      "note": "A judged count with Animal Equality's share among the groups; different companies from the US branch.",
+      "overlap": "Different companies and countries from the US branch, so no hen is counted in both; the US pool covers only the US."
+    },
+    {
+      "route": "Gestation-crate policies",
+      "actor": "Ahold Delhaize, Denny's, IHOP",
+      "outcome": "Sows out of gestation crates",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "modelled",
+      "rows": [
+        "pig_sows",
+        "pig_outcome"
+      ],
+      "note": "Thousands of sows at most: small."
+    },
+    {
+      "route": "Shoppers pay more for cage-free eggs",
+      "actor": "Egg buyers",
+      "outcome": "Money spent on dearer eggs",
+      "sign": "harm",
+      "share": 0.13,
+      "decision": "modelled",
+      "rows": [
+        "us_compliance_uov",
+        "intl_compliance_uov"
+      ],
+      "note": "The switches' compliance cost, valued as money lost by the shoppers who pay (docs/normalization.md 2.21)."
+    },
+    {
+      "route": "Cage-free hens eat more feed",
+      "actor": "Egg producers",
+      "outcome": "Extra greenhouse gases",
+      "sign": "harm",
+      "share": 0.06,
+      "decision": "modelled",
+      "rows": [
+        "tco2e_total",
+        "ced_from_tco2e"
+      ],
+      "note": "The shared extra emissions per cage-free hen-year."
+    },
+    {
+      "route": "Caged eggs sold elsewhere, dearer eggs moving buyers to chicken",
+      "actor": "Egg buyers",
+      "outcome": "Fewer hens spared, more chickens",
+      "sign": "harm",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "se_leakage_share",
+        "se_substitution_share"
+      ],
+      "note": "The shared side effects of egg campaigns."
+    },
+    {
+      "route": "Male chicks: Accor Americas' in-ovo commitment",
+      "actor": "Hotel group and its egg suppliers",
+      "outcome": "Male chicks not hatched and killed",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "catch-all",
+      "note": "3 million chicks a year at an industrial hatchery's small suffering per chick, uncertain delivery: in other_wins_share."
+    },
+    {
+      "route": "Foie gras, horse slaughter and broiler pressure on companies",
+      "actor": "Retailers and restaurants",
+      "outcome": "Fewer force-fed ducks and slaughtered horses, better broiler conditions",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "catch-all",
+      "note": "No 2025 company result reported: in other_wins_share."
+    },
+    {
+      "route": "Investigations' effects beyond the campaigns",
+      "actor": "Public, prosecutors, retailers",
+      "outcome": "Attitudes, enforcement, suppliers dropped",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "left-out",
+      "note": "Counted in the policy model where they feed laws, and in the other-programmes model's media branch for what their viewers and readers then eat (all the network's video and press views, once); the rest is a gap (see gaps)."
+    },
+    {
+      "route": "Backlash and crowding out",
+      "actor": "Companies, public",
+      "outcome": "Companies dig in, other groups' asks displaced",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Disruptive protests (inside a hotel chain's headquarters) may harden some companies; no evidence either way that Animal Equality's tactics slowed a pledge. Left out, a gap."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "The corporate campaigns' share of the whole Animal Equality network's 2025 programme spending (the US organisation's audited accounts, the four European organisations' reports, a judgment for Mexico, Brazil and India), with its share of management and fundraising."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "Hens moved out of cages in the year under pledges the campaigns pressed, in the US and elsewhere, and sows under the new pig policies."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "The shared suffering-adjusted days per hen-year out of a cage and per sow-year out of a gestation crate, and the years a won pledge counts."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "us_total_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): total expenses, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_total_expenses_2025",
+      "explainer": "The US organisation's audited total for 2025 (shared fact), including its grants to the national organisations abroad."
+    },
+    {
+      "id": "us_program_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): programme services, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_program_expenses_2025",
+      "explainer": "Audited programme services, including the grants abroad."
+    },
+    {
+      "id": "us_grants_europe",
+      "section": "cost",
+      "label": "Animal Equality (US): money sent to the European organisations, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_grants_europe_2025",
+      "explainer": "Schedule F of the 2025 return. The UK, German, Italian and Spanish organisations count it again in their own spending, so it comes off once. The grants to Mexico, Brazil and India stay: no accounts of theirs are added, only their judged own-funded spending."
+    },
+    {
+      "id": "uk_expenditure",
+      "section": "cost",
+      "label": "Animal Equality UK: total expenditure, year to July 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.uk_expenditure_gbp_2025 * @fx.usd_per_gbp_2025",
+      "explainer": "The UK charity's spending (£588,637) at the shared 2025 rate; its year ends in July 2025, close enough to the calendar year for the rate."
+    },
+    {
+      "id": "de_total",
+      "section": "cost",
+      "label": "Animal Equality Germany: total expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_total_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€887,978 at the shared 2025 rate."
+    },
+    {
+      "id": "de_program",
+      "section": "cost",
+      "label": "Animal Equality Germany: programme expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_program_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€696,655 at the shared 2025 rate."
+    },
+    {
+      "id": "es_it_scale",
+      "section": "cost",
+      "label": "Spain's and Italy's 2025 spending relative to 2024's (no 2025 accounts yet)",
+      "format": "multiple",
+      "formula": "@animal_equality.es_it_2025_vs_2024",
+      "explainer": "The shared judgment (facts/animal_equality.json) that carries their 2024 accounts to 2025 (Convention 11: a year without published accounts is a ranged judgment anchored on the nearest one)."
+    },
+    {
+      "id": "es_total",
+      "section": "cost",
+      "label": "Fundación Igualdad Animal (Spain): costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.es_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €638,770 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_total",
+      "section": "cost",
+      "label": "Animal Equality Italia: costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €1,129,924 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_program",
+      "section": "cost",
+      "label": "Animal Equality Italia: programme costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_program_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €990,797 of general-interest activities, scaled to 2025."
+    },
+    {
+      "id": "latam_india_own",
+      "section": "cost",
+      "label": "Mexico, Brazil and India: spending beyond the US grants, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.latam_india_own_usd_2025",
+      "explainer": "The shared judgment: no accounts found for these three organisations; counted as programme spending."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_total_expenses - us_grants_europe + uk_expenditure + de_total + es_total + it_total + latam_india_own",
+      "explainer": "The US organisation's audited total plus the four European organisations' and the judged own spending in Mexico, Brazil and India, less the US money sent to Europe (counted in both). Spain's and Italy's are 2024 accounts carried to 2025."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_program_expenses - us_grants_europe + uk_expenditure * @animal_equality.uk_program_share_2025 + de_program + es_total * @animal_equality.es_program_share + it_program + latam_india_own",
+      "explainer": "Each organisation's own programme spending: the US's audited programme services, the UK's 75% (its chart), Germany's and Italy's from their accounts, Spain's 'more than 80%', Mexico, Brazil and India in full; less the US money sent to Europe."
+    },
+    {
+      "id": "line_share",
+      "section": "cost",
+      "label": "Share of the network's programmes on corporate campaigns",
+      "format": "percent",
+      "formula": "@animal_equality.corporate_share",
+      "explainer": "The shared judgment (facts/animal_equality.json), read by every charityevals model of Animal Equality so the lines add up: corporate campaigns with their share of investigations and media, 42% (32% to 52%)."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending modelled: corporate campaigns, 2025",
+      "format": "usd",
+      "formula": "program_expenses * line_share",
+      "explainer": "The network's programme spending times this line's share (Convention 1: no organisation in the network splits its programmes this way)."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads the network's management and fundraising over its programmes in proportion to their cost."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled work, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "us_hens_switched",
+      "domain": "positive",
+      "section": "reach",
+      "label": "US hens moved out of cages in 2025 under corporate cage-free pledges, all companies",
+      "format": "integer",
+      "formula": "@united_states.cage_free_hens_added_2025 * @cage_free_counterfactual.pledge_not_law_share_us",
+      "unit": "hens / year",
+      "explainer": "The year's flow, which Animal Equality's share of the US pool (below) is applied to: the year's rise in USDA's count of US cage-free hens (shared fact @united_states.cage_free_hens_added_2025, from USDA's monthly cage-free reports) times the pledge stage's shared law share (@cage_free_counterfactual.pledge_not_law_share_us): hens in states with cage-free sales laws (California, Massachusetts, Washington, Oregon, Colorado, Michigan and others) would have switched by law whatever the pledge, so they are not under the pool. Cross-check: The Humane League counts 7.5 million hens spared from cages in 2025 'around the globe' (of which the US is a part) at companies it and the Open Wing Alliance pressed (https://act.thehumaneleague.org/annual-report-2025). Animal Equality's own 2025 campaigns were among these: Ahold Delhaize (Food Lion, Stop & Shop, Giant, Hannaford; 5 to 7 million hens, its renewed commitment of March 2026 after a year-long campaign), Aldi's and Marriott's US supply chains, and a hotel chain with the Alliance (about 320,000 hens a year)."
+    },
+    {
+      "id": "intl_hens_switched",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Hens moved out of cages in 2025 at companies Animal Equality pressed outside the US (Mexico, Brazil, India, Spain, Italy, the UK, Germany)",
+      "format": "integer",
+      "value": {
+        "low": 500000,
+        "best": 1500000,
+        "high": 4000000
+      },
+      "kind": "judgment",
+      "unit": "hens / year",
+      "source": {
+        "title": "Animal Equality, 2025 Annual Impact Report",
+        "url": "https://animalequality.org/2025-annual-impact-report/",
+        "quote": "Spain now has two million fewer hens in cages than last year.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment: Animal Equality publishes no count of switches outside the US. Anchors: its report says Spain 'now has two million fewer hens in cages than last year' (all causes; Animal Equality monitors Mercadona, which reports 65% of its eggs cage-free), Indian hotels are phasing out cages 'with some already reaching 100% compliance', and its Marriott and Aldi campaigns ran in Mexico, Brazil and Europe; Mexico's and Brazil's flocks (about 190 and 170 million hens) are still mostly caged and switching slowly. Switches driven by law are left out: Germany's colony cages end by law from 2025 (hardship cases to 2028), so German hens leaving them count for no company, nor do switches in Spain or Italy that follow national rules rather than a retailer's pledge. 1.5 million, from 0.5 to 4 million."
+    },
+    {
+      "id": "pig_sows",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Breeding sows under the group-housing policies won in 2025-26 (Ahold Delhaize US, Denny's, IHOP)",
+      "format": "integer",
+      "value": {
+        "low": 1500,
+        "best": 5000,
+        "high": 20000
+      },
+      "kind": "judgment",
+      "unit": "sows",
+      "source": {
+        "title": "Animal Equality, Form 990 for 2025, Part III line 4a",
+        "url": "https://projects.propublica.org/nonprofits/organizations/472420444",
+        "page": "Part III line 4a",
+        "quote": "In April 2025, Animal Equality secured a group housing policy from a large US based restaurant chain, helping spare hundreds of female breeding pigs each year from extreme confinement in gestation crates.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment from Animal Equality's own words: the US restaurant chain's April 2025 policy covers 'hundreds' of sows (above; IHOP followed Denny's), and Ahold Delhaize's March 2026 commitment 'thousands of female breeding pigs' (by 2028; https://animalequality.org/news/2026/03/03/campaign-ends-as-ahold-delhaize-agrees-to-improving-standards-for-animals/). 5,000, from 1,500 to 20,000."
+    },
+    {
+      "id": "pig_share_not_yet_compliant",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of those sows still in gestation crates",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Denny's had already made and dropped a pledge, and some US pork already comes from group housing: the supply sold in California and Massachusetts must meet Proposition 12 and Question 3 by law, so the sows behind it are left out here (the law's, not the policy's); most of these companies' pork does not. 75%, from 50% to 95%."
+    },
+    {
+      "id": "animals_per_year",
+      "section": "reach",
+      "label": "Animals a year under the switches and policies counted (all branches)",
+      "format": "integer",
+      "formula": "us_hens_switched + intl_hens_switched + pig_sows",
+      "explainer": "Hens switched in the year (US and elsewhere) and sows under the new pig policies.",
+      "unit": "animals / year"
+    },
+    {
+      "id": "share_not_yet_compliant",
+      "section": "reach",
+      "label": "Share not yet compliant, animal-weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(us_hens_switched + intl_hens_switched + pig_sows * pig_share_not_yet_compliant) / animals_per_year",
+      "explainer": "Hens switched in the year count in full: they were in cages before."
+    },
+    {
+      "id": "animals_affected_per_year",
+      "section": "reach",
+      "label": "Animals a year the work can change",
+      "format": "integer",
+      "formula": "animals_per_year * share_not_yet_compliant"
+    },
+    {
+      "id": "us_battery_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the US hens switched that came out of battery (not enriched) cages",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: US caged hens are almost all in conventional battery cages; a few enriched colony systems exist. 90%, from 75% to 100%."
+    },
+    {
+      "id": "intl_battery_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the other countries' hens switched that came out of battery (not enriched) cages",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.55,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: in Mexico, Brazil and India cages are battery cages; in Spain, Italy, the UK and Germany (the EU's rules) they are enriched cages. About half the switches in each group of countries: 55%, from 30% to 80%."
+    },
+    {
+      "id": "sads_per_animal_year",
+      "section": "effect",
+      "label": "SADs averted per animal-year, animal-weighted average of the branches (for reading only)",
+      "format": "number",
+      "formula": "(us_hens_switched * (us_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - us_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary) + intl_hens_switched * (intl_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - intl_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary) + pig_sows * pig_share_not_yet_compliant * @sad_factors.sads_per_sow_year_group_housing) / animals_affected_per_year",
+      "explainer": "The shared figures: a hen-year in an aviary instead of a battery cage (2024 SADs) or an enriched cage (2025 SADs), a sow-year in group housing instead of a gestation crate (2024 SADs).",
+      "unit": "SADs / animal-year"
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won reform counts before it would have come anyway",
+      "format": "number",
+      "formula": "@reform_speedup.pledges",
+      "explainer": "The site's years for a corporate pledge (facts/reform_speedup.json; docs/normalization.md 2.9). A switch the pressure brought forward counts these years too (families/corporate-campaign.md).",
+      "unit": "years"
+    },
+    {
+      "id": "us_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the pressure until the switches it causes (US)",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "The family's lag for accountability on pledges already made (0-2 years): the switches counted are the year's own."
+    },
+    {
+      "id": "intl_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the pressure until the switches it causes (other countries)",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "As for the US: accountability on pledges already made, 0 to 2 years."
+    },
+    {
+      "id": "pig_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the new pig policies until sows leave crates",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 2.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Ahold Delhaize's ban on crated pork applies by 2028; Denny's and IHOP give no firm date. 2.5 years from 2025-26, from 1 to 4."
+    },
+    {
+      "id": "us_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (us)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -us_years_until_effect",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "us_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (us)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * us_wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "intl_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (intl)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -intl_years_until_effect",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "intl_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (intl)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * intl_wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "pig_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (pig)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -pig_years_until_effect",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "pig_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (pig)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * pig_wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "years_until_effect",
+      "section": "effect",
+      "label": "Years until the changes take effect, outcome-weighted average of the branches (for reading only)",
+      "format": "number",
+      "formula": "(us_outcome * us_years_until_effect + intl_outcome * intl_years_until_effect + pig_outcome * pig_years_until_effect) / (us_outcome + intl_outcome + pig_outcome)",
+      "unit": "years",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(us_outcome * us_wait_discount + intl_outcome * intl_wait_discount + pig_outcome * pig_wait_discount) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact, outcome-weighted average (for reading only)",
+      "format": "number",
+      "formula": "(us_outcome * us_discounted_years + intl_outcome * intl_discounted_years + pig_outcome * pig_discounted_years) / (us_outcome + intl_outcome + pig_outcome)",
+      "unit": "years",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_evidence_adj",
+      "section": "adjustments",
+      "label": "Validity of the switch count (US)",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: the count is a ranged judgment above and no trial applies; that nobody measured Animal Equality's part is the missing-data step, not this one."
+    },
+    {
+      "id": "intl_evidence_adj",
+      "section": "adjustments",
+      "label": "Validity of the switch count (other countries)",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1, as for the US."
+    },
+    {
+      "id": "pig_evidence_adj",
+      "section": "adjustments",
+      "label": "Validity of the sow count (pigs)",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: the count is a ranged judgment above."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment, outcome-weighted average (for reading only)",
+      "format": "multiple",
+      "formula": "(us_outcome * us_evidence_adj + intl_outcome * intl_evidence_adj + pig_outcome * pig_evidence_adj) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the year's US switches under pressed pledges that wouldn't have come yet without the pressure",
+      "format": "percent",
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "The shared figure for accountability on pledges already made (facts/cage_free_counterfactual.json): each switch brought forward counts the shared pledge years."
+    },
+    {
+      "id": "intl_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the other countries' switches that wouldn't have come yet without the pressure",
+      "format": "percent",
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "The same shared figure: most of these switches are under pledges companies made years ago."
+    },
+    {
+      "id": "pig_later_pressed_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the new pig policies that will later need accountability pressure",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the pledge trackers and the groups' accountability campaigns follow the larger companies, so about half the animals under a new policy later get pressed. 50%, from 20% to 80%."
+    },
+    {
+      "id": "pig_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the new pig policies that wouldn't have come yet",
+      "format": "percent",
+      "formula": "1 - pig_later_pressed_share * @cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "The family's recipe for new pledges (families/corporate-campaign.md): the share of these policies that later pressure will hold companies to is credited to that later accountability work, so the new policy keeps only what that pressure won't add. New pledges that would have come later anyway are the shared years counted (Convention 5)."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(us_outcome * us_counterfactual_adj + intl_outcome * intl_counterfactual_adj + pig_outcome * pig_counterfactual_adj) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Animal Equality's share of the credit for US cage-free pledges and the pressure that keeps them",
+      "format": "percent",
+      "formula": "@coalition_credit.us_cage_free_pledges_animal_equality",
+      "explainer": "The shared split of the US cage-free pool (facts/coalition_credit.json: The Humane League, Humane World for Animals, Mercy For Animals, Compassion in World Farming, Animal Equality and others add to 100%), so no switch is credited twice across our models. Applied to all US switches under pledges, as the pool is a share of all of them."
+    },
+    {
+      "id": "intl_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Animal Equality's share among the groups pressing the companies it pressed outside the US",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the switches counted above are at companies Animal Equality itself pressed, but others pressed most of them too: Sinergia Animal, Humane World for Animals and Mercy For Animals' affiliates in Mexico and Brazil, Equalia in Spain, Essere Animali and Compassion in World Farming in Italy, The Humane League and the Open Wing Alliance's members everywhere. About a third, from 15% to 50%."
+    },
+    {
+      "id": "pig_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Animal Equality's share among the groups behind the new pig policies",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Animal Equality ran the 600-day Denny's campaign and led the Ahold Delhaize campaign (its investigation at a Kansas supplier, protests in 18 cities), which other groups supported. Half, from 30% to 75%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the companies' compliance."
+    },
+    {
+      "id": "us_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (US hens)",
+      "format": "percent",
+      "formula": "us_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among the groups times the mobiliser's share (Convention 2).",
+      "credit": "win"
+    },
+    {
+      "id": "intl_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (other countries' hens)",
+      "format": "percent",
+      "formula": "intl_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among the groups times the mobiliser's share (Convention 2).",
+      "credit": "win"
+    },
+    {
+      "id": "pig_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (sows)",
+      "format": "percent",
+      "formula": "pig_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among the groups times the mobiliser's share (Convention 2).",
+      "credit": "win"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Animal Equality's share among the groups, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(us_outcome * us_attribution_share_shared + intl_outcome * intl_attribution_share_shared + pig_outcome * pig_attribution_share_shared) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of commitments kept: none applied (US hens already out of cages)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "The switches counted happened; pledges kept matters only for promises (families/corporate-campaign.md)."
+    },
+    {
+      "id": "intl_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of commitments kept: none applied (hens already out of cages)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "As for the US."
+    },
+    {
+      "id": "pig_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the new pig commitments companies keep",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no shared record for pig pledges. Cage-free pledges are kept at about three quarters (@sad_factors.commitment_fulfilment_cage_free), broiler pledges at about a fifth; Denny's dropped its first gestation-crate pledge, and Ahold Delhaize promises yearly reports. Half, from 20% to 80%."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share of commitments kept, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(us_outcome * us_implementation_adj + intl_outcome * intl_implementation_adj + pig_outcome * pig_implementation_adj) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only. Each branch applies its own: the hens' switches counted already happened, so the shared rate of cage-free pledges kept (@sad_factors.commitment_fulfilment_cage_free) applies to none of them (families/corporate-campaign.md); the pig policies, with no shared record, take a ranged judgment."
+    },
+    {
+      "id": "us_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (US hens)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the reach is a judgment and nobody measured what Animal Equality's pressure changed."
+    },
+    {
+      "id": "intl_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (other countries' hens)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the reach is a judgment and nobody measured what Animal Equality's pressure changed."
+    },
+    {
+      "id": "pig_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (sows)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the reach is a judgment and nobody measured what Animal Equality's pressure changed."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(us_outcome * us_missing_data_adj + intl_outcome * intl_missing_data_adj + pig_outcome * pig_missing_data_adj) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (us)",
+      "format": "multiple",
+      "formula": "us_evidence_adj * us_counterfactual_adj * us_attribution_share * us_implementation_adj * us_missing_data_adj"
+    },
+    {
+      "id": "intl_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (intl)",
+      "format": "multiple",
+      "formula": "intl_evidence_adj * intl_counterfactual_adj * intl_attribution_share * intl_implementation_adj * intl_missing_data_adj"
+    },
+    {
+      "id": "pig_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (pig)",
+      "format": "multiple",
+      "formula": "pig_evidence_adj * pig_counterfactual_adj * pig_attribution_share * pig_implementation_adj * pig_missing_data_adj"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined, outcome-weighted average (for reading only)",
+      "format": "multiple",
+      "formula": "(us_outcome * us_total_adj + intl_outcome * intl_total_adj + pig_outcome * pig_total_adj) / (us_outcome + intl_outcome + pig_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "se_leakage_share",
+      "section": "adjustments",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "side_effect": "added"
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "side_effect": "added"
+    },
+    {
+      "id": "hen_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Side effects on the hens' branches, net",
+      "format": "percent",
+      "formula": "se_leakage_share + se_substitution_share",
+      "explainer": "The two shared side effects of egg campaigns, each read through the side-effects slider."
+    },
+    {
+      "id": "other_wins_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Corporate results not modelled, as a share of the modelled result",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.04,
+        "high": 0.12
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, the catch-all for the corporate work's smaller results: Accor Americas' commitment against killing male chicks (3 million chicks a year; in-ovo sexing is scarce in the Americas and the suffering spared per chick at an industrial hatchery small, @sad_factors.sads_per_male_chick_cull_averted_industrial_2026, so about 1% at most), the foie gras and horse-slaughter pressure on companies, and broiler (European Chicken Commitment) work, for which Animal Equality reports no 2025 result. 4%, from 0 to 12%."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Side effects and results not modelled, outcome-weighted (for reading only)",
+      "format": "percent",
+      "formula": "((us_outcome + intl_outcome) * hen_unmodelled_benefits_adj) / (us_outcome + intl_outcome + pig_outcome) + other_wins_share",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "us_outcome",
+      "section": "outcome",
+      "label": "SADs averted before side effects, US hens",
+      "format": "number",
+      "formula": "us_hens_switched * (us_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - us_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary) * us_discounted_years * us_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "intl_outcome",
+      "section": "outcome",
+      "label": "SADs averted before side effects, other countries' hens",
+      "format": "number",
+      "formula": "intl_hens_switched * (intl_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - intl_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary) * intl_discounted_years * intl_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "pig_outcome",
+      "section": "outcome",
+      "label": "SADs averted, sows out of gestation crates",
+      "format": "number",
+      "formula": "pig_sows * pig_share_not_yet_compliant * @sad_factors.sads_per_sow_year_group_housing * pig_discounted_years * pig_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "hen_sads_2024",
+      "section": "outcome",
+      "label": "SADs averted, hens out of battery cages (2024 SADs), with side effects",
+      "format": "number",
+      "formula": "(us_hens_switched * us_battery_share * us_discounted_years * us_total_adj + intl_hens_switched * intl_battery_share * intl_discounted_years * intl_total_adj) * @sad_factors.sads_per_hen_year_cage_to_aviary * (1 + hen_unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "hen_sads_2025",
+      "section": "outcome",
+      "label": "SADs averted, hens out of enriched cages (2025 SADs), with side effects",
+      "format": "number",
+      "formula": "(us_hens_switched * (1 - us_battery_share) * us_discounted_years * us_total_adj + intl_hens_switched * (1 - intl_battery_share) * intl_discounted_years * intl_total_adj) * @sad_factors.sads_per_hen_year_enriched_to_aviary * (1 + hen_unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "SADs averted",
+      "format": "number",
+      "formula": "(hen_sads_2024 + hen_sads_2025 + pig_outcome) * (1 + other_wins_share)",
+      "unit": "SADs"
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "SADs averted per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "SADs / $"
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "US consumer spending per person, the scale on which dearer eggs are valued (docs/normalization.md 2.21), for the US branch."
+    },
+    {
+      "id": "payer_consumption_eur",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in Europe (survey scale)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr * @public_funds.eu_consumption_vs_uk_2024",
+      "explainer": "The site's European payer (docs/normalization.md 2.21, the country's figure where it is rich): UK consumption per person on the survey scale, times the EU's consumption against the UK's, since the rich-country switches abroad are mostly in Spain, Italy and Germany."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median"
+    },
+    {
+      "id": "intl_lmic_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Share of the other countries' hens switched that are in Mexico, Brazil and India",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, as for the battery share: about half the switches outside the US are in the middle-income countries, where the payers are poorer and the cost lower. 50%, from 30% to 70%."
+    },
+    {
+      "id": "us_compliance_uov",
+      "section": "outcome",
+      "label": "US hens: compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "-us_hens_switched * us_discounted_years * us_total_adj / us_evidence_adj * (us_battery_share * @compliance_costs.cage_free_battery_cost_ratio + 1 - us_battery_share) * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + hen_unmodelled_benefits_adj)",
+      "explainer": "The switches' compliance cost (docs/normalization.md 2.21): the shared extra cost of a cage-free hen-year (battery hens at the shared ratio), in 2024 dollars, valued as money lost by the shoppers who pay, over the same years, credit and steps as the hens' gain but not the evidence adjustment.",
+      "unit": "uov"
+    },
+    {
+      "id": "intl_compliance_uov",
+      "section": "outcome",
+      "label": "Other countries' hens: compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "-intl_hens_switched * intl_discounted_years * intl_total_adj / intl_evidence_adj * (intl_battery_share * @compliance_costs.cage_free_battery_cost_ratio + 1 - intl_battery_share) * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (intl_lmic_share * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic + (1 - intl_lmic_share) / payer_consumption_eur) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + hen_unmodelled_benefits_adj)",
+      "explainer": "As for the US, with the middle-income share's cost at the shared price level and its payers' consumption.",
+      "unit": "uov"
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "us_compliance_uov + intl_compliance_uov",
+      "explainer": "The hens' branches. The sows' group housing has no shared cost figure and is a small branch (about a twentieth of the SADs): none is counted for it, which flatters the pig branch a little.",
+      "unit": "uov"
+    },
+    {
+      "id": "cf_hen_years",
+      "section": "outcome",
+      "label": "Hen-years out of cages credited (for the extra feed)",
+      "format": "number",
+      "formula": "us_hens_switched * us_discounted_years * us_total_adj + intl_hens_switched * intl_discounted_years * intl_total_adj"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Extra tonnes of CO2e from the hens credited (negative)",
+      "format": "number",
+      "formula": "-cf_hen_years * @climate.cage_free_extra_tco2e_per_hen_year",
+      "explainer": "A side effect (docs/normalization.md 2.16): cage-free hens eat more feed per egg, so the hens credited emit more (the shared figure).",
+      "unit": "tCO2e",
+      "side_effect": "added"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of programme cost (grants excluded)",
+      "format": "percent",
+      "formula": "@animal_equality.us_program_staff_pay_2025 / (@animal_equality.us_program_expenses_2025 - @animal_equality.us_grants_2025)",
+      "explainer": "The US organisation's own figure (Convention 1): programme salaries, payroll taxes and benefits over programme services less the grants abroad, {{row:staff_cost_share}}. The European organisations spend more of their budgets on staff (Spain's staff costs are 63% of its costs, Italy's 48%), so this is cautious for the network."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for advocacy staff."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much Animal Equality's next dollar does compared with its average so far",
+      "format": "percent",
+      "formula": "@next_dollar.animal_equality",
+      "explainer": "Animal Equality's own figure (facts/next_dollar.json, docs/normalization.md 2.10: room × use × run = 0.75 × 0.65 × 1.0): this model is a past average, the year's spending over what it won, and the next dollar goes to harder ground.",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "SADs averted per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "SADs averted / $"
+    },
+    {
+      "id": "sads_chicken",
+      "section": "species",
+      "label": "SADs averted per dollar you give: hens out of battery cages (2024 SADs)",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * hen_sads_2024 / (hen_sads_2024 + hen_sads_2025 + pig_outcome)"
+    },
+    {
+      "id": "ced_chicken",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: hens out of battery cages (2024 SADs)",
+      "format": "small",
+      "formula": "sads_chicken / @aim_sads.chicken_2024 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure) taken out and Rethink Priorities' (relative to a chicken) put in."
+    },
+    {
+      "id": "sads_chicken_2025",
+      "section": "species",
+      "label": "SADs averted per dollar you give: hens out of enriched cages (2025 SADs)",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * hen_sads_2025 / (hen_sads_2024 + hen_sads_2025 + pig_outcome)"
+    },
+    {
+      "id": "ced_chicken_2025",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: hens out of enriched cages (2025 SADs)",
+      "format": "small",
+      "formula": "sads_chicken_2025 / @aim_sads.chicken_2025 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2025 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2025 SADs, the version of the shared figure) taken out and Rethink Priorities' (relative to a chicken) put in."
+    },
+    {
+      "id": "sads_pig",
+      "section": "species",
+      "label": "SADs averted per dollar you give: sows out of gestation crates (2024 SADs)",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * pig_outcome / (hen_sads_2024 + hen_sads_2025 + pig_outcome)"
+    },
+    {
+      "id": "ced_pig",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: sows out of gestation crates (2024 SADs)",
+      "format": "small",
+      "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure) taken out and Rethink Priorities' (relative to a chicken) put in."
+    },
+    {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "uov / $"
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Share of the extra emissions that are methane",
+      "format": "percent",
+      "formula": "@climate.egg_supply_chain_methane_share"
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Air-pollution deaths per tonne, as a share of the default",
+      "format": "percent",
+      "formula": "@climate.us_animal_farming_air_pollution_weight"
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Other deaths per tonne",
+      "format": "small",
+      "formula": "0"
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Extra tonnes per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "tCO2e / $"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Extra emissions, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6), the site's climate conversion."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_pig + ced_from_uov + ced_from_tco2e",
+      "explainer": "Every species, already in chicken pain days, less the compliance costs and the extra emissions.",
+      "unit": "chicken pain days / $"
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "sad"
+    },
+    "species": [
+      "chicken",
+      "pig"
+    ]
+  }
+}
