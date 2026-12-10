@@ -3,13 +3,13 @@
   "name": "Wetlands International (charityevals)",
   "kind": "charity",
   "cause": "climate",
-  "beneficiaries": {"world":0.999,"GNB":0.001},
-  "beneficiaries_note": "Our build: by share of the result at the defaults. The species the wetlands hold, their carbon and the risk of ecosystems breaking down reach everyone (nearly all of the result), spread by world population; the livelihoods of villagers in Guinea-Bissau about 0.1%.",
+  "beneficiaries": {"world":0.998,"GNB":0.002},
+  "beneficiaries_note": "Our build: by share of the result at the defaults. The species the wetlands hold, their carbon and the risk of ecosystems breaking down reach everyone (nearly all of the result), spread by world population; the livelihoods of villagers in Guinea-Bissau about 0.2%.",
   "template": "conservation",
   "estimate_basis": "past_average",
   "charity": "wetlands-international",
   "owner": "charityevals",
-  "summary": "Wetlands International restores and protects mangroves, peatlands, rivers and lakes with communities and governments, and builds coalitions such as the Mangrove Breakthrough and the Freshwater Challenge. We model the three programme lines of its Global Office (13.6 million euros in 2025) as seven branches, from its own mangrove restoration to the EU's rule to rewet drained farm peat, and get {{result}} years of healthy life per $1,000. Nearly all of it (about 98% at the default value of a species) is the species the wetlands kept or restored hold, counted for their own sake at a value the reader sets; about 2% is carbon kept out of the air, net of the methane rewetted peat emits, and the rest villagers' incomes and what intact land does for people. It rests on the charity's own counts of hectares, the protected-area literature and our judgments: whether the restored mangroves would have grown back anyway and last, and Wetlands International's share of the credit for others' restoration, are the biggest uncertainties, and no branch is measured against a comparison, so the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "Wetlands International restores and protects mangroves, peatlands, rivers and lakes with communities and governments, and builds coalitions such as the Mangrove Breakthrough and the Freshwater Challenge. We model the three programme lines of its Global Office (13.6 million euros in 2025) as seven branches, from its own mangrove restoration to the EU's rule to rewet drained farm peat, and get {{result}} years of healthy life per $1,000. Nearly all of it (about 93% at the default value of a species) is the species the wetlands kept or restored hold, counted for their own sake at a value the reader sets; about 7% is carbon kept out of the air, net of the methane rewetted peat emits, and the rest villagers' incomes and what intact land does for people. It rests on the charity's own counts of hectares, the protected-area literature and our judgments: whether the restored mangroves would have grown back anyway and last, and Wetlands International's share of the credit for others' restoration, are the biggest uncertainties, and no branch is measured against a comparison, so the result is mostly uncertainty (plausible range {{range}}).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Wetlands International",
@@ -211,6 +211,11 @@
       "share": 0.01,
       "of": "result",
       "note": "In the protection branches' effects-not-modelled shares (down to −20% for mangrove protection). Giving Green judges leakage lower for wetlands than for forests because the threats are site-specific. Lowers the result."
+    },
+    {
+      "what": "Freshwater species in the floodplains",
+      "handling": "left-out",
+      "note": "The freshwater protected areas' hectares are valued at a mix of the site's land richness figures (tropical forest and temperate); fresh waters hold about a tenth of known species on under 1% of the Earth's surface (Strayer & Dudgeon 2010), and the site has no shared freshwater richness figure. A weight near 3 for the floodplains' hectares instead of their mix (about 1.6) would roughly double the freshwater branch, a few percent of the result. Leaving them out lowers the result."
     },
     {
       "what": "Water quality and health",
@@ -570,19 +575,19 @@
       "label": "Average yearly spending over 2020-2025, relative to 2025's (real)",
       "format": "multiple",
       "value": {
-        "low": 0.9,
-        "best": 1.05,
-        "high": 1.2
+        "low": 0.95,
+        "best": 1.12,
+        "high": 1.25
       },
       "kind": "judgment",
       "source": {
         "title": "Wetlands International, The Source: Annex 2024 (consolidated accounts 2024, with 2023 comparatives)",
         "url": "https://www.wetlands.org/download/12800/",
         "page": "PDF p. 2, consolidated income & expenditure statement",
-        "quote": "Total Expenses 14,797,775 ... 14,770,241",
+        "quote": "Expenses on objectives 13,338,119 13,021,433 13,379,934",
         "retrieved": "2026-12-10"
       },
-      "explainer": "The wins below are counted as a yearly average over the strategy period 2020-2025 (Convention 11), so the cost is the average real yearly spending over the same years. Total expenses were 14.77 million euros in 2023, 14.80 million in 2024 and 13.57 million in 2025 (2024 and 2025 annexes); Giving Green's chart of the Global Office's income (2016-2024) shows growth to 2024, so 2020-2022 were at most about as high, and euro inflation of about a fifth since 2020 raises the early years in 2025 prices. Our judgment: 1.05 (0.9-1.2)."
+      "explainer": "The wins below are counted as a yearly average over the strategy period 2020-2025 (Convention 11), so the cost is the average real yearly spending on the objectives over the same years. Expenses on objectives were 13.38 million euros in 2023, 13.34 million in 2024 and 11.70 million in 2025 (2024 and 2025 annexes); in 2025 prices (German consumer prices as the euro stand-in, facts: cpi.deu_2023-2025: ×1.045 and ×1.022) 13.98 and 13.63 million, so 2023-2025 average 1.12 times 2025. Giving Green's chart of the Global Office's income (2016-2024) shows growth to 2024, so 2020-2022 were lower in euros of the day, but prices rose about a fifth since 2020 (cpi.deu_2020 to 2025: ×1.22), which lifts them in 2025 prices to about the same level. Our judgment: 1.12 (0.95-1.25)."
     },
     {
       "id": "program_spend",
@@ -706,7 +711,7 @@
       "label": "Ecosystems: share of a hectare's wildlife intactness lost when it is converted",
       "format": "percent",
       "formula": "@ecosystem.intactness_lost_intensive",
-      "explainer": "What mangroves, marshes and peat become when they are lost: rice fields, fish and shrimp ponds, cattle pasture and drained cropland, intensive uses (GLOBIO 4). Also the intactness a restored mangrove regains once it holds its species."
+      "explainer": "What mangroves, marshes and peat become when they are lost: rice fields, fish and shrimp ponds, cattle pasture and drained cropland, intensive uses (GLOBIO 4). A restored mangrove regains a share of it (mres_intactness_gained_share)."
     },
     {
       "id": "restoration_discount",
@@ -719,18 +724,26 @@
     {
       "id": "eco_species_per_intact_ha",
       "section": "effect",
-      "label": "Species: share of all species kept per intact hectare of tropical wetland",
+      "label": "Species: share of all species kept per intact hectare of mangrove",
       "format": "small",
       "formula": "@nature.species_share_lost_per_ha * @nature.species_total * eco_species_richness_weight",
-      "explainer": "The species-area rule of thumb (normalization.md 2.28) × the tropical richness weight: mangroves are tropical forest."
+      "explainer": "The species-area rule of thumb (normalization.md 2.28) × mangroves' richness weight (next row): for the three mangrove branches."
     },
     {
       "id": "eco_species_richness_weight",
       "section": "effect",
       "label": "Species richness of mangroves relative to average land",
       "format": "multiple",
-      "formula": "@nature.richness_tropical_forest_vs_average",
-      "explainer": "Mangroves are tropical forest; the site's tropical figure. Peat and temperate wetlands take the temperate figure (next row)."
+      "formula": "@nature.richness_mangrove_vs_average",
+      "explainer": "Mangroves are a biome of their own, not tropical forest: few land animals and plants live only there. The site's mangrove figure (facts: nature.richness_mangrove_vs_average, 1.2 times average land, 0.5-3.5) counts the 69 land vertebrates restricted to mangroves (Luther & Greenberg 2009) against mangroves' share of natural land, the way the tropical-forest figure is built; its top is the tropical-forest figure, for the fish, crabs and birds that use mangroves. Peat and temperate wetlands take the temperate figure, the freshwater floodplains a mix of the tropical-forest and temperate figures (rows below)."
+    },
+    {
+      "id": "tropical_species_per_intact_ha",
+      "section": "effect",
+      "label": "Species per intact hectare of land as rich as tropical forest",
+      "format": "small",
+      "formula": "@nature.species_share_lost_per_ha * @nature.species_total * @nature.richness_tropical_forest_vs_average",
+      "explainer": "The species-area rule of thumb × the site's tropical-forest figure (facts: nature.richness_tropical_forest_vs_average, 3.5): for the subtropical part of the freshwater floodplains (fw_tropical_share)."
     },
     {
       "id": "temperate_species_per_intact_ha",
@@ -889,19 +902,24 @@
       "id": "mres_ha_restored",
       "domain": "positive",
       "section": "reach",
-      "label": "Mangrove restoration: hectares restored directly, strategy period to end-2024",
+      "label": "Mangrove restoration: hectares restored directly, strategy period to end-2025",
       "format": "integer",
-      "value": 2398,
-      "kind": "observed",
+      "value": {
+        "low": 2600,
+        "best": 3000,
+        "high": 4000
+      },
+      "kind": "estimate",
       "unit": "ha",
       "source": {
         "title": "Wetlands International, The Source: Annual Review 2024",
         "url": "https://www.wetlands.org/download/12658/",
         "page": "PDF p. 10, Coasts and Deltas",
         "quote": "In these and other countries, we have directly restored 2,398 hectares – and our community-based ecological mangrove restoration approaches have been replicated across thousands of hectares elsewhere",
+        "note": "With the Annual Review 2025 (https://www.wetlands.org/download/14438/, PDF p. 9): \"Across Cacheu and Cantanhez, 2,502 hectares were restored and over 80,000 hectares under improved protection\" (Guinea-Bissau, five-year Greenchoice partnership). No all-country total to end-2025 is published.",
         "retrieved": "2026-12-10"
       },
-      "explainer": "Wetlands International's count of mangroves it restored itself (community-based ecological mangrove restoration: reopening tidal flow to abandoned ponds and rice fields so mangroves regrow) in Indonesia, the Philippines, Guinea-Bissau, Senegal and other countries. Its 2025 review reports 2,502 hectares restored in Guinea-Bissau over the five-year Greenchoice partnership, part of the same count."
+      "explainer": "Mangroves Wetlands International restored itself (community-based ecological mangrove restoration: reopening tidal flow to abandoned ponds and rice fields so mangroves regrow) in Indonesia, the Philippines, Guinea-Bissau, Senegal and other countries, over 2020-2025. The 2024 review counts 2,398 hectares in all countries to end-2024; the 2025 review counts 2,502 in Guinea-Bissau alone to end-2025, more than the earlier all-country total, so the newer count adds to it. No all-country total to end-2025 is published: our estimate is Guinea-Bissau's 2,502 plus about 500 hectares elsewhere, a judgment (the other sites the reviews describe are small beside Guinea-Bissau's, such as the 14-hectare pilot at Liagu in North Kalimantan): 3,000 (2,600-4,000, the top if much of the 2,398 was outside Guinea-Bissau). Spread over the six years 2020-2025 (period_years)."
     },
     {
       "id": "count_years",
@@ -923,17 +941,38 @@
       "section": "reach",
       "label": "Mangrove restoration: hectares restored a year",
       "format": "number",
-      "formula": "mres_ha_restored / count_years",
+      "formula": "mres_ha_restored / period_years",
       "unit": "ha"
+    },
+    {
+      "id": "mres_intactness_gained_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Restored mangroves: share of a converted hectare's lost intactness they regain",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Moreno-Mateos, Power, Comín & Yockteng (2012), Structural and functional loss in restored wetland ecosystems, PLoS Biology 10(1): e1001247",
+        "url": "https://doi.org/10.1371/journal.pbio.1001247",
+        "quote": "remained on average 26% and 23% lower, respectively, than in reference sites",
+        "note": "Meta-analysis of 621 wetland sites: a century after restoration, biological structure (mostly plant assemblages) and biogeochemical functioning (mostly soil carbon) stayed 26% and 23% below reference wetlands. \"Large wetland areas (>100 ha) and wetlands restored in warm (temperate and tropical) climates recovered more rapidly\", as did wetlands with more water exchange (tidal, riverine).",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "A restored wetland doesn't regain everything a conversion destroyed: across 621 restored wetlands, a century on, plant communities were still about a quarter short of untouched ones (Moreno-Mateos et al. 2012). Mangroves restored by reopening the tide to large warm sites are the kind that recovered fastest, so above that average: our judgment, 80% (60-95%) of the intactness a conversion takes (eco_intactness_lost). The years the recovery takes are the restoration lag (restoration_discount); this row is the level it reaches. For Wetlands International's own sites and the extra hectares others restore the ecological way, not for hectares kept from loss."
     },
     {
       "id": "mres_intact_ha",
       "section": "effect",
       "label": "Mangrove restoration: intact hectares regained a year (before adjustments)",
       "format": "number",
-      "formula": "mres_ha_per_year * eco_intactness_lost * restoration_discount * (1 + $discount_rate) ^ -years_until_avoided",
+      "formula": "mres_ha_per_year * eco_intactness_lost * mres_intactness_gained_share * restoration_discount * (1 + $discount_rate) ^ -years_until_avoided",
       "unit": "ha",
-      "explainer": "Restored hectares × the intactness a mangrove regains when ponds or rice fields go back to forest, after the restoration lag, discounted. A restored hectare counts for good, like a hectare kept (normalization.md 2.28); whether it lasts is implementation_adj."
+      "explainer": "Restored hectares × the intactness a conversion takes × the share of it a restored mangrove regains (mres_intactness_gained_share), after the restoration lag, discounted. A restored hectare counts for good, like a hectare kept (normalization.md 2.28); whether it lasts is implementation_adj."
     },
     {
       "id": "mres_tco2e",
@@ -955,7 +994,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "How far to trust the effect figures: the intactness a restored mangrove regains is GLOBIO's figure for converted land, and the restoration lag a global figure for all habitats, while mangroves restored by reopening the tide regrow faster than most (×1.05); the CO₂ uptake is a global burial rate plus regrowth, and the hectares mix fully and partly restored ponds (×0.8). Together 0.8 (0.5-1). That nothing is measured at these sites is the missing-data step, not this row."
+      "explainer": "How far to trust the effect figures: the restoration lag is a global figure for all habitats, while mangroves restored by reopening the tide regrow faster than most (×1.05); the CO₂ uptake is a global burial rate plus regrowth, and the hectares counted mix fully and partly restored ponds (×0.8). Together 0.8 (0.5-1). The level of intactness a restored mangrove reaches is mres_intactness_gained_share, not this row; that nothing is measured at these sites is the missing-data step."
     },
     {
       "id": "mres_counterfactual_adj",
@@ -1406,8 +1445,9 @@
       "section": "effect",
       "label": "Mangroves by others: intact hectares (before adjustments)",
       "format": "number",
-      "formula": "mbk_restored_ha_per_year * eco_intactness_lost * restoration_discount * (1 + $discount_rate) ^ -years_until_avoided + mbk_kept_ha * eco_intactness_lost",
-      "unit": "ha"
+      "formula": "mbk_restored_ha_per_year * eco_intactness_lost * mres_intactness_gained_share * restoration_discount * (1 + $discount_rate) ^ -years_until_avoided + mbk_kept_ha * eco_intactness_lost",
+      "unit": "ha",
+      "explainer": "The extra hectares others restore the ecological way, at the share of a conversion's intactness a restored mangrove regains (mres_intactness_gained_share), after the restoration lag; plus the hectares the Breakthrough's extra money keeps from loss, at the full intactness a conversion takes."
     },
     {
       "id": "mbk_tco2e",
@@ -1469,12 +1509,12 @@
       "label": "Mangroves by others: share that lasts",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Restored hectares that are re-cleared or silt up, and secured hectares whose protection is not enforced: as for Wetlands International's own sites, 70% (40-90%)."
+      "explainer": "Restored hectares that are re-cleared or lost after they have established, and secured hectares whose protection is not enforced. Sites that never establish are already out of the extra hectares (mbk_success_gain counts the extra share that becomes mangrove), so this row is higher than for Wetlands International's own sites, whose count is of hectares worked on: our judgment, 80% (50-95%)."
     },
     {
       "id": "mbk_unmodelled_benefits_adj",
@@ -2108,7 +2148,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The Paraná Delta, Iberá and the Pantanal are subtropical floodplains with tropical fauna; Villavicencio and the Andean areas are temperate or montane. Our judgment: 35% (10-60%), a mix of the site's two richness figures."
+      "explainer": "The Paraná Delta, Iberá and the Pantanal are subtropical floodplains with tropical fauna; Villavicencio and the Andean areas are temperate or montane. Our judgment: 35% (10-60%), a mix of the site's tropical-forest and temperate richness figures. Both are land figures: the fish, amphibians, molluscs and insects that need fresh water (about a tenth of described species on under 1% of the Earth's surface; Strayer & Dudgeon 2010, Journal of the North American Benthological Society 29:344) are in neither, so a floodplain hectare is likely undercounted (a gap)."
     },
     {
       "id": "fw_intact_ha",
@@ -2123,7 +2163,7 @@
       "section": "effect",
       "label": "Rivers & Lakes: species per intact hectare",
       "format": "small",
-      "formula": "fw_tropical_share * eco_species_per_intact_ha + (1 - fw_tropical_share) * temperate_species_per_intact_ha"
+      "formula": "fw_tropical_share * tropical_species_per_intact_ha + (1 - fw_tropical_share) * temperate_species_per_intact_ha"
     },
     {
       "id": "fw_evidence_adj",
@@ -2476,7 +2516,7 @@
       "label": "Catastrophic risk: yearly cut in the chance of a pandemic credited to the year",
       "format": "small",
       "formula": "0",
-      "explainer": "0: the site's pandemic step counts tropical forest clearing; for mangroves, peat and freshwater wetlands no link to new diseases was found to anchor one. Wetlands International's work on avian influenza in shorebirds is a gap."
+      "explainer": "0: mangroves, peat and freshwater wetlands are not the tropical forest clearing the site's pandemic step is anchored on, and no link from their loss to new diseases was found to anchor one. Wetlands International's work on avian influenza in shorebirds is a gap."
     },
     {
       "id": "share_under5",
@@ -2636,7 +2676,7 @@
       "label": "Species kept from extinction, credited (all branches)",
       "format": "small",
       "formula": "(mres_intact_ha * mres_credit + mpro_intact_ha * mpro_credit + mbk_intact_ha * mbk_credit) * eco_species_per_intact_ha + (peat_intact_ha * peat_credit + eu_intact_ha * eu_credit) * temperate_species_per_intact_ha + fw_intact_ha * fw_credit * fw_species_per_intact_ha",
-      "explainer": "Mangroves at the tropical richness, peat at the temperate, the freshwater areas at their mix."
+      "explainer": "Mangroves at the mangrove richness, peat at the temperate, the freshwater areas at a mix of the tropical-forest and temperate figures."
     },
     {
       "id": "existence_dalys",
@@ -2970,14 +3010,15 @@
       "section": "donor",
       "label": "Personnel costs, 2025 (euros)",
       "format": "number",
-      "value": 4900064,
+      "value": 4900061,
       "kind": "observed",
       "unit": "EUR",
       "source": {
         "title": "Wetlands International, The Source: 2025 Annual Review, Annex (consolidated annual accounts 2025 of Stichting and Vereniging Wetlands International, audited)",
         "url": "https://www.wetlands.org/download/14801/",
-        "page": "PDF p. 10, section 1.9, consolidated specification and allocation of costs by objective",
-        "quote": "Personnel costs 683,025 1,848,244 725,297 771,146 872,352 4,900,064",
+        "page": "PDF p. 9, note 14, staff costs",
+        "quote": "Total staff costs 4,900,061",
+        "note": "The allocation table (section 1.9) gives 4,900,064, a rounding difference.",
         "retrieved": "2026-12-10"
       },
       "explainer": "Staff costs in the consolidated accounts; subcontractors (7.28 million euros, mostly network offices and partners) are organisations, not staff."
