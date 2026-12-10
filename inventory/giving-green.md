@@ -5,20 +5,16 @@ checked page by page in October 2026, and what we did with each. Each entry has 
 (with the model id), or `not imported:` with the reason.
 
 - **Permission and conditions (December 2026).** Giving Green allowed us to publish its CEAs on three
-  conditions, set in owners.json (`permission`, `conditions`) and shown on the site:
-  1. *Not organisation-level estimates.* Each analysis models a specific project, programme or strategy,
-     not the organisation's overall cost-effectiveness. Every Giving Green model page carries a note
-     saying so and naming the work it models (from the model's name, "Charity: the work (Giving Green,
-     year)"), as do the evaluator page and the caveats on its rankings dot; and Giving Green's figure is
-     never a charity's main figure or page while another evaluator ranks the charity
-     (`rankingPlan` puts an owner with `conditions` last).
-  2. *Its caveat.* "They rely on many highly uncertain parameters, several of which are informed guesses,
-     so results should be read as rough indications rather than precise figures": on every model page,
-     the evaluator page and the rankings caveats.
+  conditions, met by how the site works rather than by notes on the pages:
+  1. *Not organisation-level estimates.* Each model's name says the work it covers ("Charity: the work
+     (Giving Green, year)"), and like every evaluator's programme-level model it counts only for the money
+     it covers: where the accounts don't split that work out, the model's `covers` gives its share of the
+     line, from Giving Green's own spending figures, and under 90% the figure carries the site's
+     partial-coverage caveat. The GFI model divides GFI's whole budget, so it covers all of it.
+  2. *Rough indications.* The uncertainty shows as each model's range on its page and the rankings.
   3. *Right to withdraw.* To withdraw one analysis, delete its model (`models/climate/<id>.json`) and
      write-up (`writeups/<id>.md`) and mark its row here "withdrawn at Giving Green's request"; nothing
-     else reads them. To withdraw all, set `"published": false` on Giving Green in owners.json, which
-     takes every one of its models off the site at once.
+     else reads them. To withdraw all, set `"published": false` on Giving Green in owners.json.
 - **Restored (December 2026)** from the import of November 2026 (removed then because publishing wasn't
   yet agreed), brought to the site's current rules (each charity's own next-dollar figure, the
   mobiliser's share, the years a won policy counts, methane's share) and re-checked against Giving

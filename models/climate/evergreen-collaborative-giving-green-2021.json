@@ -13,7 +13,11 @@
   "charity": "evergreen-collaborative",
   "owner": "giving-green",
   "mobilised": true,
-  "summary": "US climate policy. A re-implementation of Giving Green's 2021 estimate of what Evergreen's advocacy for a Clean Electricity Performance Program (CEPP) and the Clean Energy for America Act (CEAA) tax credits cost per tonne of CO₂e avoided. Superseded by Giving Green's 2022 estimate, which counts on the rankings. It models this work only, not the organisation's overall cost-effectiveness.",
+  "covers": {
+    "share": 0.33,
+    "note": "Giving Green's sheet counts $2.5 million on these bills (Summary sheet), against Evergreen's 2021 spending of roughly $7.5 million: about a third. Our estimate."
+  },
+  "summary": "US climate policy. A re-implementation of Giving Green's 2021 estimate of what Evergreen's advocacy for a Clean Electricity Performance Program (CEPP) and the Clean Energy for America Act (CEAA) tax credits cost per tonne of CO₂e avoided. Superseded by Giving Green's 2022 estimate, which counts on the rankings.",
   "source": {
     "publisher": "Giving Green",
     "title": "Evergreen Collaborative: deep dive (2021), cost-effectiveness analysis of the CEPP and CEAA (date approximate: Giving Green's 2021 recommendations, November 2021; the month isn't published on the page)",
@@ -84,7 +88,43 @@
       "explainer": "charityevals' step, not Giving Green's: with credit by share of resources on, staff's pay below what they could earn elsewhere counts as an in-kind contribution and gets its share of the outcome. Off by default."
     }
   ],
-  "story": {"sentence":"Giving Green estimates that every **{cost_per_tonne|$}** spent on its 2021 advocacy for clean electricity and clean energy tax credit bills keeps **one tonne of CO₂e** out of the air.","questions":{"cepp_probability":"How much did Evergreen raise the chance the clean electricity programme passed?","years_until_avoided":"How many years until the tonnes are avoided?"},"steps":[{"total":"1000|$","text":"given to Evergreen Collaborative"},{"op":"÷ {cost_per_tonne|$}","text":"per tonne, Giving Green's estimate for this work"},{"total":"1000 / cost_per_tonne","text":"tonnes of CO₂e, by Giving Green's estimate"},{"op":"× {tco2e_per_donor_dollar * cost_per_tonne|%}","text":"counted, for the next dollar, the charity's share of what others carry out and the wait"},{"total":"1000 * tco2e_per_donor_dollar","text":"tonnes counted"},{"op":"× {result / (1000 * tco2e_per_donor_dollar)}","text":"years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "Giving Green estimates that every **{cost_per_tonne|$}** spent on its 2021 advocacy for clean electricity and clean energy tax credit bills keeps **one tonne of CO₂e** out of the air.",
+    "questions": {
+      "cepp_probability": "How much did Evergreen raise the chance the clean electricity programme passed?",
+      "years_until_avoided": "How many years until the tonnes are avoided?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Evergreen Collaborative"
+      },
+      {
+        "op": "÷ {cost_per_tonne|$}",
+        "text": "per tonne, Giving Green's estimate for this work"
+      },
+      {
+        "total": "1000 / cost_per_tonne",
+        "text": "tonnes of CO₂e, by Giving Green's estimate"
+      },
+      {
+        "op": "× {tco2e_per_donor_dollar * cost_per_tonne|%}",
+        "text": "counted, for the next dollar, the charity's share of what others carry out and the wait"
+      },
+      {
+        "total": "1000 * tco2e_per_donor_dollar",
+        "text": "tonnes counted"
+      },
+      {
+        "op": "× {result / (1000 * tco2e_per_donor_dollar)}",
+        "text": "years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "tax_credit_spending",

@@ -13,7 +13,11 @@
   "charity": "industrious-labs",
   "owner": "giving-green",
   "mobilised": true,
-  "summary": "Campaigns for cleaner heavy industry (aluminium, steel, cement) in North America. Giving Green's 2022 estimate of what its campaign to get a major automaker to buy low-carbon aluminium costs per tonne of CO₂e, rebuilt from the figures in Giving Green's deep dive. It models this work only, not the organisation's overall cost-effectiveness.",
+  "covers": {
+    "share": 0.25,
+    "note": "Giving Green puts the aluminium campaign at $2 million over several years, a substantial share of the budget; at about $1 million a year against about $4.2 million of programme spending, about a quarter. Our estimate."
+  },
+  "summary": "Campaigns for cleaner heavy industry (aluminium, steel, cement) in North America. Giving Green's 2022 estimate of what its campaign to get a major automaker to buy low-carbon aluminium costs per tonne of CO₂e, rebuilt from the figures in Giving Green's deep dive.",
   "source": {
     "publisher": "Giving Green",
     "title": "Industrious Labs: Top Climate Nonprofit Evaluation (deep dive, updated November 2024; cost-effectiveness analysis from 2022)",
@@ -76,7 +80,44 @@
       "explainer": "charityevals' step, not the evaluator's: with credit by share of resources on, staff's pay below what they could earn elsewhere counts as an in-kind contribution and gets its share of the outcome. Off by default."
     }
   ],
-  "story": {"sentence":"Giving Green estimates that every **{cost_per_tonne_best_guess|$}** spent on its campaign for an automaker to buy low-carbon aluminium keeps **one tonne of CO₂e** out of the air.","questions":{"cost_per_tonne_best_guess":"What does a tonne cost, by Giving Green's best guess?","years_until_avoided":"How many years until the tonnes are avoided?","fuel_share":"How much of the cut comes from smelters burning less fuel?"},"steps":[{"total":"1000|$","text":"given to Industrious Labs"},{"op":"÷ {cost_per_tonne_best_guess|$}","text":"per tonne, Giving Green's estimate for this work"},{"total":"1000 / cost_per_tonne_best_guess","text":"tonnes of CO₂e, by Giving Green's estimate"},{"op":"× {tco2e_per_donor_dollar * cost_per_tonne_best_guess|%}","text":"counted, for the next dollar, the charity's share of what others carry out and the wait"},{"total":"1000 * tco2e_per_donor_dollar","text":"tonnes counted"},{"op":"× {result / (1000 * tco2e_per_donor_dollar)}","text":"years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "Giving Green estimates that every **{cost_per_tonne_best_guess|$}** spent on its campaign for an automaker to buy low-carbon aluminium keeps **one tonne of CO₂e** out of the air.",
+    "questions": {
+      "cost_per_tonne_best_guess": "What does a tonne cost, by Giving Green's best guess?",
+      "years_until_avoided": "How many years until the tonnes are avoided?",
+      "fuel_share": "How much of the cut comes from smelters burning less fuel?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Industrious Labs"
+      },
+      {
+        "op": "÷ {cost_per_tonne_best_guess|$}",
+        "text": "per tonne, Giving Green's estimate for this work"
+      },
+      {
+        "total": "1000 / cost_per_tonne_best_guess",
+        "text": "tonnes of CO₂e, by Giving Green's estimate"
+      },
+      {
+        "op": "× {tco2e_per_donor_dollar * cost_per_tonne_best_guess|%}",
+        "text": "counted, for the next dollar, the charity's share of what others carry out and the wait"
+      },
+      {
+        "total": "1000 * tco2e_per_donor_dollar",
+        "text": "tonnes counted"
+      },
+      {
+        "op": "× {result / (1000 * tco2e_per_donor_dollar)}",
+        "text": "years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "campaign_cost",
