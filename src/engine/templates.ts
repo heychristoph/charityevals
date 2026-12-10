@@ -344,7 +344,7 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
     {
       cost_shares_total: [0.99, 1.01],
       ai_cost_share: [0, 1], ai_misuse_cost_share: [0, 1], bio_cost_share: [0, 1], nuclear_cost_share: [0, 1], pol_cost_share: [0, 1], fb_cost_share: [0, 1],
-      pol_p_success: [0, 1], pol_relative_cut: [0, 0.5], fb_share_working: [0, 1], fb_credit_share: [0, 1], fb_staff_share_working: [0, 1], alumni_cap_share: [0, 1],
+      pol_p_success: [0, 1], pol_relative_cut: [0, 0.5], fb_share_working: [0, 1], fb_credit_share: [0, 1],
       speedup_harm_share: [-0.6, 0], hazard_harm_share: [-0.6, 0], safety_washing_share: [-0.6, 0], regulation_grounding_share: [0, 1], capabilities_dollars_per_dollar: [0, 1000],
       ai_extinction_per_year: [0, 0.01], bio_extinction_per_year: [0, 0.01], nuclear_extinction_per_year: [0, 0.01],
     },

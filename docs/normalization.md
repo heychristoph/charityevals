@@ -2519,7 +2519,16 @@ the UN's 2100 projection, × the share of the future lost) are discounted at `$d
 discount rate is how much they count; its floor is 0.1% (was 0), so an endless future stays finite
 (since 2.19 the discounted years of people not yet born: about 960 years' worth at 0.1%, 8 at the default 4%).
 
-### Decided 2026-12-09 (owner): staff of catastrophic-risk organisations who work elsewhere count at a small cap
+### Decided 2026-12-10 (owner): a charity's own staff's later careers are not counted
+
+No charity's model counts the later work of its own staff (rule no-staff-alumni). No evaluator counts it
+(GiveWell, ACE, HLI, Founders Pledge and Coefficient Giving don't; CAIS's field-building models count a programme's
+participants, not its staff; AIM treats founder talent as what makes a charity succeed, not as a separate benefit),
+and counting it only for catastrophic-risk organisations favoured them. The participants of a charity's own training,
+fellowship or careers programme still count (the `fb_*` branch, careers models): they are what the programme is for.
+The `fb_staff_*` and `alumni_*` rows, the cap and the shared staff facts are gone. Superseded:
+
+#### Decided 2026-12-09 (owner, superseded 2026-12-10): staff of catastrophic-risk organisations who work elsewhere count at a small cap
 
 Staff of AI-safety, biosecurity and nuclear-risk research and policy organisations who later do field work
 elsewhere (a lab's safety team, an AI security institute, another evaluator) are counted, but only the

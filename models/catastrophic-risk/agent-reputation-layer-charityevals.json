@@ -156,11 +156,6 @@
   ],
   "gaps": [
     {
-      "what": "Staff alumni's value beyond the cap",
-      "handling": "left-out",
-      "note": "Staff who go on to other AI-safety jobs are counted by the family rule (counterfactual uplift of {{row:fb_staff_share_working}}, valued at this model's own mix, capped at {{row:alumni_cap_share}} of the result without it). The uncapped value is several hundred times larger, so the cap binds and sets the size; counting beyond it would raise the result. The owner decided the small cap on 9 December 2026."
-    },
-    {
       "what": "Everyday fraud and scams by agents made costlier",
       "handling": "catch-all",
       "note": "In unmodelled_benefits_adj: +10%, +3% to +30%, no anchor. Raises the result."
@@ -249,6 +244,11 @@
       "what": "Errors of the automated verification pipeline beyond what the control sample and disputes find",
       "handling": "left-out",
       "note": "The pipeline's mistakes that no one catches (a fake report passed, an honest operator wrongly flagged) are caught only through the control sample (10% of what it settles) and disputes (2% of reports): their cost is in the budget, their harm beyond it is not sized (the false-report harm is in unmodelled_benefits_adj). Lowers the result; no anchor."
+    },
+    {
+      "what": "The later careers of the charity's own staff",
+      "handling": "left-out",
+      "note": "Left out for every charity (owner decision 10 December 2026): no evaluator counts a charity's own staff's later careers, and counting them only for some causes would favour those causes. Leaving them out lowers the result."
     }
   ],
   "routes": [
@@ -372,15 +372,8 @@
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
       "share": 0.23,
-      "decision": "modelled",
-      "note": "Counted by the site's staff-alumni family rule (9 December 2026): the counterfactual uplift only, valued at this model's own mix of misuse and misalignment work, capped at {{row:alumni_cap_share}} of the value without it. The uncapped value is far larger (the typical dollar of field work is valued without the record's relevance and uptake cuts), so the cap binds.",
-      "rows": [
-        "fb_staff_people",
-        "fb_staff_share_working",
-        "fb_staff_work_dollars",
-        "alumni_cap_share",
-        "alumni_value"
-      ],
+      "decision": "left-out",
+      "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them).",
       "overlap": "Their later work is credited to their next employers' models; only the extra field work the job causes ({{row:fb_staff_share_working}} of their later years, {{range:fb_staff_share_working}}) is counted here, and never more than the cap share of the rest of the result."
     },
     {
@@ -1824,89 +1817,6 @@
       "never_started": true
     },
     {
-      "id": "fb_staff_years_per_person",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Staff alumni: years a person works for the charity",
-      "format": "number",
-      "explainer": "The average years a person spends on the payroll inside the span counted: staff turnover at small nonprofits, about 2 to 4 years. {{row:fb_staff_years_per_person}}, our judgment, {{range:fb_staff_years_per_person}}.",
-      "formula": "@catastrophe.staff_years_per_person",
-      "range": {
-        "low": 1.5,
-        "high": 4,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_staff_people",
-      "section": "reach",
-      "label": "Staff alumni: people employed over the span",
-      "format": "number",
-      "formula": "program_expenses / full_cost_per_staff_year / fb_staff_years_per_person * scale_share_if_running",
-      "explainer": "Programme spending over this model's own full cost of a staff work-year (full_cost_per_staff_year, which already holds pay, compute and overheads, so no staff-pay share is taken as well) over the years each stays, times the share of running charities (scale_share_if_running): about {{row:fb_staff_people}} people. Staff who later do field work elsewhere are counted by the site's family rule of 9 December 2026: only the extra work the job causes, capped."
-    },
-    {
-      "id": "fb_staff_share_working",
-      "domain": "share",
-      "section": "effect",
-      "label": "Staff alumni: share of their later field work-years the job adds",
-      "format": "percent",
-      "explainer": "The counterfactual career uplift: the extra field work (AI safety or catastrophic risk) the job causes beyond what they would do anyway; the rest is their next employer's, credited to its model. Anchor and its weakness: GovAI's alumni survey credits a fellowship with about a third of its alumni's later impact and 60% settle in the field, but a fellowship's alumni are selected from 18,000 applicants to launch careers, while most staff of a nonprofit are hired from the field already; no source measures what such a job adds. {{row:fb_staff_share_working}}, our judgment, {{range:fb_staff_share_working}}.",
-      "formula": "@catastrophe.staff_share_working",
-      "range": {
-        "low": 0.03,
-        "high": 0.25,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_years_until_effect",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Staff alumni: years from the gift until they leave and the later work starts",
-      "format": "number",
-      "explainer": "They leave after two to four years and the gift is spent over the first years: about 4 years, 2 to 7, our judgment; discounted at the shared rate.",
-      "formula": "@catastrophe.staff_years_until_effect",
-      "range": {
-        "low": 2,
-        "high": 7,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_wait_discount",
-      "section": "effect",
-      "label": "Staff alumni: discount for the wait",
-      "format": "number",
-      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
-      "explainer": "The shared discount rate over fb_years_until_effect."
-    },
-    {
-      "id": "fb_staff_work_dollars",
-      "section": "effect",
-      "label": "Staff alumni: the added later work, in dollars of typical work (US dollars)",
-      "format": "usd",
-      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
-      "explainer": "People × the uplift share × the discounted years they stay in the field (the shared @catastrophe.field_work_years) × what a year of such work costs its employer (@catastrophe.cost_per_work_year, the field's figure: it values the work at the area's typical dollar) × the wait discount."
-    },
-    {
-      "id": "fb_staff_deaths_averted",
-      "section": "effect",
-      "label": "Staff alumni: deaths averted (expected, before adjustments)",
-      "format": "number",
-      "formula": "fb_staff_work_dollars / 1e6 * ai_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "explainer": "Valued at this model's own mix of misuse and misalignment work (ai_deaths_per_million, split by ai_misuse_cost_share), not the field's typical mix: staff keep their specialisation, and the field-mix valuation, with Rethink Priorities' misuse cut about 450 times its misalignment cut, produced outliers in other models."
-    },
-    {
-      "id": "fb_staff_future_dalys",
-      "section": "effect",
-      "label": "Staff alumni: future healthy years kept (expected, before adjustments)",
-      "format": "number",
-      "formula": "fb_staff_work_dollars / 1e6 * ai_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "explainer": "As fb_staff_deaths_averted, for the future lost in an extinction-level catastrophe (counted times your weight on lives that never start).",
-      "never_started": true
-    },
-    {
       "id": "cost_shares_total",
       "section": "effect",
       "label": "Check: the cost shares add up to all the modelled spending",
@@ -2789,36 +2699,6 @@
       "unit": "DALYs"
     },
     {
-      "id": "alumni_dalys_before_adj",
-      "section": "outcome",
-      "label": "Staff alumni: healthy years before adjustments",
-      "format": "number",
-      "formula": "fb_staff_deaths_averted * value_per_death * dalys_per_death_value + fb_staff_future_dalys - (fb_staff_work_dollars / 1e6 * ai_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) * $lives_added * $animal_dalys_per_person_year_world",
-      "explainer": "Deaths averted in healthy years plus future years kept net of the farmed animals' suffering of that future, as the other branches (dalys_from_uov, future_animal_harm)."
-    },
-    {
-      "id": "alumni_adj",
-      "section": "outcome",
-      "label": "Staff alumni: adjustments that apply",
-      "format": "number",
-      "formula": "missing_data_adj * success_adj * leverage_funging_adj * mobiliser_share",
-      "explainer": "Only the shared missing-data discount, the success step (alumni exist only if the charity runs), leverage and the mobiliser share (as the family rule and the other models do). The evidence, counterfactual and credit cuts of the field-work branch do not apply: the uplift share is already the counterfactual, the later work is ordinary field work, and credit for the rest is their next employer's. No harm shares: they describe the record, not the alumni's work."
-    },
-    {
-      "id": "alumni_cap_share",
-      "domain": "share",
-      "section": "outcome",
-      "label": "Staff alumni: cap, as a share of the value before the alumni route",
-      "format": "percent",
-      "explainer": "The owner's decision of 9 December 2026: count staff alumni only at a small cap. The alumni route may add at most this share of the model's value without it. {{row:alumni_cap_share}}, our judgment, {{range:alumni_cap_share}}.",
-      "formula": "@catastrophe.alumni_cap_share",
-      "range": {
-        "low": 0.1,
-        "high": 0.5,
-        "note": "the shared fact's range"
-      }
-    },
-    {
       "id": "value_before_alumni",
       "section": "outcome",
       "label": "Years of healthy life before the staff-alumni route",
@@ -2827,19 +2707,11 @@
       "explainer": "Every outcome of the modelled work, each in healthy years, times the adjustments (outcome_total without the alumni route)."
     },
     {
-      "id": "alumni_value",
-      "section": "outcome",
-      "label": "Staff alumni: healthy years counted, capped",
-      "format": "number",
-      "formula": "min(alumni_dalys_before_adj * alumni_adj, alumni_cap_share * value_before_alumni)",
-      "explainer": "The smaller of the uncapped alumni value and the cap share of the value before the alumni route: about {{row:alumni_value}} against {{row:value_before_alumni}} without it."
-    },
-    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "value_before_alumni + alumni_value + speedup_dalys",
+      "formula": "value_before_alumni + speedup_dalys",
       "unit": "DALYs",
       "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments, plus the staff-alumni route at its cap (alumni_value)."
     },

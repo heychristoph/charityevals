@@ -178,6 +178,11 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "The later careers of the charity's own staff",
+      "handling": "left-out",
+      "note": "Left out for every charity (owner decision 10 December 2026): no evaluator counts a charity's own staff's later careers, and counting them only for some causes would favour those causes. Leaving them out lowers the result."
     }
   ],
   "routes": [
@@ -212,14 +217,9 @@
       "rows": [
         "own_cost_per_work_year",
         "fb_people",
-        "fb_staff_years_per_person",
         "fb_share_working",
-        "fb_years_until_effect",
-        "fb_wait_discount",
-        "fb_staff_work_dollars",
         "fb_evidence_adj",
         "fb_attribution_share",
-        "alumni_cap_share",
         "fb_counterfactual_adj"
       ]
     },
@@ -1572,7 +1572,7 @@
       "section": "effect",
       "label": "Field-building: share of the cost spent training or placing people",
       "format": "percent",
-      "explainer": "0: staff training on the job is a by-product, no spending is split off; the alumni route's value is in fb_staff_work_dollars, at a cost already counted.",
+      "explainer": "0: the charity runs no training or placement programme.",
       "formula": "0"
     },
     {
@@ -1585,42 +1585,28 @@
       "domain": "positive"
     },
     {
-      "id": "fb_staff_years_per_person",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "Years a staff member works here",
-      "format": "number",
-      "unit": "years",
-      "explainer": "The average years a person spends inside the counted span: staff turnover at small nonprofits, about 2 to 4 years (a judgment, no anchor).",
-      "formula": "@catastrophe.staff_years_per_person",
-      "range": {
-        "low": 1.5,
-        "high": 4,
-        "note": "the shared fact's range"
-      }
-    },
-    {
       "id": "fb_people",
-      "section": "outcome",
-      "label": "Staff who go on to other AI-safety or governance work (people)",
-      "format": "number",
-      "formula": "program_expenses / own_cost_per_work_year / fb_staff_years_per_person * scale_share_if_running",
-      "explainer": "The people employed over the span: programme spending over the model's own full cost of a staff work-year, over the years each stays, times the running scale (an idea model's reach if it keeps going): {{row:fb_people}}. 0 for the programme's fellows: the charity trains no one as a programme.",
-      "domain": "positive"
+      "section": "reach",
+      "label": "Field-building: people trained or placed in the year",
+      "format": "integer",
+      "explainer": "0: the charity runs no training or placement programme, and its own staff's later careers are left out (owner decision 10 December 2026).",
+      "domain": "positive",
+      "value": 0,
+      "kind": "observed"
     },
     {
       "id": "fb_share_working",
       "domain": "share",
-      "section": "outcome",
-      "label": "Share of their later field work-years the job adds (counterfactual uplift)",
+      "section": "effect",
+      "label": "Field-building: share who go on to work on these risks because of it",
       "format": "percent",
-      "explainer": "The extra field work the job here causes beyond what they would do anyway, the site's shared figure (facts: catastrophe.staff_share_working, anchored on GovAI's alumni survey, Annual Report 2025, pp. 11-12): a job at a research nonprofit improves a person's later career a little, and most staff are hired from the field and would work in it regardless; the rest of their later work is their next employer's, credited to that model, not this one (MECE).",
-      "formula": "@catastrophe.staff_share_working",
-      "range": {
-        "low": 0.03,
-        "high": 0.25,
-        "note": "the shared fact's range"
-      }
+      "explainer": "Unused: no training or placement programme (fb_people 0); the family's neutral range is kept.",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.4
+      },
+      "kind": "judgment"
     },
     {
       "id": "fb_work_years",
@@ -1632,45 +1618,12 @@
       "explainer": "The shared figure (@catastrophe.field_work_years), one for every model; discounted at the shared rate. Fixed."
     },
     {
-      "id": "fb_years_until_effect",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "Years until staff leave for other field work",
-      "format": "number",
-      "unit": "years",
-      "explainer": "Alumni leave years after the gift: 4, from 2 to 7 (the staff-alumni proposal's range).",
-      "formula": "@catastrophe.staff_years_until_effect",
-      "range": {
-        "low": 2,
-        "high": 7,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_wait_discount",
-      "section": "outcome",
-      "label": "Discount for the wait until staff leave",
-      "format": "number",
-      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
-      "explainer": "The slider's discount rate over the years until they leave.",
-      "domain": "positive"
-    },
-    {
       "id": "fb_work_dollars",
       "section": "outcome",
       "label": "Work-years added by trained fellows (dollars of work)",
       "format": "usd",
       "formula": "0",
       "explainer": "0: this charity trains no fellows.",
-      "domain": "positive"
-    },
-    {
-      "id": "fb_staff_work_dollars",
-      "section": "outcome",
-      "label": "Staff alumni's added field work, at a field work-year's cost (US dollars)",
-      "format": "usd",
-      "formula": "fb_people * fb_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
-      "explainer": "The people who leave × the share of their later work-years the job adds × the years they work (discounted) × what a year of field work costs (@catastrophe.cost_per_work_year), so it is valued at the field's typical dollar: {{row:fb_staff_work_dollars}}.",
       "domain": "positive"
     },
     {
@@ -1710,7 +1663,7 @@
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
       "format": "small",
-      "formula": "(fb_work_dollars * fb_deaths_per_million + fb_staff_work_dollars * fb_deaths_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "(fb_work_dollars * fb_deaths_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "deaths"
     },
     {
@@ -1718,7 +1671,7 @@
       "section": "effect",
       "label": "Field-building: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "(fb_work_dollars * fb_future_per_million + fb_staff_work_dollars * fb_future_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "(fb_work_dollars * fb_future_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "DALYs",
       "never_started": true
     },
@@ -2161,30 +2114,18 @@
       "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
     },
     {
-      "id": "alumni_ai_value_adjusted",
-      "section": "adjustments",
-      "label": "The model's value before the staff-alumni route (healthy years after its own adjustments)",
-      "format": "number",
-      "formula": "w_ai * ai_evidence_adj * ai_counterfactual_adj * ai_attribution_share",
-      "explainer": "The AI branch's weight (w_ai, in healthy years) × its evidence, counterfactual and credit adjustments: what the cap is a share of.",
-      "domain": "positive"
-    },
-    {
-      "id": "alumni_value_adjusted",
-      "section": "adjustments",
-      "label": "The staff-alumni route's value before the cap (healthy years after its adjustments)",
-      "format": "number",
-      "formula": "w_fb * fb_evidence_adj * fb_attribution_share",
-      "explainer": "The route's weight (w_fb, at the model's own mix) × its evidence and credit adjustments, before the cap in fb_counterfactual_adj.",
-      "domain": "positive"
-    },
-    {
       "id": "fb_counterfactual_adj",
       "section": "adjustments",
       "label": "Field-building: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The cap on the staff-alumni route, written as this branch's counterfactual multiplier so it flows through the template's weights: the route's adjusted value is at most alumni_cap_share of the AI branch's adjusted value (the model's value before the alumni route): {{row:fb_counterfactual_adj}} at the best guesses (1 would mean the cap does not bind). What the alumni's employers would do without them is already in the uplift share (fb_share_working), so no other counterfactual cut applies.",
-      "formula": "min(1, alumni_cap_share * alumni_ai_value_adjusted / alumni_value_adjusted)"
+      "explainer": "Unused: no training or placement programme (fb_people 0); the family's neutral range is kept.",
+      "domain": "share",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment"
     },
     {
       "id": "ai_attribution_share_shared",
@@ -2324,21 +2265,6 @@
       "formula": "fb_attribution_share_shared",
       "credit": "delivery",
       "explainer": "The uplift share already is the charity's credit for the alumni's later work, so the mobiliser's share (the credit for companies' own changes the charity prompts) is not applied again, which would cut twice. Fixed."
-    },
-    {
-      "id": "alumni_cap_share",
-      "domain": "share",
-      "section": "adjustments",
-      "label": "Cap on the staff-alumni route: share of the value before it",
-      "format": "percent",
-      "unit": "share",
-      "explainer": "The site's family rule for staff alumni (owner's decision, 9 December 2026: 'count them only at a small cap'): the route's value is at most this share of the model's value before it. Judgment: most staff of a research nonprofit are hired from the field and would work in it anyway, so a small cap; 30%, from 10% to 50%.",
-      "formula": "@catastrophe.alumni_cap_share",
-      "range": {
-        "low": 0.1,
-        "high": 0.5,
-        "note": "the shared fact's range"
-      }
     },
     {
       "id": "evidence_adj",
