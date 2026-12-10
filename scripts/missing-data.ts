@@ -46,6 +46,16 @@ const BY_ID: Record<string, Rule> = {
   // A charity's own analysis
   "lead-exposure-elimination-project-leep": T("LEEP's projection of a regulation it had just helped start: the homes left unpainted with lead paint, the children spared and their health and earnings are modelled, not measured."),
   "lead-exposure-elimination-project-leep-2024": T("LEEP's projection to 2100 of rules it is helping bring in: the homes painted without lead, the children spared and their health and earnings are modelled, not measured."),
+  // Giving Green
+  "carbon180-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "evergreen-collaborative-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "evergreen-collaborative-giving-green-2021": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "future-cleantech-architects-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "good-food-institute-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "industrious-labs-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "opportunity-green-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "sunrise-movement-education-fund-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "climeworks-giving-green": P(0.9, "the tonnes a purchase buys are certified removals at Climeworks' published price, but the tonnes removed later as the market grows, about nine tenths of the result, rest on Giving Green's illustrative growth, learning and demand guesses, which it says are not a prediction."),
   // GiveWell exceptions
   "global-alliance-for-improved-nutrition-givewell": T("GiveWell's 2014 salt iodization estimate: the cost per person is a generic figure for iodization plants, not GAIN's count of who got iodized salt, and GAIN's part in raising iodization is GiveWell's guessed 50% chance."),
   "actra-hli": T("a new programme: reach is projected and the effect is from trials of other delivery."),
@@ -88,6 +98,8 @@ const BY_ID: Record<string, Rule> = {
   "evidence-action-deworm-the-world-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
   "sightsavers-deworming-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
   "unlimit-health-deworming-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
+  // Giving Green
+  "tradewater-giving-green": T("the gas destroyed is weighed for each verified destruction event, but whether and how fast it would have leaked is the offset protocol's default rate (25% a year for stockpiles), not measured, and the cost per tonne is the sale price, not Tradewater's costs."),
   // GiveWell exceptions to the rules below
   "alima-primary-healthcare-malnutrition": T("primary health care and malnutrition treatment: the deaths either averts rest on judgment and case series, not on trials against no treatment."),
   "iodine-global-network-givewell": T("a model of salt iodization generally: the cost per person, coverage and the organisation's chance of making a difference are GiveWell's judgments, with no count of the people whose salt or iodine status IGN's support changed."),
@@ -104,6 +116,8 @@ const BY_ID: Record<string, Rule> = {
   "ird-global-2023-zm-mcct-in-sindh": M("the children are counted, and the effect on vaccination is from a randomised trial of IRD's own mobile conditional cash transfers in Sindh."),
   "ird-global-mcct-in-high-risk-sindh-districts-2021": M("the children are counted, and the effect on vaccination is from a randomised trial of IRD's own mobile conditional cash transfers in Sindh."),
   "jhpiego-seasonal-malaria-chemoprevention-smc": M("seasonal malaria chemoprevention campaigns count the children reached, and the effect is from randomised trials of the same campaigns."),
+  // Giving Green
+  "burn-manufacturing-giving-green": P(0.5, "the charcoal saved, the money and time it saves and the stove's persistence come from a randomised trial of BURN's own Jikokoa stove (Berkouwer and Dean 2022), but the cost of an additional stove is BURN's urban-Kenya figure raised by Giving Green's guessed 50% for rural and other countries, and the household air-pollution deaths rest on self-reported health and research on other stoves."),
 };
 
 // --- GiveWell by programme (first match wins) ----------------------------------------------------------

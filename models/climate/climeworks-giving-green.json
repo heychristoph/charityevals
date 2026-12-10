@@ -1,0 +1,2228 @@
+{
+  "id": "climeworks-giving-green",
+  "name": "Climeworks: buying carbon removal by direct air capture (Giving Green, 2022)",
+  "kind": "charity",
+  "cause": "climate",
+  "beneficiaries": "world",
+  "beneficiaries_note": "Climate: the good of a tonne of CO₂ removed is spread over the world, by population.",
+  "missing_data": {"thin_share":0.9,"note":"Partly thin (90%): the tonnes a purchase buys are certified removals at Climeworks' published price, but the tonnes removed later as the market grows, about nine tenths of the result, rest on Giving Green's illustrative growth, learning and demand guesses, which it says are not a prediction."},
+  "estimate_basis": "unit_cost",
+  "charity": "climeworks",
+  "owner": "giving-green",
+  "mobilised": true,
+  "summary": "A Swiss company that pulls CO₂ out of the air with machines and stores it underground in Iceland, selling the removal by the tonne. A re-implementation of Giving Green's analysis of buying that removal: the price of a tonne removed directly, and Giving Green's model of the extra tonnes removed later as purchases make Climeworks grow and its price fall. It models a purchase of removal, not the company's overall cost-effectiveness.",
+  "source": {
+    "publisher": "Giving Green",
+    "title": "Climeworks (recommendation last updated November 2022), with its cost-effectiveness model [2021]",
+    "url": "https://www.givinggreen.earth/research/climeworks",
+    "sheet": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+    "published": "2022-11",
+    "retrieved": "2026-12-10",
+    "license": "© Giving Green Research Group; all rights reserved (site terms). Numbers cited as facts with their source."
+  },
+  "resources": [
+    {
+      "title": "Giving Green, Climeworks",
+      "url": "https://www.givinggreen.earth/research/climeworks",
+      "type": "evaluation",
+      "note": "Last updated November 2022; Giving Green has paused its work assessing carbon removal and offset projects and does not plan to update it."
+    },
+    {
+      "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+      "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+      "type": "model"
+    },
+    {
+      "title": "Heimildin, Climeworks' capture fails to cover its own emissions (15 May 2025)",
+      "url": "https://heimildin.is/grein/24581/",
+      "type": "other",
+      "note": "Orca's and Mammoth's capture against their rated capacity, from Climeworks' own published figures."
+    },
+    {
+      "title": "Rethink Priorities, climate change versus global health interventions (2026)",
+      "url": "https://rethinkpriorities.org/research-area/climate-change-versus-ghd-interventions/",
+      "type": "study",
+      "note": "Source of the shared rate that turns tonnes into deaths."
+    },
+    {
+      "title": "Climeworks",
+      "url": "https://climeworks.com",
+      "type": "charity"
+    }
+  ],
+  "evaluator": {
+    "name": "Giving Green",
+    "assumptions": {
+      "mobiliser_share": 1
+    }
+  },
+  "sections": [
+    {
+      "id": "inputs",
+      "title": "Inputs"
+    },
+    {
+      "id": "s1",
+      "title": "Scenario 1: no purchase",
+      "explainer": "Giving Green's model, year by year for 30 years. Climeworks' capacity grows 5% a year even without new money, and its price is the baseline budget plus the extra demand over the tonnes they remove, so it falls as capacity grows; buyers respond to last year's lower price by spending more. Each row is a year of the sheet's columns D to J."
+    },
+    {
+      "id": "s2",
+      "title": "Scenario 2: a purchase in year 1 only",
+      "explainer": "$5 million of removal bought in year 1 at the year-0 price. It removes those tonnes and lifts that year's capacity growth to 10%; the larger base, lower prices and the buyers they draw in carry on in every later year. The sheet's columns M to S."
+    },
+    {
+      "id": "s3",
+      "title": "Scenario 3: a purchase every year",
+      "explainer": "$5 million bought every year at the previous year's price, with growth at 10% every year. The sheet's columns V to AB."
+    },
+    {
+      "id": "table1",
+      "title": "Giving Green's Table 1: cost-effectiveness of purchase money",
+      "explainer": "Each scenario's purchases over the extra tonnes it removes compared with no purchase, by years 10, 20 and 30, with and without discounting the tonnes at 3%. These are Giving Green's twelve scenarios; it names none as its best guess."
+    },
+    {
+      "id": "bottom",
+      "title": "Cost per tonne removed directly"
+    },
+    {
+      "id": "market",
+      "title": "Tonnes removed later as the market grows",
+      "kind": "ours",
+      "explainer": "charityevals' step after Giving Green's bottom line. A step the direct price leaves out: Giving Green's whole analysis is that a purchase now also makes Climeworks grow and get cheaper, so more is removed later. Our view takes it from Giving Green's own model for a one-off purchase (its scenario 2, all 30 years), at the site's discount rate, and credits the purchase its share of tonnes paid for by others (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "per_dollar",
+      "title": "From cost per tonne to tonnes per dollar",
+      "kind": "ours",
+      "explainer": "charityevals' step after Giving Green's bottom line: Giving Green reports dollars per tonne; the site needs tonnes per dollar, discounted for the wait until they are removed, and how much air pollution they cut (none: these tonnes are pulled from the air, docs/normalization.md 2.5)."
+    }
+  ],
+  "story": {
+    "sentence": "Giving Green finds that **{cost_per_tonne|$}** buys **one tonne of CO₂** pulled out of the air and stored underground by Climeworks, and that each purchase helps the company grow and get cheaper, so **more is removed later**.",
+    "questions": {
+      "growth_slope": "How much faster does Climeworks grow for each $1 million of purchases?",
+      "demand_m": "How much more do buyers spend as the price falls?",
+      "baseline_growth": "How fast does Climeworks grow without new purchases?",
+      "years_until_avoided": "How many years until a tonne bought today is removed?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "spent on Climeworks' carbon removal"
+      },
+      {
+        "op": "÷ {cost_per_tonne|$}",
+        "text": "per tonne, Climeworks' retail price"
+      },
+      {
+        "total": "1000 / cost_per_tonne",
+        "text": "tonnes of CO₂ bought"
+      },
+      {
+        "op": "× {direct_tco2e_per_dollar * cost_per_tonne|%}",
+        "text": "counted after the wait until they are removed"
+      },
+      {
+        "total": "1000 * direct_tco2e_per_dollar",
+        "text": "tonnes bought, counted"
+      },
+      {
+        "op": "+ {1000 * market_tco2e_counted_per_dollar}",
+        "text": "tonnes removed later as the market grows, the purchase's share, discounted"
+      },
+      {
+        "total": "1000 * tco2e_per_dollar",
+        "text": "tonnes counted"
+      },
+      {
+        "op": "× {result / (1000 * tco2e_per_dollar)}",
+        "text": "years of healthy life per tonne, from fewer heat deaths, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Tonnes removed after year 30",
+      "handling": "left-out",
+      "note": "Giving Green's model stops at 30 years, when prices are still falling and demand still growing, so the long-run effect would go on. Left out as Giving Green leaves it out; at the site's discount rate later years count for less. Moves the result up."
+    },
+    {
+      "what": "Other buyers' money that would have done good elsewhere",
+      "handling": "left-out",
+      "note": "The later tonnes are mostly bought by buyers drawn in by lower prices. Like new money moved (docs/normalization.md 2.8), they count in full at the mobiliser's share; part of that money may instead have bought other offsets or gone to other climate work, which would count only the difference. Not sized by any source. Moves the result down."
+    },
+    {
+      "what": "Learning shared with other direct air capture companies",
+      "handling": "left-out",
+      "note": "Giving Green models Climeworks alone; what other companies learn from Climeworks' scale-up, or lose to it as competitors, isn't counted. Direction unclear, likely up."
+    },
+    {
+      "what": "Delivery shortfall",
+      "handling": "partial",
+      "note": "Climeworks' plants have captured far less than their rated capacity (Heimildin 2025). Our view counts the wait for delivery (years_until_avoided, 1 to 10 years) but not a chance that tonnes sold are never delivered, which Giving Green doesn't raise. Moves the result down."
+    }
+  ],
+  "rows": [
+    {
+      "id": "baseline_removal",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Climeworks' removal in year 0 (tonnes of CO₂ a year)",
+      "format": "integer",
+      "unit": "t CO₂ a year",
+      "value": 4000,
+      "kind": "estimate",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B2",
+        "note": "Cell note: \"Based on capacity of Climeworks' Orca facility\"."
+      },
+      "explainer": "The rated capacity of Orca, Climeworks' plant in Iceland that opened in 2021, which Giving Green takes as Climeworks' removal in the model's year 0. A rated capacity, not a measured output (see the write-up)."
+    },
+    {
+      "id": "starting_cost",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Price of a tonne of removal in year 0",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "value": 1100,
+      "kind": "observed",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B3",
+        "note": "Cell note: \"Based on Climeworks' retail price\"."
+      },
+      "explainer": "Climeworks' retail price per tonne in 2021, the price a small buyer paid. Giving Green: corporate bulk buyers pay less and Climeworks' true operating cost is closer to $500–600 a tonne, but the retail price is what a retail buyer's money buys."
+    },
+    {
+      "id": "baseline_budget",
+      "section": "inputs",
+      "label": "Money spent on Climeworks' removal in year 0 without any new purchase",
+      "format": "usd",
+      "formula": "baseline_removal * starting_cost",
+      "expected": 4400000,
+      "explainer": "Year-0 removal times the year-0 price: the yearly \"baseline removal budget\" that stays the same in every year and every scenario."
+    },
+    {
+      "id": "gg_discount_rate",
+      "domain": "share",
+      "section": "inputs",
+      "label": "Giving Green's discount rate for its discounted columns",
+      "format": "percent",
+      "unit": "per year",
+      "value": 0.03,
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B5"
+      },
+      "explainer": "Giving Green's own rate, used only in the right-hand columns of its Table 1, where tonnes removed in later years count 3% a year less. Our view does not use it: the site discounts at the rate under Your values (section \"Our view\" below)."
+    },
+    {
+      "id": "max_growth",
+      "domain": "share",
+      "section": "inputs",
+      "label": "Highest yearly growth rate of Climeworks' removal",
+      "format": "percent",
+      "unit": "per year",
+      "value": 0.3,
+      "kind": "estimate",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B6",
+        "note": "Cell note: \"Based on analogy to learning rates\"."
+      },
+      "explainer": "The top of the range of technology learning rates in The Carbon Dioxide Removal Primer (5% to 30%), which Giving Green applies as a cap on the yearly growth rate."
+    },
+    {
+      "id": "baseline_growth",
+      "domain": "share",
+      "section": "inputs",
+      "label": "Yearly growth of Climeworks' removal without new purchases",
+      "format": "percent",
+      "unit": "per year",
+      "value": {
+        "low": 0.03,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B7",
+        "note": "Cell note: \"Based on analogy to learning rates\"."
+      },
+      "explainer": "Giving Green fixes it at the bottom of the Primer's 5% to 30% range of learning rates: even with no new money Climeworks grows and gets cheaper. Giving Green says its model \"likely makes conservative estimates about Climeworks' growth\" and that it does not explore faster growth. Range is ours (3% to 15%), for the uncertainty tools only; the best guess is Giving Green's."
+    },
+    {
+      "id": "growth_slope",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Extra yearly growth for each $1 million of purchases",
+      "format": "number",
+      "unit": "growth rate per $1M",
+      "value": {
+        "low": 0.003,
+        "best": 0.01,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B8",
+        "note": "Cell note: \"Rough assumption. Low confidence.\""
+      },
+      "explainer": "Giving Green: \"a very rough estimate based on the order of magnitude of Climeworks' current funding\". It sets how much a purchase speeds up Climeworks' growth, the first link of the whole long-run effect. Range is ours (a third to three times Giving Green's figure), for the uncertainty tools only."
+    },
+    {
+      "id": "offset_dollars",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Purchases in a year with purchases ($)",
+      "format": "usd",
+      "value": 5000000,
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B9",
+        "note": "Cell note: \"Assumption.\""
+      },
+      "explainer": "Giving Green's purchase: $5 million in year 1 only (scenario 2) or in every year (scenario 3). The long-run effect per dollar hardly depends on the size: re-run for $1,000, the most generous figure is $25.6 a tonne instead of $25.4 (our check)."
+    },
+    {
+      "id": "growth_with_offsets",
+      "section": "inputs",
+      "label": "Yearly growth of Climeworks' removal in a year with purchases",
+      "format": "percent",
+      "formula": "min(max_growth, baseline_growth + growth_slope * offset_dollars / 1000000)",
+      "expected": 0.1,
+      "explainer": "Giving Green's linear model: 5% plus 1 percentage point per $1 million of purchases, capped at 30%. $5 million gives {{row:growth_with_offsets}}."
+    },
+    {
+      "id": "price_floor",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Lowest price a tonne of removal can fall to",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "value": 30,
+      "kind": "estimate",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B11"
+      },
+      "explainer": "The \"residual cost\" of direct air capture used in a recent analysis of Climeworks, per Giving Green. It never binds within the model's 30 years."
+    },
+    {
+      "id": "demand_m",
+      "domain": "positive",
+      "section": "inputs",
+      "label": "Extra spending on Climeworks' removal for each $1 fall in price (demand slope)",
+      "format": "integer",
+      "unit": "$ per $ of price fall",
+      "value": {
+        "low": 55000,
+        "best": 110000,
+        "high": 220000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, Climeworks cost-effectiveness model [2021]",
+        "url": "https://docs.google.com/spreadsheets/d/1wBF1bSSGyd5hgPUKbt3z_BqTAHIVh9U8yPolbE4I-H0/edit",
+        "cell": "Sheet1!B12",
+        "note": "Cell note: \"Based on linear demand curve that reaches the order of ~1MM tons at a price of ~$100/ton.\""
+      },
+      "explainer": "Giving Green's demand line: each dollar the price fell below $1,100 last year brings $110,000 more spending this year, from buyers who would not have bought at the old price. It drives most of the long-run tonnes. Range is ours (half to twice), for the uncertainty tools only."
+    },
+    {
+      "id": "demand_b",
+      "section": "inputs",
+      "label": "Demand line's intercept",
+      "format": "usd",
+      "formula": "starting_cost * demand_m",
+      "expected": 121000000,
+      "explainer": "Set so the demand line passes through the year-0 price with no extra demand: extra demand = intercept − slope × last year's price."
+    },
+    {
+      "id": "s1_removal_1",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 1 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 1 + (demand_b - demand_m * starting_cost) / starting_cost",
+      "expected": 4200,
+      "explainer": "Each year: Climeworks' capacity grows by 5% (capacity in year t = year-0 removal × 1.05^t); buyers drawn in by last year's lower price spend demand intercept − slope × last year's price more, which removes that spending ÷ last year's price in tonnes."
+    },
+    {
+      "id": "s1_price_1",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 1",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * starting_cost) / s1_removal_1)",
+      "expected": 1047.619048,
+      "explainer": "Giving Green's price: the baseline budget plus the extra demand, over the tonnes they remove (purchased tonnes are not in it), never below the floor. Falling prices are the learning: the same money removes more as capacity grows."
+    },
+    {
+      "id": "s1_removal_2",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 2 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 2 + (demand_b - demand_m * s1_price_1) / s1_price_1",
+      "expected": 9910
+    },
+    {
+      "id": "s1_price_2",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 2",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_1) / s1_removal_2)",
+      "expected": 1025.419249
+    },
+    {
+      "id": "s1_removal_3",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 3 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 3 + (demand_b - demand_m * s1_price_2) / s1_price_2",
+      "expected": 12631.01546
+    },
+    {
+      "id": "s1_price_3",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 3",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_2) / s1_removal_3)",
+      "expected": 997.8518828
+    },
+    {
+      "id": "s1_removal_4",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 4 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 4 + (demand_b - demand_m * s1_price_3) / s1_price_3",
+      "expected": 16122.50673
+    },
+    {
+      "id": "s1_price_4",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 4",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_3) / s1_removal_4)",
+      "expected": 969.8425411
+    },
+    {
+      "id": "s1_removal_5",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 5 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 5 + (demand_b - demand_m * s1_price_4) / s1_price_4",
+      "expected": 19867.64684
+    },
+    {
+      "id": "s1_price_5",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 5",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_4) / s1_removal_5)",
+      "expected": 942.1005231
+    },
+    {
+      "id": "s1_removal_6",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 6 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 6 + (demand_b - demand_m * s1_price_5) / s1_price_5",
+      "expected": 23796.78296
+    },
+    {
+      "id": "s1_price_6",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 6",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_5) / s1_removal_6)",
+      "expected": 914.7850991
+    },
+    {
+      "id": "s1_removal_7",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 7 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 7 + (demand_b - demand_m * s1_price_6) / s1_price_6",
+      "expected": 27899.90471
+    },
+    {
+      "id": "s1_price_7",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 7",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_6) / s1_removal_7)",
+      "expected": 887.9470864
+    },
+    {
+      "id": "s1_removal_8",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 8 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 8 + (demand_b - demand_m * s1_price_7) / s1_price_7",
+      "expected": 32179.20298
+    },
+    {
+      "id": "s1_price_8",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 8",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_7) / s1_removal_8)",
+      "expected": 861.6068123
+    },
+    {
+      "id": "s1_removal_9",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 9 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 9 + (demand_b - demand_m * s1_price_8) / s1_price_8",
+      "expected": 36640.5999
+    },
+    {
+      "id": "s1_price_9",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 9",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_8) / s1_removal_9)",
+      "expected": 835.7737244
+    },
+    {
+      "id": "s1_removal_10",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 10 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 10 + (demand_b - demand_m * s1_price_9) / s1_price_9",
+      "expected": 41291.60635
+    },
+    {
+      "id": "s1_price_10",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 10",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_9) / s1_removal_10)",
+      "expected": 810.4526142
+    },
+    {
+      "id": "s1_removal_11",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 11 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 11 + (demand_b - demand_m * s1_price_10) / s1_price_10",
+      "expected": 46140.64758
+    },
+    {
+      "id": "s1_price_11",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 11",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_10) / s1_removal_11)",
+      "expected": 785.6459399
+    },
+    {
+      "id": "s1_removal_12",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 12 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 12 + (demand_b - demand_m * s1_price_11) / s1_price_11",
+      "expected": 51196.82224
+    },
+    {
+      "id": "s1_price_12",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 12",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_11) / s1_removal_12)",
+      "expected": 761.3548048
+    },
+    {
+      "id": "s1_removal_13",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 13 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 13 + (demand_b - demand_m * s1_price_12) / s1_price_12",
+      "expected": 56469.8132
+    },
+    {
+      "id": "s1_price_13",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 13",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_12) / s1_removal_13)",
+      "expected": 737.5794094
+    },
+    {
+      "id": "s1_removal_14",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 14 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 14 + (demand_b - demand_m * s1_price_13) / s1_price_13",
+      "expected": 61969.85911
+    },
+    {
+      "id": "s1_price_14",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 14",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_13) / s1_removal_14)",
+      "expected": 714.3192771
+    },
+    {
+      "id": "s1_removal_15",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 15 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 15 + (demand_b - demand_m * s1_price_14) / s1_price_14",
+      "expected": 67707.75332
+    },
+    {
+      "id": "s1_price_15",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 15",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_14) / s1_removal_15)",
+      "expected": 691.5733755
+    },
+    {
+      "id": "s1_removal_16",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 16 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 16 + (demand_b - demand_m * s1_price_15) / s1_price_15",
+      "expected": 73694.85623
+    },
+    {
+      "id": "s1_price_16",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 16",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_15) / s1_removal_16)",
+      "expected": 669.3401848
+    },
+    {
+      "id": "s1_removal_17",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 17 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 17 + (demand_b - demand_m * s1_price_16) / s1_price_16",
+      "expected": 79943.11523
+    },
+    {
+      "id": "s1_price_17",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 17",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_16) / s1_removal_17)",
+      "expected": 647.6177407
+    },
+    {
+      "id": "s1_removal_18",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 18 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 18 + (demand_b - demand_m * s1_price_17) / s1_price_17",
+      "expected": 86465.08929
+    },
+    {
+      "id": "s1_price_18",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 18",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_17) / s1_removal_18)",
+      "expected": 626.4036616
+    },
+    {
+      "id": "s1_removal_19",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 19 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 19 + (demand_b - demand_m * s1_price_18) / s1_price_18",
+      "expected": 93273.97688
+    },
+    {
+      "id": "s1_price_19",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 19",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_18) / s1_removal_19)",
+      "expected": 605.6951694
+    },
+    {
+      "id": "s1_removal_20",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 20 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 20 + (demand_b - demand_m * s1_price_19) / s1_price_19",
+      "expected": 100383.6465
+    },
+    {
+      "id": "s1_price_20",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 20",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_19) / s1_removal_20)",
+      "expected": 585.4891051
+    },
+    {
+      "id": "s1_removal_21",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 21 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 21 + (demand_b - demand_m * s1_price_20) / s1_price_20",
+      "expected": 107808.6695
+    },
+    {
+      "id": "s1_price_21",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 21",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_20) / s1_removal_21)",
+      "expected": 565.7819426
+    },
+    {
+      "id": "s1_removal_22",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 22 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 22 + (demand_b - demand_m * s1_price_21) / s1_price_21",
+      "expected": 115564.3547
+    },
+    {
+      "id": "s1_price_22",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 22",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_21) / s1_removal_22)",
+      "expected": 546.5698008
+    },
+    {
+      "id": "s1_removal_23",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 23 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 23 + (demand_b - demand_m * s1_price_22) / s1_price_22",
+      "expected": 123666.7857
+    },
+    {
+      "id": "s1_price_23",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 23",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_22) / s1_removal_23)",
+      "expected": 527.8484562
+    },
+    {
+      "id": "s1_removal_24",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 24 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 24 + (demand_b - demand_m * s1_price_23) / s1_price_23",
+      "expected": 132132.8596
+    },
+    {
+      "id": "s1_price_24",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 24",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_23) / s1_removal_24)",
+      "expected": 509.6133547
+    },
+    {
+      "id": "s1_removal_25",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 25 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 25 + (demand_b - demand_m * s1_price_24) / s1_price_24",
+      "expected": 140980.3278
+    },
+    {
+      "id": "s1_price_25",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 25",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_24) / s1_removal_25)",
+      "expected": 491.8596237
+    },
+    {
+      "id": "s1_removal_26",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 26 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 26 + (demand_b - demand_m * s1_price_25) / s1_price_25",
+      "expected": 150227.8397
+    },
+    {
+      "id": "s1_price_26",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 26",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_25) / s1_removal_26)",
+      "expected": 474.582085
+    },
+    {
+      "id": "s1_removal_27",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 27 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 27 + (demand_b - demand_m * s1_price_26) / s1_price_26",
+      "expected": 159894.9876
+    },
+    {
+      "id": "s1_price_27",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 27",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_26) / s1_removal_27)",
+      "expected": 457.7752671
+    },
+    {
+      "id": "s1_removal_28",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 28 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 28 + (demand_b - demand_m * s1_price_27) / s1_price_27",
+      "expected": 170002.3546
+    },
+    {
+      "id": "s1_price_28",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 28",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_27) / s1_removal_28)",
+      "expected": 441.433419
+    },
+    {
+      "id": "s1_removal_29",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 29 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 29 + (demand_b - demand_m * s1_price_28) / s1_price_28",
+      "expected": 180571.5646
+    },
+    {
+      "id": "s1_price_29",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 29",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_28) / s1_removal_29)",
+      "expected": 425.5505238
+    },
+    {
+      "id": "s1_removal_30",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): CO₂ removed in year 30 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + baseline_growth) ^ 30 + (demand_b - demand_m * s1_price_29) / s1_price_29",
+      "expected": 191625.3352
+    },
+    {
+      "id": "s1_price_30",
+      "section": "s1",
+      "label": "Scenario 1 (no purchase): price of a tonne in year 30",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s1_price_29) / s1_removal_30)",
+      "expected": 410.1203127
+    },
+    {
+      "id": "s2_removal_1",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 1 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) + (demand_b - demand_m * starting_cost) / starting_cost + offset_dollars / starting_cost",
+      "expected": 8945.454545,
+      "explainer": "As scenario 1, but in year 1 the $5 million purchase buys $5 million ÷ last year's price in tonnes and lifts capacity growth to 10% for that year; from year 2 growth is back to 5% on the larger base, and the lower prices keep drawing in more buyers."
+    },
+    {
+      "id": "s2_price_1",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 1",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * starting_cost) / (s2_removal_1 - offset_dollars / starting_cost))",
+      "expected": 1000,
+      "explainer": "Giving Green's price: the baseline budget plus the extra demand, over the tonnes they remove (purchased tonnes are not in it), never below the floor. Falling prices are the learning: the same money removes more as capacity grows."
+    },
+    {
+      "id": "s2_removal_2",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 2 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 1 + (demand_b - demand_m * s2_price_1) / s2_price_1",
+      "expected": 15620
+    },
+    {
+      "id": "s2_price_2",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 2",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_1) / s2_removal_2)",
+      "expected": 985.915493
+    },
+    {
+      "id": "s2_removal_3",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 3 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 2 + (demand_b - demand_m * s2_price_2) / s2_price_2",
+      "expected": 17579.57143
+    },
+    {
+      "id": "s2_price_3",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 3",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_2) / s2_removal_3)",
+      "expected": 964.1472685
+    },
+    {
+      "id": "s2_removal_4",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 4 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 3 + (demand_b - demand_m * s2_price_3) / s2_price_3",
+      "expected": 20593.04987
+    },
+    {
+      "id": "s2_price_4",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 4",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_3) / s2_removal_4)",
+      "expected": 939.3363579
+    },
+    {
+      "id": "s2_removal_5",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 5 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 4 + (demand_b - demand_m * s2_price_4) / s2_price_4",
+      "expected": 24162.57497
+    },
+    {
+      "id": "s2_price_5",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 5",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_4) / s2_removal_5)",
+      "expected": 913.5202128
+    },
+    {
+      "id": "s2_removal_6",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 6 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 5 + (demand_b - demand_m * s2_price_5) / s2_price_5",
+      "expected": 28070.28881
+    },
+    {
+      "id": "s2_price_6",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 6",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_5) / s2_removal_6)",
+      "expected": 887.5140814
+    },
+    {
+      "id": "s2_removal_7",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 7 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 6 + (demand_b - demand_m * s2_price_6) / s2_price_6",
+      "expected": 32232.28583
+    },
+    {
+      "id": "s2_price_7",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 7",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_6) / s2_removal_7)",
+      "expected": 861.6655731
+    },
+    {
+      "id": "s2_removal_8",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 8 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 7 + (demand_b - demand_m * s2_price_7) / s2_price_7",
+      "expected": 36616.95199
+    },
+    {
+      "id": "s2_price_8",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 8",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_7) / s2_removal_8)",
+      "expected": 836.136961
+    },
+    {
+      "id": "s2_removal_9",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 9 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 8 + (demand_b - demand_m * s2_price_8) / s2_price_8",
+      "expected": 41213.93786
+    },
+    {
+      "id": "s2_price_9",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 9",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_8) / s2_removal_9)",
+      "expected": 811.01045
+    },
+    {
+      "id": "s2_removal_10",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 10 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 9 + (demand_b - demand_m * s2_price_9) / s2_price_9",
+      "expected": 46022.44204
+    },
+    {
+      "id": "s2_price_10",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 10",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_9) / s2_removal_10)",
+      "expected": 786.3305138
+    },
+    {
+      "id": "s2_removal_11",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 11 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 10 + (demand_b - demand_m * s2_price_10) / s2_price_10",
+      "expected": 51046.45031
+    },
+    {
+      "id": "s2_price_11",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 11",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_10) / s2_removal_11)",
+      "expected": 762.1224051
+    },
+    {
+      "id": "s2_removal_12",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 12 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 11 + (demand_b - demand_m * s2_price_11) / s2_price_11",
+      "expected": 56292.64027
+    },
+    {
+      "id": "s2_price_12",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 12",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_11) / s2_removal_12)",
+      "expected": 738.4008857
+    },
+    {
+      "id": "s2_removal_13",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 13 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 12 + (demand_b - demand_m * s2_price_12) / s2_price_12",
+      "expected": 61769.39359
+    },
+    {
+      "id": "s2_price_13",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 13",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_12) / s2_removal_13)",
+      "expected": 715.1746197
+    },
+    {
+      "id": "s2_removal_14",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 14 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 13 + (demand_b - demand_m * s2_price_13) / s2_price_13",
+      "expected": 67486.30544
+    },
+    {
+      "id": "s2_price_14",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 14",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_13) / s2_removal_14)",
+      "expected": 692.4485127
+    },
+    {
+      "id": "s2_removal_15",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 15 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 14 + (demand_b - demand_m * s2_price_14) / s2_price_14",
+      "expected": 73453.93297
+    },
+    {
+      "id": "s2_price_15",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 15",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_14) / s2_removal_15)",
+      "expected": 670.2250187
+    },
+    {
+      "id": "s2_removal_16",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 16 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 15 + (demand_b - demand_m * s2_price_15) / s2_price_15",
+      "expected": 79683.66599
+    },
+    {
+      "id": "s2_price_16",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 16",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_15) / s2_removal_16)",
+      "expected": 648.5049013
+    },
+    {
+      "id": "s2_removal_17",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 17 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 16 + (demand_b - demand_m * s2_price_16) / s2_price_16",
+      "expected": 86187.66362
+    },
+    {
+      "id": "s2_price_17",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 17",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_16) / s2_removal_17)",
+      "expected": 627.2876951
+    },
+    {
+      "id": "s2_removal_18",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 18 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 17 + (demand_b - demand_m * s2_price_17) / s2_price_17",
+      "expected": 92978.82853
+    },
+    {
+      "id": "s2_price_18",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 18",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_17) / s2_removal_18)",
+      "expected": 606.5719953
+    },
+    {
+      "id": "s2_removal_19",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 19 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 18 + (demand_b - demand_m * s2_price_18) / s2_price_18",
+      "expected": 100070.8036
+    },
+    {
+      "id": "s2_price_19",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 19",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_18) / s2_removal_19)",
+      "expected": 586.3556446
+    },
+    {
+      "id": "s2_removal_20",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 20 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 19 + (demand_b - demand_m * s2_price_19) / s2_price_19",
+      "expected": 107477.9826
+    },
+    {
+      "id": "s2_price_20",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 20",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_19) / s2_removal_20)",
+      "expected": 566.6358602
+    },
+    {
+      "id": "s2_removal_21",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 21 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 20 + (demand_b - demand_m * s2_price_20) / s2_price_20",
+      "expected": 115215.5307
+    },
+    {
+      "id": "s2_price_21",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 21",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_20) / s2_removal_21)",
+      "expected": 547.4093206
+    },
+    {
+      "id": "s2_removal_22",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 22 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 21 + (demand_b - demand_m * s2_price_21) / s2_price_21",
+      "expected": 123299.4114
+    },
+    {
+      "id": "s2_price_22",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 22",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_21) / s2_removal_22)",
+      "expected": 528.6722294
+    },
+    {
+      "id": "s2_removal_23",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 23 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 22 + (demand_b - demand_m * s2_price_22) / s2_price_22",
+      "expected": 131746.4186
+    },
+    {
+      "id": "s2_price_23",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 23",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_22) / s2_removal_23)",
+      "expected": 510.4203628
+    },
+    {
+      "id": "s2_removal_24",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 24 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 23 + (demand_b - demand_m * s2_price_23) / s2_price_23",
+      "expected": 140574.2124
+    },
+    {
+      "id": "s2_price_24",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 24",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_23) / s2_removal_24)",
+      "expected": 492.6491063
+    },
+    {
+      "id": "s2_removal_25",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 25 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 24 + (demand_b - demand_m * s2_price_24) / s2_price_24",
+      "expected": 149801.3593
+    },
+    {
+      "id": "s2_price_25",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 25",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_24) / s2_removal_25)",
+      "expected": 475.3534857
+    },
+    {
+      "id": "s2_removal_26",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 26 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 25 + (demand_b - demand_m * s2_price_25) / s2_price_25",
+      "expected": 159447.3746
+    },
+    {
+      "id": "s2_price_26",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 26",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_25) / s2_removal_26)",
+      "expected": 458.528193
+    },
+    {
+      "id": "s2_removal_27",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 27 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 26 + (demand_b - demand_m * s2_price_26) / s2_price_26",
+      "expected": 169532.7683
+    },
+    {
+      "id": "s2_price_27",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 27",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_26) / s2_removal_27)",
+      "expected": 442.1676087
+    },
+    {
+      "id": "s2_removal_28",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 28 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 27 + (demand_b - demand_m * s2_price_27) / s2_price_27",
+      "expected": 180079.0937
+    },
+    {
+      "id": "s2_price_28",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 28",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_27) / s2_removal_28)",
+      "expected": 426.2658227
+    },
+    {
+      "id": "s2_removal_29",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 29 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 28 + (demand_b - demand_m * s2_price_28) / s2_price_28",
+      "expected": 191108.9988
+    },
+    {
+      "id": "s2_price_29",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 29",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_28) / s2_removal_29)",
+      "expected": 410.8166543
+    },
+    {
+      "id": "s2_removal_30",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): CO₂ removed in year 30 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) * (1 + baseline_growth) ^ 29 + (demand_b - demand_m * s2_price_29) / s2_price_29",
+      "expected": 202646.2808
+    },
+    {
+      "id": "s2_price_30",
+      "section": "s2",
+      "label": "Scenario 2 (a purchase in year 1 only): price of a tonne in year 30",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s2_price_29) / s2_removal_30)",
+      "expected": 395.8136696
+    },
+    {
+      "id": "s3_removal_1",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 1 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 1 + (demand_b - demand_m * starting_cost) / starting_cost + offset_dollars / starting_cost",
+      "expected": 8945.454545,
+      "explainer": "As scenario 2, but $5 million is spent in every year at last year's price, and capacity grows at 10% every year."
+    },
+    {
+      "id": "s3_price_1",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 1",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * starting_cost) / (s3_removal_1 - offset_dollars / starting_cost))",
+      "expected": 1000,
+      "explainer": "Giving Green's price: the baseline budget plus the extra demand, over the tonnes they remove (purchased tonnes are not in it), never below the floor. Falling prices are the learning: the same money removes more as capacity grows."
+    },
+    {
+      "id": "s3_removal_2",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 2 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 2 + (demand_b - demand_m * s3_price_1) / s3_price_1 + offset_dollars / s3_price_1",
+      "expected": 20840
+    },
+    {
+      "id": "s3_price_2",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 2",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_1) / (s3_removal_2 - offset_dollars / s3_price_1))",
+      "expected": 972.2222222
+    },
+    {
+      "id": "s3_removal_3",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 3 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 3 + (demand_b - demand_m * s3_price_2) / s3_price_2 + offset_dollars / s3_price_2",
+      "expected": 24924
+    },
+    {
+      "id": "s3_price_3",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 3",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_2) / (s3_removal_3 - offset_dollars / s3_price_2))",
+      "expected": 932.9873248
+    },
+    {
+      "id": "s3_removal_4",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 4 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 4 + (demand_b - demand_m * s3_price_3) / s3_price_3 + offset_dollars / s3_price_3",
+      "expected": 30906.46623
+    },
+    {
+      "id": "s3_price_4",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 4",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_3) / (s3_removal_4 - offset_dollars / s3_price_3))",
+      "expected": 891.3412235
+    },
+    {
+      "id": "s3_removal_5",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 5 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 5 + (demand_b - demand_m * s3_price_4) / s3_price_4 + offset_dollars / s3_price_4",
+      "expected": 37802.04522
+    },
+    {
+      "id": "s3_price_5",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 5",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_4) / (s3_removal_5 - offset_dollars / s3_price_4))",
+      "expected": 849.6527889
+    },
+    {
+      "id": "s3_removal_6",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 6 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 6 + (demand_b - demand_m * s3_price_5) / s3_price_5 + offset_dollars / s3_price_5",
+      "expected": 45382.11456
+    },
+    {
+      "id": "s3_price_6",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 6",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_5) / (s3_removal_6 - offset_dollars / s3_price_5))",
+      "expected": 808.6159432
+    },
+    {
+      "id": "s3_removal_7",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 7 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 7 + (demand_b - demand_m * s3_price_6) / s3_price_6 + offset_dollars / s3_price_6",
+      "expected": 53616.67858
+    },
+    {
+      "id": "s3_price_7",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 7",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_6) / (s3_removal_7 - offset_dollars / s3_price_6))",
+      "expected": 768.4952699
+    },
+    {
+      "id": "s3_removal_8",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 8 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 8 + (demand_b - demand_m * s3_price_7) / s3_price_7 + offset_dollars / s3_price_7",
+      "expected": 62531.12236
+    },
+    {
+      "id": "s3_price_8",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 8",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_7) / (s3_removal_8 - offset_dollars / s3_price_7))",
+      "expected": 729.4170853
+    },
+    {
+      "id": "s3_removal_9",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 9 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 9 + (demand_b - demand_m * s3_price_8) / s3_price_8 + offset_dollars / s3_price_8",
+      "expected": 72172.46623
+    },
+    {
+      "id": "s3_price_9",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 9",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_8) / (s3_removal_9 - offset_dollars / s3_price_8))",
+      "expected": 691.4532534
+    },
+    {
+      "id": "s3_removal_10",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 10 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 10 + (demand_b - demand_m * s3_price_9) / s3_price_9 + offset_dollars / s3_price_9",
+      "expected": 82599.86991
+    },
+    {
+      "id": "s3_price_10",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 10",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_9) / (s3_removal_10 - offset_dollars / s3_price_9))",
+      "expected": 654.6501003
+    },
+    {
+      "id": "s3_removal_11",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 11 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 11 + (demand_b - demand_m * s3_price_10) / s3_price_10 + offset_dollars / s3_price_10",
+      "expected": 93881.69571
+    },
+    {
+      "id": "s3_price_11",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 11",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_10) / (s3_removal_11 - offset_dollars / s3_price_10))",
+      "expected": 619.0398369
+    },
+    {
+      "id": "s3_removal_12",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 12 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 12 + (demand_b - demand_m * s3_price_11) / s3_price_11 + offset_dollars / s3_price_11",
+      "expected": 106094.7338
+    },
+    {
+      "id": "s3_price_12",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 12",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_11) / (s3_removal_12 - offset_dollars / s3_price_11))",
+      "expected": 584.6455546
+    },
+    {
+      "id": "s3_removal_13",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 13 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 13 + (demand_b - demand_m * s3_price_12) / s3_price_12 + offset_dollars / s3_price_12",
+      "expected": 119324.2787
+    },
+    {
+      "id": "s3_price_13",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 13",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_12) / (s3_removal_13 - offset_dollars / s3_price_12))",
+      "expected": 551.48359
+    },
+    {
+      "id": "s3_removal_14",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 14 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 14 + (demand_b - demand_m * s3_price_13) / s3_price_13 + offset_dollars / s3_price_13",
+      "expected": 133664.6067
+    },
+    {
+      "id": "s3_price_14",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 14",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_13) / (s3_removal_14 - offset_dollars / s3_price_13))",
+      "expected": 519.5647217
+    },
+    {
+      "id": "s3_removal_15",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 15 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 15 + (demand_b - demand_m * s3_price_14) / s3_price_14 + offset_dollars / s3_price_14",
+      "expected": 149219.6843
+    },
+    {
+      "id": "s3_price_15",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 15",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_14) / (s3_removal_15 - offset_dollars / s3_price_14))",
+      "expected": 488.8948197
+    },
+    {
+      "id": "s3_removal_16",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 16 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 16 + (demand_b - demand_m * s3_price_15) / s3_price_15 + offset_dollars / s3_price_15",
+      "expected": 166104.0382
+    },
+    {
+      "id": "s3_price_16",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 16",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_15) / (s3_removal_16 - offset_dollars / s3_price_15))",
+      "expected": 459.4752311
+    },
+    {
+      "id": "s3_removal_17",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 17 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 17 + (demand_b - demand_m * s3_price_16) / s3_price_16 + offset_dollars / s3_price_16",
+      "expected": 184443.762
+    },
+    {
+      "id": "s3_price_17",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 17",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_16) / (s3_removal_17 - offset_dollars / s3_price_16))",
+      "expected": 431.3030406
+    },
+    {
+      "id": "s3_removal_18",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 18 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 18 + (demand_b - demand_m * s3_price_17) / s3_price_17 + offset_dollars / s3_price_17",
+      "expected": 204377.6515
+    },
+    {
+      "id": "s3_price_18",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 18",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_17) / (s3_removal_18 - offset_dollars / s3_price_17))",
+      "expected": 404.3712754
+    },
+    {
+      "id": "s3_removal_19",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 19 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 19 + (demand_b - demand_m * s3_price_18) / s3_price_18 + offset_dollars / s3_price_18",
+      "expected": 226058.4691
+    },
+    {
+      "id": "s3_price_19",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 19",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_18) / (s3_removal_19 - offset_dollars / s3_price_18))",
+      "expected": 378.6690929
+    },
+    {
+      "id": "s3_removal_20",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 20 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 20 + (demand_b - demand_m * s3_price_19) / s3_price_19 + offset_dollars / s3_price_19",
+      "expected": 249654.3467
+    },
+    {
+      "id": "s3_price_20",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 20",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_19) / (s3_removal_20 - offset_dollars / s3_price_19))",
+      "expected": 354.1819702
+    },
+    {
+      "id": "s3_removal_21",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 21 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 21 + (demand_b - demand_m * s3_price_20) / s3_price_20 + offset_dollars / s3_price_20",
+      "expected": 275350.3338
+    },
+    {
+      "id": "s3_price_21",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 21",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_20) / (s3_removal_21 - offset_dollars / s3_price_20))",
+      "expected": 330.8919053
+    },
+    {
+      "id": "s3_removal_22",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 22 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 22 + (demand_b - demand_m * s3_price_21) / s3_price_21 + offset_dollars / s3_price_21",
+      "expected": 303350.1066
+    },
+    {
+      "id": "s3_price_22",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 22",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_21) / (s3_removal_22 - offset_dollars / s3_price_21))",
+      "expected": 308.7776363
+    },
+    {
+      "id": "s3_removal_23",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 23 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 23 + (demand_b - demand_m * s3_price_22) / s3_price_22 + offset_dollars / s3_price_22",
+      "expected": 333877.8501
+    },
+    {
+      "id": "s3_price_23",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 23",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_22) / (s3_removal_23 - offset_dollars / s3_price_22))",
+      "expected": 287.8148775
+    },
+    {
+      "id": "s3_removal_24",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 24 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 24 + (demand_b - demand_m * s3_price_23) / s3_price_23 + offset_dollars / s3_price_23",
+      "expected": 367180.3307
+    },
+    {
+      "id": "s3_price_24",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 24",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_23) / (s3_removal_24 - offset_dollars / s3_price_23))",
+      "expected": 267.9765737
+    },
+    {
+      "id": "s3_removal_25",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 25 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 25 + (demand_b - demand_m * s3_price_24) / s3_price_24 + offset_dollars / s3_price_24",
+      "expected": 403529.1776
+    },
+    {
+      "id": "s3_price_25",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 25",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_24) / (s3_removal_25 - offset_dollars / s3_price_24))",
+      "expected": 249.2331696
+    },
+    {
+      "id": "s3_removal_26",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 26 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 26 + (demand_b - demand_m * s3_price_25) / s3_price_25 + offset_dollars / s3_price_25",
+      "expected": 443223.3927
+    },
+    {
+      "id": "s3_price_26",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 26",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_25) / (s3_removal_26 - offset_dollars / s3_price_25))",
+      "expected": 231.5528907
+    },
+    {
+      "id": "s3_removal_27",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 27 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 27 + (demand_b - demand_m * s3_price_26) / s3_price_26 + offset_dollars / s3_price_26",
+      "expected": 486592.1125
+    },
+    {
+      "id": "s3_price_27",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 27",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_26) / (s3_removal_27 - offset_dollars / s3_price_26))",
+      "expected": 214.9020334
+    },
+    {
+      "id": "s3_removal_28",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 28 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 28 + (demand_b - demand_m * s3_price_27) / s3_price_27 + offset_dollars / s3_price_27",
+      "expected": 533997.6448
+    },
+    {
+      "id": "s3_price_28",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 28",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_27) / (s3_removal_28 - offset_dollars / s3_price_27))",
+      "expected": 199.2452595
+    },
+    {
+      "id": "s3_removal_29",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 29 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 29 + (demand_b - demand_m * s3_price_28) / s3_price_28 + offset_dollars / s3_price_28",
+      "expected": 585838.8102
+    },
+    {
+      "id": "s3_price_29",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 29",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_28) / (s3_removal_29 - offset_dollars / s3_price_28))",
+      "expected": 184.545891
+    },
+    {
+      "id": "s3_removal_30",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): CO₂ removed in year 30 (tonnes)",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "baseline_removal * (1 + growth_with_offsets) ^ 30 + (demand_b - demand_m * s3_price_29) / s3_price_29 + offset_dollars / s3_price_29",
+      "expected": 642554.615
+    },
+    {
+      "id": "s3_price_30",
+      "section": "s3",
+      "label": "Scenario 3 (a purchase every year): price of a tonne in year 30",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "max(price_floor, (baseline_budget + demand_b - demand_m * s3_price_29) / (s3_removal_30 - offset_dollars / s3_price_29))",
+      "expected": 170.7662026
+    },
+    {
+      "id": "cost_once_10",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 10, purchase once, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / (sum(s2_removal_1, s2_removal_2, s2_removal_3, s2_removal_4, s2_removal_5, s2_removal_6, s2_removal_7, s2_removal_8, s2_removal_9, s2_removal_10) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10))",
+      "expected": 107.4869118,
+      "explainer": "Giving Green's Table 1: the $5 million over every extra tonne scenario 2 removes by this year compared with scenario 1, including the tonnes other buyers pay for. Giving Green's \"most generous scenario\" is the 30-year one, about $25 a tonne."
+    },
+    {
+      "id": "cost_yearly_10",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 10, purchase every year, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 10 / (sum(s3_removal_1, s3_removal_2, s3_removal_3, s3_removal_4, s3_removal_5, s3_removal_6, s3_removal_7, s3_removal_8, s3_removal_9, s3_removal_10) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10))",
+      "expected": 232.3625749,
+      "explainer": "The $5 million a year for this many years (as the sheet has it, the year-0 column included in the count) over the extra tonnes of scenario 3 against scenario 1."
+    },
+    {
+      "id": "cost_once_20",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 20, purchase once, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / (sum(s2_removal_1, s2_removal_2, s2_removal_3, s2_removal_4, s2_removal_5, s2_removal_6, s2_removal_7, s2_removal_8, s2_removal_9, s2_removal_10, s2_removal_11, s2_removal_12, s2_removal_13, s2_removal_14, s2_removal_15, s2_removal_16, s2_removal_17, s2_removal_18, s2_removal_19, s2_removal_20) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10, s1_removal_11, s1_removal_12, s1_removal_13, s1_removal_14, s1_removal_15, s1_removal_16, s1_removal_17, s1_removal_18, s1_removal_19, s1_removal_20))",
+      "expected": 47.29501879
+    },
+    {
+      "id": "cost_yearly_20",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 20, purchase every year, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 20 / (sum(s3_removal_1, s3_removal_2, s3_removal_3, s3_removal_4, s3_removal_5, s3_removal_6, s3_removal_7, s3_removal_8, s3_removal_9, s3_removal_10, s3_removal_11, s3_removal_12, s3_removal_13, s3_removal_14, s3_removal_15, s3_removal_16, s3_removal_17, s3_removal_18, s3_removal_19, s3_removal_20) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10, s1_removal_11, s1_removal_12, s1_removal_13, s1_removal_14, s1_removal_15, s1_removal_16, s1_removal_17, s1_removal_18, s1_removal_19, s1_removal_20))",
+      "expected": 88.43620254
+    },
+    {
+      "id": "cost_once_30",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 30, purchase once, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / (sum(s2_removal_1, s2_removal_2, s2_removal_3, s2_removal_4, s2_removal_5, s2_removal_6, s2_removal_7, s2_removal_8, s2_removal_9, s2_removal_10, s2_removal_11, s2_removal_12, s2_removal_13, s2_removal_14, s2_removal_15, s2_removal_16, s2_removal_17, s2_removal_18, s2_removal_19, s2_removal_20, s2_removal_21, s2_removal_22, s2_removal_23, s2_removal_24, s2_removal_25, s2_removal_26, s2_removal_27, s2_removal_28, s2_removal_29, s2_removal_30) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10, s1_removal_11, s1_removal_12, s1_removal_13, s1_removal_14, s1_removal_15, s1_removal_16, s1_removal_17, s1_removal_18, s1_removal_19, s1_removal_20, s1_removal_21, s1_removal_22, s1_removal_23, s1_removal_24, s1_removal_25, s1_removal_26, s1_removal_27, s1_removal_28, s1_removal_29, s1_removal_30))",
+      "expected": 25.41996988
+    },
+    {
+      "id": "cost_yearly_30",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 30, purchase every year, no discounting",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 30 / (sum(s3_removal_1, s3_removal_2, s3_removal_3, s3_removal_4, s3_removal_5, s3_removal_6, s3_removal_7, s3_removal_8, s3_removal_9, s3_removal_10, s3_removal_11, s3_removal_12, s3_removal_13, s3_removal_14, s3_removal_15, s3_removal_16, s3_removal_17, s3_removal_18, s3_removal_19, s3_removal_20, s3_removal_21, s3_removal_22, s3_removal_23, s3_removal_24, s3_removal_25, s3_removal_26, s3_removal_27, s3_removal_28, s3_removal_29, s3_removal_30) - sum(s1_removal_1, s1_removal_2, s1_removal_3, s1_removal_4, s1_removal_5, s1_removal_6, s1_removal_7, s1_removal_8, s1_removal_9, s1_removal_10, s1_removal_11, s1_removal_12, s1_removal_13, s1_removal_14, s1_removal_15, s1_removal_16, s1_removal_17, s1_removal_18, s1_removal_19, s1_removal_20, s1_removal_21, s1_removal_22, s1_removal_23, s1_removal_24, s1_removal_25, s1_removal_26, s1_removal_27, s1_removal_28, s1_removal_29, s1_removal_30))",
+      "expected": 37.18598358
+    },
+    {
+      "id": "cost_once_10_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 10, purchase once, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / npv(gg_discount_rate, s2_removal_1 - s1_removal_1, s2_removal_2 - s1_removal_2, s2_removal_3 - s1_removal_3, s2_removal_4 - s1_removal_4, s2_removal_5 - s1_removal_5, s2_removal_6 - s1_removal_6, s2_removal_7 - s1_removal_7, s2_removal_8 - s1_removal_8, s2_removal_9 - s1_removal_9, s2_removal_10 - s1_removal_10)",
+      "expected": 125.5491608,
+      "explainer": "As above, with each year's tonnes discounted at Giving Green's 3% from year 0; the money is not discounted."
+    },
+    {
+      "id": "cost_yearly_10_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 10, purchase every year, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 10 / npv(gg_discount_rate, s3_removal_1 - s1_removal_1, s3_removal_2 - s1_removal_2, s3_removal_3 - s1_removal_3, s3_removal_4 - s1_removal_4, s3_removal_5 - s1_removal_5, s3_removal_6 - s1_removal_6, s3_removal_7 - s1_removal_7, s3_removal_8 - s1_removal_8, s3_removal_9 - s1_removal_9, s3_removal_10 - s1_removal_10)",
+      "expected": 284.6045639
+    },
+    {
+      "id": "cost_once_20_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 20, purchase once, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / npv(gg_discount_rate, s2_removal_1 - s1_removal_1, s2_removal_2 - s1_removal_2, s2_removal_3 - s1_removal_3, s2_removal_4 - s1_removal_4, s2_removal_5 - s1_removal_5, s2_removal_6 - s1_removal_6, s2_removal_7 - s1_removal_7, s2_removal_8 - s1_removal_8, s2_removal_9 - s1_removal_9, s2_removal_10 - s1_removal_10, s2_removal_11 - s1_removal_11, s2_removal_12 - s1_removal_12, s2_removal_13 - s1_removal_13, s2_removal_14 - s1_removal_14, s2_removal_15 - s1_removal_15, s2_removal_16 - s1_removal_16, s2_removal_17 - s1_removal_17, s2_removal_18 - s1_removal_18, s2_removal_19 - s1_removal_19, s2_removal_20 - s1_removal_20)",
+      "expected": 64.91184486
+    },
+    {
+      "id": "cost_yearly_20_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 20, purchase every year, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 20 / npv(gg_discount_rate, s3_removal_1 - s1_removal_1, s3_removal_2 - s1_removal_2, s3_removal_3 - s1_removal_3, s3_removal_4 - s1_removal_4, s3_removal_5 - s1_removal_5, s3_removal_6 - s1_removal_6, s3_removal_7 - s1_removal_7, s3_removal_8 - s1_removal_8, s3_removal_9 - s1_removal_9, s3_removal_10 - s1_removal_10, s3_removal_11 - s1_removal_11, s3_removal_12 - s1_removal_12, s3_removal_13 - s1_removal_13, s3_removal_14 - s1_removal_14, s3_removal_15 - s1_removal_15, s3_removal_16 - s1_removal_16, s3_removal_17 - s1_removal_17, s3_removal_18 - s1_removal_18, s3_removal_19 - s1_removal_19, s3_removal_20 - s1_removal_20)",
+      "expected": 135.200986
+    },
+    {
+      "id": "cost_once_30_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 30, purchase once, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars / npv(gg_discount_rate, s2_removal_1 - s1_removal_1, s2_removal_2 - s1_removal_2, s2_removal_3 - s1_removal_3, s2_removal_4 - s1_removal_4, s2_removal_5 - s1_removal_5, s2_removal_6 - s1_removal_6, s2_removal_7 - s1_removal_7, s2_removal_8 - s1_removal_8, s2_removal_9 - s1_removal_9, s2_removal_10 - s1_removal_10, s2_removal_11 - s1_removal_11, s2_removal_12 - s1_removal_12, s2_removal_13 - s1_removal_13, s2_removal_14 - s1_removal_14, s2_removal_15 - s1_removal_15, s2_removal_16 - s1_removal_16, s2_removal_17 - s1_removal_17, s2_removal_18 - s1_removal_18, s2_removal_19 - s1_removal_19, s2_removal_20 - s1_removal_20, s2_removal_21 - s1_removal_21, s2_removal_22 - s1_removal_22, s2_removal_23 - s1_removal_23, s2_removal_24 - s1_removal_24, s2_removal_25 - s1_removal_25, s2_removal_26 - s1_removal_26, s2_removal_27 - s1_removal_27, s2_removal_28 - s1_removal_28, s2_removal_29 - s1_removal_29, s2_removal_30 - s1_removal_30)",
+      "expected": 41.82854466
+    },
+    {
+      "id": "cost_yearly_30_discounted",
+      "section": "table1",
+      "label": "Cost per extra tonne removed by year 30, purchase every year, tonnes discounted at Giving Green's rate",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "offset_dollars * 30 / npv(gg_discount_rate, s3_removal_1 - s1_removal_1, s3_removal_2 - s1_removal_2, s3_removal_3 - s1_removal_3, s3_removal_4 - s1_removal_4, s3_removal_5 - s1_removal_5, s3_removal_6 - s1_removal_6, s3_removal_7 - s1_removal_7, s3_removal_8 - s1_removal_8, s3_removal_9 - s1_removal_9, s3_removal_10 - s1_removal_10, s3_removal_11 - s1_removal_11, s3_removal_12 - s1_removal_12, s3_removal_13 - s1_removal_13, s3_removal_14 - s1_removal_14, s3_removal_15 - s1_removal_15, s3_removal_16 - s1_removal_16, s3_removal_17 - s1_removal_17, s3_removal_18 - s1_removal_18, s3_removal_19 - s1_removal_19, s3_removal_20 - s1_removal_20, s3_removal_21 - s1_removal_21, s3_removal_22 - s1_removal_22, s3_removal_23 - s1_removal_23, s3_removal_24 - s1_removal_24, s3_removal_25 - s1_removal_25, s3_removal_26 - s1_removal_26, s3_removal_27 - s1_removal_27, s3_removal_28 - s1_removal_28, s3_removal_29 - s1_removal_29, s3_removal_30 - s1_removal_30)",
+      "expected": 72.28843707
+    },
+    {
+      "id": "retail_price",
+      "domain": "positive",
+      "section": "bottom",
+      "label": "Climeworks' retail price for a tonne of CO₂ removed (2022)",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "value": 1200,
+      "kind": "observed",
+      "source": {
+        "title": "Giving Green, Climeworks (recommendation last updated November 2022)",
+        "url": "https://www.givinggreen.earth/research/climeworks",
+        "quote": "It currently costs around $1200 for a retail purchaser to remove a ton of CO2 with Climeworks; corporate prices are confidential and depend on parameters such as volume and length of commitment."
+      },
+      "explainer": "Giving Green's latest figure for what a retail buyer pays Climeworks per tonne, from its November 2022 update; its 2021 model used $1,100. Corporate prices are confidential."
+    },
+    {
+      "id": "cost_per_tonne",
+      "section": "bottom",
+      "label": "Cost per tonne of CO₂ removed directly",
+      "format": "usd",
+      "unit": "$ per t CO₂",
+      "formula": "retail_price",
+      "expected": 1200,
+      "explainer": "Giving Green's bottom line for what a dollar buys today: the price per tonne removed directly, $1,200 (\"the main drawback of Climeworks is that it is currently very expensive ($1200/ton)\"). Giving Green gives no best guess for the long-run effect: its Table 1 above is twelve scenarios, from $25 a tonne (purchase once, no discounting, 30 years, which it calls \"the most generous scenario\") to $285, and it has \"low confidence in the exact outputs of the model\". So this direct price is taken as its best guess, and our view adds the long-run effect from Giving Green's own model at the site's rules (below)."
+    },
+    {
+      "id": "market_extra_tco2e",
+      "section": "market",
+      "label": "Extra tonnes removed over 30 years because of the purchase, beyond the tonnes bought, discounted to the purchase year",
+      "format": "integer",
+      "unit": "t CO₂",
+      "formula": "npv($discount_rate, s2_removal_1 - s1_removal_1, s2_removal_2 - s1_removal_2, s2_removal_3 - s1_removal_3, s2_removal_4 - s1_removal_4, s2_removal_5 - s1_removal_5, s2_removal_6 - s1_removal_6, s2_removal_7 - s1_removal_7, s2_removal_8 - s1_removal_8, s2_removal_9 - s1_removal_9, s2_removal_10 - s1_removal_10, s2_removal_11 - s1_removal_11, s2_removal_12 - s1_removal_12, s2_removal_13 - s1_removal_13, s2_removal_14 - s1_removal_14, s2_removal_15 - s1_removal_15, s2_removal_16 - s1_removal_16, s2_removal_17 - s1_removal_17, s2_removal_18 - s1_removal_18, s2_removal_19 - s1_removal_19, s2_removal_20 - s1_removal_20, s2_removal_21 - s1_removal_21, s2_removal_22 - s1_removal_22, s2_removal_23 - s1_removal_23, s2_removal_24 - s1_removal_24, s2_removal_25 - s1_removal_25, s2_removal_26 - s1_removal_26, s2_removal_27 - s1_removal_27, s2_removal_28 - s1_removal_28, s2_removal_29 - s1_removal_29, s2_removal_30 - s1_removal_30) * (1 + $discount_rate) - offset_dollars / starting_cost",
+      "explainer": "Giving Green's scenario 2 against scenario 1, which is what a one-off purchase is: every extra tonne removed in years 1 to 30, each discounted at the site's rate under Your values from year 1, the year of the purchase, less the tonnes the purchase itself buys (counted in the next section). Giving Green's own model, inputs and years; only the discount rate is the site's (Giving Green's discounted columns use 3%; its headline $25 uses none). About 6% of these tonnes are removed with Climeworks' own baseline budget, which its faster growth makes cheaper, and the rest with the money of buyers drawn in by the lower prices (our decomposition at the defaults)."
+    },
+    {
+      "id": "market_tco2e_per_dollar",
+      "section": "market",
+      "label": "Extra tonnes removed later per dollar of purchases, discounted",
+      "format": "small",
+      "unit": "t CO₂ per $",
+      "formula": "market_extra_tco2e / offset_dollars",
+      "explainer": "Per dollar of Giving Green's $5 million purchase."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "market",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the later tonnes are removed with other buyers' money, spent because the purchase lowered the price, and with Climeworks' own sales money, which the purchase made go further, as spending research changes. The purchase is credited this share of them; the rest stays with those who paid. Pinned to 100% in the evaluator view, which credits the purchase with them all as Giving Green does."
+    },
+    {
+      "id": "market_tco2e_counted_per_dollar",
+      "section": "market",
+      "label": "Extra tonnes removed later per dollar, counted at the purchase's share",
+      "format": "small",
+      "unit": "t CO₂ per $",
+      "formula": "market_tco2e_per_dollar * mobiliser_share"
+    },
+    {
+      "id": "years_until_avoided",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Years from the purchase until the tonnes bought are removed",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 10
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Heimildin, Climeworks' capture fails to cover its own emissions (15 May 2025)",
+        "url": "https://heimildin.is/grein/24581/",
+        "note": "Orca captured just over 2,400 tonnes from 2021 to 2024 against about 12,000 claimed; Mammoth captured 105 tonnes in its first ten months; a third of the credits Mammoth is expected to capture over 25 years were already sold."
+      },
+      "explainer": "Our judgment. Climeworks sells removal ahead of capture and delivers it as its plants capture CO₂; its plants have captured far less than their rated capacity (Heimildin's 2025 analysis of Climeworks' own figures), so a tonne bought today may be removed years later: best guess 3 years, 1 to 10. Giving Green counts the tonne at once. The site discounts every future benefit at the rate under Your values, in both views (an evaluator stating dollars per tonne takes no view on discounting); the heat deaths a tonne avoids are discounted again from the year it is removed, in the site's climate conversion. The later tonnes of the long-run effect are discounted year by year above."
+    },
+    {
+      "id": "direct_tco2e_per_dollar",
+      "section": "per_dollar",
+      "label": "Tonnes bought per dollar, discounted for the wait until they are removed",
+      "format": "small",
+      "unit": "t CO₂ per $",
+      "formula": "1 / cost_per_tonne * (1 + $discount_rate) ^ -years_until_avoided",
+      "explainer": "One over Giving Green's price per tonne, discounted for the wait until delivery. Own delivery: the buyer pays the full price of these tonnes, so they are credited in full."
+    },
+    {
+      "id": "tco2e_per_dollar",
+      "section": "per_dollar",
+      "label": "Tonnes of CO₂ removed per dollar",
+      "format": "small",
+      "unit": "t CO₂ per $",
+      "formula": "direct_tco2e_per_dollar + market_tco2e_counted_per_dollar",
+      "explainer": "The tonnes bought plus the purchase's share of the tonnes removed later as the market grows. The site turns these tonnes into years of healthy life through the deaths they avoid: \"Deaths caused by one more tonne of CO₂\", its heat part discounted over \"Years until the heat deaths from a tonne of CO₂\" for every tonne, and its air-pollution part times \"Air pollution these tonnes cut\" below (none here)."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "per_dollar",
+      "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "0",
+      "explainer": "The row the site's climate conversion reads (docs/normalization.md 2.5): the air-pollution deaths each tonne avoids, as a multiple of the world average behind the shared rate. 0: these tonnes are pulled from the air and stored underground, so no fuel goes unburned and no smoke is cut. Climeworks' plants in Iceland run on geothermal power, so their own energy use adds none either."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "per_dollar",
+      "label": "Air-pollution deaths averted per tonne, counted directly by the evaluator (none here)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "A row every climate model has, which the site's conversion reads (docs/normalization.md 2.5): deaths the evaluator counts itself per tonne. Giving Green counts none for Climeworks, so 0."
+    },
+    {
+      "id": "methane_share",
+      "section": "per_dollar",
+      "label": "Share of these tonnes that are methane",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "The share of these tonnes (in CO₂e) that is methane, which the site's climate conversion values by methane's own timing (docs/normalization.md 2.5). 0: direct air capture removes CO₂ only."
+    }
+  ],
+  "output": {
+    "row": "tco2e_per_dollar",
+    "unit": "tco2e",
+    "label": "Tonnes of CO₂ removed per dollar",
+    "native": {
+      "row": "cost_per_tonne",
+      "unit": "$ per tonne CO₂"
+    }
+  }
+}

@@ -64,6 +64,9 @@ const OVERRIDES: Record<string, string> = {
   "rahi-impact": "https://aidan-alexander.github.io/aim-charity-directory/img/logos/setuwelt-8c93785640.webp",
   // Its site sits behind a bot wall (Imperva) for every fetcher: the logo it gave the Endaoment giving platform.
   "sierra-club-foundation": "https://storage.googleapis.com/endaoment-static/org-logos/org_logo_261da727-0850-473b-8581-b52932720e15.webp",
+  // Its site (NationBuilder) sits behind a Cloudflare wall and its best icon is 22px: the logo it gave the
+  // EthicalJobs job board (2026-12-10).
+  "original-power": "https://static.ethicaljobs.com.au/media/1616564246_hFXn5_.jpg",
 };
 
 /** Logos checked by eye and found unusable at 24-40px; these charities get the monogram instead. */
