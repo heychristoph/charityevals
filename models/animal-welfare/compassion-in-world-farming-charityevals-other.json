@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "compassion-in-world-farming",
   "owner": "charityevals",
-  "summary": "Besides corporate work and cage laws, Compassion in World Farming campaigns for farmed fish and against octopus farming, presses UK food companies and the UN to cut reliance on animal products (its END.IT petition reached a million signatures), and runs a benchmark of food companies' animal welfare for investors. We model these campaigns for its year to March 2026, about {{row:cost_total}} with fundraising: five new corporate fish welfare policies, England's promised law on fish at slaughter, an EU one, keeping the first octopus farm (withdrawn in July 2026) and others stopped, lasting shifts in meals in the UK and worldwide, and broilers and hens at the five companies whose benchmark Impact Rating rose, each with a share of the credit and, for laws and the finance branch's pledges, their cost (for laws, also their chance). The result is {{result}} years of healthy life per $1,000. The evidence is thin throughout: what the diet, UN and finance work changes is a stand-in judgment, the fish counts and the suffering of a farmed octopus are judgments, and every branch is discounted for missing data. At the site's values the two fish laws are small net harms (stunning costs more than a fish's gain); the good comes from the benchmark's companies, the diet work, the octopus campaign and the corporate fish policies. The biggest uncertainties are the benchmark companies' broilers and hens newly under better practice, the charity's credit shares, what the diet work changes, and the weight on a fish's and an octopus's suffering.",
+  "summary": "Besides corporate work and cage laws, Compassion in World Farming campaigns for farmed fish and against octopus farming, presses UK food companies and the UN to cut reliance on animal products (its END.IT petition reached a million signatures), and runs a benchmark of food companies' animal welfare for investors. We model these campaigns for its year to March 2026, about {{row:cost_total}} with fundraising: five new corporate fish welfare policies, England's promised law on fish at slaughter, an EU one, keeping the first octopus farm (withdrawn in July 2026) and others stopped, lasting shifts in meals in the UK and worldwide, broilers and hens at the five companies whose benchmark Impact Rating rose, and calves no longer shipped from Ireland to France once Stena Line left the route, each with a share of the credit and, for laws and the finance branch's pledges, their cost (for laws, also their chance). The result is {{result}} years of healthy life per $1,000. The evidence is thin throughout: what the diet, UN and finance work changes is a stand-in judgment, the fish counts and the suffering of a farmed octopus are judgments, and every branch is discounted for missing data. At the site's values the two fish laws are small net harms (stunning costs more than a fish's gain); the good comes from the benchmark's companies, the diet work, the octopus campaign and the corporate fish policies. The biggest uncertainties are the benchmark companies' broilers and hens newly under better practice, the charity's credit shares, what the diet work changes, and the weight on a fish's and an octopus's suffering.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Compassion in World Farming, other campaigns (fish and octopus, reducing animal products, END.IT and UN work, the finance sector), year to March 2026",
@@ -1659,6 +1659,181 @@
       "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay), the hens' part plus the broilers' part in one row so that the branch's credit (bb_attribution_share, through bb_total_adj) reaches the cost once. Hens: the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens). Broilers: the birds credited, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; the birds under the lower stocking density are the space-only part, @compliance_costs.broiler_space_only_cost_share of it). Valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The branch has no side effects of its own; the five companies' payers are valued at the UK stand-in."
     },
     {
+      "id": "le_calves_route",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Live exports: unweaned calves a year shipped on the Rosslare–Cherbourg route Stena Line left",
+      "format": "integer",
+      "value": {
+        "low": 150000,
+        "best": 200000,
+        "high": 260000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "FOUR PAWS UK, Stena Line ends calf exports from Ireland to France (7 July 2025)",
+        "url": "https://www.four-paws.org.uk/our-stories/campaign-successes/stena-line-ends-calf-exports",
+        "retrieved": "2026-12-10",
+        "quote": "In 2025 alone, the route transported more than 260,000 cattle, including over 200,000 unweaned calves."
+      },
+      "explainer": "A campaigner's count, not an official one: over 200,000 unweaned calves (260,000 cattle) on the route in 2025. 200,000, from 150,000 (the count overstated, or calves on other operators' sailings in it) to 260,000 (all its cattle).",
+      "unit": "calves / year"
+    },
+    {
+      "id": "le_share_not_displaced",
+      "domain": "share",
+      "section": "reach",
+      "label": "Live exports: share of those calves that no longer make the journey, lasting",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Irish Farmers Journal, Blow to calf exports as Stena cuts livestock from Rosslare to Cherbourg route (10 March 2025)",
+        "url": "https://www.farmersjournal.ie/blow-to-calf-exports-as-stena-cuts-livestock-from-rosslare-to-cherbourg-route-859563",
+        "quote": "exporter space will almost be cut in half",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment: Stena's Horizon was the largest ferry licensed for calves, and exporters lost about half their space; Brittany Ferries took calves on the route from March 2025 and Irish Ferries carries them still, so most calves found other sailings. Brittany Ferries' own exit from 1 September 2026 (announced in August 2026, after the year) tightens it further. The calves that no longer go are raised or killed in Ireland. 15%, from 3% to 40%."
+    },
+    {
+      "id": "le_calf_journey_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Live exports: an unweaned calf's export journey against the shared long cattle journey",
+      "format": "multiple",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "FOUR PAWS UK, No harbour for cruelty: Brittany Ferries ends live animal transport (5 August 2026)",
+        "url": "https://www.four-paws.org.uk/our-stories/blog-news/no-harbour-for-cruelty-brittany-ferries-ends-live-animal-transport",
+        "quote": "calves, some just a few weeks old, on journeys that could last up to 50 hours",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment: the shared long journey (sads_transport_cattle_long_2026) is about 30 hours for grown cattle; a calf of a few weeks travels up to 50 hours by road and sea with one milk feed at a French control post, and young calves cope worse with hunger, cold and motion. 1.5 times, from 1 to 3."
+    },
+    {
+      "id": "le_sads_per_calf",
+      "section": "effect",
+      "label": "Live exports: SADs averted per calf not exported (2026 SADs)",
+      "format": "number",
+      "formula": "le_calf_journey_multiple * (@sad_factors.sads_transport_cattle_long_2026 - @sad_factors.sads_transport_cattle_short_2026)",
+      "explainer": "The export journey less the short journey a calf kept in Ireland still makes (to a mart, a farm or slaughter), from the shared transport figures (rule cattle-transport). Its life after the journey is left out: raised in Ireland or in a Dutch or Spanish veal or beef unit, it is about as long and as hard.",
+      "unit": "SADs / calf"
+    },
+    {
+      "id": "le_raw",
+      "section": "effect",
+      "label": "Live exports: SADs averted before adjustments",
+      "format": "number",
+      "formula": "le_calves_route * le_share_not_displaced * le_sads_per_calf * discounted_years_pledges",
+      "explainer": "The calves a year no longer exported, times the journey spared, for the years a won company pledge counts (years_pledges: a ferry operator's decision is a company's, and lasts as one); already in effect, so no wait.",
+      "unit": "SADs"
+    },
+    {
+      "id": "le_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Live exports: validity of the reach and the change per animal",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the calf count is a campaigner's, not an official one (its own range is in le_calves_route). A calf's journey against grown cattle's is le_calf_journey_multiple, not cut again here. 85%, from 60% to 100%."
+    },
+    {
+      "id": "le_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Live exports: share of the change that wouldn't have come without the campaigns",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "FOUR PAWS UK, Stena Line ends calf exports from Ireland to France (7 July 2025)",
+        "url": "https://www.four-paws.org.uk/our-stories/campaign-successes/stena-line-ends-calf-exports",
+        "retrieved": "2026-12-10",
+        "quote": "In July 2025, Stena Line confirmed it would withdraw from the route"
+      },
+      "explainer": "Our judgment: Stena had already moved its largest licensed vessel off the route in March 2025 (Irish Farmers Journal, 10 March 2025), so the route's economics played a part; the campaigners' pressure on the ferry companies is the other. 50%, from 20% to 80%."
+    },
+    {
+      "id": "le_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Live exports: the charity's share of the credit, for its 2025/26 work",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Compassion in World Farming International, Report and Financial Statements for the year ended 31 March 2026 (audited group accounts)",
+        "url": "https://opencharities.uk/ew/1095050/files/2026-03-31-accounts.md",
+        "page": "Advancing the fight to end live animal exports",
+        "retrieved": "2026-12-10",
+        "quote": "We achieved a major breakthrough with ferry operator Stena Line ending live animal exports on routes from Ireland to France"
+      },
+      "explainer": "Our judgment: the charity claims the breakthrough, with FOUR PAWS and Welfarm in its international campaign; FOUR PAWS UK led the public pressure on Stena, with Ethical Farming Ireland and the Norwegian Animal Protection Alliance. 25%, from 10% to 40%."
+    },
+    {
+      "id": "le_attribution_share",
+      "section": "adjustments",
+      "label": "Live exports: share credited",
+      "format": "percent",
+      "formula": "le_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who did the same work, times the mobiliser's share for good done through the companies, governments or people who carry the change out (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "le_implementation_adj",
+      "section": "adjustments",
+      "label": "Live exports: share carried out",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the route closed in July 2025."
+    },
+    {
+      "id": "le_missing_data_adj",
+      "section": "adjustments",
+      "label": "Live exports: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): no one counted the calves that stopped going against what would have happened without the campaign."
+    },
+    {
+      "id": "le_total_adj",
+      "section": "adjustments",
+      "label": "Live exports: all adjustments",
+      "format": "small",
+      "formula": "le_evidence_adj * le_counterfactual_adj * le_attribution_share * le_implementation_adj * le_missing_data_adj"
+    },
+    {
+      "id": "le_outcome",
+      "section": "outcome",
+      "label": "Live exports: SADs averted (2026 SADs)",
+      "format": "number",
+      "formula": "le_raw * le_total_adj",
+      "explainer": "No analysis gives a cost (docs/normalization.md 2.21): the change's resource cost is the export premium Irish farmers lose on the calves kept at home, raised or killed there, and no study prices it for this route; a ferry operator's choice is a company's, and \"voluntary\" names only who pays.",
+      "unit": "SADs"
+    },
+    {
       "id": "meals_credited",
       "section": "outcome",
       "label": "Diet branches: meals not produced, after every adjustment",
@@ -1864,7 +2039,7 @@
       "section": "effect",
       "label": "SADs averted before adjustments, all branches",
       "format": "number",
-      "formula": "fc_raw + fu_raw + fe_raw + oc_raw + dt_raw + en_raw + bb_raw",
+      "formula": "fc_raw + fu_raw + fe_raw + oc_raw + dt_raw + en_raw + bb_raw + le_raw",
       "explainer": "The branches' animals times the shared SADs, each at its chance and discounted years.",
       "unit": "SADs"
     },
@@ -1924,7 +2099,7 @@
       "section": "adjustments",
       "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
       "format": "small",
-      "formula": "(fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) / downstream_value",
+      "formula": "(fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) / downstream_value",
       "explainer": "The outcome-weighted average of the branches' adjustments, for reading only: each branch applies its own."
     },
     {
@@ -1939,7 +2114,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment, signed shares of the modelled animal result. Good not modelled: the live-export campaign (the UK banned live exports for slaughter in 2024; the charity's awareness day spanned 21 countries) and investigations; the Czech carp campaign's effect on home slaughter; the FARMS standards banks adopt (BNP Paribas cites them); the nitrogen gains of raising fewer animals, and the fish not caught for an octopus farm's feed (small: forage fisheries are under quotas, so extra demand mostly moves fishmeal between uses): +12%. Harm: plant-based meals that replace dairy or beef rather than chicken or fish spare less than the reference meal, and a blocked farm may raise wild octopus catches a little: −2%. +10%, from −5% to +30%. A side effect, weighed by the shared slider.",
+      "explainer": "Our judgment, signed shares of the modelled animal result. Good not modelled: the rest of the live-export campaign (the awareness day across 21 countries, the call on Namibia, pressure on Brittany Ferries, which left the trade after the year; Stena Line's exit is the live-export branch; the UK's 2024 ban came before the year) and investigations; the Czech carp campaign's effect on home slaughter; the FARMS standards banks adopt (BNP Paribas cites them); the nitrogen gains of raising fewer animals, and the fish not caught for an octopus farm's feed (small: forage fisheries are under quotas, so extra demand mostly moves fishmeal between uses): +12%. Harm: plant-based meals that replace dairy or beef rather than chicken or fish spare less than the reference meal, and a blocked farm may raise wild octopus catches a little: −2%. +10%, from −5% to +30%. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -1947,7 +2122,7 @@
       "section": "outcome",
       "label": "SADs averted, all branches, with effects not modelled",
       "format": "number",
-      "formula": "(fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * (1 + unmodelled_benefits_adj)",
+      "formula": "(fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
     },
     {
@@ -2020,7 +2195,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: fish stunned (2026 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * (fc_outcome + fu_outcome + fe_outcome)",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * (fc_outcome + fu_outcome + fe_outcome)",
       "explainer": "The fish branches' share of the SADs, on the shared 2026 stunning figure."
     },
     {
@@ -2028,7 +2203,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: octopuses (2026 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * oc_outcome",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * oc_outcome",
       "explainer": "The octopus branch's share, on the shared 2026 figure."
     },
     {
@@ -2036,7 +2211,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: fish in meals replaced (2024 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * (dt_outcome + en_outcome) * @sad_factors.meal_sads_share_fish",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * (dt_outcome + en_outcome) * @sad_factors.meal_sads_share_fish",
       "explainer": "The diet branches' SADs times the shared share of a replaced meal's suffering that falls on fish (2024 SADs, like the per-meal figure)."
     },
     {
@@ -2044,7 +2219,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: chickens in meals replaced (2024 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * ((dt_outcome + en_outcome) * @sad_factors.meal_sads_share_chicken + bb_outcome * bb_raw_hens / bb_raw)",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * ((dt_outcome + en_outcome) * @sad_factors.meal_sads_share_chicken + bb_outcome * bb_raw_hens / bb_raw)",
       "explainer": "As above, chickens; with the finance branch's battery-cage hens (2024 SADs, like the battery cage-free figure)."
     },
     {
@@ -2052,7 +2227,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: pigs and other mammals in meals replaced (2024 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * (dt_outcome + en_outcome) * @sad_factors.meal_sads_share_pig",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * (dt_outcome + en_outcome) * @sad_factors.meal_sads_share_pig",
       "explainer": "As above, pigs and other mammals."
     },
     {
@@ -2060,7 +2235,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: broilers and enriched-cage hens at benchmarked companies (2025 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * bb_outcome * (bb_raw_broilers + bb_raw_hens_enr) / bb_raw",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * bb_outcome * (bb_raw_broilers + bb_raw_hens_enr) / bb_raw",
       "explainer": "The finance branch's broilers and enriched-cage hens, on the shared 2025 broiler and enriched-cage figures."
     },
     {
@@ -2110,6 +2285,38 @@
       "format": "small",
       "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
       "explainer": "The standard species step for 2024 SADs."
+    },
+    {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * (dt_outcome + en_outcome) * @sad_factors.meal_sads_share_cattle",
+      "explainer": "The shared split of a replaced meal's SADs by species: cattle, sheep and goats (dairy cows and their calves, beef animals, with their journeys), stored at Ambitious Impact's 2024 cattle weight."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
+      "id": "sads_cattle_2026",
+      "section": "species",
+      "label": "SADs averted per dollar you give: calves no longer exported (2026 SADs)",
+      "format": "number",
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome + le_outcome) * le_outcome",
+      "explainer": "The live-export branch's share of the SADs, on the 2026 transport figures (no species weight in them)."
+    },
+    {
+      "id": "ced_cattle_2026",
+      "section": "species",
+      "label": "Chicken pain days per dollar you give: calves no longer exported",
+      "format": "number",
+      "formula": "sads_cattle_2026 / @aim_sads.cattle_2026 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2026 / @aim_sads.chicken_2024)",
+      "explainer": "The standard species step on the 2026 figures (weight 1 out, our cattle welfare range in)."
     },
     {
       "id": "compliance_uov_per_donor_dollar",
@@ -2203,7 +2410,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig + ced_from_uov + ced_from_tco2e + ced_from_daly + ced_from_existence",
+      "formula": "ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig + ced_cattle + ced_cattle_2026 + ced_from_uov + ced_from_tco2e + ced_from_daly + ced_from_existence",
       "explainer": "The animals' days spared, less the laws' compliance costs, with the diet branches' climate and health side effects, all in chicken pain days.",
       "unit": "chicken pain days / $"
     }
@@ -2220,11 +2427,12 @@
       "fish",
       "octopus",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   },
   "story": {
-    "sentence": "$1,000 presses fish farmers, retailers and governments to stun fish before slaughter, campaigns against octopus farming and for eating fewer animals, sparing **{1000 * (ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig)} days of suffering** counted in chickens' days.",
+    "sentence": "$1,000 presses fish farmers, retailers and governments to stun fish before slaughter, campaigns against octopus farming and for eating fewer animals, sparing **{1000 * (ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig + ced_cattle + ced_cattle_2026)} days of suffering** counted in chickens' days.",
     "questions": {
       "oc_p_law": "Nueva Pescanova withdrew its octopus farm in July 2026 but left the door open to other sites. How likely is it that octopus farming in the EU stays stopped for good?",
       "oc_campaign_share": "What share of the campaign against octopus farming is Compassion in World Farming's?",
@@ -2239,11 +2447,11 @@
         "text": "given to Compassion in World Farming's fish, octopus, diet, UN and finance campaigns"
       },
       {
-        "op": "× {ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig}",
+        "op": "× {ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig + ced_cattle + ced_cattle_2026}",
         "text": "days of fish's, octopuses', chickens' and pigs' suffering spared per dollar, counted in chickens' days, after each campaign's chance and the charity's share"
       },
       {
-        "total": "1000 * (ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig)",
+        "total": "1000 * (ced_fish + ced_fish_2024 + ced_octopus + ced_chicken + ced_chicken_2025 + ced_pig + ced_cattle + ced_cattle_2026)",
         "text": "days of suffering spared, counted in chickens' days"
       },
       {
@@ -2341,7 +2549,8 @@
         "outcome_total",
         "ced_fish_2024",
         "ced_chicken",
-        "ced_pig"
+        "ced_pig",
+        "ced_cattle"
       ],
       "overlap": "UK meals only; the END.IT branch counts the world's meals at a far smaller share, which may include a few of the same: small.",
       "note": "The lasting shift in meals the year's work adds is a stand-in judgment, counted for the years a won company change counts (years_diet_companies) after a wait of about 2 years."
@@ -2359,7 +2568,8 @@
         "outcome_total",
         "ced_fish_2024",
         "ced_chicken",
-        "ced_pig"
+        "ced_pig",
+        "ced_cattle"
       ],
       "overlap": "The world's meals at a share of one in ten million; the UK branch's meals are a far larger share of the UK's, counted there.",
       "note": "A stand-in judgment of the lasting shift in meals, counted for the years a won policy counts (years_un) after a wait of about 5 years; no study measures what such advocacy changes."
@@ -2401,6 +2611,22 @@
       "note": "Stunning costs about 4 cents a fish, more than a fish's gain at a fish's welfare range, so both fish laws are small net harms; the octopus farm's forgone margin is the larger cost."
     },
     {
+      "route": "Live exports: Stena Line's end of calf shipments from Ireland to France",
+      "actor": "ferry operators",
+      "outcome": "calves' journey suffering averted",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "modelled",
+      "rows": [
+        "le_raw",
+        "le_outcome",
+        "outcome_total",
+        "ced_cattle_2026"
+      ],
+      "note": "The calves that no longer go once the largest licensed ferry left the route (most found other sailings), at the shared long-journey figure less a short one; the charity's share among the campaigners.",
+      "overlap": "Only the journey: the calves' lives on either side are left out, and their slaughter is the slaughter rows'."
+    },
+    {
       "route": "Live exports, investigations, the carp campaign's home slaughter, banks' standards",
       "actor": "governments, banks, shoppers",
       "outcome": "animal suffering averted",
@@ -2410,7 +2636,7 @@
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "In the signed catch-all (+10% net)."
+      "note": "In the signed catch-all (+10% net, kept: the live-export branch is about 0.25% of the result); Stena Line's end of calf shipments is modelled (live-export branch)."
     },
     {
       "route": "Fewer animal products eaten: emissions and eaters' health",
@@ -2441,7 +2667,7 @@
     {
       "what": "Live exports, investigations, the carp campaign's home slaughter, banks' standards",
       "handling": "catch-all",
-      "note": "The live-export campaign, investigations, the Czech carp campaign's effect on home slaughter, the FARMS standards banks adopt, the nitrogen gains of fewer animals raised and the fish an octopus farm would not catch for feed are in unmodelled_benefits_adj (+12%) with the smaller gain of meals replacing dairy or beef and a little more wild octopus catch (−2%)."
+      "note": "The rest of the live-export campaign (Stena Line's exit is modelled), investigations, the Czech carp campaign's effect on home slaughter, the FARMS standards banks adopt, the nitrogen gains of fewer animals raised and the fish an octopus farm would not catch for feed are in unmodelled_benefits_adj (+12%) with the smaller gain of meals replacing dairy or beef and a little more wild octopus catch (−2%)."
     },
     {
       "what": "END.IT and UN and FAO advocacy",

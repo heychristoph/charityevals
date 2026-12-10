@@ -156,9 +156,6 @@ export type FlagInputs = { low: number; high: number; judgment: number; points: 
 export function flags(lib: Library, m: ResolvedModel, f: FlagInputs): Flag[] {
   const out: Flag[] = [];
   if (m.theoretical) out.push({ level: "warn", short: "purely theoretical", text: THEORETICAL_TEXT });
-  // Conditions the evaluator set on publishing its models (owners.json `conditions`), first after the above.
-  const cond = lib.owners.get(m.owner)?.conditions;
-  if (cond) out.push({ level: "warn", short: "one project, not the organisation", text: cond.scope }, { level: "warn", short: "rough indication", text: cond.caveat });
   // A range below zero (net harm) spans the ratio of its ends' sizes; one through zero runs from harm to good.
   const lo = Math.min(f.low, f.high), hi = Math.max(f.low, f.high);
   const spread = hi < 0 ? lo / hi : hi / lo;

@@ -76,7 +76,7 @@ Founders Pledge asked us not to publish its models yet, so its inventory and mod
 ## Giving Green: `giving-green.md`
 
 - **Imported:** 7 climate models, published with Giving Green's permission (December 2026) on its
-  conditions (owners.json `conditions`; `giving-green.md` says how they show and how to withdraw one).
+  conditions (`giving-green.md` says how the site meets them and how to withdraw one).
 - **Not imported:** recommendations with no figure of Giving Green's own, strategy-level sheets with no
   charity, companies selling offsets, and superseded copies. The file lists every entry and its reason.
 

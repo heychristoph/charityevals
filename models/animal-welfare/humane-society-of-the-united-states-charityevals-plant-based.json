@@ -779,6 +779,22 @@
       "explainer": "The standard species step (normalization.md 2.4); don't edit it."
     },
     {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_cattle",
+      "explainer": "The shared split of a replaced meal's SADs by species: cattle, sheep and goats (dairy cows and their calves, beef animals, with their journeys), stored at Ambitious Impact's 2024 cattle weight."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
       "id": "methane_share",
       "domain": "share",
       "section": "species",
@@ -860,7 +876,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence",
       "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges.",
       "unit": "chicken pain days / $"
     }
@@ -876,7 +892,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   }
 }

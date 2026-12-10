@@ -1039,6 +1039,22 @@
       "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
     },
     {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_cattle",
+      "explainer": "The shared split of a replaced meal's SADs by species: cattle, sheep and goats (dairy cows and their calves, beef animals, with their journeys), stored at Ambitious Impact's 2024 cattle weight."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
       "id": "methane_share",
       "section": "species",
       "label": "Climate: methane's share of the tonnes",
@@ -1130,7 +1146,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence + ced_from_uov",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence + ced_from_uov",
       "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges, less the signatories' compliance costs.",
       "unit": "chicken pain days / $"
     }
@@ -1146,7 +1162,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   },
   "gaps": [
@@ -1216,7 +1233,8 @@
         "outcome_total",
         "ced_fish",
         "ced_chicken",
-        "ced_pig"
+        "ced_pig",
+        "ced_cattle"
       ],
       "overlap": "The credited meals (credited_meals) are counted once; the animals, the tonnes and the eaters' health are three different final changes of those meals, each read from that one row.",
       "note": "The source's headline ('add animal clauses to AI policy'), on a concrete ask: the Code already lists non-human welfare among example risks; the ask makes it an assessed risk with an evaluation. About 24,000 credited meals at the defaults; the animals are about 30% of the result."

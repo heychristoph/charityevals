@@ -68,7 +68,7 @@
       "kind": "ours"
     }
   ],
-  "story": {"sentence":"$1,000 helps win **cage-free and other farm-animal commitments**, sparing hens, fish and pigs **{1000 * ced_per_donor_dollar} days of a chicken's suffering**.","questions":{"hens_affected_yearly_by_cage_free_policies_asf_was":"How many hens a year do the cage-free policies it helped win cover?","asf_s_responsibility_for_changes":"How much of the credit for those changes belongs to the Foundation?","proportional_improvement_in_welfare_due_to_other_p":"How much better is life for animals under its other policies?"},"steps":[{"total":"1000|$","text":"given to Albert Schweitzer Foundation"},{"op":"× {(ced_chicken + ced_fish + ced_pig)}","text":"days of a chicken's suffering spared per dollar, across hens, fish and pigs"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig)","text":"days of suffering spared, counting all the good done"},{"op":"× {ced_per_donor_dollar / (ced_chicken + ced_fish + ced_pig)|%}","text":"is credited to the Foundation"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"$1,000 helps win **cage-free and other farm-animal commitments**, sparing hens, fish and pigs **{1000 * ced_per_donor_dollar} days of a chicken's suffering**.","questions":{"hens_affected_yearly_by_cage_free_policies_asf_was":"How many hens a year do the cage-free policies it helped win cover?","asf_s_responsibility_for_changes":"How much of the credit for those changes belongs to the Foundation?","proportional_improvement_in_welfare_due_to_other_p":"How much better is life for animals under its other policies?"},"steps":[{"total":"1000|$","text":"given to Albert Schweitzer Foundation"},{"op":"× {(ced_chicken + ced_fish + ced_pig + ced_cattle)}","text":"days of a chicken's suffering spared per dollar, across hens, fish and pigs"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)","text":"days of suffering spared, counting all the good done"},{"op":"× {ced_per_donor_dollar / (ced_chicken + ced_fish + ced_pig + ced_cattle)|%}","text":"is credited to the Foundation"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "consumer_outreach_proportion_of_programs",
@@ -1148,6 +1148,22 @@
       "explainer": "The SADs for pigs with the pig weight built into the 2024 SADs ACE used (63% of a person's) taken out, and Rethink Priorities' estimate of how much pigs can suffer relative to a chicken put in. The evaluator view keeps Ambitious Impact's weights, so ACE's own result reproduces."
     },
     {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "diet_animals_per_dollar * production_response * meal_mix_vs_reference * sads_per_animal_spared * @sad_factors.meal_sads_share_cattle * donor_cost_share",
+      "explainer": "The shared split of a replaced meal's SADs by species: cattle, sheep and goats (dairy cows and their calves, beef animals, with their journeys), stored at Ambitious Impact's 2024 cattle weight."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
       "id": "mobiliser_share",
       "section": "species",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1235,7 +1251,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_fish + ced_pig + ced_from_uov) * mobiliser_share",
+      "formula": "(ced_chicken + ced_fish + ced_pig + ced_cattle + ced_from_uov) * mobiliser_share",
       "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],
@@ -1250,7 +1266,8 @@
     "species": [
       "chicken",
       "fish",
-      "pig"
+      "pig",
+      "cattle"
     ]
   }
 }

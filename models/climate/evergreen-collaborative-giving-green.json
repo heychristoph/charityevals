@@ -13,7 +13,11 @@
   "charity": "evergreen-collaborative",
   "owner": "giving-green",
   "mobilised": true,
-  "summary": "US climate policy and its implementation. A re-implementation of Giving Green's 2022 back-of-the-envelope estimate of what Evergreen's work on implementing the Inflation Reduction Act (IRA) costs per tonne of CO₂e avoided. It models this work only, not the organisation's overall cost-effectiveness.",
+  "covers": {
+    "share": 0.5,
+    "note": "Giving Green's sheet puts this work at half of Evergreen's budget (Evergreen BOTEC 2022!B9: 0.5 × $7.5 million)."
+  },
+  "summary": "US climate policy and its implementation. A re-implementation of Giving Green's 2022 back-of-the-envelope estimate of what Evergreen's work on implementing the Inflation Reduction Act (IRA) costs per tonne of CO₂e avoided.",
   "source": {
     "publisher": "Giving Green",
     "title": "Evergreen Collaborative: Top Climate Nonprofit Evaluation (deep dive, November 2022), IRA implementation back-of-the-envelope calculation",
@@ -89,7 +93,43 @@
       "explainer": "charityevals' step, not Giving Green's: with credit by share of resources on, staff's pay below what they could earn elsewhere counts as an in-kind contribution and gets its share of the outcome. Off by default."
     }
   ],
-  "story": {"sentence":"Giving Green estimates that every **{cost_per_tonne|$}** spent on its work on implementing the Inflation Reduction Act keeps **one tonne of CO₂e** out of the air.","questions":{"evergreen_influence":"How much of the Inflation Reduction Act's spending does Evergreen's work steer?","years_until_avoided":"How many years until the tonnes are avoided?"},"steps":[{"total":"1000|$","text":"given to Evergreen Collaborative"},{"op":"÷ {cost_per_tonne|$}","text":"per tonne, Giving Green's estimate for this work"},{"total":"1000 / cost_per_tonne","text":"tonnes of CO₂e, by Giving Green's estimate"},{"op":"× {tco2e_per_donor_dollar * cost_per_tonne|%}","text":"counted, for the next dollar, the charity's share of what others carry out and the wait"},{"total":"1000 * tco2e_per_donor_dollar","text":"tonnes counted"},{"op":"× {result / (1000 * tco2e_per_donor_dollar)}","text":"years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "Giving Green estimates that every **{cost_per_tonne|$}** spent on its work on implementing the Inflation Reduction Act keeps **one tonne of CO₂e** out of the air.",
+    "questions": {
+      "evergreen_influence": "How much of the Inflation Reduction Act's spending does Evergreen's work steer?",
+      "years_until_avoided": "How many years until the tonnes are avoided?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Evergreen Collaborative"
+      },
+      {
+        "op": "÷ {cost_per_tonne|$}",
+        "text": "per tonne, Giving Green's estimate for this work"
+      },
+      {
+        "total": "1000 / cost_per_tonne",
+        "text": "tonnes of CO₂e, by Giving Green's estimate"
+      },
+      {
+        "op": "× {tco2e_per_donor_dollar * cost_per_tonne|%}",
+        "text": "counted, for the next dollar, the charity's share of what others carry out and the wait"
+      },
+      {
+        "total": "1000 * tco2e_per_donor_dollar",
+        "text": "tonnes counted"
+      },
+      {
+        "op": "× {result / (1000 * tco2e_per_donor_dollar)}",
+        "text": "years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "ira_investment",

@@ -93,8 +93,12 @@ describe("views", () => {
 // climate-growth-damages, docs/normalization.md 2.5): the forest's tonnes now outweigh the finance goal's net harm, and
 // the longer-stored manure's methane outweighs the small air gain. animal-equality-charityevals-policy (2026-12-10):
 // Italy's in-ovo sexing cost, paid by egg buyers, outweighs the chicks' gain at the defaults.
+// ai-consultation-engagement-charityevals rejoined it with rule cattle-transport (2026-12-10): a person-year of the
+// average diet costs the animals about 5% less in chicken days (with the cattle term in the lives-added rows, rule
+// cattle-transport-fixes), so the lives its payers' costs reach carry less animal harm and the costs, which nearly
+// cancelled the animals' gain, now just outweigh it.
 const NET_HARM = [
-  "animal-law-enforcement-charityevals", "automated-violation-reporting-charityevals", "headache-services-advocacy-aim",
+  "ai-consultation-engagement-charityevals", "animal-law-enforcement-charityevals", "automated-violation-reporting-charityevals", "headache-services-advocacy-aim",
   "drug-policy-alliance-charityevals", "animal-equality-charityevals-policy",
   "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy",
   "ai-welfare-lobbying-charityevals",

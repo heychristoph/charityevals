@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildLibrary, modelsOf } from "./model";
-import { combine, combineLocations, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, programOf, rankingPlan } from "./ranking";
+import { combine, combineLocations, coverage, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, programOf, rankingPlan } from "./ranking";
 import type { ResolvedModel } from "./model";
 
 const root = join(import.meta.dirname, "../..");
@@ -76,14 +76,12 @@ describe("ranking plan", () => {
     expect(programOf(ea, lib.models.get("evidence-action-india")!)).toBe("iron-folic-acid");
   });
 
-  it("an evaluator whose estimates model one project (owners.json conditions) never gives a charity its main figure", () => {
-    const project = [...lib.owners.values()].filter((o) => o.conditions).map((o) => o.id);
-    expect(project).toContain("giving-green");
-    for (const c of lib.charities.keys()) {
-      const owners = rankingPlan(lib, c).map((e) => e.owner);
-      const first = owners.findIndex((o) => project.includes(o));
-      if (first >= 0) expect(owners.slice(first).every((o) => project.includes(o)), c).toBe(true);
-    }
+  it("a model of one project inside a line (covers) counts only its share of the line's money", () => {
+    const m = lib.models.get("opportunity-green-giving-green")!;
+    const c = coverage(lib, m.charity, m.owner)!;
+    expect(c.share).toBeCloseTo(m.covers!.share, 6);
+    expect(c.unmodelled[0].label).toMatch(/^the rest of /);
+    expect(coverage(lib, m.charity, "charityevals")!.share).toBe(1);
   });
 
   it("every model of a charity with lines matches a line, or it wouldn't rank", () => {

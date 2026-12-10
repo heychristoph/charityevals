@@ -135,11 +135,11 @@
         "text": "meat and seafood meals not eaten"
       },
       {
-        "op": "× {(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}",
+        "op": "× {(ced_fish + ced_chicken + ced_pig + ced_cattle) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}",
         "text": "years of healthy life per meal from animals spared suffering, with your values"
       },
       {
-        "total": "(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result|y",
+        "total": "(ced_fish + ced_chicken + ced_pig + ced_cattle) / ced_per_donor_dollar * result|y",
         "text": "years of healthy life from animals spared"
       },
       {
@@ -198,7 +198,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   },
   "rows": [
@@ -1259,8 +1260,8 @@
       "section": "species",
       "label": "SADs averted per dollar you give: pigs and other mammals",
       "format": "number",
-      "formula": "sads_per_donor_dollar * (meat_sads_share * @sad_factors.meal_sads_share_pig + dairy_sads_share)",
-      "explainer": "The meat and seafood meals' SADs times the shared mammal share, plus the dairy servings' SADs (mammals counted as pigs)."
+      "formula": "sads_per_donor_dollar * meat_sads_share * @sad_factors.meal_sads_share_pig",
+      "explainer": "The meat and seafood meals' SADs times the shared share for pigs and other non-ruminant mammals."
     },
     {
       "id": "ced_pig",
@@ -1269,6 +1270,22 @@
       "format": "number",
       "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
       "explainer": "Ambitious Impact's species weight (stored on the 2024 basis, as the shared per-meal figures are) taken out and Rethink Priorities' put in."
+    },
+    {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * (meat_sads_share * @sad_factors.meal_sads_share_cattle + dairy_sads_share)",
+      "explainer": "The meat and seafood meals' SADs times the shared ruminant share, plus the dairy servings' SADs (stored at the 2024 cattle weight)."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
       "id": "air_pollution_weight",
@@ -1346,7 +1363,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges."
     }

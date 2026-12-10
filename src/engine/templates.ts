@@ -73,6 +73,20 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_poultry_slaughter_gap_closed": "2026",
   "sad_factors.sads_per_fish_stunned_2026": "2026",
   "sad_factors.sads_per_farmed_octopus_2026": "2026",
+  "sad_factors.sads_per_dairy_cow_year_2026": "2026",
+  "sad_factors.sads_per_dairy_cow_life_2026": "2026",
+  "sad_factors.sads_per_dairy_calf_2026": "2026",
+  "sad_factors.sads_per_veal_calf_2026": "2026",
+  "sad_factors.sads_per_beef_animal_feedlot_2026": "2026",
+  "sad_factors.sads_per_beef_animal_pasture_2026": "2026",
+  "sad_factors.sads_transport_broiler_2026": "2026",
+  "sad_factors.sads_transport_pig_short_2026": "2026",
+  "sad_factors.sads_transport_pig_long_2026": "2026",
+  "sad_factors.sads_transport_cattle_short_2026": "2026",
+  "sad_factors.sads_transport_cattle_long_2026": "2026",
+  "sad_factors.sads_transport_cattle_sea_export_2026": "2026",
+  "sad_factors.sads_transport_sheep_short_2026": "2026",
+  "sad_factors.sads_transport_sheep_sea_export_2026": "2026",
 };
 
 /** Shared by every family. */
