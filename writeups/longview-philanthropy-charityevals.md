@@ -1,6 +1,6 @@
 ### Summary
 
-Longview Philanthropy advises major donors who want to reduce catastrophic risks from advanced AI, nuclear weapons and biological threats. It recommends grants, runs regranting funds and holds convenings. Our model of all its work in 2025 comes to **{{result}} years of healthy life per 1,000 dollars**. Each dollar it spends leads to a little over a dollar of giving it caused through its funds, and a little over a dollar of advised giving it redirected. That giving is valued at what the site's charities in its three areas achieve. The nuclear part carries most of the value.
+Longview Philanthropy advises major donors who want to reduce catastrophic risks from advanced AI, nuclear weapons and biological threats. It recommends grants, runs regranting funds and holds convenings. Our model of all its work in 2025 comes to **{{result}} years of healthy life per 1,000 dollars**. Each dollar it spends leads to a little over a dollar of giving it caused through its funds, and a little over a dollar of advised giving it redirected. That giving is valued at what the site's charities in its three areas achieve. The AI and nuclear parts carry nearly all of the value, about half each.
 
 ### What the charity does
 
@@ -32,10 +32,10 @@ A 5% side effect is added, with a range of −5% to +20% (our judgment). On the 
 ### What drives the result
 
 - **Where shifted money would otherwise have gone** (an ordinary charity of the same areas, from nothing to three times that). At the high end, shifted money counts as a loss.
-- **The share that went to nuclear work** (12%, from 6% to 19%). Nuclear grants carry most of the value.
+- **The share that went to nuclear work** (12%, from 6% to 19%). Nuclear grants carry just under half of the value.
 - **The discount rate**, through its destinations' long-run benefits.
 - **The next dollar** ({{row:marginal_vs_past_average}}, from 15% to 75%). Longview holds over a year and a half of operating costs in unrestricted reserves. Its 2025 average comes from the year its private AI fund made its grants rise fivefold.
-- **How much unmeasured results and won reforms count**, through the charities it funds.
+- **How much unmeasured results count, and the years a won reform comes earlier** (shared figures for each kind of reform), through the charities it funds.
 
 ### Biggest uncertainties
 

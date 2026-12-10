@@ -14,7 +14,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#threat-modeling-institute",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London and sized by us (the source gives no budget, team or place): a new research charity of a director, about {{row:researchers_fte}} full-time researchers and editors and half an operations post, at UK research-charity pay, delivering threat models partly drafted by AI agents with expert review (agents draft, people check and correct; this delivery is our version, not the source's), of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, counting the chance the new charity fails, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value comes from the clearing house's review of the field's biological and cyber misuse threat models (its policy-facing biological reviews counted as pandemic work), because a typical project against misuse or pandemics cuts far more deaths per dollar than one against misalignment; the seven in-house threat models carry only {{row:inhouse_value_share}} of the AI work's value at the defaults. Staff who later work elsewhere in AI safety are counted by the site's family rule, only for the extra field work the job causes and capped at {{row:alumni_cap_share}} of the rest. The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's misuse work others (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London and sized by us (the source gives no budget, team or place): a new research charity of a director, about {{row:researchers_fte}} full-time researchers and editors and half an operations post, at UK research-charity pay, delivering threat models partly drafted by AI agents with expert review (agents draft, people check and correct; this delivery is our version, not the source's), of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, counting the chance the new charity fails, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value comes from the clearing house's review of the field's biological and cyber misuse threat models (its policy-facing biological reviews counted as pandemic work), because a typical project against misuse or pandemics cuts far more deaths per dollar than one against misalignment; the seven in-house threat models carry only {{row:inhouse_value_share}} of the AI work's value at the defaults. The later careers of the charity's own staff are not counted (owner decision, as for every charity). The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's misuse work others (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Threat modeling institute, an idea for a new charity (2026)",
@@ -1427,109 +1427,6 @@
       "explainer": "Unused (no training programme): points at the AI area."
     },
     {
-      "id": "fb_staff_years_per_person",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Staff alumni: years a person spends on the payroll",
-      "format": "number",
-      "unit": "years",
-      "explainer": "Average years a person works here inside the years counted: staff turnover at small nonprofits (about 2 to 4 years). Our judgment.",
-      "formula": "@catastrophe.staff_years_per_person",
-      "range": {
-        "low": 1.5,
-        "high": 4,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_staff_cost_per_work_year",
-      "section": "effect",
-      "label": "Staff alumni: the charity own full cost of a staff work-year (US dollars)",
-      "format": "usd",
-      "formula": "(fixed_costs_at_scale + variable_costs_later_years) / (director_fte + researchers_fte + ops_fte)",
-      "explainer": "Family rule (9 December 2026): the model's own full budget per FTE, not the shared field cost of a work-year ($250,000), since this model types its own team pay: {{row:fb_staff_cost_per_work_year}}."
-    },
-    {
-      "id": "fb_staff_people",
-      "section": "effect",
-      "label": "Staff alumni: people employed over the years counted",
-      "format": "number",
-      "formula": "program_expenses / fb_staff_cost_per_work_year / fb_staff_years_per_person * scale_share_if_running",
-      "explainer": "Programme spending over the full cost of a work-year is the work-years employed; over the years each stays, times the share a running charity reaches: {{row:fb_staff_people}} people."
-    },
-    {
-      "id": "fb_staff_share_working",
-      "domain": "share",
-      "section": "effect",
-      "label": "Staff alumni: extra field work the job causes, share of their later work-years",
-      "format": "percent",
-      "explainer": "The counterfactual uplift only (the extra field work the job here causes beyond what they would do anyway); the rest of their later work is their next employer's and credited there. 10%, our judgment, 3% to 25%: GovAI credits its fellowship with about a third of its alumni's later impact (GovAI Annual Report 2025, pp. 11-12), but staff are mostly hired from the field already.",
-      "formula": "@catastrophe.staff_share_working",
-      "range": {
-        "low": 0.03,
-        "high": 0.25,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_years_until_effect",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Staff alumni: years until they do the added work",
-      "format": "number",
-      "unit": "years",
-      "explainer": "They leave years after the gift: staff turnover at small nonprofits is about two to four years (the reference class: how long a person stays at a small research charity), and a later employer's work takes a year or two more to start. 4 years, our judgment, 2 (leaving early to a government or lab role) to 7 (a slow move into field work).",
-      "formula": "@catastrophe.staff_years_until_effect",
-      "range": {
-        "low": 2,
-        "high": 7,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_wait_discount",
-      "section": "effect",
-      "label": "Staff alumni: discount for the wait",
-      "format": "number",
-      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
-      "explainer": "The shared discount rate over the wait."
-    },
-    {
-      "id": "fb_staff_work_dollars",
-      "section": "effect",
-      "label": "Staff alumni: dollars of typical field work they add",
-      "format": "usd",
-      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
-      "explainer": "People times the counterfactual share times their added work-years, discounted, at the field's cost of a work-year: {{row:fb_staff_work_dollars}}."
-    },
-    {
-      "id": "fb_staff_deaths_per_million",
-      "section": "effect",
-      "label": "Staff alumni: deaths averted per $1 million of their work",
-      "format": "number",
-      "formula": "ai_deaths_per_million",
-      "explainer": "Valued at this model's own mix of misuse and misalignment work, not the field's typical mix: staff keep their specialisation, and the field-mix valuation (misuse cut about 450 times the misalignment cut) produced outsized results."
-    },
-    {
-      "id": "fb_staff_future_per_million",
-      "section": "effect",
-      "label": "Staff alumni: future healthy years per $1 million of their work",
-      "format": "number",
-      "formula": "ai_future_per_million",
-      "never_started": true,
-      "explainer": "As the deaths row: the model's own mix. Marked as lives that never start, like the other branches' future terms."
-    },
-    {
-      "id": "alumni_animal_harm",
-      "section": "effect",
-      "label": "Staff alumni: suffering of the farmed animals their kept futures would eat, in healthy years",
-      "format": "number",
-      "formula": "-(fb_staff_work_dollars / 1e6 * fb_credit_share * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) * $lives_added * $animal_dalys_per_person_year_world",
-      "unit": "DALYs",
-      "explainer": "As future_animal_harm, for the alumni's part (it sits inside the alumni cap, not in the main branches' sum). Suffering always counts, whatever the weight on lives that never start.",
-      "side_effect": "added"
-    },
-    {
       "id": "fb_deaths_averted",
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
@@ -2420,49 +2317,19 @@
     {
       "id": "outcome_before_alumni",
       "section": "outcome",
-      "label": "Outcome before staff alumni, in years of healthy life",
+      "label": "Outcome before the speed-up harm, in years of healthy life",
       "format": "number",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share)",
       "unit": "DALYs",
       "explainer": "As before: the work's value after the adjustments, with side effects."
     },
     {
-      "id": "alumni_dalys_uncapped",
-      "section": "outcome",
-      "label": "Staff alumni: value before the cap, after the field-building adjustments (years of healthy life)",
-      "format": "number",
-      "formula": "(fb_staff_work_dollars / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact) * (fb_staff_deaths_per_million * value_per_death * dalys_per_death_value + fb_staff_future_per_million) + alumni_animal_harm) * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share * leverage_funging_adj * success_adj * missing_data_adj * (1 + unmodelled_benefits_adj + hazard_harm_share)",
-      "explainer": "The alumni's added work valued at the model's own mix, then the field-building branch's own adjustments (its evidence, counterfactual, credit, mobiliser's share), the success step and the missing-data discount. No second counterfactual cut beyond the uplift share."
-    },
-    {
-      "id": "alumni_cap_share",
-      "domain": "share",
-      "section": "outcome",
-      "label": "Staff alumni: cap on the route as a share of the model value before it",
-      "format": "percent",
-      "explainer": "The owner's decision (9 December 2026): count staff alumni only at a small cap. {{row:alumni_cap_share}}, judgment, {{range:alumni_cap_share}}: most staff are hired from the field.",
-      "formula": "@catastrophe.alumni_cap_share",
-      "range": {
-        "low": 0.1,
-        "high": 0.5,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "alumni_value",
-      "section": "outcome",
-      "label": "Staff alumni: counted value (years of healthy life)",
-      "format": "number",
-      "formula": "min(alumni_dalys_uncapped, alumni_cap_share * outcome_before_alumni)",
-      "explainer": "The smaller of the uncapped value and the cap share of the value before the alumni."
-    },
-    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Outcome in years of healthy life",
       "format": "number",
-      "formula": "outcome_before_alumni + alumni_value + speedup_dalys",
-      "explainer": "Value before the alumni plus the capped alumni route."
+      "formula": "outcome_before_alumni + speedup_dalys",
+      "explainer": "The value before the speed-up harm plus the speed-up harm (a negative number)."
     },
     {
       "id": "dalys_per_dollar",
@@ -2606,6 +2473,11 @@
       "what": "AI-drafted threat models: errors, shallow pathways and false confidence that expert review misses",
       "handling": "partial",
       "note": "Review time (review_time_share, 35%), outside expert reviewers (about $100k a year) and a quality factor ({{row:ai_draft_quality}}, {{range:ai_draft_quality}}) are in the model; no study measures agents drafting threat models, so the share the agents do ({{row:ai_draft_share}}, {{range:ai_draft_share}}) is a judgment anchored on measured expert-with-AI trials (METR 2025: experienced developers 19% slower). Direction: lowers the result if errors slip through."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs",
+      "handling": "left-out",
+      "note": "Left out for every charity (owner decision 10 December 2026): no evaluator counts a charity's own staff's later careers, and counting them only for some causes would favour those causes. Leaving them out lowers the result."
     }
   ],
   "routes": [
@@ -2670,17 +2542,10 @@
       "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.23,
-      "decision": "modelled",
-      "note": "Family rule of 9 December 2026: about 3.5 people employed over the five years (programme spending over this charity's own full cost of a staff work-year, about $182k, over 2.5 years each, times the running scale) x 10% of their later field work-years added (3% to 25%) x a four-year wait, valued at this model's own mix, then the field-building branch's adjustments. Uncapped it would be about 106% of the rest; capped at 30% (10% to 50%), it is about +30% of the result before it. Counted once, in the model.",
-      "rows": [
-        "fb_staff_people",
-        "fb_staff_share_working",
-        "fb_staff_work_dollars",
-        "alumni_cap_share",
-        "alumni_value"
-      ],
-      "overlap": "Staff alumni's later work is their next employer's, credited there: only the uplift the job causes counts (fb_staff_share_working); fellows' field-building rows stay at 0 (no programme); not valued at the field mix."
+      "share": 0,
+      "decision": "left-out",
+      "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them).",
+      "overlap": "Not counted, so nothing to double count: the later work of the staff belongs to their next employer's model; fellows' field-building rows stay at 0 (no programme)."
     },
     {
       "route": "Funders and researchers retarget AI-safety money and agendas toward the threats that matter most",
@@ -2693,7 +2558,7 @@
         "unmodelled_benefits_adj"
       ],
       "overlap": "Researchers' agendas and funders' grants end in the same work: the money changed counts once, never also the researchers' time; valued at an AI-safety dollar's value before the improvement.",
-      "note": "Coefficient Giving gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, https://80000hours.org/career-reviews/ai-safety-grantmaking/). About $600M a year x 3 years x 0.5% of allocations changed (judgment, no anchor; 0.1% to 2%) = $9M x a within-field gain of 20% (judgment, no AI-specific anchor; 1% to 40%) x the median AI-safety dollar on the site (about 0.0315 units of value per dollar) x the mobiliser's share 0.3 x missing-data 0.5 x success 0.92 = about 160 healthy years against the modelled 804 before alumni: +14% (+0.1% to +110%). Flagged as unanchored. Under a fifth of the result before alumni, so a catch-all."
+      "note": "Coefficient Giving gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, https://80000hours.org/career-reviews/ai-safety-grantmaking/). About $600M a year x 3 years x 0.5% of allocations changed (judgment, no anchor; 0.1% to 2%) = $9M x a within-field gain of 20% (judgment, no AI-specific anchor; 1% to 40%) x the median AI-safety dollar on the site (about 0.0315 units of value per dollar) x the mobiliser's share 0.3 x missing-data 0.5 x success 0.92 = about 160 healthy years against the modelled 804: +14% (+0.1% to +110%). Flagged as unanchored. Under a fifth of the result, so a catch-all."
     },
     {
       "route": "EU AI Office guidance on systemic-risk modelling adopts the canonical threat models",

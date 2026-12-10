@@ -38,20 +38,18 @@ Side effects: other benefits add 10% (its measures inform governments and the pu
 
 METR ended 2024 with net assets of $5.4 million, about five months of spending. But The Audacious Project committed about $17 million in October 2024, and METR raised commitments of about $71 million in the six months to August 2026. Money is not its main constraint, so the next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for METR over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at METR's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of METR's own staff are not counted (owner decision of 10 December 2026, as for every charity). Leaving them out lowers the result.
 
 ### What drives the result
 
 All of METR's work is against AI escaping control. For catastrophes the world survives, Rethink's typical misalignment project cuts deaths far less per dollar than its typical misuse project. Here, deaths of people alive now carry most of the value.
 
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
-
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.00084 to 0.110.
-- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.020 to 0.319.
-- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.461.
-- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 1.176.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.00020 to 0.027.
+- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.022 to 0.251.
+- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.373.
+- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.90.
 
 ### What isn't modelled
 
@@ -63,7 +61,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed with two medium findings, both fixed: the tax return covers only May to December 2024, and the funging adjustment asked again whether money is the constraint, which the next-dollar figure already asks. Funging is now 1 here and in every catastrophic-risk model, raising this result from 0.048 to 0.057. Independent audits are in audits/metr-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the typed ranges recomputed).
+9 December 2026: the later careers of METR's own staff are no longer counted (owner decision of 10 December 2026).
 
 ### Sources
 

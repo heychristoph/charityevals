@@ -67,7 +67,7 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 | Paid self-serve AI forecasting agents (Autocast, FutureSearch, Mantic) already give the forecast | modelled as a cut | | {{row:autocast_cover}} of the remaining effect off the trackers' share and the funders' share (shared judgment, 10% to 60%) |
 | Version: keep nuclear and policy-biosecurity questions | ruled out | a few percent | set nuclear_bio_included to 1 to see both results, before the cost of experts |
 | Version: contribute to AIRO or Metaculus instead | ruled out here | | its own idea model, an alternative |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 
 **AI-only or with nuclear and biosecurity: decided on the numbers.** Kept, the nuclear questions (5% of the service's questions at the shared nuclear cut, with 15% counted as new because Metaculus, Good Judgment, the Swift Centre and RAND already forecast nuclear risk) and the policy-facing biological questions add a few percent (set nuclear_bio_included to 1 to see both results), well inside the ranges. What tips it is a cost the model cannot carry and the team lacks: nuclear and biosecurity subject experts to write and check the questions. The typed team is two founders, an ML engineer and a policy analyst. So the version modelled is AI-only; questions about AI models' biological uplift and AI-enabled cyberattacks and weapons stay in (they are AI misuse). The other version is a route, and `nuclear_bio_included` switches it on.
 
@@ -97,7 +97,7 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 | ML pay $140,300, Brussels policy pay, superforecaster $150 an hour | BLS, job postings | evidenced |
 | Benchmark gap 0.004 and BTF-3 skill 0.54 | FutureSearch's leaderboard (a vendor runs it) | evidenced, with caveats |
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from the founders, engineer, analysts and audit reviewers, counted directly from the model's team) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity). Leaving them out lowers the result.
 
 ### What drives the result
 
@@ -109,11 +109,10 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 
 About one draw in five is zero: the new organisation closes.
 
-The staff alumni route adds about 30% to the result (now {{result}} years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
-- **Whether funders act on forecasts and audits.** The branch is about 60% of the result and rests on three unsourced judgments. Read rarely and little resolved, it falls to about a third of its value; read routinely, it triples. Without it the result is about 0.18 years per $1,000.
+- **Whether funders act on forecasts and audits.** The branch is about 60% of the result and rests on three unsourced judgments. Read rarely and little resolved, it falls to about a third of its value; read routinely, it triples. Without it the result is about 0.14 years per $1,000.
 - **Whether anyone acts on a forecast or an audit.** Forecasting's record in decisions is weak (a 2026 critique puts philanthropic funding for forecasting "near $100M" with little shown change in decisions; the UK's and US's internal forecasting markets closed); no study measures the effect on AI decisions, and no buyer has committed to audits.
 - **What AIRO, Autocast and the free alternatives will do anyway.** AIRO already publishes policy-conditional forecasts free; if it adds specific measures and company decisions, little of the service is left; AIRO's code is public (MIT licence) but no API was found (9 December 2026). Metaculus' Autocast, FutureSearch and Mantic give decision-makers an on-demand AI forecast now; how much of the service's value that covers ({{row:autocast_cover}}) is our judgment, with no backtest of Autocast to go on.
 - **Whether AI forecasts of rare catastrophes are any good.** AIRO's own paper says its evidence does "not establish that frontier models are as accurate as the best human forecasters on the specific question of catastrophic risks from AI"; the spot-checks, the outside evaluation and the track record are this organisation's answer.
@@ -127,7 +126,7 @@ The staff alumni route adds about 30% to the result (now {{result}} years of hea
 - Forecasts and audit data that improve the AI forecasters; value of information inside the AI companies.
 - Overlap with neighbouring ideas, and the alternative idea of a contribution to AIRO or Metaculus.
 - Founders' and funders' alternatives (as for every charity on the site).
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs**: not counted. The later careers of the charity's own staff are left out for every charity (owner decision of 10 December 2026).
 
 ### How this model was checked
 
@@ -135,7 +134,7 @@ Reworked on 9 December 2026 to the owner's new plan: the three models (ai-risk-f
 
 Earlier checks of the three models (their audit reports stay in audits/): the service passed independent audit round 7 (round 6's high finding: the funders' realised share carried the whole shortfall from knowing to the forecast, now the resolved share times the act rate, kept here); the open-source forecaster passed round 3 and the auditor round 2 (round 1's high findings: the share of audits aimed at AI-risk decisions and the choice gain's anchor, both kept).
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: verification audit pending. The later careers of the charity's own staff are not counted (owner decision, 10 December 2026).
 
 ### Sources
 

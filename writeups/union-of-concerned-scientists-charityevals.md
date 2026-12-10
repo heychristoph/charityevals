@@ -40,15 +40,13 @@ Some value is added as shares. The nuclear part adds 7%: work against a limited 
 
 UCS's net assets were about 17 months of spending in September 2025, and its donations grew that year. The next dollar of its nuclear, science and food work counts at {{row:marginal_vs_past_average}} of the past average. Its climate work now faces harder ground, so its next dollar counts at 33%.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for UCS over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at UCS's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of UCS's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Leaving them out lowers the result.
 
 ### What drives the result
 
 The nuclear work is about half the first model's cost and almost all its value. Only half this spending is on nuclear risk, and the next dollar counts for less.
 
 About three-fifths of it comes from the Inflation Reduction Act, a fifth of it from the public money the act won for households. The food result is low because the lawsuit was unlikely to win, the government and four other groups fought it, only farmed wetlands were at stake and they drain slowly, and the flood damage averted is money for US households.
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -67,7 +65,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The three models were built from their family templates: catastrophic risk, climate policy and policy. The vehicle standards and the Inflation Reduction Act, including the act's methane share, are shared figures. The first climate audit asked for the carbon-market extension as its own win and the food work as its own model, both done. The audit rounds are in audits/ under each model's name.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); verification audit pending.
 
 ### Sources
 

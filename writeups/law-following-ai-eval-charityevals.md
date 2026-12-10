@@ -41,7 +41,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Companies train agents to refuse unlawful acts; fewer agents obey illegal orders in a coup, a seizure of power or surveillance, or break laws to hit a goal (catastrophe risk) | modelled | about 76% | the AI branch |
-| Staff who go on to other AI-safety jobs | modelled, capped | about 23% | the site's family rule (9 December 2026): only the counterfactual career uplift the job causes, valued at this model's own mix of work and capped at 30% of the value before it. Uncapped it would be about +430% |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision, as for every charity) |
 | Policymakers require law-following agents and check with the benchmark; insurers, certifiers and auditors use the scores | ruled out as a separate route | — | the same change: a requirement or an underwriting standard works by making developers and deployers use such agents, counted once |
 | Agents refuse ordinary unlawful acts: victims' losses avoided | in a catch-all | about 0.1% | about +0.15% of the modelled value, now that ordinary law is about a tenth of the work |
 | Lawmakers and courts set duties for agents' developers | in a catch-all | about 1.5% | +2% |
@@ -60,7 +60,7 @@ Every route by which the charity could do good or harm was listed before the cha
 
 **The version modelled** is the owner's, as narrowed on 9 December 2026: an open benchmark of illegal orders, coups and surveillance under instructions and incentives, graded by AI with lawyers' checks.
 
-**Counting each change once, and the ceiling.** The power-concentration, instruction and incentive scenarios split the same work by {{row:power_eval_share}} and {{row:incentive_share}}, each valued at its own share of catastrophic relevance. The groups whose benchmarks would do part of the work anyway are counted once, in the share no one else would do; the credit is shared only with those campaigning alongside the charity. Policymakers' requirements are a cause of the same change, not an extra change. The ordinary harm avoided counts only victims' losses, not the catastrophe branch's deaths. All of it values the charity's spending at a typical small AI-safety project's cut, scaled down. The staff-alumni route is capped at a share of the rest. So the sum stays well below what the same money buys at a typical project.
+**Counting each change once, and the ceiling.** The power-concentration, instruction and incentive scenarios split the same work by {{row:power_eval_share}} and {{row:incentive_share}}, each valued at its own share of catastrophic relevance. The groups whose benchmarks would do part of the work anyway are counted once, in the share no one else would do; the credit is shared only with those campaigning alongside the charity. Policymakers' requirements are a cause of the same change, not an extra change. The ordinary harm avoided counts only victims' losses, not the catastrophe branch's deaths. All of it values the charity's spending at a typical small AI-safety project's cut, scaled down. So the sum stays well below what the same money buys at a typical project.
 
 ### How the model works
 
@@ -77,7 +77,7 @@ Every route by which the charity could do good or harm was listed before the cha
   - *Its share of the credit:* {{row:ai_attribution_share_shared}} among those campaigning alongside it (mainly the Institute for Law & AI's law-following work), times the site's mobiliser share for the companies' own changes.
   - *The site's missing-data discount.*
   - *The success step:* the charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. The shared figure is kept: no study of small, low-spend charities' closure rates by team size was found that would move it.
-- **Staff who go on to other AI-safety jobs.** The site's rule for the family (9 December 2026) counts the staff of a research organisation who later do field work elsewhere, but only the counterfactual uplift the job causes: {{row:fb_staff_work_dollars}} of added field work over about {{row:fb_people}} people, {{row:fb_share_working}} of their later work-years (the rest is their next employer's), valued at this model's own mix of work, not the field's typical mix. The value is capped at {{row:alumni_cap_share}} of the value before it ({{row:fb_counterfactual_adj}} is the multiplier that applies the cap). Uncapped it would be about four times the rest, so the cap binds and sets it at about a quarter of the result.
+- **Staff who go on to other AI-safety jobs.** Not counted: the later careers of the charity's own staff are left out for every charity (owner decision, as for every charity). Their later work belongs to their next employers' models.
 - **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from easier deployment of capable agents of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years, and from the scenarios themselves of {{row:hazard_harm_share}}.
 
 ### Owner's assumptions and evidence
@@ -90,7 +90,6 @@ Every route by which the charity could do good or harm was listed before the cha
 | Scope: power concentration | {{row:power_eval_share}} of scenarios | the owner's | the rest are controls and ordinary-law cases |
 | Salaries | {{row:researcher_salary}} and {{row:lawyer_salary}} before employer costs | evidenced (Bureau of Labor Statistics medians, to check against the pages) | the founders' actual pay is lower; their time counts at fair pay |
 | Uptake, counterfactual, credit | {{row:eval_uptake_adj}}, {{row:ai_counterfactual_adj}}, {{row:ai_attribution_share_shared}} | judgment, with named comparables, no committed user | no company has committed to using the benchmark |
-| Staff-alumni uplift and cap | {{row:fb_share_working}} and {{row:alumni_cap_share}} | the site's family rule: the owner's "small cap"; the figures are judgment | the GovAI alumni survey is the only anchor, for fellows |
 
 ### What drives the result
 
@@ -99,7 +98,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - How far companies act on the benchmark, {{range:eval_uptake_adj}}, and how much of it others would do anyway, {{range:ai_counterfactual_adj}}.
 - How much of the incentive-pressure work bears on catastrophe, {{range:incentive_catastrophe_share}} (a tenth of the work now).
 - Whether part of the work counts as misuse work, {{range:ai_misuse_cost_share}}: the high end raises the result many times over.
-- How much of a power grab's harm is a counted catastrophe (the site's shared {{row:power_catastrophe_share}}) and whether the staff-alumni cap binds ({{range:alumni_cap_share}}).
+- How much of a power grab's harm is a counted catastrophe (the site's shared {{row:power_catastrophe_share}}).
 
 ### Biggest uncertainties
 
@@ -130,7 +129,7 @@ Round 1 of the independent audit (audit-cea, idea models) found one high-severit
 
 The lows were fixed too: the ordinary harm avoided is now anchored on the FTC's fraud figures and counts only the transfer gap, which lowered it from +12% to about +1%; the evaluation lag's examples are sourced; the routes left out (public and media) and a version (confidential testing with labs) are listed; an open copy of the Law-Following AI paper is linked; and a note says a closed charity's published set is valued at about zero. The high and the mediums raised the result; the anchoring of the ordinary harm on the FTC's figures lowered it. Round 2, a check of these fixes, found no open high or medium finding.
 
-Reworked on 9 December 2026 to the owner's new plan: scope narrowed from all law to power concentration (illegal orders, coups, surveillance), valued with the site's shared power-grab figure and the watchdog model's step for coups, and the misuse high end lowered to match the site's rule; delivery changed to AI grading with lawyer spot-checks (about 1,500 lawyer hours a year to about {{row:expert_review_hours}}), the team and budget typed role by role with the shared new-charity budget dropped, the owner's and founders' time counted at fair pay, compute priced from Anthropic's published prices; confidential pre-deployment testing kept as a listed variant; staff alumni counted by the site's new family rule (9 December 2026: counterfactual uplift, capped; verification audit pending). Independent audit pending.
+Reworked on 9 December 2026 to the owner's new plan: scope narrowed from all law to power concentration (illegal orders, coups, surveillance), valued with the site's shared power-grab figure and the watchdog model's step for coups, and the misuse high end lowered to match the site's rule; delivery changed to AI grading with lawyer spot-checks (about 1,500 lawyer hours a year to about {{row:expert_review_hours}}), the team and budget typed role by role with the shared new-charity budget dropped, the owner's and founders' time counted at fair pay, compute priced from Anthropic's published prices; confidential pre-deployment testing kept as a listed variant; the later careers of the charity's own staff not counted (10 December 2026, owner decision, as for every charity). Independent audit pending.
 
 ### Sources
 
@@ -142,4 +141,4 @@ Reworked on 9 December 2026 to the owner's new plan: scope narrowed from all law
 - METR's [HCAST paper](https://arxiv.org/html/2503.17354v1) (expert pay); METR's [Form 990 for 2024](https://projects.propublica.org/nonprofits/organizations/991219864) (programme share).
 - Andy Hall, [The Dictatorship Eval](https://freesystems.substack.com/p/the-dictatorship-eval) (Free Systems, April 2026). Davidson, Finnveden and Hadshar, [AI-Enabled Coups](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power) (Forethought, 2025).
 - Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) (2023): the agreement of LLM judges with humans. Anthropic, [API pricing](https://www.anthropic.com/pricing) (December 2026): the price of runs and grading.
-- US Bureau of Labor Statistics, Occupational Outlook Handbook, [computer and information research scientists](https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm) and [lawyers](https://www.bls.gov/ooh/legal/lawyers.htm): the roles' median pay (the site refuses automated fetches; to check against the pages). GovAI, [Annual Report 2025](https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf): the alumni anchor (to check against the page).
+- US Bureau of Labor Statistics, Occupational Outlook Handbook, [computer and information research scientists](https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm) and [lawyers](https://www.bls.gov/ooh/legal/lawyers.htm): the roles' median pay (the site refuses automated fetches; to check against the pages).

@@ -37,20 +37,18 @@ Side effects: other benefits add 10% (control also guards against smaller harms;
 
 Redwood received under $10,000 in 2024 and spent from its reserves. It ended the year with net assets of $6.5 million, over two years of spending. The transfers to Constellation won't recur, so the next dollar buys only research. So the next dollar counts at 40% of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for Redwood Research over the span (counted from its own research spending, not the transfers to Constellation, which paid no Redwood staff); the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at Redwood Research's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff alumni.** The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026): no evaluator counts them, and counting them for some causes only would favour those causes. Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
 All of Redwood's work is against misaligned AI. For catastrophes the world survives, Rethink's typical misalignment project cuts deaths far less per dollar than its typical misuse project. Here, deaths of people alive now carry most of the value.
 
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
-
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from -0.0026 to -0.34.
-- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.068 to 0.27 (the cut also sets the harm of speeding AI up).
-- **Whether any of the work counts as misuse work.** If the paper on hidden capabilities counted as misuse work (about 15% of the research), the result would be 0.57.
-- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.88.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from -0.0032 to -0.43.
+- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.061 to 0.14 (the cut also sets the harm of speeding AI up).
+- **Whether any of the work counts as misuse work.** If the paper on hidden capabilities counted as misuse work (about 15% of the research), the result would be 0.44.
+- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.60.
 
 ### What isn't modelled
 
@@ -62,7 +60,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found that 5% of the work had been counted as misuse work, from a paper that serves misuse and misalignment tests alike. By the template's rule such work counts as misalignment, so the share is now 0. That lowered the result from 0.26 to about 0.05. The round also split the transfers to Constellation: the office fit-out, already in use, now counts at a sixth of the cash. Round 2 passed with two medium findings, both fixed: the next dollar buys only research now the spin-off is done, raising it from 33% to 40%, and the high end of the misuse share is now set by the paper's likely share of the research. Credit is now weighted part by part, lowering the result by 5%. A verification round checked the changes. The funging adjustment was set to 1 in November 2026 because the next-dollar figure already asks whether money is the constraint. Independent audits are in audits/redwood-research-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the Constellation transfers no longer count as staff pay; the typed ranges below recomputed).
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision, as for every charity); the verification round of 9 December 2026 was done and its findings fixed (the Constellation transfers no longer count as staff pay; the typed ranges below recomputed).
 
 ### Sources
 

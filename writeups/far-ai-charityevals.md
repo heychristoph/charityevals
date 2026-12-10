@@ -37,13 +37,11 @@ Side effects: other benefits add 10% (robustness work also guards against smalle
 
 FAR.AI ended 2024 with net assets of $22.5 million, about two and a half years of spending, and raised over $30 million more in 2025. The research grants run on a restricted $12 million grant from Coefficient Giving, so a donor's next dollar pays only for the other programmes. So the next dollar counts at 20% of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for FAR.AI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at FAR.AI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff alumni.** The later careers of the charity's own staff are not counted (owner decision, as for every charity): their later work belongs to their next employers' models.
 
 ### What drives the result
 
 The main reason is the quarter of its work aimed at misuse. For catastrophes the world survives, Rethink's typical misuse project cuts the deaths about 450 times more per dollar than its typical misalignment project, because in its model most of those deaths come from misuse. So the misuse work carries almost all of the value. Deaths of people alive now are all of it: those catastrophes don't take the future, and by default the future does not count anyway (lives that never start: 0%).
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -62,7 +60,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found that the share of misuse work rested on four highlighted papers: rebuilt from all twelve 2024 papers, the red-teaming and the grant's likely topic, it fell from 25% to 23%, lowering the result by 8%. Round 2 passed with two medium findings, both fixed: the grant's project is three quarters misuse work, raising the share to 28%, and the next dollar can't buy the restricted grants, lowering it from 32% to 20%. Together they lower the result by a quarter. A verification round checked the changes. The funging adjustment was set to 1 in November 2026 because the next-dollar figure already asks whether money is the constraint. Independent audits are in audits/far-ai-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are not counted (owner decision, as for every charity).
 
 ### Sources
 

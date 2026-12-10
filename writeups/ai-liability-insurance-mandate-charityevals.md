@@ -11,7 +11,7 @@ A dollar counts as part of the new charity's first five years, about {{row:cost_
 - the share of the credit that is this charity's, against the academics, legislators and others campaigning for it;
 - less harms: a mandate that arrives with a liability cap, and moral hazard.
 
-**This is one or the other, not both.** The data version and this one are alternatives: a founder would start one or the other, so their results are never added. This version's result is {{result}}; its range runs from nothing (no mandate passes, in most draws) to far above that, and it rests mainly on the multiple of a typical project's cut that a mandate equals.
+**This is one or the other, not both.** The data version and this one are alternatives: a founder would start one or the other, so their results are never added. This version's result is {{result}}; its range runs from below zero (in most draws no mandate passes, and the campaign's push to AI capabilities still costs healthy years) to a little above it, and it rests mainly on the multiple of a typical project's cut that a mandate equals and on the size of that push.
 
 **Conflict of interest.** The idea is the owner's, outside his own businesses, so it is modelled critically, like his other ideas of this kind. The page does not lean on the owner's pitch for any number: the pitch gives no team, budget, jurisdiction or chance of passing, and all of those are ours.
 
@@ -35,12 +35,12 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 62% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
-| Staff who go on to other AI-safety jobs | modelled, capped | 20% | the site's family rule (9 December 2026): the career uplift the job causes only, at this model's own mix of work, capped at 30% (10% to 50%) of the value without it |
-| Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
+| A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 52% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 2.5% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
-| Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
-| Harm: moral hazard and cheaper cover | in a catch-all | 2% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
+| Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 8% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
+| Harm: moral hazard and cheaper cover | modelled, in healthy years (speedup_dalys) | 35% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Harm: politicisation of AI liability | left out | 1% | about ±3%, no anchor |
 | Version: tort-law strict liability without an insurance requirement | ruled out | — | a different measure, the Rhode Island and New York bills; the requirement is what makes liability collectable and priced; the chain is the same, never counted twice |
 | Version: government reinsurance or a liability cap | ruled out | — | the cap is the harm counted above, not a version to campaign for |
@@ -69,21 +69,22 @@ Every route was listed before the chain was chosen and sized roughly; the shares
   - *The site's missing-data discount* ({{row:missing_data_adj}}, 10% to 100%): nothing here is measured, so the result is multiplied by it, a shared setting readers can move.
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event; a campaign that closes wins nothing. The chance of enactment is a separate event.
   - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from a mandate that comes with a liability cap of {{row:hazard_harm_share}}, and from moral hazard and cheaper cover of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years.
-  - *Staff alumni, capped.* People employed over the span ({{row:fb_staff_people}}) go on to other AI-safety work. Only the extra field work the job causes counts ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), valued at this model's own mix of work, and the route is capped at {{row:alumni_cap_share}} of the model's value without it, so it counts {{row:alumni_cap_factor}} of its uncapped size.
+  - *Staff who move on.* The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026).
 
 ### What drives the result
 
 - The chance of an AI catastrophe and a typical project's cut per dollar (your slider and the site's shared figures).
+- The campaign's push to AI capabilities, {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work (from $0.02 to $3, the shared figure for policy work): counted in healthy years, it takes back about three-fifths of the good at the best guess and can exceed it.
 - How much of the yearly risk a mandate removes: the multiple of a typical project's cut, {{range:mandate_state_multiple}} for a state alone and {{range:mandate_frontier_multiple}} frontier-wide, and the frontier-wide share of enactments, {{range:pol_frontier_share}}.
 - The chance a mandate is enacted within five years, {{range:pol_p_success}}.
 - Whether it arrives with a liability cap, {{range:hazard_harm_share}} of the modelled value.
 - The share of the credit that is this charity's, {{range:pol_counterfactual_adj}} for what no one else would have brought about, against others' resources, {{range:others_resources_musd}} million dollars.
-- The missing-data discount, {{row:missing_data_adj}} (10% to 100%), and the staff-alumni cap, {{row:alumni_cap_share}} (10% to 50%).
+- The missing-data discount, {{row:missing_data_adj}} (10% to 100%).
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
 ### Biggest uncertainties
 
-- **Whether any mandate passes.** No bill requiring insurance exists; the nearest strict-liability bills died in committee; the Illinois bill moving in 2026 is a shield. The model's 6% (2% to 25%) is a judgment against a quarter of all state bills being enacted, which says little about a novel, contested liability bill.
+- **Whether any mandate passes.** No bill requiring insurance exists; the nearest strict-liability bills died in committee; the Illinois bill moving in 2026 is a shield. The model's {{row:pol_p_success}} ({{range:pol_p_success}}) is a judgment against a quarter of all state bills being enacted, which says little about a novel, contested liability bill.
 - **Whether a mandate bites on catastrophe.** Insurers cannot cover the tail, cyber insurance has been a weak lever, and the mandate may come with a cap. The multiples are judgments anchored on the family's policy models, over two orders of magnitude.
 - **Which jurisdiction.** A US state requirement covers the developers that sell there, which includes most of the frontier developers for California; a federal or EU one more. The range of the cut covers it.
 - **Credit.** The academics who wrote the papers are credited in the share of resources, and the legislators who file the bills in the substitutes; a new group's marginal contribution is a judgment ({{row:pol_counterfactual_adj}}).
@@ -91,7 +92,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs, beyond the cap.** Counted only as the career uplift, capped. Their later work is credited to their next employers' models.
+- **Staff who go on to other AI-safety jobs.** Left out for every charity (owner decision of 10 December 2026); counting them would raise the result. Their later work is their next employer's, counted in that employer's model.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: victims of everyday AI harm compensated, the requirement copied elsewhere.
 - **Harms in the hazard and speed-up shares**: a mandate that comes with a liability cap or a safe harbour ({{row:hazard_harm_share}}), and moral hazard and cheaper cover ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 - **Left out:** insurers' audit demands (credited to the audit work's own model), politicisation of AI liability (about ±3%), and smaller AI disasters (killing fewer than a tenth of people): no published forecast, so not counted.
@@ -108,12 +109,11 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Credit and counterfactual | our judgments | a priced list of non-adopter co-advocates; the substitutes named above; no study of a new advocacy group's marginal effect |
 | Budget | ours | roles at BLS medians; early Form 990s: the Center for AI Policy spent $301,463 in 2023, its first year, and the Center for AI Safety Action Fund $139,139 in 2023 and $2,394,762 in 2024 |
 | Harms (cap, moral hazard) | our judgments | Price-Anderson, Illinois SB 3444, the cyber record |
-| Staff-alumni uplift and cap | the site's family rule, judgments | no measure for a nonprofit's staff |
 | Chance the charity survives and the scale a survivor reaches | the site's shared figures | no evidence found that moves them for a small team, so the shared figure is kept |
 
 ### How this model was checked
 
-Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template's policy-win branch, as the advocacy alternative to the AI risk insurance data idea, from the owner's change list. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and reads no other model's result. Every source was fetched where the page could be reached; the papers' abstracts were read and paraphrased, and the Rhode Island bill's page (HTTP 403) is taken from a search summary, to check against the page. Staff alumni are counted by the site's new family rule (9 December 2026: counterfactual uplift, capped); verification audit pending. Independent audit pending.
+Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template's policy-win branch, as the advocacy alternative to the AI risk insurance data idea, from the owner's change list. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and reads no other model's result. Every source was fetched where the page could be reached; the papers' abstracts were read and paraphrased, and the Rhode Island bill's page (HTTP 403) is taken from a search summary, to check against the page. The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity). Independent audit pending.
 
 ### Sources
 

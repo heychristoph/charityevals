@@ -1,3 +1,5 @@
+> Withdrawn 2026-12-10 (owner): staff alumni are not counted for any charity (docs/normalization.md, rule no-staff-alumni).
+
 Status: adopted 2026-12-09 with own-mix valuation and cap (owner decision: "count them only at a small cap").
 Changes from the text below, which is kept for its reasoning: (1) alumni are valued at the charity's OWN mix
 of areas and misuse split, not the field's (`field_ai_misuse_share` is not added; the field mix produced the
