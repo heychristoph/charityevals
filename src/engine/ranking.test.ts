@@ -76,6 +76,16 @@ describe("ranking plan", () => {
     expect(programOf(ea, lib.models.get("evidence-action-india")!)).toBe("iron-folic-acid");
   });
 
+  it("an evaluator whose estimates model one project (owners.json conditions) never gives a charity its main figure", () => {
+    const project = [...lib.owners.values()].filter((o) => o.conditions).map((o) => o.id);
+    expect(project).toContain("giving-green");
+    for (const c of lib.charities.keys()) {
+      const owners = rankingPlan(lib, c).map((e) => e.owner);
+      const first = owners.findIndex((o) => project.includes(o));
+      if (first >= 0) expect(owners.slice(first).every((o) => project.includes(o)), c).toBe(true);
+    }
+  });
+
   it("every model of a charity with lines matches a line, or it wouldn't rank", () => {
     for (const m of lib.models.values()) {
       const c = lib.charities.get(m.charity);
