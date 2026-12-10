@@ -4,7 +4,7 @@
   "kind": "charity",
   "cause": "climate",
   "beneficiaries": "world",
-  "beneficiaries_note": "Our build: a tonne of CO₂ kept out of the air spares people everywhere (heat deaths), so the result is spread by world population; the small US power-plant smoke share, and the extra power cost to US customers (about 4% of the tonnes' value, negative), are left in the world figure.",
+  "beneficiaries_note": "Our build: a tonne of CO₂ kept out of the air spares people everywhere (heat deaths), so the result is spread by world population; the small US power-plant smoke share, and the extra power cost to US customers (about 3% of the tonnes' value, negative), are left in the world figure.",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "good-energy-collective",
@@ -270,7 +270,7 @@
       "format": "number",
       "unit": "GW",
       "formula": "@climate.us_advanced_nuclear_pathway_gw_2050",
-      "explainer": "The yardstick (facts: climate): DOE's commercial-liftoff pathway for advanced nuclear, from about 2030 to {{row:nuc_gw_2050}} GW of new capacity by 2050. A pathway, not a forecast: how much of it is built is a row below."
+      "explainer": "The yardstick (facts: climate): DOE's commercial-liftoff pathway for advanced nuclear, from about 2030, ramping to 13 GW a year by 2040, to {{row:nuc_gw_2050}} GW of new capacity by 2050. A pathway, not a forecast: how much of it is built is a row below."
     },
     {
       "id": "nuc_twh_per_gw_year",
@@ -297,7 +297,31 @@
       "format": "integer",
       "unit": "t CO₂ / year",
       "formula": "nuc_gw_2050 * nuc_twh_per_gw_year * grid_tco2_per_mwh * 1e6",
-      "explainer": "200 GW × 7.97 TWh per GW-year × 0.366 tonnes per MWh (× 1e6 MWh per TWh): about 580 million tonnes a year once the whole pathway is built. The model reads the pathway at the middle of the years counted (pathway_counted_share)."
+      "explainer": "{{row:nuc_gw_2050}} GW × {{row:nuc_twh_per_gw_year}} TWh per GW-year × {{row:grid_tco2_per_mwh}} tonnes per MWh (× 1e6 MWh per TWh): about {{row:tonnes_per_year_if_won}} tonnes a year once the whole pathway is built. The model reads the pathway at the middle of the years counted (pathway_counted_share)."
+    },
+    {
+      "id": "displaced_gas_share",
+      "section": "reach",
+      "label": "Share of the displaced fossil CO₂ that is gas's (the rest coal's)",
+      "format": "percent",
+      "formula": "@climate.us_advanced_nuclear_displaced_gas_share",
+      "explainer": "The shared judgment (facts: climate.us_advanced_nuclear_displaced_gas_share), {{row:displaced_gas_share}}, from 50% to 100%: gas runs at the margin most hours and coal keeps retiring (EIA's 2040 projection)."
+    },
+    {
+      "id": "gas_supply_methane_per_gas_co2",
+      "section": "reach",
+      "label": "Methane from gas supply, in CO₂e, per tonne of CO₂ from burning gas",
+      "format": "number",
+      "formula": "@climate.gas_supply_methane_per_gas_co2",
+      "explainer": "The shared figure (facts: climate.gas_supply_methane_per_gas_co2, IEA's Global Methane Tracker), {{row:gas_supply_methane_per_gas_co2}}, from 0.08 to 0.2: the methane gas operations leak, per tonne of CO₂ from burning the gas."
+    },
+    {
+      "id": "methane_uplift",
+      "section": "reach",
+      "label": "CO₂e of the displaced gas's supply methane, per tonne of the displaced CO₂",
+      "format": "number",
+      "formula": "displaced_gas_share * gas_supply_methane_per_gas_co2",
+      "explainer": "Gas not burned is also gas not produced and piped, so its leaks stop too: the gas share of the displaced tonnes × the methane per tonne of gas CO₂, about {{row:methane_uplift}} more tonnes of CO₂e per tonne of CO₂. Coal-mine methane is left out (coal is a small and shrinking share of the displaced power)."
     },
     {
       "id": "built_share",
@@ -308,15 +332,23 @@
       "explainer": "The shared judgment (facts: climate, {{row:built_share}}, from 10% to 70%): in 2026 no advanced reactor runs commercially in the US, and the last build wave ended in cancellations and overruns."
     },
     {
-      "id": "enabling_share",
+      "id": "policy_share",
+      "section": "effect",
+      "label": "Share of the reactors built that turns on the period's changes in nuclear policy",
+      "format": "percent",
+      "formula": "@climate.us_advanced_nuclear_policy_share_2022_2025",
+      "explainer": "The shared judgment (facts: climate.us_advanced_nuclear_policy_share_2022_2025), {{row:policy_share}}, from 1% to 15%: the period's federal and state policy changes (the 2024 ADVANCE Act, the tripling pledges, state moratoria lifted, the nuclear credits kept in the 2025 tax law), one figure for every model that credits advocacy with these wins."
+    },
+    {
+      "id": "siting_acceptance_share",
       "domain": "share",
       "section": "effect",
-      "label": "Share of the reactors built that turns on the period's changes in policy, siting and public acceptance",
+      "label": "Share of the reactors built that turns on the period's changes in siting and local acceptance",
       "format": "percent",
       "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.02,
+        "best": 0.09,
+        "high": 0.2
       },
       "kind": "judgment",
       "source": {
@@ -326,7 +358,15 @@
         "note": "Developers name community opposition among the three leading causes of cancellation, beside local ordinances and grid interconnection; about half of applications are delayed six months or more.",
         "retrieved": "2026-12-10"
       },
-      "explainer": "Of the advanced reactors that get built, the share that is there (or there earlier) because of the period's changes in the barriers Good Energy Collective works on: federal tax and licensing law (the 2024 ADVANCE Act, the nuclear credits kept in the 2025 tax law), state siting and moratorium laws, the federal process for siting spent fuel, and local acceptance of reactors. Deployment turns mostly on cost, finance and demand. Two anchors. Siting: about a third of US wind and solar siting applications are cancelled, community opposition and local ordinances among the three leading causes (LBNL 2024), so local acceptance decides a tenth or more of what gets built; nuclear has its own history of local opposition (Shoreham, built and never run) and of state moratoria, several lifted since 2016. The high end: Giving Green's strategy-level analysis of US nuclear advocacy guesses that advocacy and community engagement raise the chance of DOE's ambitious build-out over its low one by 5 to 30 percentage points, which would put roughly a third of the expected build on such changes (Giving Green calls its own figures highly subjective). Our judgment, {{row:enabling_share}} ({{range:enabling_share}})."
+      "explainer": "Of the advanced reactors that get built, the share that is there (or there sooner) because of the period's changes in how reactors and spent fuel are sited and in local acceptance of them: the federal process for siting spent fuel by consent, state siting laws, and communities' willingness to host reactors. Two anchors. Siting: about a third of US wind and solar siting applications are cancelled, community opposition and local ordinances among the three leading causes (LBNL 2024), so local acceptance decides a tenth or more of what gets built, and the period's changes in it are a part of that: about 5%. Nuclear has its own history of local opposition (Shoreham, built and never run) and of state moratoria. Giving Green's strategy-level analysis of US nuclear advocacy puts advocacy's part (all groups) at 5 to 30 percentage points on the chance of its ambitious build-out over its low one for 2022-2030, about 13% of the expected build at its best (17.5 points); for 2022-2025 (half of its eight years) and divided by the advocacy share ({{row:p_success}}) this is a share of about 21% for policy, siting and acceptance together, so about 16% after the policy share. Giving Green calls its figures highly subjective, and its ambitious scenario builds about twice DOE's pathway. Our judgment, the geometric middle of the two, {{row:siting_acceptance_share}} ({{range:siting_acceptance_share}})."
+    },
+    {
+      "id": "enabling_share",
+      "section": "effect",
+      "label": "Share of the reactors built that turns on the period's changes in policy, siting and public acceptance",
+      "format": "percent",
+      "formula": "policy_share + siting_acceptance_share",
+      "explainer": "The period's changes in the barriers Good Energy Collective works on, together: federal and state policy (the shared share) plus siting and local acceptance (our judgment), {{row:enabling_share}} at the defaults. Deployment turns mostly on cost, finance and demand. One share for all of its routes, so none is counted on top of another."
     },
     {
       "id": "p_success",
@@ -397,6 +437,24 @@
       "explainer": "The pathway's end point (facts: climate)."
     },
     {
+      "id": "pathway_mid_year",
+      "section": "effect",
+      "label": "Year DOE's pathway reaches 13 GW a year",
+      "format": "number",
+      "formula": "@climate.us_advanced_nuclear_pathway_mid_year",
+      "unit": "year",
+      "explainer": "The pathway's middle point (facts: climate)."
+    },
+    {
+      "id": "nuc_gw_2040",
+      "section": "effect",
+      "label": "New US nuclear capacity on DOE's pathway by that year",
+      "format": "number",
+      "formula": "@climate.us_advanced_nuclear_pathway_gw_2040",
+      "unit": "GW",
+      "explainer": "DOE's ramp from nothing in 2030 to 13 GW a year by 2040 builds about {{row:nuc_gw_2040}} GW by 2040 (55 to 80 GW; facts: climate)."
+    },
+    {
       "id": "pathway_middle_year",
       "section": "effect",
       "label": "Middle year of the years the work counts",
@@ -410,8 +468,8 @@
       "section": "effect",
       "label": "Share of the pathway's 2050 capacity built by that year",
       "format": "percent",
-      "formula": "min(1, max(0, (pathway_middle_year - pathway_first_year) / (pathway_last_year - pathway_first_year)))",
-      "explainer": "The pathway read at the middle of the years counted, straight between its start (none built in 2030) and its 2050 level, and at most that level: the same reading as every technology pathway on the site. About {{row:pathway_counted_share}} at the defaults (around 2040)."
+      "formula": "min(1, max(0, if(pathway_middle_year <= pathway_mid_year, (pathway_middle_year - pathway_first_year) / (pathway_mid_year - pathway_first_year) * nuc_gw_2040, nuc_gw_2040 + (pathway_middle_year - pathway_mid_year) / (pathway_last_year - pathway_mid_year) * (nuc_gw_2050 - nuc_gw_2040)) / nuc_gw_2050))",
+      "explainer": "The pathway read at the middle of the years counted, straight between its published points (none built in 2030, about {{row:nuc_gw_2040}} GW in 2040 as yearly building ramps to 13 GW, {{row:nuc_gw_2050}} GW in 2050), and at most its 2050 level: the same reading as every model of US advanced nuclear. About {{row:pathway_counted_share}} at the defaults (around 2040)."
     },
     {
       "id": "downstream_value",
@@ -419,8 +477,8 @@
       "label": "Expected tonnes a year of the period, before adjustments",
       "format": "number",
       "unit": "t CO₂ / year",
-      "formula": "tonnes_per_year_if_won * pathway_counted_share * built_share * enabling_share * p_success * discounted_years / period_years",
-      "explainer": "The pathway's tonnes at the year read × the share built × the share due to the period's changes × advocacy's part in them × the discounted years they come earlier, spread over the period's four years."
+      "formula": "tonnes_per_year_if_won * (1 + methane_uplift) * pathway_counted_share * built_share * enabling_share * p_success * discounted_years / period_years",
+      "explainer": "The pathway's tonnes at the year read, with the supply methane of the gas not burned, × the share built × the share due to the period's changes × advocacy's part in them × the discounted years they come earlier, spread over the period's four years."
     },
     {
       "id": "evidence_adj",
@@ -440,25 +498,11 @@
     },
     {
       "id": "attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Good Energy Collective's share of the advocacy behind those changes",
       "format": "percent",
-      "value": {
-        "low": 0.01,
-        "best": 0.03,
-        "high": 0.08
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Giving Green (2024), cost-effectiveness analysis of US advanced-nuclear advocacy (strategy level)",
-        "url": "https://docs.google.com/spreadsheets/d/19_4wNw8RScxfst68tuGSgJ1Feme64PFrYxWE-_lNozg",
-        "page": "CEA tab, row 4",
-        "quote": "Annualized NGO spending on advanced reactor policy advocacy",
-        "note": "$20 million a year (Giving Green's estimate for the leading nonprofits, October 2024). The Nuclear Energy Institute, the industry's trade association, spent $57.5 million in 2024 (Form 990, ProPublica).",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "Good Energy Collective's share of the advocacy resources behind the period's changes, by spending: about $1.4 million a year on average against about $20 million a year by the leading non-profits working on US advanced-nuclear policy (Giving Green's 2024 estimate) and the industry's own policy work, led by the Nuclear Energy Institute ($57.5 million of spending in 2024, much of it regulatory and policy work) and the reactor companies. By money that is about 2%. Raised a little for its niche: Giving Green, its funder, knows of no other organisation doing research on what makes community engagement on nuclear siting work. Lowered for the rest of its work, where it is one voice among many (its 2025 tax-law analysis beside the industry's lobbying). Our judgment, {{row:attribution_share_shared}} ({{range:attribution_share_shared}}). Those who carry the changes out (Congress, regulators, states, developers, communities) are under the mobiliser's share, not here."
+      "formula": "@coalition_credit.us_advanced_nuclear_changes_good_energy_collective",
+      "explainer": "Good Energy Collective's share of the advocacy resources behind the period's changes, its row of the one split of the credit that every group's model reads (facts: coalition_credit, docs/normalization.md 2.24; the other groups' models read their own rows of the same pool). By spending: about $1.4 million a year on average against about $20 million a year by the leading non-profits working on US advanced-nuclear policy (Giving Green's 2024 estimate) and the industry's own policy work, led by the Nuclear Energy Institute ($57.5 million of spending in 2024, much of it regulatory and policy work) and the reactor companies; by money that is about 2%. Raised a little for its niche: Giving Green, its funder, knows of no other organisation doing research on what makes community engagement on nuclear siting work. Lowered for the rest of its work, where it is one voice among many (its 2025 tax-law analysis beside the industry's lobbying). {{row:attribution_share_shared}} (1% to 8%). Those who carry the changes out (Congress, regulators, states, developers, communities) are under the mobiliser's share, not here."
     },
     {
       "id": "mobiliser_share",
@@ -486,11 +530,19 @@
       "explainer": "The shared missing-data step (docs/normalization.md 2.12): no tonne, reactor or change in a siting decision is measured for Good Energy Collective's work; the chain is a pathway and judgments."
     },
     {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the period's changes that stands",
+      "format": "percent",
+      "formula": "@climate.us_advanced_nuclear_wins_standing",
+      "explainer": "The shared judgment (facts: climate.us_advanced_nuclear_wins_standing), {{row:implementation_adj}}, from 80% to 100%: a law repealed, a tax-credit deadline tightened by Treasury guidance, a moratorium restored or a siting decision reversed undoes part of the change before reactors are built. Applies to the tonnes and to the extra power cost alike."
+    },
+    {
       "id": "total_adj",
       "section": "adjustments",
       "label": "All adjustments combined",
       "format": "multiple",
-      "formula": "evidence_adj * counterfactual_adj * attribution_share * missing_data_adj",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * missing_data_adj",
       "explainer": "The product of the adjustments above."
     },
     {
@@ -595,8 +647,8 @@
       "label": "Cost of the extra reactors' power over what it replaces, units of value (negative at the best guess)",
       "format": "number",
       "unit": "uov",
-      "formula": "-tonnes_per_year_if_won / grid_tco2_per_mwh * pathway_counted_share * built_share * enabling_share * p_success * discounted_years * attribution_share * missing_data_adj * premium_usd_per_mwh * @cpi.usa_2024 / @cpi.usa_2018 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
-      "explainer": "The reactors the period's changes bring forward cost their customers more per MWh than the power they replace (row premium_usd_per_mwh), moved from 2018 to 2024 dollars, times the credited MWh a year (the pathway's MWh at the year read × the built, enabling and advocacy shares × Good Energy Collective's credited share), over the same discounted years as the tonnes, with the missing-data step; valued as money lost by US power customers (docs/normalization.md 2.21: the shared payer multiple × US consumption per person). Not the evidence or counterfactual rows, which are about the tonnes."
+      "formula": "-tonnes_per_year_if_won / grid_tco2_per_mwh * pathway_counted_share * built_share * enabling_share * p_success * discounted_years * attribution_share * implementation_adj * missing_data_adj * premium_usd_per_mwh * @cpi.usa_2024 / @cpi.usa_2018 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "The reactors the period's changes bring forward cost their customers more per MWh than the power they replace (row premium_usd_per_mwh), moved from 2018 to 2024 dollars, times the credited MWh a year (the pathway's MWh at the year read × the built, enabling and advocacy shares × Good Energy Collective's credited share × the share of the changes that stands), over the same discounted years as the tonnes, with the missing-data step; valued as money lost by US power customers (docs/normalization.md 2.21: the shared payer multiple × US consumption per person). Not the evidence or counterfactual rows, which are about the tonnes."
     },
     {
       "id": "money_uov_per_year",
@@ -614,7 +666,7 @@
       "label": "Share of these tonnes from burning less fossil fuel near people",
       "format": "percent",
       "formula": "1 - methane_share",
-      "explainer": "Every tonne is coal or gas power not burned at US power plants."
+      "explainer": "Every CO₂ tonne is coal or gas power not burned at US power plants; the methane leaked upstream is not burned near people."
     },
     {
       "id": "fuel_smoke_factor",
@@ -645,8 +697,8 @@
       "section": "conversion",
       "label": "Share of these tonnes that are methane",
       "format": "percent",
-      "formula": "0",
-      "explainer": "0: the tonnes are the CO₂ of US power plants. The methane leaked upstream by the gas the reactors displace is left out: the shared US figures carry no upstream-methane rate yet (see the model's gaps)."
+      "formula": "methane_uplift / (1 + methane_uplift)",
+      "explainer": "The supply-chain methane of the gas the reactors displace, as a share of all the tonnes (row methane_uplift), about {{row:methane_share}}: the unit's conversion counts its earlier warming and its ozone."
     },
     {
       "id": "tco2e_from_uov",
@@ -751,7 +803,7 @@
   "story": {
     "sentence": "$1,000 funds research and advocacy that help advanced nuclear reactors get built in the US, avoiding **{1000 * tco2e_per_donor_dollar} tonnes of carbon dioxide**.",
     "questions": {
-      "enabling_share": "What share of the reactors built turns on changes in policy, siting and public acceptance?",
+      "siting_acceptance_share": "What share of the reactors built turns on changes in siting and public acceptance?",
       "attribution_share_shared": "What share of the advocacy behind those changes is Good Energy Collective's?",
       "built_share": "What share of the 200 GW of new reactors the US Department of Energy sees by 2050 gets built?",
       "p_success": "How much of such a change is advocacy's doing at all?"
@@ -793,12 +845,14 @@
       "actor": "reactor developers, utilities, the Department of Energy and host communities",
       "outcome": "US advanced reactors built sooner",
       "sign": "good",
-      "share": 0.27,
+      "share": 0.22,
       "decision": "modelled",
       "rows": [
         "tonnes_per_year_if_won",
         "pathway_counted_share",
         "built_share",
+        "policy_share",
+        "siting_acceptance_share",
         "enabling_share",
         "p_success",
         "discounted_years",
@@ -815,12 +869,14 @@
       "actor": "Congress, Treasury",
       "outcome": "US advanced reactors built sooner",
       "sign": "good",
-      "share": 0.22,
+      "share": 0.18,
       "decision": "modelled",
       "rows": [
         "tonnes_per_year_if_won",
         "pathway_counted_share",
         "built_share",
+        "policy_share",
+        "siting_acceptance_share",
         "enabling_share",
         "p_success",
         "discounted_years",
@@ -837,12 +893,14 @@
       "actor": "Department of Energy, states, communities",
       "outcome": "US advanced reactors built sooner",
       "sign": "good",
-      "share": 0.09,
+      "share": 0.07,
       "decision": "modelled",
       "rows": [
         "tonnes_per_year_if_won",
         "pathway_counted_share",
         "built_share",
+        "policy_share",
+        "siting_acceptance_share",
         "enabling_share",
         "p_success",
         "discounted_years",
@@ -859,12 +917,14 @@
       "actor": "state legislatures and agencies",
       "outcome": "US advanced reactors built sooner",
       "sign": "good",
-      "share": 0.09,
+      "share": 0.07,
       "decision": "modelled",
       "rows": [
         "tonnes_per_year_if_won",
         "pathway_counted_share",
         "built_share",
+        "policy_share",
+        "siting_acceptance_share",
         "enabling_share",
         "p_success",
         "discounted_years",
@@ -881,12 +941,14 @@
       "actor": "suppliers, the Department of Energy, Congress",
       "outcome": "US advanced reactors built sooner",
       "sign": "good",
-      "share": 0.08,
+      "share": 0.06,
       "decision": "modelled",
       "rows": [
         "tonnes_per_year_if_won",
         "pathway_counted_share",
         "built_share",
+        "policy_share",
+        "siting_acceptance_share",
         "enabling_share",
         "p_success",
         "discounted_years",
@@ -934,7 +996,7 @@
         "extra_power_cost_uov",
         "tco2e_from_uov"
       ],
-      "note": "The shared IEA/NEA cost gaps at the site's discount rate: about 4% of the tonnes' value, negative."
+      "note": "The shared IEA/NEA cost gaps at the site's discount rate: about 3% of the tonnes' value, negative."
     },
     {
       "route": "Accident, waste and proliferation risk of more reactors",
@@ -984,9 +1046,15 @@
       "actor": "gas producers",
       "outcome": "methane not leaked",
       "sign": "good",
-      "share": 0.07,
-      "decision": "left-out",
-      "note": "Left out: the shared US figures carry no upstream-methane rate yet; it would add roughly a tenth to the tonnes, more for methane's earlier warming."
+      "share": 0.2,
+      "decision": "modelled",
+      "note": "The shared IEA rate of supply methane per tonne of gas CO₂ (climate.gas_supply_methane_per_gas_co2) on the gas share of the displaced fossil CO₂ (climate.us_advanced_nuclear_displaced_gas_share): about a tenth more tonnes, and about a fifth of the value, as methane warms sooner.",
+      "rows": [
+        "displaced_gas_share",
+        "gas_supply_methane_per_gas_co2",
+        "methane_uplift",
+        "methane_share"
+      ]
     },
     {
       "route": "Version: crediting only its own federal policy wins",
@@ -1022,11 +1090,9 @@
       "note": "A consent-based interim storage site would cut the damages the government pays utilities for spent fuel it hasn't taken; no site is near, and its part in one would be very small. Would raise the result."
     },
     {
-      "what": "Upstream methane of the gas power displaced",
+      "what": "Methane from the coal mines whose coal isn't burned",
       "handling": "left-out",
-      "share": 0.08,
-      "of": "result",
-      "note": "Left out: the shared US figures carry no upstream-methane rate yet; roughly a tenth more tonnes, more for methane's earlier warming. Would raise the result."
+      "note": "Coal is a small and shrinking share of the power the reactors displace in the 2040s; the coal tonnes' mine methane would add a few per cent at most. Would raise the result."
     },
     {
       "what": "The 2026 geothermal and engagement-standards work",

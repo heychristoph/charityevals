@@ -12,7 +12,7 @@ const walk = (d: string): string[] => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") ? [p] : [];
 });
 
-const POOLS = ["brazil_school_meals", "us_institutional_meals", "tesco_shrimp_stunning", "us_cage_free_pledges"];
+const POOLS = ["brazil_school_meals", "us_institutional_meals", "tesco_shrimp_stunning", "us_cage_free_pledges", "us_advanced_nuclear_changes"];
 // The group each model's rows must read: model id -> pool -> the group's key. An import with no share row of its
 // own reads it in our view only (`published` 1 keeps the evaluator's view as published).
 const READERS: Record<string, Record<string, string>> = {
@@ -28,6 +28,8 @@ const READERS: Record<string, Record<string, string>> = {
   "the-humane-league": { us_cage_free_pledges: "the_humane_league" },
   "the-humane-league-charityevals-corporate-campaigns": { us_cage_free_pledges: "the_humane_league" },
   "the-humane-league-charityevals-other-programmes": { us_cage_free_pledges: "the_humane_league" },
+  "clean-air-task-force-charityevals": { us_advanced_nuclear_changes: "clean_air_task_force" },
+  "good-energy-collective-charityevals": { us_advanced_nuclear_changes: "good_energy_collective" },
 };
 
 const facts = read(join(root, "facts/coalition_credit.json")).rows as { id: string; value: { low: number; best: number; high: number } }[];
