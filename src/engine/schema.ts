@@ -195,12 +195,6 @@ export const Owner = z
     /** Set when the evaluator gave us permission to publish its models (its licence alone doesn't allow
      * it): shown beside the licence on its models' pages and on its evaluator page. */
     permission: z.string().optional(),
-    /** Conditions the evaluator set on our publishing its models, shown wherever they appear. `scope`: its
-     * estimates model a specific project, programme or strategy, not an organisation's overall
-     * cost-effectiveness (a note on each of its model pages, its evaluator page, and a caveat on its
-     * rankings dot); such an owner never gives a charity its main figure while another evaluator ranks
-     * it (rankingPlan). `caveat`: the evaluator's own caveat, shown in the same places. */
-    conditions: z.object({ scope: z.string().min(1), caveat: z.string().min(1) }).strict().optional(),
   })
   .strict();
 export type Owner = z.infer<typeof Owner>;
@@ -380,6 +374,11 @@ export const Model = z
      * `mobiliser_share` and the evaluator view pins it to 1; `false`, own delivery, which reads none.
      * Variants inherit it. charityevals' own models classify each branch on its share row (`credit`). */
     mobilised: z.boolean().optional(),
+    /** The share of its programme line's money (charities/<id>.json `lines`) the model covers, where it models
+     * one project inside a line the accounts don't split further; `note` says where the share comes from.
+     * Unset: the whole line. The evaluator's coverage counts only this share, so the partial-coverage caveat
+     * fires as it does for a line left out. */
+    covers: z.object({ share: z.number().gt(0).max(1), note: z.string().min(1) }).strict().optional(),
     /** For charityevals' own models: the build-cea template family the model follows. */
     template: TemplateFamily.optional(),
     /** The charity this model is about (inherited by variants). */
