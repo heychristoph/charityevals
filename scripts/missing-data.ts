@@ -46,6 +46,8 @@ const BY_ID: Record<string, Rule> = {
   // A charity's own analysis
   "lead-exposure-elimination-project-leep": T("LEEP's projection of a regulation it had just helped start: the homes left unpainted with lead paint, the children spared and their health and earnings are modelled, not measured."),
   "lead-exposure-elimination-project-leep-2024": T("LEEP's projection to 2100 of rules it is helping bring in: the homes painted without lead, the children spared and their health and earnings are modelled, not measured."),
+  // Giving Green
+  "climeworks-giving-green": P(0.9, "the tonnes a purchase buys are certified removals at Climeworks' published price, but the tonnes removed later as the market grows, about nine tenths of the result, rest on Giving Green's illustrative growth, learning and demand guesses, which it says are not a prediction."),
   // GiveWell exceptions
   "global-alliance-for-improved-nutrition-givewell": T("GiveWell's 2014 salt iodization estimate: the cost per person is a generic figure for iodization plants, not GAIN's count of who got iodized salt, and GAIN's part in raising iodization is GiveWell's guessed 50% chance."),
   "actra-hli": T("a new programme: reach is projected and the effect is from trials of other delivery."),
