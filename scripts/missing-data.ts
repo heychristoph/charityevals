@@ -47,6 +47,13 @@ const BY_ID: Record<string, Rule> = {
   "lead-exposure-elimination-project-leep": T("LEEP's projection of a regulation it had just helped start: the homes left unpainted with lead paint, the children spared and their health and earnings are modelled, not measured."),
   "lead-exposure-elimination-project-leep-2024": T("LEEP's projection to 2100 of rules it is helping bring in: the homes painted without lead, the children spared and their health and earnings are modelled, not measured."),
   // Giving Green
+  "carbon180-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "evergreen-collaborative-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "evergreen-collaborative-giving-green-2021": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "future-cleantech-architects-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "good-food-institute-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "industrious-labs-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
+  "opportunity-green-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
   "sunrise-movement-education-fund-giving-green": T("Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."),
   "climeworks-giving-green": P(0.9, "the tonnes a purchase buys are certified removals at Climeworks' published price, but the tonnes removed later as the market grows, about nine tenths of the result, rest on Giving Green's illustrative growth, learning and demand guesses, which it says are not a prediction."),
   // GiveWell exceptions

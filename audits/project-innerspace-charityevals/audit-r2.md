@@ -1,6 +1,7 @@
 # Audit: project-innerspace-charityevals, round 2 (verification of round 1)
 Result: 0.001572 tco2e/$ = 0.001728 years of healthy life per 1,000 dollars (range 7.299e-5 to 0.01423, 0% of draws at or below zero, as audit-model prints them); cause median 0.002902 (x0.60). Verdict: pass (no open high or medium).
 Model-sha: d1f2062e025fc0b4d9a39b4cc9f7daf16974ed5f13451f094167b3b8ba9df921
+Rules: 0.16.2
 Previous round: audit-r1.md (three medium, five low). Scope of this round: whether the three mediums are fixed, and whether the fixes (commit afd5ac667) introduced a new high or medium. The fixes touched top-5 drivers (p_success, attribution) and a money row, so this round ran on the strongest model.
 
 Mechanical: preflight passes (two low lines: generated/distributions.json and generated/usage.json stale, run `npx tsx scripts/summaries.ts`). audit-model: 0 high, 0 medium, 1 low (spread). Tornado: `$discount_rate`, `$mobiliser_share`, `@reform_speedup.other`, `$species_existence_value`, `built_share`, `missing_data_discount`, `hub_factor`, `@next_dollar.project_innerspace`, `$deaths_per_tco2e`, `enabling_effect_vs_commercial`, `field_resources_share_of_deployment`. Joint low is just below zero now (the money rows are signed), which is right.
