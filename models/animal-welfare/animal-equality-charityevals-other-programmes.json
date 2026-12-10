@@ -703,8 +703,8 @@
       "section": "adjustments",
       "label": "Animal Equality's money as a share of all the resources behind this work (money plus volunteers' time)",
       "format": "percent",
-      "formula": "cost_total / (cost_total + volunteer_value)",
-      "explainer": "Volunteers would give their time without the donor's dollar, so they are co-funders (Convention 2): the line's good is credited by the money's share of its money and volunteers' time together. Both branches read it, as the line's cost is not split between them; the media branch has no volunteers of its own, so this lowers its credit slightly more than it should (about 2%)."
+      "formula": "cost_total / (cost_total + if($resource_shares, volunteer_value, 0))",
+      "explainer": "Volunteers would give their time without the donor's dollar, so they are co-funders (Convention 2, normalization.md 2.24): with \"Give each funder credit for its share\" on, the line's good is credited by the money's share of its money and volunteers' time together; off (the default), the money takes the whole credit, as for every co-funder. Both branches read it, as the line's cost is not split between them; the media branch has no volunteers of its own, so this lowers its credit slightly more than it should (about 2%)."
     },
     {
       "id": "edu_evidence_adj",
