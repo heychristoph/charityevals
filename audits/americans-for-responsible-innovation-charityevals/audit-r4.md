@@ -2,7 +2,7 @@
 
 Result: 3.358e-5 daly/$ = 0.0336 years of healthy life per 1,000 dollars at the best guess (range −0.152 to 0.990, 21% of draws at or below zero, as audit-model prints them: the page's); the headline at the default long-shot setting is about zero (round 3: −0.0095). Cause median 0.453 (×0.074), unchanged from round 3. Verdict: pass (no open high or medium; one new low).
 Model-sha: b77a76fc52f5c5d582c21c2739efde9c60cb4f579816be69eb1861cc4f3b1097
-Rules: 0.17.1
+Rules: 0.19.0
 Scope: unchanged and still right (CRI alone, calendar 2024, $954,332 total, $935,000 grant to the Aspen Institute's Congressional Program). This round is a text verification of round 3's two mediums and four lows. The fixes changed text and one explainer only: the result, range and tornado are identical to round 3's.
 Preflight: passes, 0 blocking, in a scratch copy of the repo. In the working tree, every script stops: facts/next_dollar.json holds unresolved merge markers (lines 2905, 2945, 2965: "Updated upstream" Fish Welfare Initiative and Animal Equality entries against "Stashed changes" center_for_responsible_innovation entry). That is another agent's stash merge, not this model's. The scratch copy kept both sides; I did not edit the repo. Remaining low: the simulation reads "out of date" after `scripts/summaries.ts` (the scratch copy has no git history, which the check may need); re-run it in the repo once the conflict is resolved.
 Previous round:
@@ -20,3 +20,5 @@ None this round: no source, cost or reach input changed. The round 3 and 2 sourc
 
 ## Drivers
 Unchanged: `$ai_catastrophe_chance` (judgment, 0.0026–0.336), `$mobiliser_share` (judgment, 0.0017–0.123), `@catastrophe.ai_misuse_catastrophe_cut_per_million` (estimate, 0.0046–0.323), `$missing_data_discount` (judgment, 0.0067–0.067), `@reform_speedup.catastrophic_policy` (judgment, 0.012–0.098). The model's own judgments that move it most are the grant's share of the conferences' resources, its uptake and the misuse share.
+
+(The Rules line read 0.17.1, this branch's release before the merge with main, where the same rules were released as 0.19.0.)
