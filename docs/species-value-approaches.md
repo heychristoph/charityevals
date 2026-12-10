@@ -1,0 +1,217 @@
+# Value of one species kept from extinction: independent ways to approximate it
+
+Research note for the slider `$species_existence_value` (assumptions/default.json; docs/normalization.md 2.28).
+Written 10 December 2026. Not site text and nothing here changes a model: it compares approaches and recommends
+whether the default (400) and range (4 to 50,000) should change. Four parallel literature searches (evolutionary
+work, option value and risk, economic estimates, top-down totals and evaluators); quotes are as each search read
+them, and the ones seen only second-hand are marked.
+
+## Units and conversion
+
+All figures are **healthy years per species-extinction-equivalent**, the slider's unit, for a **random species
+from the 8.7 million pool** (mostly insects and other invertebrates, most never named).
+
+- Money → healthy years at the site's rate for money spread thinly (2.26): US$37,232 (high-income income per
+  person, 2016) ÷ 0.02825 healthy years per year of income = **US$1.318 million (2016) per healthy year**.
+- A flow paid every year for good is × 26 first (4%), as the cost anchor does. Dollar years were brought to 2016
+  with US CPI where the search did so; some were not adjusted (said on the row).
+- Adding-up test: the value × 8.7 million is what all species together are worth. At 400 that is 3.5 billion
+  healthy years, or US$4.6 quadrillion, equal to **US$176 trillion a year forever, about 1.8 × world GDP** (the
+  method page's "91 years of the rich world's whole income" is the same figure as a one-off).
+
+## Comparison
+
+| # | Approach | Measures | Low | Best | High | Adds up over 8.7M? |
+|---|---|---|---|---|---|---|
+| 1 | Global conservation spending and pledges ÷ all species | revealed spending | 0.3 | 0.5 | 2.2 | yes |
+| 2 | Climate-economy model calibrated to stated WTP (Brooks & Newbold) | stated WTP, whole pool | 0.1 | 0.25 | 1.1 | yes |
+| 3 | World Bank renewable natural capital ÷ all species | market use value | | 2.9 | | yes |
+| 4 | Stated WTP for "all endangered species" ÷ 8.7M (or ÷ 20,219 listed) | stated WTP | 0.08 | | 36 | yes |
+| 5 | Cost to keep a listed species (McCarthy; US ESA per listing; Conde; bird PD) | cost | 4 | 13–26 | 48 | no |
+| 6 | Cost per extinction actually averted (US ESA; global spending; Australia's 99 species) | revealed spending | 80 | 140 | 1,070 | no |
+| 7 | De-extinction (Colossal's funding ÷ target species) | replacement cost | 33 | 83 | 330 | no |
+| 8 | Stated WTP, marginal species inside a bundle (Loomis & Ekstrand) | stated WTP | 78 | 400 | 2,030 | partly |
+| 9 | Stated WTP for one non-charismatic species ÷ 10 (Subroy; current high anchor) | stated WTP | | 4,000 | 15,700 | no |
+| 10 | Evolutionary work (phylogenetic diversity) | weight on an anchor | × 0.3 | × 0.7 | × 1.0 | n/a |
+| 11 | Option value: drugs, crop wild relatives | use value | ~0 | 0.05 | 1.4 | yes |
+| 12 | Share of all ecosystem services (diversity-function curves) | use value, double counts | 0.5 | 10 | 330 | yes |
+| 13 | Co-extinctions | multiplier on species lost | × 1.0 | × 1.2–1.5 | × 2.8 | n/a |
+
+Three clusters, a thousand times apart each:
+
+- **What humanity pays or would pay for all species together: about 0.1 to 3.** The only figures that pass the
+  adding-up test. They measure what is paid, not what species are worth, and conservation is a public good people
+  under-provide, so they are a floor on what people value.
+- **What is spent, or would be paid, to save one particular listed species: about 10 to 1,000, centre ~100-150.**
+  Mostly vertebrates and plants a country has chosen to list; spending also buys habitat and other species.
+- **What people say they would pay for one species asked about alone: about 4,000 and up.** Fails the adding-up
+  test by orders of magnitude.
+
+The default, 400, is at the top of the middle cluster. Evolutionary work does not give a value of its own; it says
+a random species carries about 0.3 to 1 times the evolutionary history of an assessed vertebrate, and that a loss
+is for good (millions of years), so counting it as permanent is right. Use values per species are small (option
+value under about 1) or already counted per hectare (ecosystem services).
+
+## The approaches
+
+### 1-4. Top-down: totals divided by species (adding-up consistent)
+
+- **Revealed spending.** Paulson Institute, TNC & Cornell, *Financing Nature* (2020), high-level summary,
+  https://www.paulsoninstitute.org/wp-content/uploads/2020/09/High-level-summary-of-exec-summary-Final-9.13.20.pdf:
+  "As of 2019, current spending on biodiversity conservation is between $124 and $143 billion per year, against a
+  total estimated biodiversity protection need of between $722 and $967 billion per year." Kunming-Montreal Global
+  Biodiversity Framework, Target 19, https://www.cbd.int/gbf/targets/19/: "by 2030 mobilizing at least 200 billion
+  United States dollars per year". US$124-143 billion × 26 ÷ 8.7M ÷ US$1.318M = 0.28-0.32; the pledged US$200
+  billion 0.45; the full need 1.6-2.2. Spending also buys water, recreation and other uses.
+- **Brooks & Newbold** (EPA NCEE working paper 13-02; Ecological Economics 2014),
+  https://19january2021snapshot.epa.gov/sites/static/files/2014-12/documents/ecosystem_damages_in_integrated_assessment_models_of_climate_change.pdf:
+  utility β·ln(species), calibrated on US stated WTP for rainforest protection ("$33 and $48 per household");
+  fitted "β = 9.5×10-8 and λ = 0.015", which the authors call "a placeholder only". One more species is worth
+  β × income ÷ species a year: about US$10,000-14,000 a year a species on world GDP, 0.19-0.28; at the fitted β,
+  1.1. Their best fit ranks species by how much people care (λ): the top ~100 carry most of the value and a random
+  unnamed insect is worth about nothing.
+- **Bastien-Olvera & Moore 2021** (Nature Sustainability), https://par.nsf.gov/servlets/purl/10289660: non-use
+  value of nature raises the optimal carbon price "to US$160 per ton CO2"; the best-response spend to shield nature
+  is "just above 0.25% of gross world product" (0.25% of world output forever ≈ 0.57 a species: our inference, not
+  their framing). Parameters "not well supported empirically".
+- **World Bank**, *Changing Wealth of Nations 2021*: "Renewable natural capital (forests, mangroves, fisheries,
+  agricultural land, and protected areas) had a value of about US$35 trillion in 2018." ÷ 8.7M ÷ US$1.318M = 2.9.
+  Market rents only (about US$15 trillion is cropland); no non-use value.
+- **Total stated WTP for all endangered species.** Loomis & Ekstrand 1997 (below): "WTP is $48.70 for the 62 T&E
+  species"; Stanley 2005 (Contemporary Economic Policy, abstract via Consensus): "an annual willingness-to-pay of
+  around $50-60 per household for all local endangered species." About US$74.5 a year (2016) × 0.5 billion
+  households × 26 = US$968 billion: ÷ 8.7M species 0.08, ÷ 20,219 listed species 36.
+- **Ceiling.** Drupp & Hänsel 2021 (AEJ: Policy): "Values of α for non-market environmental goods used in the
+  literature range from 0.1 to 0.29", with "no empirical data yet to inform a parametrization of α … at the global
+  level". If every non-market environmental good (clean air and amenity too) were species' intrinsic value: 23-66.
+  1% of a US$100 trillion world GDP forever is 2.3 a species.
+
+### 5-7. Costs
+
+- **Keeping a species.** McCarthy et al. 2012 (Science): the current low anchor, 3.9. US Endangered Species Act:
+  US Fish and Wildlife Service FY2020 report to Congress,
+  https://fws.gov/sites/default/files/documents/endangered-threatened-species-expenditures-%20report-to-congress-fiscal-year-2020.pdf,
+  "Total expenditures reported for domestic and foreign species in FY 2020 were $ 1,264,141,486"; ÷ 1,747 listings
+  × 26 = 13. Conde et al. 2015 (Current Biology; ScienceDaily summary only): "about $1.3 million per species per
+  year" for 841 vertebrates: 8 (ten years) to 26 (for good). Nunes, Turvey & Rosindell 2015,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC4290418: "The total conservation expenditure required to meet this
+  target for the 206 species in our study was US $3871 million" for "a gain of 385 Myr of EPD"; US$10 million per
+  million years × the median species' 6.36 million years (row 10) = 48 (range 0.3 to 18,900 over their "$0.059 to
+  $3915 per year of PD saved"; one-off, birds only, cost data from McCarthy).
+- **Extinction actually averted.** Greenwald et al. 2019 (PeerJ), https://pmc.ncbi.nlm.nih.gov/articles/pmc6482936:
+  the ESA "prevented the extinction of roughly 291 species since passage in 1973"; about 6.5 a year against US$1.26
+  billion a year is US$181 million (2016) an extinction averted: 138 (80 at FY2022's US$834,772,899; about 400 with
+  regulatory and land costs ×3, a judgment). Bolam et al. 2021 (Conservation Letters),
+  https://discovery.ucl.ac.uk/10162407/: "conservation action prevented 21–32 bird and 7–16 mammal extinctions
+  since 1993", but "The costs of conservation actions undertaken for each species were not known." Against Waldron
+  et al. 2013's "approximately $21.5bn" a year of global spending (PNAS, https://pmc.ncbi.nlm.nih.gov/articles/PMC3718168),
+  all of it charged to those extinctions gives 11,700-20,000, a ceiling; 1-10% charged (a judgment) 117-2,000.
+  Ward et al. 2025 (PNAS; EurekAlert release only): "$15.6 billion per year for 30 years to prevent extinction for
+  99 of Australia's priority species" ≈ 1,070 a species (the hardest cases, and actions help other species too).
+- **What was given up.** Tellico Dam: GAO EMD-77-58, https://www.gao.gov/products/emd-77-58, "$13 million to $19
+  million would be required to complete it" (1977): 39-57. Congress exempted the dam, so its implied value of the
+  snail darter was at most this.
+- **Replacing a species.** Colossal Biosciences, https://colossal.com/colossal-biosciences-raises-200-million-series-c/:
+  "bringing total funding to $435 million" = 330 healthy years over its few target species (4-10, a judgment, not
+  checked): 33-330. Proxies, not the species; no insect programme. A backup of the information is far cheaper:
+  Earth BioGenome Project (Lewin et al. 2018) about US$2,900 a genome and Kew's "£2,000" to bank a plant species
+  (search snippet only), each 0.002.
+
+### 8-9. Stated willingness to pay
+
+- **Marginal species in a bundle.** Loomis & Ekstrand 1997 (J. Agric. Resource Econ. 22(2)),
+  https://ageconsearch.umn.edu/record/30847/files/22020356.pdf: "mean WTP for the MSO and its 4.6 million acres of
+  old growth habitat is $40.49" and "WTP is $48.70 for the 62 T&E species which includes the MSO". Each further
+  species adds (48.70 − 40.49) ÷ 61 = US$0.135 a household a year (1996), US$0.206 (2016) × 0.5 billion = US$103
+  million a year: 78 for one year's payment, 2,030 for good. The only source found that values a species at the
+  margin of many; still fails over 8.7 million (US$1.2 million a household a year).
+- **One species asked about alone.** Subroy et al. 2019: the current high anchor (US$106 a household for a
+  non-charismatic species, × 0.5 billion ÷ 10 = 4,022; the mean US$414 gives 15,709). Other single-species ranges:
+  Richardson & Loomis 2009 via Lew 2015, "The values ranged from $12 to $406" (2013 dollars); Pandit et al. 2022
+  (preprint): "the higher the number of species in a design, the lower the people's WTP for a species."
+
+### 10. Evolutionary work lost
+
+- **Time to make a species.** Hedges et al. 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4379413: "We found
+  consistency in time-to-speciation among plants and animals, ∼2 My"; "arthropods ( N = 85, 2.2 Ma, 1.57–3.07 Ma)".
+  De Vos et al. 2015 (PubMed 25159086): "typical rates of background extinction may be closer to 0.1 E/MSY" (a
+  species lasts about 10 million years); "Median diversification rates were 0.05-0.2 new species per million
+  species per year", about 0.4-1.7 new species a year across 8.7 million, so one extinction undoes 0.6-2.3 years of
+  the whole biosphere's net species production. Kirchner & Weil 2000 (Nature): diversity recovery "roughly 10
+  million years later".
+- **Unique history a species carries.** Guo, McTavish & Rosindell 2025 (bioRxiv preprint,
+  doi 10.1101/2025.08.12.669825): "The median ED score across all described species of life is 6.36 Myr";
+  "Actinopterygii (7.84 Myr), Amphibia (8.33 Myr) and Mammalia (8.21 Myr)"; "The Spermatophyta, Lepidoptera,
+  Hymenoptera and Aves clades represent low unique PD for their species richness, all below 7.5 Myr per species".
+  Davis, Faurby & Svenning 2018 (PNAS): extinctions "erased over 300 mammal species and, with them, more than 2.5
+  billion y of unique evolutionary history" (about 8 million years each).
+- **Use.** No source turns years of evolution into money or healthy years, and no study was found of WTP for
+  evolutionary distinctiveness (Tucker et al. 2019: "little work exists on … the degree to which humans prefer sets
+  of species with high phenotypic diversity or evolutionary history"). It works as a weight: a random species
+  carries about 0.3-1 × (best 0.7) the unique history of an assessed vertebrate, far less of a gap than charisma
+  makes in stated WTP (US$106 against US$572) or in spending (Mammola et al. 2020: "the total investment per
+  species for vertebrates was 468 times higher than for invertebrates"). And since a lost species is not replaced
+  for millions of years, counting it as a permanent loss (× 26) is right; without discounting it would be far more.
+
+### 11-13. What a species does for people, and what its loss sets off (not intrinsic)
+
+- **Drugs.** Craft & Simpson 1996 (RFF DP 96-33), https://media.rff.org/documents/RFF-DP-96-33.pdf: "an implied
+  social value of the marginal species of about $33,000" (upper bound "about $170,000"): 0.04 (0.2). Simpson, Sedjo
+  & Reid 1996 via Costello & Ward (MPRA 26527): "less than $21/ha" in hotspots, about US$9,600 a species: 0.01.
+  Rausser & Small 2000 (informed search, best lead only): about 1.1. Mendelsohn & Balick 1995: a new drug is worth
+  "$449 million to society" (537 healthy years), at Costello & Ward's "1.2E-5 per species" hit rate 0.006.
+- **Crop wild relatives.** Tyack, Dempewolf & Khoury 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7601374: "USD
+  115 billion (USD 186.3 billion in 2020) per year worldwide"; averaged over 8.7 million species 0.39, much of it
+  from genes already banked.
+- **Ecosystem function.** Costanza et al. 2014: "$125 trillion/yr" (2007 dollars); diversity-function elasticity
+  "b = 0.26, 95% CI: 0.16, 0.37" (O'Connor et al. 2016, Oikos). 0.26 × US$144.7 trillion ÷ 8.7M × 26 ÷ US$1.318M =
+  85 (52-121; 330 at elasticity 1); threatened species are rare, so 0.01-0.3 of that (judgment): best ~10. **Already
+  counted**: the conservation models' per-hectare ecosystem services measure what the species there provide.
+- **Co-extinctions.** Koh et al. 2004 (Science): "6300 affiliate species are "coendangered" with host species
+  currently listed as endangered" (about +0.5 a host, host count from a news report). Strona & Bradshaw 2022 (Sci.
+  Adv.): "coextinctions increasing the effect of primary extinctions by 184.2%" (× 2.84, local vertebrates, one
+  scenario). Dunne et al. 2002: "Removing species with few trophic connections generally has little effect". Best ×
+  1.2-1.5 (judgment). Partly counted already: the species-area figure per hectare and Urban's per-degree shares
+  count all species at risk, dependents included, and many of the 8.7 million are themselves dependents.
+- **Tail risk.** Richardson et al. 2023 (planetary boundaries): "We retain the boundary level of <10 E/MSY",
+  current ">100 E/MSY". No per-species expected value found; it is the convex end of ecosystem function and the
+  site's Earth-systems tipping counts it (2.28).
+
+### What other evaluators do
+
+No explicit value per species was found from GiveWell, Open Philanthropy (Coefficient Giving), Founders Pledge,
+Giving Green, Rethink Priorities, 80,000 Hours, the Happier Lives Institute, Animal Charity Evaluators, Ord,
+MacAskill or Karnofsky ("not found", not "confirmed absent"). In practice they leave species' intrinsic value out.
+
+## Effect of the slider on the site (computed 10 December 2026, main branch)
+
+Headline results (our view) at other values of the slider, against the default 400; 36 models move more than 2%
+between 0 and 4,000.
+
+| Model | at 1 | at 100 | at 4,000 |
+|---|---|---|---|
+| Rainforest Foundation US | −34% | −25% | × 4.0 |
+| The Nature Conservancy | −28% | −21% | × 3.5 |
+| WWF | −24% | −18% | × 3.1 |
+| Earthjustice (biodiversity) | −14% | −10% | × 2.2 |
+| Cool Earth | −11% | −8% | × 2.0 |
+| Coalition for Rainforest Nations | turns negative | turns negative | × 31 |
+| Diet models (Lever, GFI, HSUS, Mercy For Animals plant-based) | −7 to −10% | −5 to −7% | × 1.7-1.9 |
+| Climate models (through the tonne) | under −1% | under −1% | + 3 to 11% |
+
+## Recommendation (pending the owner's choice; nothing rebuilt)
+
+1. **Default 400 → 100.** The centre of what is actually spent, or would be paid at the margin, to save one
+   particular species (rows 5-8: 13 to 400, ESA's 138, Loomis & Ekstrand's 78-2,030), times 0.7 for a random
+   species' shorter unique history. Still a strong intrinsic-value stance: 25 times the cost of keeping a species,
+   and over all 8.7 million species about 23 years of the rich world's income (0.45 × world GDP forever) where the
+   adding-up-consistent figures are 0.1-3. Keeping 400 is defensible only as a deliberately stronger stance.
+2. **Range 4-50,000 → 1-5,000.** Low: what the world pays for all species together (rows 1-4) sits at 0.1-3, below
+   the current low of 4. High: 50,000 implies about 220 × world GDP a year forever and is above every source; the
+   stated single-species anchor (4,000; mean 15,700) is the top of the evidence. The slider itself stays 0 to 1
+   million, so any stance can still be set.
+3. **Three anchors instead of two** in the slider's note and the method page: what the world pays for all species
+   (~1), what is spent to save one listed species (~140), what people say for one species alone (~4,000).
+4. **No new facts for use values.** Option value (drugs, crop wild relatives) is under about 1 a species: one line
+   in the note. Ecosystem function is already counted per hectare. Co-extinctions (× 1.2-1.5) are partly counted by
+   the per-hectare and per-degree shares; not added.
