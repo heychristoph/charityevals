@@ -215,3 +215,111 @@ between 0 and 4,000.
 4. **No new facts for use values.** Option value (drugs, crop wild relatives) is under about 1 a species: one line
    in the note. Ecosystem function is already counted per hectare. Co-extinctions (× 1.2-1.5) are partly counted by
    the per-hectare and per-degree shares; not added.
+
+## Addendum, 10 December 2026: evolutionary time and irreversibility
+
+The owner's reply to the recommendation above: a species takes eons to make, a fungus counts as much as an
+elephant, and there must be established ways to price irreversible losses. This addendum builds both as anchors.
+The recommendation above (lower to 100) is withdrawn pending the owner's choice.
+
+### Evolutionary time as an explicit anchor
+
+A species' unique evolutionary history is about the same whatever it is: median 6.36 million years over all
+described species ("The median ED score across all described species of life is 6.36 Myr", Guo, McTavish &
+Rosindell 2025, preprint), 8.2 for mammals, below 7.5 for insects and plants; making a new species takes about 2
+million years ("∼2 My", Hedges et al. 2015). No source prices a year of evolution, so the conversion is a stated
+rate, healthy time of one person per year of the lineage's history:
+
+| One year of a species' unique history counts as … | Healthy years per species (6.36 Myr) | Per 2 Myr to remake one |
+|---|---|---|
+| 1 healthy minute | 12 | 4 |
+| 33 minutes (the current default) | 400 | 126 |
+| 1 healthy hour | 726 | 228 |
+| 1 healthy day | 17,400 | 5,480 |
+| 1 healthy week | 122,000 | 38,300 |
+| 1 healthy year | 6.36 million | 2 million |
+
+### Irreversibility: established approaches
+
+None gives a value per species; each multiplies a base value. Bases: the current default as a yearly flow (400 ÷ 26
+= 15.4 healthy years a species a year) and the cost of keeping a species (0.15 a year, 3.9 one-off). All
+discounting is Σ((1+g)/(1+r))^t, which gives the site's × 26 at r = 4%, g = 0.
+
+| Approach | What it does | Multiplier | On 400 |
+|---|---|---|---|
+| Quasi-option value (Arrow & Fisher 1974; Henry 1974) | value of keeping the option while learning | × 1.07 / 1.5 / 1.8 | 430 / 600 / 720 |
+| Real options (Dixit & Pindyck 1994) | hurdle β/(β−1) before an irreversible act, r = δ = 4%, σ = 10-30% | × 1.4 / 2 / 2.8 | 570 / 800 / 1,100 |
+| Krutilla asymmetry: nature's relative price grows g a year | perpetual flow × (1+r)/(r−g) instead of × 26 | g 0.9% × 1.3; 1.5% × 1.6; 1.7% × 1.7; 3% × 4 | 520; 640; 700; 1,600 |
+| Declining discount rates (UK 2026; US OMB 2023) | lower rates for far years | × 1.45 (UK); × 2.2 (US) | 580; 880 |
+| UK schedule + 1.5% uplift for environmental values | both official together | × 4 (× 2.5 cut at year 125) | 1,600 (1,000) |
+| Weitzman, Noah's Ark (1998) | weight by distinctiveness | reallocates, average × 1 | 63 a million years |
+| Safe minimum standard (Ciriacy-Wantrup 1952; Bishop 1978) | avoid extinction unless the cost is intolerable | no number | supports at least the cost per extinction averted, ~140-1,070 |
+
+Quasi-option and real-option values overlap and are not stacked (Traeger 2014: "the quasi-option value captures the
+value of learning conditional on preservation, whereas the Dixit–Pindyck option value captures the net value of
+preservation under learning"). Real options and the relative-price uplift are separate and can be: × 2 × 1.6 =
+× 3.2, **about 1,300 on 400**, up to about 1,600-3,200.
+
+Sources (as read by the search; marked where second-hand):
+- Freeman & Groom, *Green Book Discount Rate Review* (June 2026), §71,
+  https://assets.publishing.service.gov.uk/media/6a43915e7ac6fd9c6a94abbe/Findings_and_Recommendations_-_Green_Book_Discount_Rate_Review.pdf:
+  "Issues of irreversibility, such as extinction or lock-in, are better handled by real options approaches than by
+  standard discounting techniques." §70: "Non-substitutability, irreversibility and irreplaceability require
+  alternative valuation approaches". UK schedule: "3.00% for years 1 to 30 • 2.50% for years 31 to 75 • 2.25% for
+  years 76 to 125".
+- HM Treasury response (2026),
+  https://assets.publishing.service.gov.uk/media/6ae0b3a97cf9b2248904678e/Green_Book_Discount_Rate_Review_2026_-_HM_Treasury_response.pdf:
+  environmental values "should increase in line with real income per person"; growth "𝑔 … 1.50%".
+- Relative price growth of nature: Baumgärtner et al. 2015, "0.9 ± 0.3 %-points lower"; Drupp et al. 2024 (arXiv
+  2308.04400), "around 1.7 percent per year" (wording relayed by the fetch tool); Heckenhahn & Drupp 2024
+  (Germany), "more than four percent per year".
+- US OMB Circular A-4 appendix (2023), https://www.whitehouse.gov/wp-content/uploads/2023/11/CircularA-4Appendix.pdf:
+  "2023 – 2079 2.0%" falling to "2164 – 2172 1.1%" (a 2025 order may have revoked it; not confirmed).
+- Quasi-option magnitudes: Schatzki 2003, "option values ranging from 7% to 81% of the expected value of the land
+  asset"; Ha-Duong 1998, "about 50% of the opportunity cost"; OECD, "How large is this gain is an empirical
+  question." (abstracts via Consensus).
+- Real-option multiples: the standard formula, computed (σ = 10%: × 1.42; 20%: × 2.0; 30%: × 2.76); no verbatim
+  book quote was fetched.
+- Fisher, Krutilla & Cicchetti 1972 (Hells Canyon): preservation benefit needed in the first year "$80,122. This
+  sum compares with the sum of $2.9 million", about 1:36 with the relative price rising 4% a year.
+- Safe minimum standard: Margolis & Nævdal 2007, "there is no way to determine exactly how high a cost ought to be
+  tolerated."
+- Weitzman: Metrick & Weitzman 1996, "the role of visceral characteristics is much greater than the role of
+  scientific characteristics" (actual US listing practice).
+
+### Taxon-neutral stated value
+
+If a fungus counts as much as an elephant, what people say they would pay for a charismatic species applies to
+every species: Subroy et al. 2019's US$572 a household × 0.5 billion ÷ US$37,232 × 0.02825 ÷ 10 = **21,700**
+(the mean, US$414: 15,700).
+
+### What moves on the site
+
+The slider barely moves the ranking, because a dollar keeps few species: Rainforest Foundation US's species term
+is 0.0053 healthy years per US$1,000 at 400, about one species-equivalent kept per US$75 million.
+
+| Slider | Rainforest Foundation US | Cool Earth | The Nature Conservancy | WWF |
+|---|---|---|---|---|
+| 400 (now) | #353 of 499 | #351 | #457 | #478 |
+| 1,300 | #344 (× 1.8) | #348 (× 1.25) | #446 (× 1.6) | #472 (× 1.5) |
+| 20,000 | #291 (× 17) | #312 | #381 | #412 |
+| 1 million | #57 | #128 | #302 | #328 |
+
+To tie with the best malaria programme (100 healthy years per US$1,000) a species would have to be worth about 6
+million healthy years: one healthy year per year of its unique history.
+
+### Options
+
+1. **About 1,300, made to respond to the discount rate** (recommended): the species value becomes a yearly flow
+   (15.4 healthy years a year) × real options (× 2), counted for as long as the species is gone at the shared
+   discount rate with nature's relative price rising 1.5% a year (the UK Green Book's uplift). At 4% that is × 3.2
+   on 400; a lower discount rate raises it, so the "eons" count through the one slider that already says how much
+   the far future counts. Needs a cap where g ≥ r (2 million years, the time to remake a species, or g ≤ r − 0.5%).
+   Range 4 to 21,700.
+2. **About 20,000: every species as a charismatic one** (taxon-neutral stated value).
+3. **About 6 million: a healthy year per year of evolution.** Rainforest charities would rank with the best malaria
+   programmes.
+4. **Keep 400.**
+
+Adding up, for any of them: all species × 1,300 is about 6 times world GDP a year forever, × 20,000 about 90 times.
+Values this high are an intrinsic-value stance, not what anyone would pay for all species.
