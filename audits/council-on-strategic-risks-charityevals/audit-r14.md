@@ -1,7 +1,7 @@
 # Audit: council-on-strategic-risks-charityevals, round 14 (scoped verification: staff-alumni animal harm from unweighted future years)
 Result: 8.849 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 1.220-58.44 as audit-model prints it). Verdict: pass.
 Verdict: pass (0 high, 0 medium)
-Model-sha: fdc74dd9317ae0944a4bcc6f2d0124d4ed2f3af8cbb288e1e592922945b02538
+Model-sha: 5656d084d4b0287f59f47366442dbaa88a1a1f9bc5adbe890c616c5a5c1d82b7
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
 Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
@@ -18,3 +18,5 @@ Checks:
 
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

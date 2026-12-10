@@ -1,7 +1,7 @@
 # Audit: darkweb-ai-misuse-briefings-charityevals, round 4 (re-verification of rule ai-harms-healthy-years)
 Result: 5.508e-5 ced/$ = 0.05508 years of healthy life per 1,000 dollars (range -0.2920 - 1.713 years per $1,000, 39% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
-Model-sha: 4c2d76a13302967d763b8d6d40e0c0d87255facc1982602987ae0218d713371d
+Model-sha: 1abbcb8aa9228d073e1a48795b866bf53c7d0dd68ab3fc2218e06453e2fb7b88
 Rules: 0.15.2
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/darkweb-ai-misuse-briefings-charityevals.json writeups/darkweb-ai-misuse-briefings-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 3 (not re-opened).
@@ -21,3 +21,5 @@ Previous round: round 3 (not re-opened).
 The capabilities investment a dollar of the work is worth (capabilities_dollars_per_dollar), ai_safety_effort_per_year over ai_capabilities_investment_per_year, speedup_preparation_multiplier, and the shared AI cut per million.
 
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

@@ -1,6 +1,6 @@
 # Audit: union-of-concerned-scientists-charityevals, round 5 (scoped verification of the staff-alumni animal-harm fix, commit fef8d8d)
 Result: 5.250 years of healthy life per $1,000 before and after (range 0.3946-45.56, 0% of draws at or below zero, as audit-model prints them); cause median 0.2483 (x21.15). Verdict: pass.
-Model-sha: 18041739633ad3872dafffb910144716af70a7dba70b79ad44647705f4ae9855
+Model-sha: 45cc7446d5fe790a9a9c0cce46b61b49fd4d0d1152303a7b0cff814a9e1f3ec3
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years": formula correctness, result change, typed prose numbers, story total. No source or scope re-audit.
 Preflight: 1 blocking: no `gaps` list (pre-existing, identical on the parent commit and not touched by this change; earlier rounds carried it as a low). Stale generated/ line is out of scope.
@@ -26,3 +26,5 @@ Unchanged by this fix; see the previous round.
 
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

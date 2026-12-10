@@ -1,7 +1,7 @@
 # Audit: reliability-tracker-charityevals, round 6 (scoped verification: staff-alumni family rule)
 
 Result: 0.06617 (was 0.0509, +30.0%); alumni 23%; uncapped +275% of the rest, cap binds; zero draws 20% (as before) years of healthy life per $1,000. Verdict: pass (no high or medium from this change; two lows).
-Model-sha: b2c83a297c108ca7281edade544c9e95517040b01fa1cd08e8f24ba799f5cacf
+Model-sha: 1bee093cf73613cfa176deade4196b7656a09fdaeefff7bb9210dadfc45ef15f
 Rules: 0.10.1
 Scope: only the change since the last passing audit: the staff-alumni rule of 9 December 2026 (docs/normalization.md; facts/catastrophe.json staff_* and alumni_cap_share; templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md, adopted). `git diff origin/main` on the model and its write-up. No source or scope re-audit.
 Preflight: run on the model as it is now (one model at a time). 2 blocking, pre-existing and not in the diff: INV-4 programme_share and hazard_harm_share (copies of @forecasting_org figures). Low: distributions.json out of date. None of these lines is in the diff; they are pre-existing and out of scope for this round (they do mean the model fails a full preflight until fixed).
@@ -20,3 +20,5 @@ Previous round: round 5.
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.
 Re-stamped (9 Dec 2026), rule ai-harms-healthy-years: AI models count their own harms in healthy years: no backfire step in the AI cuts; speedup from the capabilities investment a dollar of the work is worth, safety-washing and regulation-grounding rows; results can go below zero. Mechanical: headline 0.06633 → 0.06633 (+0.013%), 45 rows changed, against the tree before the rule.
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

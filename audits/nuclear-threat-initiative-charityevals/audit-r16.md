@@ -1,6 +1,6 @@
 # Audit: nuclear-threat-initiative-charityevals, round 16 (scoped verification of the staff-alumni animal-harm fix, commit fef8d8d)
 Result: 8.222 years of healthy life per $1,000 before and after (range 0.9134-56.60, 0% of draws at or below zero, as audit-model prints them); cause median 0.2483 (x33.12). Verdict: pass.
-Model-sha: 51f2f2af71d999aca17043441f5e97af6032c4d8f52233ce973e473514c52500
+Model-sha: 96f12f53c9c3876d87ebed0ccb7bb9c1ec7470a9e06d84d2fcad141a6f337d64
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years": formula correctness, result change, typed prose numbers, story total. No source or scope re-audit.
 Preflight: 1 blocking: no `gaps` list (pre-existing, identical on the parent commit and not touched by this change; earlier rounds carried it as a low). Stale generated/ line is out of scope.
@@ -26,3 +26,5 @@ Unchanged by this fix; see the previous round.
 
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.
 Re-stamped (9 Dec 2026), rule ai-harms-healthy-years: AI models count their own harms in healthy years: no backfire step in the AI cuts; speedup from the capabilities investment a dollar of the work is worth, safety-washing and regulation-grounding rows; results can go below zero. Mechanical: headline 8.222 → 8.265 (+0.52%), 35 rows changed, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.
