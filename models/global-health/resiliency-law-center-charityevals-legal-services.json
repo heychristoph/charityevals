@@ -3,13 +3,15 @@
   "name": "Resiliency Law Center: legal services and training (charityevals)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"PRI":1},
+  "beneficiaries": {
+    "PRI": 1
+  },
   "beneficiaries_note": "Our build: the families, small businesses and nonprofits the center serves and trains are in Puerto Rico.",
   "template": "domestic-services",
   "estimate_basis": "unit_cost",
   "charity": "resiliency-law-center",
   "owner": "charityevals",
-  "summary": "The Resiliency Law Center, a legal clinic that grew out of the University of Puerto Rico's law school, gives free legal help to low-income communities, families, small businesses and nonprofits in Puerto Rico (house titles, disaster-aid claims and appeals, incorporating and registering community groups) and trains community leaders and law students. This model counts the {{row:legal_share}} of its budget not spent on climate and energy advocacy, by our judgment: about {{row:legal_clients}} clients and {{row:train_participants}} people trained a year (its 2025 report), each household's gain valued as money in hand on the site's scale for Puerto Rico. At the defaults that is {{result}} years of healthy life per $1,000. The biggest uncertainty is what a matter is worth to a household, which no one measures: {{row:legal_value_per_household}} ({{range:legal_value_per_household}}) is our judgment, and with the share of matters that succeed and the help clients would have found elsewhere it sets most of the range; the result is discounted for missing data.",
+  "summary": "The Resiliency Law Center, a legal clinic that grew out of the University of Puerto Rico's law school, gives free legal help to low-income communities, families, small businesses and nonprofits in Puerto Rico (house titles, disaster-aid claims and appeals, incorporating and registering community groups) and trains community leaders and law students. This model counts the {{row:legal_share}} of its budget not spent on climate and energy advocacy, by our judgment: about {{row:legal_clients}} clients and {{row:train_participants}} people trained a year (its 2025 report), each household's gain valued as money in hand on the site's scale for Puerto Rico. The value of a succeeded matter is discounted for the years it takes, and the part of it that is public aid counts its cost to taxpayers. At the defaults that is {{result}} years of healthy life per $1,000, and the result is mostly uncertainty. The biggest uncertainty is what a matter is worth to a household, which no one measures: {{row:legal_value_per_household}} ({{range:legal_value_per_household}}) is our judgment. With the shared missing-data step, the help clients would have found elsewhere and the share of matters that succeed, it sets most of the range.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Resiliency Law Center, legal services and training",
@@ -152,7 +154,7 @@
       "format": "integer",
       "value": {
         "low": 145,
-        "best": 200,
+        "best": 170,
         "high": 255
       },
       "kind": "estimate",
@@ -160,10 +162,10 @@
         "title": "Resiliency Law Center (2026), Informe Anual 2025",
         "url": "https://www.rlcpr.org/s/RLC-INFORME-ANUAL-2025.pdf",
         "retrieved": "2026-12-10",
-        "page": "pp. 6 and 8",
+        "page": "pp. 7, 9 and 13",
         "quote": "145 participantes impactados directamente ... OSFL IMPACTADAS 22 ... MICRO EMPRESARIOS 88 ... ASISTENCIA EN TALLERES COMUNITARIOS +500"
       },
-      "explainer": "The 2025 report counts 145 people served directly by the legal services, and separately 22 nonprofits and 88 micro-entrepreneurs helped with compliance and organisation, some of whom may be among the 145. 200 clients (145 if all overlap, 255 if none)."
+      "explainer": "The 2025 report counts 145 people served directly by the legal services, and separately 22 nonprofits and 88 micro-entrepreneurs helped with compliance and organisation. The report ties much of that support to its workshops ('integrando talleres comunitarios como herramienta educativa'; its success story is a workshop participant who then got help registering in SAM.gov), whose attendances are the trainees here: entrepreneurs and nonprofits reached only through workshops are counted as trainees, not clients, and some of the rest are among the 145. 170 clients (145 if all of the 110 overlap or were reached only in workshops, 255 if none)."
     },
     {
       "id": "train_participants",
@@ -261,6 +263,50 @@
       "explainer": "Our judgment over the mix of matters: a house title regularised (usucapión, title studies), which lets a family get disaster aid that requires proof of ownership, repair or sell its home and pass it on; a FEMA, HUD or insurance claim or appeal won; a nonprofit incorporated or registered in SAM.gov (needed for federal grants) or a small business put in order. A title or a won appeal is worth thousands of dollars to a family; a nonprofit's registration can open grants of tens of thousands, shared among its members and the people it serves; many matters are advice worth little in money. $2,500 a household as money (US$500 to $10,000)."
     },
     {
+      "id": "legal_years_until_success",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Legal help: years from the service until a matter's value reaches the household",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0.5,
+        "best": 2,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. A title by usucapión or a title study goes through the courts and the property registry, which takes one to several years; a FEMA appeal is decided within 90 days of its receipt (44 CFR 206.115), but recovery-programme claims and their appeals (HUD's disaster-recovery programmes) take longer; a nonprofit's incorporation or SAM.gov registration takes months. The value of a matter that succeeds reaches the household about 2 years after the service (half a year to 4 years), discounted at the shared rate (docs/normalization.md 2.9)."
+    },
+    {
+      "id": "legal_public_money_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Legal help: share of a succeeded matter's value that is federal or territorial public money",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Resiliency Law Center, Servicios Legales (web page)",
+        "url": "https://www.rlcpr.org/servicios-legales",
+        "retrieved": "2026-12-10",
+        "quote": "Hemos apoyado a cientos de familias y negocios en la presentación de reclamaciones y apelaciones para obtener ayudas y compensaciones tras huracanes e inundaciones."
+      },
+      "explainer": "Our judgment. Part of the value counted is public money: FEMA's individual assistance and HUD's recovery programmes won on a claim or appeal (often unlocked by a regularised title), and federal grants a nonprofit's SAM.gov registration opens. That part is a transfer from the taxpayers who pay it, so its cost to them is subtracted (docs/normalization.md 2.20 and 2.23). Insurance payouts, a title's own value (selling, repairing, passing on a home) and a business's own gains are not public money. 40% of the value (20% to 60%)."
+    },
+    {
+      "id": "public_payer_uov_per_dollar",
+      "section": "effect",
+      "label": "What a dollar of federal money costs its payers (units of value)",
+      "format": "small",
+      "unit": "UoV / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "docs/normalization.md 2.23: the cost of raising public money, on the log scale at the federal taxpayers' survey consumption; the same row as the center's climate model."
+    },
+    {
       "id": "train_value_per_household",
       "domain": "positive",
       "section": "effect",
@@ -330,7 +376,8 @@
       "section": "effect",
       "label": "Legal help: gain in ln(consumption) per person when the matter succeeds",
       "format": "number",
-      "formula": "ln(1 + legal_value_per_household / (household_size * baseline_consumption)) * pv_annuity_due(1, $discount_rate, income_years)"
+      "formula": "ln(1 + legal_value_per_household / (household_size * baseline_consumption)) * pv_annuity_due(1, $discount_rate, income_years) * (1 + $discount_rate) ^ -legal_years_until_success",
+      "explainer": "The log gain of the matter's value for one household, discounted for the wait until it arrives (legal_years_until_success)."
     },
     {
       "id": "train_ln_gain",
@@ -354,6 +401,15 @@
       "format": "number",
       "formula": "(legal_clients * legal_ln_gain * implementation_adj + train_participants * train_ln_gain) / households_reached",
       "explainer": "The legal clients' gain where their matter succeeds and the trainees' gain, averaged over everyone reached."
+    },
+    {
+      "id": "legal_public_cost_uov",
+      "section": "effect",
+      "label": "Legal help: what the public money won costs its payers (units of value, before adjustments)",
+      "format": "number",
+      "unit": "UoV",
+      "formula": "legal_clients * implementation_adj * legal_value_per_household * legal_public_money_share * (1 + $discount_rate) ^ -legal_years_until_success * public_payer_uov_per_dollar",
+      "explainer": "The public part of the value of the matters that succeed, paid after the same wait, at what a dollar of it costs the taxpayers. Subtracted in the bridge below, so it takes the same adjustments as the gain (help clients would have got elsewhere would have drawn the same money)."
     },
     {
       "id": "dalys_averted_per_person",
@@ -520,8 +576,9 @@
       "section": "bridges",
       "label": "Income gained and deaths averted, in GiveWell units of value (before adjustments)",
       "format": "number",
-      "formula": "people_reached * (ln_gain_per_person * $uov_per_ln_consumption + deaths_averted_per_person * value_per_death)",
-      "unit": "UoV"
+      "formula": "people_reached * (ln_gain_per_person * $uov_per_ln_consumption + deaths_averted_per_person * value_per_death) - legal_public_cost_uov",
+      "unit": "UoV",
+      "explainer": "The households' gains, less what the public money among them costs its payers."
     },
     {
       "id": "dalys_from_uov",

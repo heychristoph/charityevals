@@ -8,7 +8,7 @@ Its 2025 annual report counts 145 people served directly by its legal services, 
 
 ### How the impact happens
 
-- **Legal help.** About {{row:legal_clients}} clients a year ({{range:legal_clients}}, depending on how many of the nonprofits and small businesses are among the 145 people). Each matter that succeeds is worth {{row:legal_value_per_household}} to the household ({{range:legal_value_per_household}}), our judgment over the mix of titles, won claims, registrations and advice. {{row:implementation_adj}} of matters succeed ({{range:implementation_adj}}), since titles and appeals take years and many stall.
+- **Legal help.** About {{row:legal_clients}} clients a year ({{range:legal_clients}}). The range depends on how many of the nonprofits and small businesses are among the 145 people. Those reached only through workshops count as trainees. Each matter that succeeds is worth {{row:legal_value_per_household}} to the household ({{range:legal_value_per_household}}), our judgment over the mix of titles, won claims, registrations and advice. {{row:implementation_adj}} of matters succeed ({{range:implementation_adj}}), since titles and appeals take years and many stall. The value arrives about {{row:legal_years_until_success}} years after the service ({{range:legal_years_until_success}}), discounted for the wait. About {{row:legal_public_money_share}} of it ({{range:legal_public_money_share}}) is federal aid or grants, which taxpayers pay. What that costs them is subtracted.
 - **Training.** About {{row:train_participants}} different people a year ({{range:train_participants}}), each household gaining {{row:train_value_per_household}} ({{range:train_value_per_household}}) in knowledge of recovery funds, compliance and public hearings.
 
 Each client or trainee stands for a household of {{row:household_size}} people. The households are poorer than the average Puerto Rican, at {{row:recipients_consumption_share}} of average consumption ({{range:recipients_consumption_share}}), so a dollar counts for more to them.
@@ -19,7 +19,7 @@ The gain is the log of the household's consumption with and without the value, t
 
 ### What drives the result
 
-What a matter is worth to a household drives most of the range, then the shared missing-data step, the help clients would have got anyway, the share of matters that succeed and how poor the clients are.
+The shared missing-data step and what a matter is worth to a household drive most of the range, about equally. Then come the help clients would have got anyway, the share of matters that succeed and how poor the clients are.
 
 ### Biggest uncertainties
 
@@ -32,7 +32,14 @@ Health effects of a secured home or a won disaster-aid claim are left out, since
 
 ### How this model was checked
 
-The model passes the site's automatic checks. An independent audit is run before it is published; its rounds will be in audits/resiliency-law-center-charityevals-legal-services/.
+The model passes the site's automatic checks. An independent audit's first round (audits/resiliency-law-center-charityevals-legal-services/audit-r1.md) found two high and two medium problems, and we changed the model for each:
+
+- **The wait.** Titles and appeals take years, but their value was counted as if it came at once. It is now discounted for about 2 years (half a year to 4).
+- **Public money.** Won FEMA and HUD aid and federal grants were counted as a gain with no cost to the taxpayers who pay them. A share of the value (40%, 20% to 60%) is now public money, and its cost to the payers is subtracted.
+- **The budget split.** The share on climate and energy is now 15% (8% to 30%), rebuilt from staff time, so this model's share is 85%, up from 75%.
+- **Clients counted twice.** Nonprofits and entrepreneurs reached only through workshops were counted as both clients and trainees. They are now trainees only, which brings the clients to 170 (145 to 255), down from 200.
+
+The audit's low finding on the order of the drivers is fixed above. Together the changes take the result from 0.00078 to {{result}} years of healthy life per $1,000. A verification round follows in the same folder.
 
 ### Sources
 
