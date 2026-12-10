@@ -2,7 +2,7 @@
 
 Result: 1.793 years of healthy life per $1,000 (audit-model.ts, our view). Verdict: pass
 Verdict: pass
-Model-sha: a9fd6d6eef1ab16685aa3a6a35b3055f402209d2ee029490d051ed0447ac33ca
+Model-sha: 71e3695c1b36025eab725db3aa143b6c620df2528ac0a5cc8bb38ef71ca59857
 Rules: 0.15.3
 Scope: `git diff 61efceb0 HEAD` on the model and write-up: the move came only from reading @reform_speedup.<kind> in place of $win_years_counted, kind fit, stale typed years, old headline figures and the old slider name in the write-up and summary.
 
@@ -13,3 +13,5 @@ Scope: `git diff 61efceb0 HEAD` on the model and write-up: the move came only fr
 - Preflight: no blocking line from this rule (see findings).
 
 No high or medium finding. Low (pre-existing, not from this rule): see preflight (gaps list missing where flagged).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 2 rows changed, against a5172ddc.

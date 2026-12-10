@@ -15,7 +15,7 @@ MATS doesn't pay the scholars. AI Safety Support, an Australian charity, paid ea
 
 AI carries a yearly chance of catastrophe: the site's shared 5% by 2100 that AI ends humanity's future, and three times that again for a catastrophe the world survives. You can move the 5% with a slider.
 
-A typical dollar of AI safety work cuts that yearly risk by a small share, from Rethink Priorities' cross-cause model (its chance that a project backfires included). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We count 10% of MATS's research as misuse work: about half of its evaluations stream. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
+A typical dollar of AI safety work cuts that yearly risk by a small share, from Rethink Priorities' cross-cause model, without its backfire step: this model counts its own harms in healthy years (speedup_dalys). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We count 10% of MATS's research as misuse work: about half of its evaluations stream. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
@@ -38,7 +38,7 @@ These shares are of the result before the staff alumni route, which adds {{row:a
 
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to both branches: nothing about MATS's effect on the risk is measured, and its alumni survey has no comparison group.
 
-Side effects: other benefits +5% (organisations alumni founded, smaller AI harms, the community), −7% for speeding up AI (MATS adds researchers to frontier labs, where safety work also helps them build more capable systems) and −1% for published evaluations and attacks.
+Side effects: other benefits +5% (organisations alumni founded, smaller AI harms, the community), speeding up AI counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work: alumni at the laboratories, research skills that transfer) and −1% for published evaluations and attacks.
 
 MATS ended 2024 with about a year of spending in reserve, and its main funder paid for a much larger 2025. The next dollar counts at 31.5% of the past average.
 

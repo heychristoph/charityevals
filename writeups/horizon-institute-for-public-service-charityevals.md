@@ -26,7 +26,7 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 | Career guides, advising and workshops move other people into the field | in other benefits | 5.8% | +10% of the modelled value |
 | Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 2.9% | +5% |
 | Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.3% | −7% |
-| Harm: fellows push AI acceleration and race framing | own row | 2.9% | −4% |
+| Harm: fellows push AI acceleration and race framing | own row | 2.9% | counted in healthy years (speedup_dalys), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work |
 | Staff who go on to other jobs in the field | modelled | 3.9% | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
 | Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.4% each | small in 2024 |
 | Privately paid staff shaping policy in their funders' interest | left out | 0.96% | no unit prices it |
@@ -35,7 +35,7 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 
 The routes that end in the same change are counted once: a fellow's placement years and the years after it are different years of work, and AI and biosecurity fellows are different people. The model's version is the programme as run, with government and think-tank placements together.
 
-The AI and pandemic risks are the site's shared ones: a 5% chance by 2100 that AI ends humanity's future (your slider) and three times that again for an AI catastrophe the world survives, the Existential Risk Persuasion Tournament's forecasts for pandemics, and a 2% yearly chance of a pandemic as deadly as COVID-19. A typical dollar of work in each area cuts that risk by a small share, from Rethink Priorities' cross-cause model, its chance that a project backfires included. A cut counts for the years such progress would otherwise have taken, each year discounted. Deaths averted are valued like every death on the site; a pandemic on COVID's scale at COVID-19's age mix. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
+The AI and pandemic risks are the site's shared ones: a 5% chance by 2100 that AI ends humanity's future (your slider) and three times that again for an AI catastrophe the world survives, the Existential Risk Persuasion Tournament's forecasts for pandemics, and a 2% yearly chance of a pandemic as deadly as COVID-19. A typical dollar of work in each area cuts that risk by a small share, from Rethink Priorities' cross-cause model, without its backfire step for AI (this model counts AI harms in healthy years) and with it for pandemics. A cut counts for the years such progress would otherwise have taken, each year discounted. Deaths averted are valued like every death on the site; a pandemic on COVID's scale at COVID-19's age mix. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
 ### How the model works
 
@@ -55,7 +55,7 @@ The adjustments:
 | Horizon's share of the programme's resources | {{row:fb_attribution_share_shared}} | it pays the fellows; the host offices and later employers are credited through the site's mobiliser setting, {{row:mobiliser_share}} by default |
 | Missing data | {{row:missing_data_adj}} | nothing about the fellows' effect on the risk is measured |
 
-Funging by large funders is 1, counted once in the next-dollar figure. Side effects: other benefits {{row:unmodelled_benefits_adj}} (the career guides, and government handling of AI and outbreaks below catastrophe), {{row:speedup_harm_share}} for speeding up AI and {{row:backlash_harm_share}} for the backlash below.
+Funging by large funders is 1, counted once in the next-dollar figure. Side effects: other benefits {{row:unmodelled_benefits_adj}} (the career guides, and government handling of AI and outbreaks below catastrophe), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years for speeding up AI (above plain policy research, because fellows placed in agencies can push racing frames) and {{row:backlash_harm_share}} for the backlash below.
 
 Horizon ended 2024 with net assets of $19.9 million, about 3.8 years of that year's spending, after a $7.8 million surplus. It grew fast in 2025, so the reserve is perhaps two years of its new spending, but money is not its main constraint. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 

@@ -1,6 +1,6 @@
 # Audit: ican-charityevals, round 9 (scoped verification of the staff-alumni animal-harm formula fix)
 Result: 2.876 years of healthy life per $1,000, unchanged from before the fix (HEAD~1 model gives the same at four figures). Verdict: pass.
-Model-sha: 7c1efe01a5204d0dec6080f9ee1fe8ca7e0e9eb2ac77217364f429c242a1c0ac
+Model-sha: 2c41133a07bc7f6fdf57fd79fe155595af5200802167e16b73838a657b1a8ade
 Rules: 0.12.4
 Scope: the one change since the last passing audit (commit "Staff-alumni animal harm from unweighted future years"): fb_staff_future_animal_harm now reads the unweighted future years. No source or scope re-audit.
 Preflight: 1 blocking (gaps gaps:;), pre-existing and not from this change (no gaps list, Convention 14); other lines are lows or stale generated/ output.
@@ -14,3 +14,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | pre-existing | gaps | No gaps list. | preflight | Add a gaps list ([] or a left-out entry per omitted effect). | none |
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.

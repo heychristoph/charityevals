@@ -2,7 +2,7 @@
 
 This is an idea, not a charity: no one runs it yet. The site's owner, Christoph, proposes an open benchmark of realistic scenarios that tests whether AI agents break laws when an instruction or an incentive pushes them to. It would give AI companies a target and policymakers a measurable standard. On 9 December 2026 he narrowed it from all law to power concentration: agents asked to follow illegal orders, to help a coup or a seizure of office, or to carry out surveillance. This model fills the idea in as a small team in the US or the EU: two founders (an AI researcher and a lawyer) and two research engineers, each costed at a fair salary plus employer costs. It keeps a graded set of such scenarios across US and EU law and runs it on each new frontier model. It publishes how often models break the law, how badly, and how often they refuse lawful requests.
 
-A dollar counts as part of the new charity's first five years, about {{row:cost_total}} in all, with the shared chance that a new organisation succeeds. On that basis the idea comes to about **{{result}} years of healthy life per 1,000 dollars**, from {{low}} to {{high}} on the model's ranges. The figure is mostly uncertainty. Each dollar is valued as a typical small AI-safety project's cut in the risk of an AI catastrophe, scaled down because only about {{row:catastrophe_relevant_share}} of the benchmark bears on a catastrophe the site counts. That is the site's one figure for how much of a power grab's harm is such a catastrophe, with a small step up for coups, which are nearer armed force.
+A dollar counts as part of the new charity's first five years, about {{row:cost_total}} in all, with the shared chance that a new organisation succeeds. On that basis the idea comes to about **{{result}} years of healthy life per 1,000 dollars**, from {{low}} to {{high}} on the model's ranges. The best guess is below zero: the harm of making law-abiding agents easier to deploy, counted in healthy years (speedup_dalys, about -70 DALYs), outweighs the modelled good (about +10). The figure is mostly uncertainty. Each dollar is valued as a typical small AI-safety project's cut in the risk of an AI catastrophe, scaled down because only about {{row:catastrophe_relevant_share}} of the benchmark bears on a catastrophe the site counts. That is the site's one figure for how much of a power grab's harm is such a catastrophe, with a small step up for coups, which are nearer armed force.
 
 The pitch says "nobody systematically tests" this. That is overstated. Several benchmarks test parts of it, listed below. What is missing is one maintained benchmark that is rerun on each release and graded by lawyers, so the model counts only what that adds.
 
@@ -48,10 +48,10 @@ Every route by which the charity could do good or harm was listed before the cha
 | Liberty harm avoided short of a counted catastrophe (surveillance, captured institutions, entrenched rule) | left out | not sized | the site's shared figure leaves this part of a power grab's harm out of every model; no anchor |
 | Public and media: headline violation rates raise support for rules on agents | left out | under 1% | about ±2%; the same change as the policymaker route when it moves policy |
 | Harm: law is not ethics (agents obeying unjust law, or loophole-seeking) | in a catch-all | about 2% | −3% |
-| Harm: a good score used as a safety stamp | in a catch-all | about 2% | −3% |
+| Harm: a good score used as a safety stamp | modelled | about 2% | {{row:safety_washing_share}}, the shared safety-washing share |
 | Harm: more refusals of lawful requests (including lawful orders of legitimate governments) | in a catch-all | about 1.5% | −2%; the benchmark measures it |
 | Harm: training to the test | in a catch-all | about 1.5% | −2% |
-| Harm: law-abiding agents are easier to deploy; legal environments used for capabilities | in a catch-all | about 2% | −2.5% |
+| Harm: law-abiding agents are easier to deploy; legal environments used for capabilities | counted in healthy years (speedup_dalys) | not a share of value | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar |
 | Harm: scenarios describe ways to break laws | in a catch-all | under 1% | −0.3% |
 | Information value | left out | under 1% | ±2% |
 | Version: include weapons and cyber crimes | ruled out | — | already tested by AgentHarm, the institutes and the companies |
@@ -78,7 +78,7 @@ Every route by which the charity could do good or harm was listed before the cha
   - *The site's missing-data discount.*
   - *The success step:* the charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. The shared figure is kept: no study of small, low-spend charities' closure rates by team size was found that would move it.
 - **Staff who go on to other AI-safety jobs.** The site's rule for the family (9 December 2026) counts the staff of a research organisation who later do field work elsewhere, but only the counterfactual uplift the job causes: {{row:fb_staff_work_dollars}} of added field work over about {{row:fb_people}} people, {{row:fb_share_working}} of their later work-years (the rest is their next employer's), valued at this model's own mix of work, not the field's typical mix. The value is capped at {{row:alumni_cap_share}} of the value before it ({{row:fb_counterfactual_adj}} is the multiplier that applies the cap). Uncapped it would be about four times the rest, so the cap binds and sets it at about a quarter of the result.
-- **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from easier deployment of capable agents of {{row:speedup_harm_share}}, and from the scenarios themselves of {{row:hazard_harm_share}}.
+- **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from easier deployment of capable agents of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years, and from the scenarios themselves of {{row:hazard_harm_share}}.
 
 ### Owner's assumptions and evidence
 
@@ -115,7 +115,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - The harm to liberty of surveillance and captured institutions short of a counted catastrophe: the owner's scope makes it the benchmark's main subject, but the site's shared figure leaves it out of every model that reads it, so leaving it out lowers the result.
 - Information value either way, and other versions (weapons and cyber crimes included; government certification only; confidential pre-deployment testing, sized above at about even).
 - The founders' and funders' alternatives (never subtracted on this site).
-- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, safety stamp, over-refusal, training to the test, easier deployment, scenarios as a guide) are in the catch-all shares above.
+- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, over-refusal, training to the test, scenarios as a guide) are in the catch-all shares above; the safety stamp is its own share ({{row:safety_washing_share}}); easier deployment is counted in healthy years, as the capabilities investment the work is worth ({{row:capabilities_dollars_per_dollar}} per dollar).
 
 ### How this model was checked
 

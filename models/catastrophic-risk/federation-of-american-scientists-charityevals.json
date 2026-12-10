@@ -378,7 +378,7 @@
       "format": "small",
       "formula": "((1 - ai_misuse_cost_share) * @catastrophe.ai_extinction_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_extinction_per_year * deaths_if_extinct + ((1 - ai_misuse_cost_share) * @catastrophe.ai_catastrophe_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_catastrophe_cut_per_million) * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)",
       "unit": "deaths / year / $1M",
-      "explainer": "The share of each yearly risk a typical $1 million of work in the area removes (Rethink Priorities' cross-cause model, its backfire step included; shared), × the deaths that risk carries: misuse work at Rethink's misuse preset, other AI work at its misalignment preset, weighted by ai_misuse_cost_share. The catastrophe figure also applies to the smaller size. Fixed; don't edit."
+      "explainer": "The share of each yearly risk a typical $1 million of work in the area removes (Rethink Priorities' cross-cause model without its backfire step, since each AI model counts its own harms; shared), × the deaths that risk carries: misuse work at Rethink's misuse preset, other AI work at its misalignment preset, weighted by ai_misuse_cost_share. The catastrophe figure also applies to the smaller size. Fixed; don't edit."
     },
     {
       "id": "ai_future_per_million",
@@ -1764,7 +1764,7 @@
       "id": "speedup_harm_share",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
+      "label": "Harm: speeding up dangerous capabilities outside AI, as a share of modelled value",
       "format": "percent",
       "value": {
         "low": -0.05,
@@ -1772,8 +1772,115 @@
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "A typical project's chance of backfiring is already in the shared cut per dollar (Rethink Priorities' backfire step). Arsenal counts and AI policy proposals don't speed up dangerous capabilities. 0, down to −5%, our judgment.",
+      "explainer": "A typical project's chance of backfiring is already in the shared cut per dollar (Rethink Priorities' backfire step). Arsenal counts and AI policy proposals don't speed up dangerous capabilities. 0, down to −5%, our judgment. Speeding up AI is counted separately since December 2026 (capabilities_dollars_per_dollar, speedup_dalys).",
       "side_effect": "added"
+    },
+    {
+      "id": "capabilities_dollars_per_dollar",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Harm: AI capabilities investment one dollar of this work is worth (US dollars)",
+      "unit": "$ / $",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Its AI work is policy and analysis that argues for caution; the push to capabilities is near zero, with a tail for work that tells governments AI is decisive. The push is stated as the capabilities investment a dollar of this work is worth: 0.1 at the best guess, 0 to 1, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step and the capped share of value used before December 2026."
+    },
+    {
+      "id": "speedup_base_dollars",
+      "section": "adjustments",
+      "label": "Harm: spending that can push capabilities (US dollars)",
+      "unit": "usd",
+      "format": "usd",
+      "formula": "cost_total * ai_cost_share",
+      "explainer": "The base of the speedup harm: its spending on AI."
+    },
+    {
+      "id": "speedup_safety_dollars_lost",
+      "section": "adjustments",
+      "label": "Harm: everyone's safety work lost because transformative AI comes earlier, in dollars of typical work",
+      "unit": "usd",
+      "format": "usd",
+      "formula": "speedup_base_dollars * capabilities_dollars_per_dollar * @catastrophe.ai_safety_effort_per_year / @catastrophe.ai_capabilities_investment_per_year * @catastrophe.speedup_preparation_multiplier",
+      "explainer": "The capabilities investment the work is worth, as a share of a year's investment in AI, is the share of a year by which transformative AI comes earlier; a year earlier loses a year of the world's safety work (ai_safety_effort_per_year) and, beyond paid work, the time governments and the public have to respond (speedup_preparation_multiplier). Counted as dollars of typical AI safety work undone."
+    },
+    {
+      "id": "speedup_deaths_per_million",
+      "section": "adjustments",
+      "label": "Harm: deaths a year a typical $1 million of AI safety work averts, at the field's mix of work",
+      "unit": "deaths / year / $1M",
+      "format": "small",
+      "formula": "((1 - @catastrophe.ai_safety_grants_misuse_share) * @catastrophe.ai_extinction_cut_per_million + @catastrophe.ai_safety_grants_misuse_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_extinction_per_year * deaths_if_extinct + ((1 - @catastrophe.ai_safety_grants_misuse_share) * @catastrophe.ai_catastrophe_cut_per_million + @catastrophe.ai_safety_grants_misuse_share * @catastrophe.ai_misuse_catastrophe_cut_per_million) * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)",
+      "explainer": "The safety work lost is typical work at the field's mix of work against misuse and misalignment (ai_safety_grants_misuse_share), valued at the shared cuts per $1 million."
+    },
+    {
+      "id": "speedup_future_per_million",
+      "section": "adjustments",
+      "label": "Harm: future healthy years a year a typical $1 million of AI safety work keeps",
+      "unit": "DALYs / year / $1M",
+      "format": "small",
+      "formula": "((1 - @catastrophe.ai_safety_grants_misuse_share) * @catastrophe.ai_extinction_cut_per_million + @catastrophe.ai_safety_grants_misuse_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_future_per_year",
+      "explainer": "As speedup_deaths_per_million, for the future an extinction would take."
+    },
+    {
+      "id": "speedup_deaths_added",
+      "section": "adjustments",
+      "label": "Harm: deaths added by bringing transformative AI earlier",
+      "unit": "deaths",
+      "format": "number",
+      "formula": "-(speedup_safety_dollars_lost / 1e6 * speedup_deaths_per_million * ai_discounted_years)",
+      "explainer": "The deaths the lost safety work would have averted, over the same years and wait as the charity's own AI work (ai_discounted_years); negative."
+    },
+    {
+      "id": "speedup_future_lost",
+      "section": "adjustments",
+      "label": "Harm: future healthy years lost by bringing transformative AI earlier",
+      "unit": "DALYs",
+      "format": "number",
+      "never_started": true,
+      "formula": "-(speedup_safety_dollars_lost / 1e6 * speedup_future_per_million * ai_discounted_years)",
+      "explainer": "The future the lost safety work would have kept; negative. Counts at your weight on lives that never start, as the charity's own future term does."
+    },
+    {
+      "id": "speedup_future_animal",
+      "section": "adjustments",
+      "label": "Harm, offset: farmed-animal suffering that future would have held, in healthy years",
+      "unit": "DALYs",
+      "format": "number",
+      "side_effect": "added",
+      "formula": "(speedup_safety_dollars_lost / 1e6 * speedup_future_per_million * ai_discounted_years) * $lives_added * $animal_dalys_per_person_year_world",
+      "explainer": "The mirror of future_animal_harm: a future lost also loses the animals raised to feed it (docs/normalization.md 2.25)."
+    },
+    {
+      "id": "speedup_uov",
+      "section": "adjustments",
+      "label": "Harm: deaths added by bringing transformative AI earlier, in GiveWell units of value",
+      "unit": "UoV",
+      "format": "number",
+      "formula": "speedup_deaths_added * value_per_death * (1 + @catastrophe.nondeath_losses_vs_deaths)",
+      "explainer": "The deaths at the site's one value of a death, as for the charity's own deaths averted (uov_bridged)."
+    },
+    {
+      "id": "speedup_dalys_from_uov",
+      "section": "bridges",
+      "label": "Harm: deaths added, in healthy years",
+      "unit": "DALYs",
+      "format": "number",
+      "formula": "speedup_uov / ($uov_per_daly)",
+      "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "speedup_dalys",
+      "section": "adjustments",
+      "label": "Harm: bringing transformative AI earlier, in healthy years (after the missing-data step)",
+      "unit": "DALYs",
+      "format": "number",
+      "formula": "(speedup_dalys_from_uov + speedup_future_lost + speedup_future_animal) * missing_data_adj",
+      "explainer": "The speedup harm in healthy years, added to the result in the main chain, not as a share of it: it can be larger than the good the work does. Deaths at the site's one value of a death. Only the missing-data step applies: the push is the charity's own, so attribution and the counterfactual are in capabilities_dollars_per_dollar."
     },
     {
       "id": "hazard_harm_share",
@@ -1886,7 +1993,7 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "outcome_before_alumni + alumni_value",
+      "formula": "outcome_before_alumni + alumni_value + speedup_dalys",
       "unit": "DALYs",
       "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments (outcome_before_alumni), plus the staff alumni's capped value (alumni_value)."
     },

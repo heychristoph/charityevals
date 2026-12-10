@@ -13,7 +13,7 @@ In 2025 IAPS was a project of Rethink Priorities, its fiscal sponsor. Rethink Pr
 
 AI carries a yearly chance of catastrophe: the site's shared 5% by 2100 that AI ends humanity's future, and three times that again for a catastrophe the world survives. You can move the 5% with a slider.
 
-IAPS's research cuts that yearly risk by the share a typical AI project does per dollar, from Rethink Priorities' cross-cause model (its chance that a project backfires included). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We count 20% of IAPS's catastrophe work as misuse work, mainly its cyber research. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
+IAPS's research cuts that yearly risk by the share a typical AI project does per dollar, from Rethink Priorities' cross-cause model, without its backfire step: this model counts its own harms in healthy years (speedup_dalys). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We count 20% of IAPS's catastrophe work as misuse work, mainly its cyber research. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
@@ -34,7 +34,7 @@ The fellowship gives most of the result (about 85% at the defaults, as a share o
 
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to both branches, because nothing about IAPS's effect on the risk is measured and it publishes no survey of its alumni.
 
-Side effects: other benefits +10% (national-security work short of catastrophe, fellows' own research, media), −5% for speeding up AI (much of the work is framed as helping the US win the AI contest with China) and −1% for published analyses of AI cyber attacks.
+Side effects: other benefits +10% (national-security work short of catastrophe, fellows' own research, media) and −1% for published analyses of AI cyber attacks. Speeding up AI (much of the work is framed as helping the US win the AI contest with China) is counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work), not as a share of the result.
 
 At the end of 2025 about two years of spending was set aside for IAPS, and it has grown since. The next dollar counts at 38.5% of the past average.
 

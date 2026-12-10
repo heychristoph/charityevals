@@ -38,7 +38,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Funders put money into defences (philanthropic and public cyber-defence programmes) | ruled out | 0 | the same change as the officials' route |
 | Rules on access to the most capable models, export controls (a named measure) | left out | 2% | +3% by the family's calibration, no anchored chance |
 | Good of the work below catastrophic scale (everyday harms, ordinary cyberattacks, jobs) | in a catch-all | 7% | +10%, already in the benefits share |
-| Harm: showing how fast capabilities move feeds the race | in a catch-all | 7% | -10%, in the harm share |
+| Harm: showing how fast capabilities move feeds the race | in a catch-all | 7% | counted in healthy years (speedup_dalys), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work |
 | Harm: published cyber success rates show attackers what to try | in a catch-all | 3% | -4%, in the hazard share |
 | Version: add biological uplift demonstrations | ruled out | — | a separate initiative |
 | Version: misbehaviour demonstrations as a programme of their own | ruled out | — | about a thirtieth as much per dollar |
@@ -57,7 +57,7 @@ Officials who see what a model can do with a large budget today, and how much be
 - **Years**: a cut in the risk counts for the site's standard years, from about {{row:ai_years_until_effect}} years after the gift (the wait until the money is spent, about {{row:spending_mid_year}} years, plus about a year from a demonstration to its effect), discounted.
 - **Adjustments**: the share of the work no one else would do now, judged for each part and weighted by its share of the value: {{row:ai_misuse_counterfactual_adj}} for the cyber work, the part the result rests on and the most crowded, and {{row:ai_misalignment_counterfactual_adj}} for the autonomy and progress work, so {{row:ai_counterfactual_adj}} in all; the observatory's share of the resources behind its own demonstrations ({{row:ai_attribution_share_shared}}; it builds on others' task suites), times the mobiliser's share for the officials and companies who act; the site's missing-data discount, since nothing is measured yet.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, because an observatory that closes stops its demonstrations and briefings; a running one reaches {{row:scale_share_if_running}} of the hoped-for reach on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}. About one draw in five of the simulation is zero: the new charity closes.
-- **Harms and other good**: the race and the information the demonstrations give attackers take {{row:speedup_harm_share}} and {{row:hazard_harm_share}} of the value; good below catastrophic scale adds {{row:unmodelled_benefits_adj}}.
+- **Harms and other good**: the race and the information the demonstrations give attackers take {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years and {{row:hazard_harm_share}} of the value; safety-washing takes {{row:safety_washing_share}}; good below catastrophic scale adds {{row:unmodelled_benefits_adj}}.
 
 **Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
 
@@ -68,7 +68,7 @@ Officials who see what a model can do with a large budget today, and how much be
 - how much decision-makers act on what they are shown;
 - how much of the cyber work the US and UK government evaluators and Palisade Research would show decision-makers anyway.
 
-The staff alumni route adds about 30% to the result (0.596 to 0.775 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
+The staff alumni route adds about 30% to the result (0.756 to 1.005 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 

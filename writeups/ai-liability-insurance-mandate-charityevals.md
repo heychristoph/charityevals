@@ -40,7 +40,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
 | Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
-| Harm: moral hazard and cheaper cover | in a catch-all | 2% | −5% (−30% to 0) |
+| Harm: moral hazard and cheaper cover | in a catch-all | 2% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Harm: politicisation of AI liability | left out | 1% | about ±3%, no anchor |
 | Version: tort-law strict liability without an insurance requirement | ruled out | — | a different measure, the Rhode Island and New York bills; the requirement is what makes liability collectable and priced; the chain is the same, never counted twice |
 | Version: government reinsurance or a liability cap | ruled out | — | the cap is the harm counted above, not a version to campaign for |
@@ -68,7 +68,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
   - *Its share of the credit* among those campaigning ({{row:pol_attribution_share_shared}}, this charity's spending over its own and others' resources of {{row:others_resources_musd}} million dollars, our rough count of non-adopter co-advocates only: academics' papers, think tanks and advocacy groups, and AIUC's policy work, priced at fair pay; legislators and officials are already cut by the mobiliser's share, and the data version, an alternative, counts here only if both were funded), times the mobiliser's share ({{row:mobiliser_share}}) for the legislators and officials who pass and enforce it.
   - *The site's missing-data discount* ({{row:missing_data_adj}}, 10% to 100%): nothing here is measured, so the result is multiplied by it, a shared setting readers can move.
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event; a campaign that closes wins nothing. The chance of enactment is a separate event.
-  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from a mandate that comes with a liability cap of {{row:hazard_harm_share}}, and from moral hazard and cheaper cover of {{row:speedup_harm_share}}.
+  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from a mandate that comes with a liability cap of {{row:hazard_harm_share}}, and from moral hazard and cheaper cover of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years.
   - *Staff alumni, capped.* People employed over the span ({{row:fb_staff_people}}) go on to other AI-safety work. Only the extra field work the job causes counts ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), valued at this model's own mix of work, and the route is capped at {{row:alumni_cap_share}} of the model's value without it, so it counts {{row:alumni_cap_factor}} of its uncapped size.
 
 ### What drives the result
@@ -93,7 +93,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 - **Staff who go on to other AI-safety jobs, beyond the cap.** Counted only as the career uplift, capped. Their later work is credited to their next employers' models.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: victims of everyday AI harm compensated, the requirement copied elsewhere.
-- **Harms in the hazard and speed-up shares**: a mandate that comes with a liability cap or a safe harbour ({{row:hazard_harm_share}}), and moral hazard and cheaper cover ({{row:speedup_harm_share}}).
+- **Harms in the hazard and speed-up shares**: a mandate that comes with a liability cap or a safe harbour ({{row:hazard_harm_share}}), and moral hazard and cheaper cover ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 - **Left out:** insurers' audit demands (credited to the audit work's own model), politicisation of AI liability (about ±3%), and smaller AI disasters (killing fewer than a tenth of people): no published forecast, so not counted.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site. The staff's forgone pay counts as part of the cost when credit by share of resources is on.
 
