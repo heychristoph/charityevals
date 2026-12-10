@@ -197,23 +197,14 @@
       "note": "Its $50M-a-year plan argues for far more money in the field; no money moved to others is recorded, and money it raises for itself is its own budget. Unsized; leaving it out lowers the result a little, if at all."
     },
     {
-      "route": "Staff who go on to other AI-risk jobs (the career uplift the job causes, capped)",
+      "route": "Staff who go on to other AI-risk jobs",
       "actor": "ControlAI's own staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (staff's later work)",
       "sign": "good",
-      "share": 0.23,
-      "decision": "modelled",
-      "rows": [
-        "fb_staff_people",
-        "fb_staff_share_working",
-        "fb_years_until_effect",
-        "fb_staff_work_dollars",
-        "fb_staff_deaths_per_million",
-        "alumni_cap_share",
-        "alumni_value"
-      ],
-      "overlap": "Counted once with the other routes to the same change: only the extra field work the job causes beyond what staff would do anyway (fb_staff_share_working), valued at this organisation's own mix of work and capped at alumni_cap_share of the rest of the model's value; the rest of their later work belongs to their next employer's model.",
-      "note": "Rule of the site of 9 December 2026 (docs/normalization.md): people = spending over the full cost of a work-year over the years each stays; 10% (3% to 25%) of their later work-years added; a wait; a cap of 30% (10% to 50%) of the result without the route. Share: its part of the final result at the default settings; the other routes' shares are scaled to leave room."
+      "share": 0,
+      "decision": "left-out",
+      "overlap": "Their later work is not counted here (owner decision, as for every charity); where they go next, their next employers' models credit it.",
+      "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     },
     {
       "route": "AI companies change course under the public and political pressure",
@@ -351,6 +342,11 @@
       "what": "The spending itself",
       "handling": "stand-in",
       "note": "No income statement is published for the UK company; spending is our estimate from staff and their cost (total_expenses). A higher figure would mean fewer outputs per dollar, but the judged multipliers already span more than that uncertainty."
+    },
+    {
+      "what": "Staff who go on to other AI-risk jobs",
+      "handling": "left-out",
+      "note": "Left out for every charity (owner decision 10 December 2026): no evaluator counts a charity's own staff's later careers, and counting them only for some causes would favour those causes. Leaving them out lowers the result."
     }
   ],
   "story": {
@@ -1325,126 +1321,6 @@
       "never_started": true
     },
     {
-      "id": "fb_staff_years_per_person",
-      "section": "effect",
-      "label": "Staff alumni: years a person works for the charity, on average",
-      "format": "number",
-      "formula": "@catastrophe.staff_years_per_person",
-      "unit": "years",
-      "explainer": "The family's shared figure (@catastrophe.staff_years_per_person), one for every model, with its range and source there. Fixed.",
-      "range": {
-        "low": 1.5,
-        "high": 4,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_staff_people",
-      "domain": "positive",
-      "section": "reach",
-      "label": "Staff alumni: people employed over the span, who later work elsewhere in the field",
-      "format": "integer",
-      "formula": "cost_total * (ai_cost_share + bio_cost_share + nuclear_cost_share + pol_cost_share) / @catastrophe.cost_per_work_year / fb_staff_years_per_person",
-      "explainer": "The modelled spending on the risk areas (not the training branch, whose people are counted in fb_people) over what a year of full-time work in the field costs an employer, overheads included (@catastrophe.cost_per_work_year), is the work-years employed; over the years each person stays, it is the people. No staff-pay share on top: that cost already is the cost of a work-year, so taking a share of it as well would cut it twice. Each of them can later work in the field elsewhere (a lab's safety team, an AI security institute, another research organisation)."
-    },
-    {
-      "id": "fb_staff_share_working",
-      "section": "effect",
-      "label": "Staff alumni: share of their later field work-years that the job adds",
-      "format": "percent",
-      "formula": "@catastrophe.staff_share_working",
-      "explainer": "The family's shared figure (@catastrophe.staff_share_working), one for every model, with its range and source there. Fixed.",
-      "range": {
-        "low": 0.03,
-        "high": 0.25,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_years_until_effect",
-      "section": "effect",
-      "label": "Staff alumni: years from the spending until they do that later work",
-      "format": "number",
-      "formula": "@catastrophe.staff_years_until_effect",
-      "unit": "years",
-      "explainer": "The family's shared figure (@catastrophe.staff_years_until_effect), one for every model, with its range and source there. Fixed.",
-      "range": {
-        "low": 2,
-        "high": 7,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "fb_staff_wait_discount",
-      "section": "effect",
-      "label": "Staff alumni: discount for the wait",
-      "format": "multiple",
-      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
-      "explainer": "The shared discount rate over the wait before the later work starts. Fixed."
-    },
-    {
-      "id": "fb_staff_work_dollars",
-      "section": "effect",
-      "label": "Staff alumni: the added later work, in dollars of typical work",
-      "format": "usd",
-      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_staff_wait_discount",
-      "explainer": "People × the share of their later work-years the job adds × the years such work lasts (the shared fb_work_years, discounted) × what a work-year costs (@catastrophe.cost_per_work_year) × the wait's discount: valued as a typical dollar of the field's work."
-    },
-    {
-      "id": "fb_staff_deaths_per_million",
-      "section": "effect",
-      "label": "Staff alumni: deaths averted a year by a typical $1 million of their later work",
-      "format": "small",
-      "formula": "(ai_cost_share * ai_deaths_per_million + bio_cost_share * bio_deaths_per_million + nuclear_cost_share * nuclear_deaths_per_million) / (ai_cost_share + bio_cost_share + nuclear_cost_share)",
-      "unit": "deaths / year / $1M",
-      "explainer": "At this charity's OWN work mix: its areas weighted by its spending, each at its own misuse and misalignment split (ai_misuse_cost_share) and Rethink Priorities' cut per $1 million. Staff keep their specialisation when they move; valuing them at the whole field's typical mix instead (about a tenth misuse work) gave results several times the charity's own for organisations whose work is all misalignment, because Rethink's misuse project cuts survivable catastrophes about 450 times more per dollar. Drop an area the charity does no work in."
-    },
-    {
-      "id": "fb_staff_future_per_million",
-      "section": "effect",
-      "label": "Staff alumni: future healthy years kept a year by a typical $1 million of their later work",
-      "format": "small",
-      "formula": "(ai_cost_share * ai_future_per_million + bio_cost_share * bio_future_per_million + nuclear_cost_share * nuclear_future_per_million) / (ai_cost_share + bio_cost_share + nuclear_cost_share)",
-      "unit": "DALYs / year / $1M",
-      "explainer": "As fb_staff_deaths_per_million, for the future lost in an extinction-level catastrophe."
-    },
-    {
-      "id": "fb_staff_covid_share",
-      "section": "effect",
-      "label": "Staff alumni: share of their averted deaths that are of a COVID-scale pandemic",
-      "format": "percent",
-      "formula": "bio_cost_share * bio_deaths_per_million * bio_covid_scale_share / (ai_cost_share * ai_deaths_per_million + bio_cost_share * bio_deaths_per_million + nuclear_cost_share * nuclear_deaths_per_million)",
-      "explainer": "The same split as bio_covid_scale_share, weighted by the charity's mix: those deaths are valued at COVID-19's age mix, the rest at the world's. 0 where the charity does no pandemic work."
-    },
-    {
-      "id": "fb_staff_deaths_averted",
-      "section": "effect",
-      "label": "Staff alumni: deaths averted by their later work (expected, before adjustments)",
-      "format": "small",
-      "formula": "fb_staff_work_dollars / 1e6 * fb_staff_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "unit": "deaths",
-      "explainer": "No credit share: the job is the cause, and fb_staff_share_working already holds the counterfactual."
-    },
-    {
-      "id": "fb_staff_future_dalys",
-      "section": "effect",
-      "label": "Staff alumni: future healthy years kept (expected, before adjustments)",
-      "format": "number",
-      "formula": "fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "unit": "DALYs",
-      "never_started": true
-    },
-    {
-      "id": "fb_staff_future_animal_harm",
-      "section": "effect",
-      "label": "Staff alumni: suffering of the farmed animals those futures would eat, in healthy years",
-      "format": "number",
-      "formula": "-(fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) * $lives_added * $animal_dalys_per_person_year_world",
-      "unit": "DALYs",
-      "side_effect": "added",
-      "explainer": "As future_animal_harm, for the staff alumni's future years kept: suffering always counts, whatever lives that never start count."
-    },
-    {
       "id": "cost_shares_total",
       "section": "effect",
       "label": "Check: the cost shares add up to all the modelled spending",
@@ -2103,7 +1979,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Campaigns for a pause say AI will be extraordinarily powerful, which some hear as a reason to invest (Sam Altman credited early AI-risk writing with accelerating AI); the campaigns argue for slowing down, so the push is near zero. The push is stated as the capabilities investment a dollar of this work is worth: 0.05 at the best guess, 0 to 1, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step and the capped share of value used before December 2026."
+      "explainer": "Campaigns for a pause say AI will be extraordinarily powerful, which some hear as a reason to invest (Sam Altman credited early AI-risk writing with accelerating AI); the campaigns argue for slowing down, so the push is near zero. The push is stated as the capabilities investment a dollar of this work is worth: 0.05 at the best guess, 0 to 1, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step used before December 2026."
     },
     {
       "id": "speedup_base_dollars",
@@ -2255,77 +2131,20 @@
     {
       "id": "outcome_before_alumni",
       "section": "outcome",
-      "label": "Years of healthy life, before the staff alumni route",
+      "label": "Years of healthy life from the modelled outcomes",
       "format": "number",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share + backlash_harm_share)",
       "unit": "DALYs",
       "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments and the side effects (other benefits, feeding an AI race, ControlAI's own harms, backlash)."
     },
     {
-      "id": "fb_staff_uov",
-      "section": "bridges",
-      "label": "Staff alumni: deaths averted, in GiveWell units of value (before adjustments)",
-      "format": "number",
-      "formula": "fb_staff_deaths_averted * ((1 - fb_staff_covid_share) * value_per_death + fb_staff_covid_share * covid_value_per_death) * (1 + @catastrophe.nondeath_losses_vs_deaths)",
-      "unit": "UoV",
-      "explainer": "Their later work's deaths averted valued like every death (by age band), and losses beyond deaths where set; the bridge of docs/normalization.md 2.6 as for the rest of the model."
-    },
-    {
-      "id": "fb_staff_dalys_from_uov",
-      "section": "bridges",
-      "label": "Staff alumni: those units of value, in healthy years",
-      "format": "number",
-      "formula": "fb_staff_uov / ($uov_per_daly)",
-      "unit": "DALYs",
-      "explainer": "The shared conversion from units of value to healthy years, as dalys_from_uov."
-    },
-    {
-      "id": "alumni_value_uncapped",
-      "section": "outcome",
-      "label": "Staff alumni: years of healthy life before the cap",
-      "format": "number",
-      "formula": "(fb_staff_dalys_from_uov + fb_staff_future_dalys + fb_staff_future_animal_harm) * missing_data_adj * mobiliser_share",
-      "unit": "DALYs",
-      "explainer": "Deaths averted in healthy years, the future years kept and the animals' suffering, times the missing-data step and the charity's share of the good done with resources others commit because of it (mobiliser_share: the alumni's later employers pay for that work, as for the fellows; docs/normalization.md 2.24). The evidence, counterfactual and attribution adjustments describe the charity's own work, not the alumni's, and the counterfactual is already in the uplift share, so none of them is applied again."
-    },
-    {
-      "id": "alumni_cap_share",
-      "section": "adjustments",
-      "label": "Staff alumni: the most they can add, as a share of the model's value without them",
-      "format": "percent",
-      "formula": "@catastrophe.alumni_cap_share",
-      "explainer": "The family's shared figure (@catastrophe.alumni_cap_share), one for every model, with its range and source there. Fixed.",
-      "range": {
-        "low": 0.1,
-        "high": 0.5,
-        "note": "the shared fact's range"
-      }
-    },
-    {
-      "id": "alumni_value",
-      "section": "outcome",
-      "label": "Staff alumni: years of healthy life, capped",
-      "format": "number",
-      "formula": "min(alumni_value_uncapped, alumni_cap_share * outcome_before_alumni)",
-      "unit": "DALYs",
-      "explainer": "The route's value, whichever is smaller: the uncapped value or the cap share of the model's value before the route."
-    },
-    {
-      "id": "alumni_share",
-      "section": "outcome",
-      "label": "Staff alumni: their share of the result",
-      "format": "percent",
-      "formula": "alumni_value / outcome_total",
-      "explainer": "The route's part of the final result: alumni_value over outcome_total. Quoted in the write-up."
-    },
-    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "outcome_before_alumni + alumni_value + speedup_dalys",
+      "formula": "outcome_before_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments (outcome_before_alumni), plus the staff alumni's capped value (alumni_value)."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments (outcome_before_alumni). The later careers of the charity's own staff are not counted (owner decision, as for every charity)."
     },
     {
       "id": "dalys_per_dollar",

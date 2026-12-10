@@ -35,13 +35,12 @@ Side effects add 10%: work against a single detonation or a limited war, which h
 
 The Association has under nine months of reserves and ran deficits in both of the last two years, while the field's large funders are leaving. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for the Arms Control Association over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at the Arms Control Association's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of the charity's own staff are not counted, as for every charity on the site (owner decision of 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
-Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 55. Nearly all the Association's work is on nuclear risk, none of it is grants that another funder might have paid for, and its smaller reserves make the next dollar count for more.
+Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 42. Nearly all the Association's work is on nuclear risk, none of it is grants that another funder might have paid for, and its smaller reserves make the next dollar count for more.
 
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -59,7 +58,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed with six small findings, all fixed: a worked count of the unpaid time behind the work and a better source for the absence of a policy win. It also checked that Ploughshares' grants to the Association are not counted twice. A verification round checked the fixes. The rounds are in audits/arms-control-association-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the staff-alumni verification round of that date was done (audits/arms-control-association-charityevals/audit-r5.md); its findings were fixed.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision, as for every charity); verification audit pending.
 
 ### Sources
 

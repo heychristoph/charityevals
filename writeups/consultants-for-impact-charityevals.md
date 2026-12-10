@@ -37,15 +37,15 @@ Where people go is valued by cause. It publishes no split of its transitions, so
 - **Career changes.** The 57 transitions of 2025, of which {{row:priority_role_share}} are counted: those into the causes its hiring rounds cover. The rest, roles at governments, multilaterals or ordinary charities outside those causes, are left out.
 - **Value of a change.** Pay given up × years stayed (discounted) × the share caused × the value of a dollar of work in the causes people join × the mobiliser's share. Most transitions are counted once people have started, so the wait is short, a quarter of a year on average.
 - **Missing data.** The count is its own and no study compares members it helped with members it didn't, so the careers take the site's discount for missing outcome data.
-- **Backfire.** A few roles are at AI companies that also build more capable systems. This takes {{row:careers_backfire_share}} off the value.
+- **Talent to AI laboratories.** A few roles are at AI companies that also build more capable systems: {{row:careers_capabilities_share}} of the career changes, our judgment. Their work is counted in healthy years, not as a share: a year of it is worth about $1 million of capabilities investment (what a frontier laboratory pays a research scientist), of which the laboratory's next candidate would not have done about 30% (shared figures). That brings transformative AI earlier and loses that time's safety work, valued at a dollar of AI work.
 - **Side benefits.** Its workplace groups' pro bono work and fundraisers, and giving by its readers, add {{row:careers_side_benefits}}, through the side-effects weight in Your values.
 - **The next dollar.** The result is an average. Since June 2026 Consultants for Impact has about two years of funding in hand, and its growth from 2024 to 2025 brought fewer extra transitions per dollar than the average (spending rose 2.6 times, transitions 1.6 times). The next dollar is counted at {{row:marginal_vs_past_average}} (15% to 60%) of the average one.
 - **Credit for staff.** Staff costs take the site's shared share for research and policy organisations. Staff who earn less than they could elsewhere share the credit, as in every model.
 
 ### What drives the result
 
-- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result from about 0.15 to 5.1.
-- **The missing-data discount** (a slider): from 10% to full credit, 0.18 to 2.5.
+- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result from about 0.15 to 5.4.
+- **The missing-data discount** (a slider): from 10% to full credit, 0.18 to 2.6.
 - **The pay a consultant gives up**: $10,000 to $90,000 a year moves it about ninefold.
 - **The share of each move it caused and the years people stay**, the site's shared career figures: each moves it four- to sixfold across its range.
 - **The next dollar against the average one**: 15% to 60% moves it fourfold.
@@ -60,7 +60,7 @@ Where people go is valued by cause. It publishes no split of its transitions, so
 
 ### What isn't modelled
 
-- **Transitions outside its causes**, about a fifth, are left out. Valued as an ordinary charity's work, they would add about 1–3%.
+- **Transitions outside its causes**, about a fifth, are left out. Valued as an ordinary charity's work, they would add about 1%.
 - **Better hires.** Hiring managers say its candidates advance more often than other applicants. The shared rule credits only the pay given up, not people doing the work better than the next candidate.
 - **The fellowship pilot** funded in 2024: no participants or outcomes were found.
 

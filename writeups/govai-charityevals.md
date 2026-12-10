@@ -25,8 +25,8 @@ The deaths averted are valued like every death on the site, across the world's a
 The model has three branches.
 
 - **Research and policy engagement**, valued as typical AI safety work. About a fifth of the research is on AI's economic effects and US competitiveness rather than catastrophes; it counts as a share of other benefits, not through the catastrophe chances.
-- **The Code of Practice**, a policy win. We judge that its safety chapter removes 0.1% of the AI catastrophe risk while in force, beyond what the AI Act already requires; most signatories already had safety frameworks. GovAI's director of policy was one of the 9 people who drafted that chapter, but the other drafters and advisers put in more: we put the resources of those who drafted and advised alongside GovAI at about $7 million (the AI Office and the companies are under the setting for what others do because of GovAI, not in this share), so GovAI's $240,000 is about 3% of them. About half of its part another expert in the seat would have written. This branch gives about 7% of the result.
-- **Training.** It counts the fellows and scholars who go on to work on AI risk because of it (17%), and the years they stay (5). The employers who pay for that work are not in the training's share: the setting for what others do because of GovAI covers them. No other programme is named as training the same people, so the training keeps the whole credit that its alumni's own accounting leaves it. It gives about 79% of the result, the research about 14%.
+- **The Code of Practice**, a policy win. We judge that its safety chapter removes 0.1% of the AI catastrophe risk while in force, beyond what the AI Act already requires; most signatories already had safety frameworks. GovAI's director of policy was one of the 9 people who drafted that chapter, but the other drafters and advisers put in more: we put the resources of those who drafted and advised alongside GovAI at about $7 million (the AI Office and the companies are under the setting for what others do because of GovAI, not in this share), so GovAI's $240,000 is about 3% of them. About half of its part another expert in the seat would have written. This branch gives about 6% of the result.
+- **Training.** It counts the fellows and scholars who go on to work on AI risk because of it (17%), and the years they stay (5). The employers who pay for that work are not in the training's share: the setting for what others do because of GovAI covers them. No other programme is named as training the same people, so the training keeps the whole credit that its alumni's own accounting leaves it. It gives about 80% of the result, the research about 14%.
 
 Each adjustment is set branch by branch and weighted by the healthy years each branch gives:
 
@@ -42,18 +42,16 @@ Side effects: other benefits +15% (the economics work, smaller attacks, events, 
 
 GovAI doubled its spending in 2025 and plans more growth; the UK office alone held about eight months of spending in cash at the year's end. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for GovAI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at GovAI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of GovAI's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Leaving them out lowers the result.
 
 ### What drives the result
 
 A fifth of GovAI's catastrophe research is aimed at misuse, which Rethink's typical project values far above misalignment work.
 
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
-
 ### Biggest uncertainties
 
 - **How likely an AI catastrophe is.** The slider moves the result many-fold.
-- **What the Code does and how much of it is GovAI's.** Both are our judgments, but the Code gives only about 7% of the result.
+- **What the Code does and how much of it is GovAI's.** Both are our judgments, but the Code gives only about 6% of the result.
 - **How much of the alumni's later work is the training's.** The share who work on these risks because of it (17%) and the years they stay: the training is now most of the result.
 - **How much a dollar of misuse work cuts the risk.** Rethink's figure runs ten times either way.
 - **The years a cut counts and the discount rate.** The years move the result several-fold; the discount rate moves it little unless lives that never start count.
@@ -68,7 +66,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. The first audit round moved the Code of Practice into the policy branch, split the counterfactual by branch so the training's is not counted twice, and lowered the research's uptake factor to 1. The second round put GovAI's part of the Code into the counterfactual and credit rows, counted it over its safety chapter's 9 drafters, anchored the Code's cut on the AI Act and Rethink's rate (0.1%), and chained the adjustments so each branch keeps its own product. The third credited GovAI's part of the Code by its share of everyone's resources behind it (about 1%, not 1 in 9 drafters) and weighted the adjustments by healthy years. The audit rounds are in audits/govai-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); verification audit pending.
 
 ### Sources
 

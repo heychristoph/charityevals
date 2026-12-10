@@ -64,42 +64,20 @@
   "title": "No literal stands in for a shared fact or assumption",
   "status": "partial",
   "checked": 739,
-  "violations": [
-   {
-    "inv": "INV-4",
-    "model": "industrious-labs-charityevals",
-    "where": "s53_years_until_avoided = @climate.qld_energy_jobs_plan_2022_years_until_avoided",
-    "detail": "input \"Years from Rule 1153.1 (2023) until its tonnes are avoided\" = 12 is a literal copy of @climate.qld_energy_jobs_plan_2022_years_until_avoided (12, \"Queensland Energy and Jobs Plan (2022): years from the plan until its tonnes are avoided\")"
-   },
-   {
-    "inv": "INV-4",
-    "model": "original-power-charityevals",
-    "where": "mar_smoke_factor = @climate.gas_power_smoke_factor",
-    "detail": "input \"Air-pollution deaths per tonne of Elliott power-station fuel, relative to the fossil-fuel average\" = 0.025 is a literal copy of @climate.gas_power_smoke_factor (0.025, \"Air-pollution deaths per tonne of gas power displaced, relative to the fossil-fuel average\")"
-   },
-   {
-    "inv": "INV-4",
-    "model": "original-power-charityevals",
-    "where": "years_until_avoided = @climate.qld_energy_jobs_plan_2022_years_until_avoided",
-    "detail": "input \"Beetaloo: years from the period's work until the basin's full-production tonnes would start\" = 12 is a literal copy of @climate.qld_energy_jobs_plan_2022_years_until_avoided (12, \"Queensland Energy and Jobs Plan (2022): years from the plan until its tonnes are avoided\")"
-   }
-  ],
+  "violations": [],
   "suppressed": {
-   "input equals a shared value but its label doesn't resemble the shared one's": 1285548,
-   "input equals a house-constant fact but under another label": 37785,
-   "round value (one significant digit) and labels only loosely alike": 1384,
-   "formula constant equals a shared value but is short (< 5 significant digits, or an integer) and the row label doesn't resemble it": 96972,
+   "input equals a shared value but its label doesn't resemble the shared one's": 1282859,
+   "input equals a house-constant fact but under another label": 37784,
+   "round value (one significant digit) and labels only loosely alike": 1368,
+   "formula constant equals a shared value but is short (< 5 significant digits, or an integer) and the row label doesn't resemble it": 96029,
    "input equals a country fact but is about another place": 107,
    "input within 0.2% of a shared value (not equal) and labels only loosely alike": 56,
    "formula constant is short (one or two significant digits) and the row label only loosely resembles the shared one": 140,
    "shared label too generic (under three significant words) for a loose match": 10
   },
   "how": "Facts have no `match` pattern yet, so (a) an input row is flagged when its value equals a fact's or assumption's low/best/high (within 0.2%) AND its id+label shares at least two significant words (half the smaller label) with the fact's label, or uses one of the synonyms for it (ln(consumption) or a doubled income for $uov_per_ln_consumption; a DALY or disability weight or (DW) for the GBD weights; GiveDirectly's cost-effectiveness or a cash benchmark for @cash); near-equal (not equal) values without a synonym, one-significant-digit values (0.5, 1000) and facts with generic labels (\"Average household size\") need closer labels (50%, 60%, 75% of the larger word set); a country fact (givewell_kenya…) only matches rows naming that country; (b) a formula constant outside lint's ALLOWED_LITERALS is flagged when it equals a fact's or assumption's best value exactly and either has 5+ significant digits and isn't an integer (116.25262, 73.1914) or the row label resembles the shared label. Rows a model wrote itself only (variants: overrides). The evaluator's own number is still a violation: it belongs in `published` on a row that reads the fact. Heuristic by nature (values and words, not meaning); it can't see a copy whose label uses other words (\"CFR\" for case fatality rate), a copy rounded beyond 0.1% or rescaled (a percent written as 12, a rate per 1,000), a short formula constant under an unlike label, a shared number that isn't in facts/ or assumptions yet, or a country fact for a place outside its list; and a matching label can still be a coincidence (normalization-waivers.json).",
-  "waived": 169,
-  "failing_models": [
-   "industrious-labs-charityevals",
-   "original-power-charityevals"
-  ]
+  "waived": 171,
+  "failing_models": []
  },
  {
   "id": "INV-5",
@@ -356,43 +334,10 @@
   "title": "Every input states what kind of number it is",
   "status": "checked",
   "checked": 739,
-  "violations": [
-   {
-    "inv": "INV-27",
-    "model": "facts",
-    "where": "climate.au_nves_2024_final_year",
-    "detail": "@climate.au_nves_2024_final_year states no kind (domain: share, percent, ratio, positive or signed)"
-   },
-   {
-    "inv": "INV-27",
-    "model": "facts",
-    "where": "climate.au_nves_2024_first_year",
-    "detail": "@climate.au_nves_2024_first_year states no kind (domain: share, percent, ratio, positive or signed)"
-   },
-   {
-    "inv": "INV-27",
-    "model": "facts",
-    "where": "climate.au_nves_2024_last_year",
-    "detail": "@climate.au_nves_2024_last_year states no kind (domain: share, percent, ratio, positive or signed)"
-   },
-   {
-    "inv": "INV-27",
-    "model": "facts",
-    "where": "climate.au_safeguard_2023_first_year",
-    "detail": "@climate.au_safeguard_2023_first_year states no kind (domain: share, percent, ratio, positive or signed)"
-   },
-   {
-    "inv": "INV-27",
-    "model": "facts",
-    "where": "climate.au_safeguard_2023_last_year",
-    "detail": "@climate.au_safeguard_2023_last_year states no kind (domain: share, percent, ratio, positive or signed)"
-   }
-  ],
+  "violations": [],
   "how": "Every input row of every model (variants: their overrides) and every shared fact, toggles left out, states `domain`; its value, range and published value fit it (share 0–1, percent 0–100, ratio above 0, positive 0 or more). An input a formula takes 1 minus (`1 - x`) is a share or signed; `1 - x / 100`, a percent or signed. A calculated `1 - x` between 0 and 1 at the defaults states share.",
   "waived": 0,
-  "failing_models": [
-   "facts"
-  ]
+  "failing_models": []
  },
  {
   "id": "INV-28",

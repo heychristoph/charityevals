@@ -32,7 +32,7 @@ Every way the work could do good or harm, and what the model does with it:
 | Others copy its method | Catch-all | 2% | Side effects |
 | Lawmakers act on smaller AI harms | Catch-all | 2% | Side effects |
 | Funders give more to AI advocacy | Left out | 1% | No money moved to others is recorded |
-| Staff go on to other AI-risk work | Modelled | 23% | Only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
+| Staff go on to other AI-risk work | Left out | — | The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Harm: feeding an AI race | Catch-all | 2% | Harms |
 | Harm: backlash and polarisation from a ban demand | Catch-all | 5% | Harms: the shared figure for campaigns for a pause or ban |
 | Harm: crowding out other advocates | Catch-all | 1% | Harms: ControlAI's own |
@@ -55,13 +55,12 @@ Side effects add {{row:unmodelled_benefits_adj}}: lawmakers more alert to AI har
 
 ControlAI held £7.6 million of grants for later years at the end of 2025, several years of spending at its 2025 rate. Money doesn't limit its present scale, though it asks for $50 million a year to grow. The next dollar would pay for expansion into new countries, on harder ground. No audit or income statement is published, and the undelivered messages weigh on how well it is run. So does Habryka's allegation, citing two former employees, that ControlAI overstated its part in the US Sanders-Casar bill. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for ControlAI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at ControlAI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of the charity's own staff are not counted, as for every charity on the site (owner decision of 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
 The result is a typical AI project's cut in the risk, times the briefings' and the campaign's multipliers, times the adjustments. The briefings bring about two-thirds of it, through their higher multiplier, though the public campaign takes a little more of the money; the campaign reads the shared figure for such campaigns. The shared figures move it most: the chance of an AI catastrophe (the slider) and Rethink's cut per dollar, whose range runs ten times either way.
 
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -75,14 +74,14 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 - No law or rule was won in 2025, so nothing is credited as a policy win. The UK bill (September 2026) and the US bill came later, and neither has passed.
 - Losses beyond deaths, such as survivors' lost income and health, are a shared figure set to 0.
-- Money other funders give to AI advocacy because of ControlAI is left out; it would raise the result a little. Its staff's later work is counted only as far as the job lifts it (the staff alumni route).
+- Money other funders give to AI advocacy because of ControlAI is left out; it would raise the result a little. Its staff's later careers are not counted (owner decision, as for every charity).
 - The Torchbearer Community's own work is not counted separately.
 
 ### How this model was checked
 
 The model was built from the catastrophic-risk template from ControlAI's UK company accounts, its impact report, its campaign counts and the Torchbearer review. Round 1 of the independent audit found three high issues and one medium. The public campaign had its own evidence multiplier and its own backlash harm, on the same anchors as the site's shared figures for grassroots pressure campaigns; it now reads the shared figures, and ControlAI's own harm row keeps only what is specific to it. The staff share had been a typed estimate; it now reads the site's shared figures, weighted by the work. The write-up had misquoted the Torchbearer review on how soft a commitment signing a statement is, and now quotes it. Round 1's lows (double-counted credibility costs, harm shares that didn't match the rows, unsourced staff counts) were fixed too. Round 2 passed, and four of its five lows were fixed without changing the result; the fifth, broadening the shared campaign figure's label, was done when the models were merged. Independent audits are in audits/controlai-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision, as for every charity); verification audit pending.
 
 ### Sources
 

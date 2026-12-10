@@ -1649,7 +1649,13 @@ loses the year's `ai_safety_effort_per_year` × `speedup_preparation_multiplier`
 the field's misuse mix and added at `outcome_total` (`speedup_dalys`, after the missing-data step and, for ideas,
 the chance the charity runs). Evaluations and audits that laboratories cite take `safety_washing_share`; work laws
 are written on adds `regulation_grounding_share` (both side effects). `speedup_harm_share` stays only in the mixed
-models' non-AI work; pandemic and nuclear cuts keep the backfire step.
+models' non-AI work; pandemic and nuclear cuts keep the backfire step. **Talent to laboratories** (10 December 2026): people a
+charity moves into AI capabilities work count the same way. Those moved × the share it caused × the share the
+laboratory's next candidate would not have done (`@catastrophe.capabilities_hire_counterfactual_share`) × their
+discounted work-years × `@catastrophe.capabilities_dollars_per_work_year` is capabilities investment: part of
+`capabilities_dollars_per_dollar` in the catastrophic-risk family (`talent_capabilities_dollars_per_dollar`), and in
+careers models the same speedup valued at a dollar of AI work (`#cause:ai`, `careers_capabilities_value`), in place
+of `careers_backfire_share`. A careers model whose AI employers are modelled adds nothing: their models carry it.
 
 ### 2.20 Aid won or kept: what that aid does per dollar (November 2026)
 
@@ -2568,7 +2574,16 @@ the UN's 2100 projection, × the share of the future lost) are discounted at `$d
 discount rate is how much they count; its floor is 0.1% (was 0), so an endless future stays finite
 (since 2.19 the discounted years of people not yet born: about 960 years' worth at 0.1%, 8 at the default 4%).
 
-### Decided 2026-12-09 (owner): staff of catastrophic-risk organisations who work elsewhere count at a small cap
+### Decided 2026-12-10 (owner): a charity's own staff's later careers are not counted
+
+No charity's model counts the later work of its own staff (rule no-staff-alumni). No evaluator counts it
+(GiveWell, ACE, HLI, Founders Pledge and Coefficient Giving don't; CAIS's field-building models count a programme's
+participants, not its staff; AIM treats founder talent as what makes a charity succeed, not as a separate benefit),
+and counting it only for catastrophic-risk organisations favoured them. The participants of a charity's own training,
+fellowship or careers programme still count (the `fb_*` branch, careers models): they are what the programme is for.
+The `fb_staff_*` and `alumni_*` rows, the cap and the shared staff facts are gone. Superseded:
+
+#### Decided 2026-12-09 (owner, superseded 2026-12-10): staff of catastrophic-risk organisations who work elsewhere count at a small cap
 
 Staff of AI-safety, biosecurity and nuclear-risk research and policy organisations who later do field work
 elsewhere (a lab's safety team, an AI security institute, another evaluator) are counted, but only the

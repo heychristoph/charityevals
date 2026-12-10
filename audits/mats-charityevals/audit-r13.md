@@ -17,3 +17,5 @@ Scope: only the previous round's (round 12) open high and medium findings and th
 - audit-model: exit 0, no high finding.
 
 Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.
+
+Re-stamped (10 Dec 2026), rule talent-to-labs: Talent to laboratories: people a charity moves into AI capabilities work count as capabilities investment, in healthy years (MATS, 80,000 Hours, Consultants for Impact); High Impact Professionals drops its backfire share, its AI employers' models carry the harm. Mechanical: headline 3.688 → 3.693 (+0.15%), 15 rows changed, against the tree before the rule.

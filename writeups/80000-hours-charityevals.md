@@ -1,6 +1,6 @@
 ### Summary
 
-80,000 Hours helps people find careers that work on the world's most pressing problems. Since 2025 it focuses mainly on risks from advanced AI. Our model of its work comes to **{{result}} years of healthy life per $1,000**. It credits 80,000 Hours with the careers it changed from 2012 to 2022, each valued by what the person gives up to do the work and what a dollar of work in their new cause achieves on this site. The figure moves most with how much we discount for missing outcome data, with the site's sliders for AI risk and for how long a win counts (through the AI models it reads), with what a career change gives up, and with how much the next dollar does compared with the past average.
+80,000 Hours helps people find careers that work on the world's most pressing problems. Since 2025 it focuses mainly on risks from advanced AI. Our model of its work comes to **{{result}} years of healthy life per $1,000**. It credits 80,000 Hours with the careers it changed from 2012 to 2022, each valued by what the person gives up to do the work and what a dollar of work in their new cause achieves on this site. The figure moves most with how much we discount for missing outcome data, with the site's AI-risk slider and its figure for the years a won AI policy counts (through the AI models it reads), with what a career change gives up, and with how much the next dollar does compared with the past average.
 
 ### What the charity does
 
@@ -34,7 +34,7 @@ The value of a dollar of work depends on the cause. A donation now buys today's 
 - **Plan changes.** 2,000 over eleven years, so about 182 a year. The range runs from the 604 it tracked to 3,000.
 - **Value of a plan change.** Pay given up × years stayed (discounted) × the share caused × the value of a dollar of work in the causes the people join. Graduate courses delay the work, so the value waits 0.75 years on average, discounted.
 - **Missing data.** The count rests on people's own reports, and no study compares people it advised with people it didn't. The career branch therefore takes the site's discount for missing outcome data.
-- **Backfire.** Some roles it fills at AI companies also speed up more capable systems. This takes {{row:careers_backfire_share}} off the value.
+- **Talent to AI laboratories.** Some of the people it moves go into AI capabilities work: {{row:careers_capabilities_share}} of the career changes, our judgment, as it publishes no split by kind of role. Their work is counted in healthy years, not as a share: a year of it is worth about $1 million of capabilities investment (what a frontier laboratory pays a research scientist), of which the laboratory's next candidate would not have done about 30% (shared figures). That brings transformative AI earlier and loses that time's safety work, valued at a dollar of AI work.
 - **Side benefits.** These count through the side-effects weight in Your values: 10% (0 to 30%). They cover giving inspired by its content among people who don't change careers, and others' work improved by its research. People it advised to earn and give are plan changes like the rest.
 - **The next dollar.** The result is a past average, and 80,000 Hours now spends five times its 2012–2022 yearly average. The extra money goes to marketing, video and a larger team, while advising calls have stayed flat. It holds about a year of confirmed grants. The next dollar is counted at {{row:marginal_vs_past_average}} (15 to 75%) of the average one.
 - **Credit for staff.** Staff are estimated at 50% of its costs over the period, from its spending per full-time staff-year. Staff who earn less than they could elsewhere share the credit, as in every model.
@@ -45,7 +45,7 @@ The value of a dollar of work depends on the cause. A donation now buys today's 
 - **The AI models it reads**: how likely an AI catastrophe is, and the years a won AI policy counts (@reform_speedup.catastrophic_policy), move the AI destinations and so this one.
 - **Pay given up, years stayed and the share caused**: each moves the result threefold to sixfold across its range.
 - **The next dollar**: 15% to 75% moves it fivefold.
-- **The split by cause**: a career in biosecurity or global health counts far more than one in AI safety. About two fifths of the result comes from global health careers, two fifths from AI and a fifth from biosecurity and nuclear.
+- **The split by cause**: a career in biosecurity or global health counts far more than one in AI safety. About a third of the result comes from global health careers, nearly half from AI and under a quarter from biosecurity and nuclear.
 
 ### Biggest uncertainties
 

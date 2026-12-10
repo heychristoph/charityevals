@@ -13,3 +13,5 @@ Scope: `git diff 61efceb0 HEAD` on the model and write-up: the move came only fr
 - Preflight: no blocking line from this rule (see findings).
 
 No high or medium finding. Low (pre-existing, not from this rule): see preflight (gaps list missing where flagged).
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
