@@ -1,6 +1,6 @@
 ### Summary
 
-The Good Food Institute (GFI) works to make plant-based, cultivated and fermentation-made foods good and cheap enough to replace part of the meat, seafood, milk and eggs people eat. Our model credits its 2024 spending with its share of what the whole alternative-protein field may achieve, and comes to **{{result}} years of healthy life per 1,000 dollars**. At the site's default weights over half of that is the greenhouse gases and farm air pollution of the meat not produced, over a fifth the eaters' health, about a sixth the animals spared and about a tenth the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets). Nothing in the chain is measured, so the figure is very uncertain.
+The Good Food Institute (GFI) works to make plant-based, cultivated and fermentation-made foods good and cheap enough to replace part of the meat, seafood, milk and eggs people eat. Our model credits its 2024 spending with its share of what the whole alternative-protein field may achieve, and comes to **{{result}} years of healthy life per 1,000 dollars**. At the site's default weights about four fifths of that is the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets), over a tenth the greenhouse gases and farm air pollution of the meat not produced, and a few percent each the eaters' health and the animals spared. Nothing in the chain is measured, so the figure is very uncertain.
 
 ### What the charity does
 

@@ -106,3 +106,9 @@ Healthy years per $1,000, our view, defaults; before = main at 844622f8. "at 0" 
 | union-of-concerned-scientists-charityevals-climate | 0.000456 | 0.0004936 | +8.2% | +6.5% | bridge |
 | woodland-trust-sogive | 0.001232 | 0.001387 | +12.6% | +10.0% | unit |
 | wwf-charityevals | 6.944e-05 | 0.0001118 | +61.0% | +9.8% | edited |
+
+## 10 December 2026: default 400 → 20,000
+
+The owner set `$species_existence_value` to 20,000 healthy years (range 480 to 1.2 million, slider 0 to 10 million; docs/normalization.md 2.28 and its decision of that date; the approaches behind it in docs/species-value-approaches.md). Rules 0.15.2 → 0.16.0 (major: Rainforest Foundation US moves ×17 and the Coalition for Rainforest Nations goes from near zero to clearly positive). The figures above under "What the default does" are at 400 and stay as the record of that round.
+
+At 20,000 the species term is most of every conservation and diet-change result: Rainforest Foundation US 96%, The Nature Conservancy 95%, WWF 94%, Earthjustice biodiversity 89%, Cool Earth 86%; the diet-change models 56% (Compassion in World Farming) to 89% (AI plant-based menus); per tonne it adds 0.000225 healthy years, about 7% on an average fossil tonne (0.14% at 400). The summaries' and write-ups' composition sentences and the species routes' shares were recomputed for that (headline with the setting at 0, 400 and 20,000; other routes scaled by the headline's ratio, branch splits from the credited intact hectares). Not recomputed, as before: the write-ups' sensitivity figures. No audit receipt was re-stamped; the edited models are stale against their receipts until the next audit.

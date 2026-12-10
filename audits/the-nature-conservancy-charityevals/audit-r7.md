@@ -2,7 +2,7 @@
 
 Result: 0.0002777 years of healthy life per $1,000 (range 9.990e-5 – 0.001001, 0% of draws at or below zero, as audit-model prints them). Round 6 was 0.0002708 (+2.5%). Composition at the defaults (470.3 healthy years a year): by branch Pará cattle 37%, PRANA 34%, Chaco soy 14%, Ecuador deal 6.5%, land bought 3.9%, the rest 4%; by kind, species 30% and pollination 2% of the whole.
 Verdict: pass
-Model-sha: ad4500b6989d0e8641a21d06eb457b4b3b28e42b4827ab65ab326b7426467048
+Model-sha: 6d17d4bbd6d2d625d259312f57f9f129989cb8e2eb4cd509eda22dacc15d48aa
 Rules: 0.10.0
 Scope: only round 6's findings and the fix (`git diff b36c2df4..e2c8e91f`): new rows `land_intact_ha`, `eco_temperate_species_per_intact_ha`; `eco_intact_ha_kept`, `species_kept`, `land_dalys_raw`, the summary and write-up. Everything else as in round 6, not re-audited. Round 6 passed; verified because the value moved +2.5%.
 Preflight: 2 blocking lines (gaps; methane_share), both pre-existing on main, out of scope. No new blocking line. audit-model: no finding.
@@ -26,3 +26,5 @@ No open finding.
 `$species_existence_value` first; then the mobiliser's share, the missing-data discount, the years a win counts, the discount rate and the next-dollar figure, as before.
 
 Re-stamped (9 Dec 2026), rule climate-growth-damages: Summary/write-up figures restated for the climate-growth-damages rule (shared fact 0.6 -> 2.05); rows unchanged; audited under that rule change's round 1. Mechanical: headline 0.0002777 → 0.0003072 (+11%), 56 rows changed, against e2c8e91f.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.0003072 → 0.004486 (+1.4e+3%), 34 rows changed, against aba27395.
