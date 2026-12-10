@@ -63,12 +63,14 @@ export function coverage(lib: Library, charity: string, owner: string): { covere
   const c = lib.charities.get(charity);
   if (!c?.lines?.length || !c.lines.every((l) => l.dollars !== undefined)) return undefined;
   // Each evaluator's figure is its own: what its models cover, never another's.
-  const ranked = new Set(rankingPlan(lib, charity).filter((e) => e.owner === owner).flatMap((e) => e.parts.map((p) => p.program)));
-  const covered = c.lines.filter((l) => ranked.has(l.id)).reduce((s, l) => s + l.dollars!, 0);
+  // A model of one project inside a line (`covers`) covers only its share of the line's money.
+  const ranked = new Map(rankingPlan(lib, charity).filter((e) => e.owner === owner).flatMap((e) => e.parts.map((p) => [p.program, p.model.covers?.share ?? 1] as const)));
+  const covered = c.lines.filter((l) => ranked.has(l.id)).reduce((s, l) => s + l.dollars! * ranked.get(l.id)!, 0);
   // Donated money only: programme spending less lines no donated money reaches (0: paid by their own income).
   const selfFunded = c.spending ? c.lines.filter((l) => l.dollars === 0).length : 0;
   const total = c.spending && !selfFunded ? c.spending.programme : c.lines.reduce((s, l) => s + l.dollars!, 0);
-  const unmodelled = c.lines.filter((l) => !ranked.has(l.id) && l.dollars! > 0).map((l) => ({ id: l.id, label: l.label, dollars: l.dollars! }));
+  const unmodelled = c.lines.filter((l) => (ranked.get(l.id) ?? 0) < 1 && l.dollars! > 0)
+    .map((l) => ({ id: l.id, label: ranked.has(l.id) ? `the rest of ${l.label.charAt(0).toLowerCase()}${l.label.slice(1)}` : l.label, dollars: l.dollars! * (1 - (ranked.get(l.id) ?? 0)) }));
   return total > 0 ? { covered, total, share: Math.min(1, covered / total), unmodelled } : undefined;
 }
 
@@ -133,10 +135,7 @@ export function rankingPlan(lib: Library, charity: string): EvaluatorPlan[] {
     byOwner.set(m.owner, programs);
     if (!programs.has(program)) programs.set(program, m);
   }
-  // An evaluator whose estimates model one project rather than the organisation (owners.json
-  // `project_level`) comes after the others, so it never gives the charity its main figure or page.
-  const project = (owner: string) => Number(!!lib.owners.get(owner)?.project_level);
-  return [...byOwner].sort(([a], [b]) => project(a) - project(b)).map(([owner, programs]) => ({
+  return [...byOwner].map(([owner, programs]) => ({
     owner,
     parts: [...programs].map(([program, model]) => ({ program, model, weight: c.lines?.find((p) => p.id === program)?.dollars })),
   }));

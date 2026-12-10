@@ -7,8 +7,10 @@ checked page by page in October 2026, and what we did with each. Each entry has 
 - **Permission and conditions (December 2026).** Giving Green allowed us to publish its CEAs on three
   conditions, met by how the site works rather than by notes on the pages:
   1. *Not organisation-level estimates.* Each model's name says the work it covers ("Charity: the work
-     (Giving Green, year)"), and Giving Green's figure never gives a charity its main figure or page while
-     another evaluator ranks it (owners.json `project_level`; `rankingPlan` puts such an owner last).
+     (Giving Green, year)"), and like every evaluator's programme-level model it counts only for the money
+     it covers: where the accounts don't split that work out, the model's `covers` gives its share of the
+     line, from Giving Green's own spending figures, and under 90% the figure carries the site's
+     partial-coverage caveat. The GFI model divides GFI's whole budget, so it covers all of it.
   2. *Rough indications.* The uncertainty shows as each model's range on its page and the rankings.
   3. *Right to withdraw.* To withdraw one analysis, delete its model (`models/climate/<id>.json`) and
      write-up (`writeups/<id>.md`) and mark its row here "withdrawn at Giving Green's request"; nothing
