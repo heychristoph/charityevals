@@ -734,7 +734,7 @@
       "section": "effect",
       "label": "Ohio cage and crate measure: SADs averted per animal-year, hens and sows",
       "format": "number",
-      "formula": "cage_downstream / (cage_hen_years + cage_sow_years)"
+      "formula": "if(cage_hen_years + cage_sow_years > 0, cage_downstream / (cage_hen_years + cage_sow_years), 0)"
     },
     {
       "id": "brl_breed_share",
@@ -1341,7 +1341,7 @@
       "section": "adjustments",
       "label": "Ohio cage and crate measure: side effects, as a share of the gain",
       "format": "percent",
-      "formula": "(cage_hen_years * ((1 - cage_enriched_share) * cage_sads_battery + cage_enriched_share * cage_sads_enriched) * (se_leakage_share + se_substitution_share) + cage_sow_years * cage_sads_per_sow_year * se_pork_leakage_share) / cage_downstream + se_precedent_share + se_backlash_share"
+      "formula": "if(cage_downstream <> 0, (cage_hen_years * ((1 - cage_enriched_share) * cage_sads_battery + cage_enriched_share * cage_sads_enriched) * (se_leakage_share + se_substitution_share) + cage_sow_years * cage_sads_per_sow_year * se_pork_leakage_share) / cage_downstream + se_precedent_share + se_backlash_share, se_precedent_share + se_backlash_share)"
     },
     {
       "id": "brl_unmodelled_benefits_adj",
