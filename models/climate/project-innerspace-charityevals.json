@@ -32,6 +32,16 @@
       "title": "IEA (2024), The Future of Geothermal Energy",
       "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
       "type": "study"
+    },
+    {
+      "title": "US Department of Energy (2024), Pathways to Commercial Liftoff: Next-Generation Geothermal Power",
+      "url": "https://cdn.catf.us/wp-content/uploads/2025/06/09154348/doe-liftoff-nextgen-geothermal.pdf",
+      "type": "study"
+    },
+    {
+      "title": "IEA (2024), World Energy Outlook 2024",
+      "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+      "type": "study"
     }
   ],
   "gaps": [
@@ -41,11 +51,6 @@
       "share": 0.03,
       "of": "result",
       "note": "In unmodelled_benefits_adj (3%, 0 to 10%), with other small work. GeoFund's loans began in 2025, after the period."
-    },
-    {
-      "what": "Money: what geothermal power costs against what it replaces, and public credits that pay for it",
-      "handling": "left-out",
-      "note": "Either way and small at about 2040: in the IEA's low-cost case geothermal is built where it is cheapest, and US credits for new geothermal lapse for construction begun after 2035. Earlier, dearer plants count against it, cheaper power for it."
     },
     {
       "what": "Oil and gas firms gain standing and influence from leading geothermal",
@@ -153,13 +158,19 @@
       "note": "A small negative share of the modelled value (side effect)."
     },
     {
-      "route": "Money: what geothermal power costs against what it replaces, and public credits that pay for it",
-      "actor": "power customers and taxpayers",
+      "route": "Money: what geothermal power and heat cost against what they compete with",
+      "actor": "power and heat customers",
       "outcome": "money gained or lost by those who pay for power",
       "sign": "good",
       "share": 0.03,
-      "decision": "left-out",
-      "note": "Either way and small: the IEA's market potential is capacity that is the cheapest option, and US credits lapse before the deployment counted (about 2040); in gaps."
+      "decision": "modelled",
+      "note": "Valued as money gained (or lost) by those who pay for power and heat, by region, from the IEA's value-adjusted power costs (p. 87) and its heat cost analysis (p. 92-93). No public credits are counted, since the US credits lapse before the deployment counted.",
+      "rows": [
+        "power_cost_gap_usd_per_mwh",
+        "power_money_uov",
+        "heat_cost_gap_usd_per_gj",
+        "heat_money_uov"
+      ]
     },
     {
       "route": "Oil and gas firms gain standing and influence from leading geothermal",
@@ -540,7 +551,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The IEA's low-cost case needs costs to fall up to 80% by 2035 and social acceptance; its medium-cost case reaches 190 GW by 2050, 24% of the low-cost case. Costs have been falling fast (the Department of Energy puts enhanced geothermal's capital cost at about $14,700 a kW in 2023, from $27,800 in 2021) and the first commercial plants are being built, but projections of new technologies have often run ahead of what was built. Our judgment, 30% (8%, below the medium-cost case, to 80%, most of the low-cost case). The range carries whether next-generation geothermal becomes cheap at all: no separate chance that the technology fails, since demonstration wells already work."
+      "explainer": "The IEA's low-cost case needs costs to fall up to 80% by 2035 and social acceptance; its medium-cost case reaches 190 GW by 2050, 24% of the low-cost case. Costs have been falling fast (the Department of Energy's Pathways to Commercial Liftoff: Next-Generation Geothermal Power, 2024, p. 26, puts enhanced geothermal's overnight capital cost at about $14,700 a kW in 2023, from $27,800 in 2021, mainly from better drilling) and the first commercial plants are being built, but projections of new technologies have often run ahead of what was built. Our judgment, 30% (8%, below the medium-cost case, to 80%, most of the low-cost case). The range carries whether next-generation geothermal becomes cheap at all: no separate chance that the technology fails, since demonstration wells already work."
     },
     {
       "id": "capacity_factor",
@@ -584,7 +595,7 @@
       "id": "heat_pj_2050",
       "domain": "positive",
       "section": "reach",
-      "label": "Next-generation geothermal heat for industry and district heating on the pathway in 2050",
+      "label": "Next-generation geothermal heat on the pathway in 2050: fossil fuel it displaces for industrial heat",
       "format": "integer",
       "value": 10000,
       "kind": "observed",
@@ -592,11 +603,29 @@
       "source": {
         "title": "IEA (2024), The Future of Geothermal Energy",
         "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
-        "page": "Executive summary, p. 11",
-        "quote": "We have also calculated market potential of over 10 000 petajoule (PJ) per year of heat production by 2050 for centralised heating systems (i.e. district heating) and industrial applications.",
+        "page": "Chapter 4, p. 93 (and executive summary, p. 11)",
+        "quote": "it could economically displace about 3 EJ of fossil fuel consumption for industrial heat globally by 2035 – about 10% of industrial demand for heat below 200°C. This shift would avoid approximately 230 Mt of CO₂ emissions ... the displaced volume could rise to almost 10 EJ by 2050",
         "retrieved": "2026-12-10"
       },
-      "explainer": "The same low-cost case's heat: low- and medium-temperature heat for industry and district heating, beside the electricity."
+      "explainer": "The same low-cost case's heat, as the fossil fuel it displaces for industrial heat below 200°C (10 EJ, 10,000 PJ, by 2050); district heating adds a little more (geothermal co-generation reaching about 5% of district heat supply by 2050). Because the IEA counts the fuel displaced, not the heat delivered, no boiler efficiency is applied."
+    },
+    {
+      "id": "heat_pj_2035",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Next-generation geothermal heat on the pathway in 2035: fossil fuel it displaces for industrial heat",
+      "format": "integer",
+      "value": 3000,
+      "kind": "observed",
+      "unit": "PJ / year",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 93",
+        "quote": "it could economically displace about 3 EJ of fossil fuel consumption for industrial heat globally by 2035",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The heat pathway's own middle point: 3 EJ (3,000 PJ) of fossil fuel displaced by 2035, 30% of its 2050 level, against power's 15% (120 of 800 GW). The heat line is read on this pathway, not power's."
     },
     {
       "id": "mwh_per_pj",
@@ -631,7 +660,7 @@
         "quote": "Mixed (Industrial Sector) 22.35 94.67",
         "retrieved": "2026-12-10"
       },
-      "explainer": "The heat line's tonnes are first counted as if each MWh of geothermal heat replaced coal-fired heat; the share that is a real cut comes in the adjustments."
+      "explainer": "The heat line's tonnes are first counted as if each MWh of fossil fuel displaced were coal; the share that is a real cut comes in the adjustments. The IEA's own figure for 2035, 230 Mt of CO₂ for 3 EJ of fuel (76.7 kg a GJ, p. 93), is 86% of coal's 89.7 kg a GJ: its displaced mix is mostly coal."
     },
     {
       "id": "mmbtu_per_mwh",
@@ -652,48 +681,21 @@
       "explainer": "3,412 Btu per kWh."
     },
     {
-      "id": "boiler_efficiency",
-      "domain": "share",
-      "section": "reach",
-      "label": "Share of a fuel's energy a heat boiler delivers as heat",
-      "format": "percent",
-      "value": {
-        "low": 0.7,
-        "best": 0.8,
-        "high": 0.9
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "US EPA (2025), GHG Emission Factors Hub",
-        "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
-        "page": "Table 7, Steam and heat",
-        "quote": "These factors assume natural gas fuel is used to generate steam or heat at 80 percent thermal efficiency.",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "EPA's 80% for steam and heat; older coal boilers do worse, new ones better."
-    },
-    {
       "id": "heat_coal_tco2_per_mwh",
       "section": "reach",
-      "label": "CO₂ per MWh of heat made by burning coal",
+      "label": "CO₂ per MWh of coal burned for heat (per MWh of the fuel's energy)",
       "format": "number",
-      "formula": "coal_kg_co2_per_mmbtu * mmbtu_per_mwh / boiler_efficiency / 1000",
+      "formula": "coal_kg_co2_per_mmbtu * mmbtu_per_mwh / 1000",
       "unit": "t CO₂ / MWh",
-      "explainer": "About 0.40 tonnes of CO₂ per MWh of heat at the defaults."
+      "explainer": "About 0.32 tonnes of CO₂ per MWh of coal's energy at the defaults. The pathway counts fuel displaced, so no boiler efficiency divides it."
     },
     {
       "id": "coal_share_of_displaced_tonnes",
-      "domain": "share",
       "section": "reach",
       "label": "Share of the displaced fossil tonnes that are coal's (the rest gas's)",
       "format": "percent",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "China (about 40% of the pathway's capacity), the United States and India hold almost three quarters of it (IEA); coal emits about twice gas's CO₂ per MWh, so it carries most of the displaced tonnes in China and India and a minority in the United States and Europe, where gas sets the margin. Our judgment, 50% (25% to 80%) of the tonnes, for power and heat alike."
+      "explainer": "The same weighting as the power line's counterfactual (adjustments): each world's displaced tonnes, split by coal's share of the CO₂ from coal and gas power plants in 2040 in that scenario (World Energy Outlook 2024, Tables A.4a and A.4b: 58% with pledges kept, 67% under today's policies), weighted by the tonnes each world displaces. {{row:coal_share_of_displaced_tonnes}} at the defaults, for power and heat alike; the IEA's own heat figure for 2035 (230 Mt of CO₂ for 3 EJ of fuel, p. 93) implies a coal share of the tonnes nearer 80%, so for heat it is if anything low.",
+      "formula": "(aps_world_weight * aps_displaced_vs_coal * aps_coal_co2_mt_2040 / (aps_coal_co2_mt_2040 + aps_gas_co2_mt_2040) + (1 - aps_world_weight) * steps_displaced_vs_coal * steps_coal_co2_mt_2040 / (steps_coal_co2_mt_2040 + steps_gas_co2_mt_2040)) / power_counterfactual_adj"
     },
     {
       "id": "coal_mine_methane_per_coal_co2",
@@ -730,25 +732,127 @@
     {
       "id": "heat_tonnes_per_year",
       "section": "reach",
-      "label": "Heat: tonnes of CO₂e a year the built pathway's heat would avert in 2050 if it replaced coal-fired heat",
+      "label": "Heat: tonnes of CO₂e a year the built pathway's heat would avert in 2050 if the fuel it displaces were coal",
       "format": "integer",
       "unit": "t CO₂e / year",
       "formula": "heat_pj_2050 * built_share * mwh_per_pj * heat_coal_tco2_per_mwh * (1 + methane_uplift)",
-      "explainer": "The heat follows the same pathway and built share as the power (the IEA gives both for the same low-cost case)."
+      "explainer": "Fuel displaced (PJ) × built share × MWh per PJ × coal's CO₂ per MWh of fuel, with the supply methane. The heat follows the same built share as the power (the IEA gives both for the same low-cost case) and its own pathway (below)."
+    },
+    {
+      "id": "enabling_resources_period",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Non-commercial resources for geothermal enabling work, 2022-2024, all groups",
+      "format": "usd",
+      "value": {
+        "low": 600000000,
+        "best": 800000000,
+        "high": 1000000000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Congressional Research Service (21 March 2024), DOE Office of Energy Efficiency and Renewable Energy: FY2024 Appropriations (IF12376); US Senate letter on Geothermal Technologies Office funding (5 May 2022)",
+        "url": "https://d27r7ebsgu0es2.cloudfront.net/files/2024-03-21_IF12376_3823ad0fd09da3dbc5225ee294d3b908dde09cff.pdf",
+        "page": "Table 1, Geothermal Technologies",
+        "quote": "Geothermal Technologies — 118.0 — 216.0 118.0",
+        "note": "FY2023 enacted $118.0 million and FY2024 enacted $118.0 million (CRS); FY2021 and FY2022 $106 million each (Senate letter). Giving Green's list of US non-profits' geothermal budgets totals $14.5 million a year (its geothermal strategy sheet).",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Everyone's non-commercial work to make next-generation geothermal cheap and common in the three years: the Department of Energy's Geothermal Technologies Office (about $106 million in 2022 and $118 million in each of 2023 and 2024, about $340 million) and its enhanced geothermal demonstrations under the 2021 infrastructure law ($84 million); other governments' geothermal research and support for start-ups (the EU, Germany, Canada, Japan, New Zealand, Iceland); the World Bank's and IRENA's geothermal programmes; and non-profits (about $15 million a year in the US by Giving Green's count, Project InnerSpace and Clean Air Task Force the largest). Part of the US research budget is for conventional geothermal, which the low end allows. Our estimate, $0.8 billion ($0.6 to $1 billion). Project InnerSpace's own $15.6 million is in it; the Department of Energy's GEODE grant to it ($2.5 million of its 2024 revenue) is counted once, as its spending, about 0.3% of the total."
+    },
+    {
+      "id": "commercial_investment_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Early- and growth-stage investment in next-generation geothermal companies, a year of 2022-2024",
+      "format": "usd",
+      "value": {
+        "low": 300000000,
+        "best": 420000000,
+        "high": 700000000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 2, p. 56-57 (IEA analysis of Cleantech Group data)",
+        "quote": "Since 2017, investments (mainly from venture capital firms, the public sector and corporations) have risen from negligible amounts to over USD 420 million per year in 2023 and are expected to expand further as interest grows in 2024",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The commercial money put into making the technology work in the same years: venture capital, private equity and corporations (oil and gas firms nearly $140 million), mostly into Fervo and Eavor (over $700 million since 2021). Over $420 million in 2023, less in 2022, more expected in 2024: our estimate, $420 million a year ($300 to $700 million). A small public share in the IEA's figure is also in the row above."
+    },
+    {
+      "id": "commercial_investment_period",
+      "section": "effect",
+      "label": "Commercial investment in next-generation geothermal companies, 2022-2024",
+      "format": "usd",
+      "formula": "commercial_investment_per_year * period_years"
+    },
+    {
+      "id": "enabling_effect_vs_commercial",
+      "domain": "positive",
+      "section": "effect",
+      "label": "How far a dollar of enabling work moves deployment, against a dollar of commercial investment",
+      "format": "multiple",
+      "value": {
+        "low": 0.33,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Enabling work (research, data, convening, policy) is a public good that many firms use, which argues for more per dollar; commercial money drills the wells and builds the first plants, where most of the learning that cuts costs happens (the Department of Energy credits the fall in costs mainly to drilling improvements found in the field), which argues for less. No study compares the two for a new energy technology. Our judgment, 1 (a third to 3)."
+    },
+    {
+      "id": "noncommercial_effective_share",
+      "section": "effect",
+      "label": "Enabling work's share of the period's resources for next-generation geothermal, weighted by effect",
+      "format": "percent",
+      "formula": "enabling_resources_period * enabling_effect_vs_commercial / (enabling_resources_period * enabling_effect_vs_commercial + commercial_investment_period)",
+      "explainer": "{{row:noncommercial_effective_share}} at the defaults: $0.8 billion of enabling work against about $1.26 billion of commercial investment."
+    },
+    {
+      "id": "field_resources_share_of_deployment",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the deployment that rests on resources put into next-generation geothermal itself",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Much of what makes the pathway happen comes from outside the field: drilling advances made for shale oil and gas (the source of most of the cost fall so far), demand for firm clean power (data centres), carbon prices and the general push for clean energy. The rest rests on the money and work put into geothermal itself, enabling and commercial. Our judgment, half (a quarter to 80%)."
+    },
+    {
+      "id": "enabling_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years whose work in the field shapes deployment around 2040",
+      "format": "number",
+      "value": {
+        "low": 12,
+        "best": 20,
+        "high": 30
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "From the first sizeable investment in next-generation geothermal (about 2017, IEA) to the plants that cut costs for those built around 2040 (the mid-2030s): about 20 years (12 to 30). Each year is weighted the same: later years carry far more money (the IEA's pathway needs about $700 billion of plants by 2035), but early years decide whether costs fall at all, and the plants' own money is the adopters', under the mobiliser's share."
+    },
+    {
+      "id": "period_share_of_enabling_years",
+      "section": "effect",
+      "label": "The period's share of those years",
+      "format": "percent",
+      "formula": "period_years / enabling_years"
     },
     {
       "id": "p_success",
-      "domain": "share",
       "section": "effect",
       "label": "Share of the deployment due to the period's enabling work (all non-commercial groups together)",
       "format": "percent",
-      "value": {
-        "low": 0.007,
-        "best": 0.03,
-        "high": 0.1
-      },
-      "kind": "judgment",
-      "explainer": "Project InnerSpace wins no laws in this period: it maps resources (GeoMap), convenes (Geothermal House, GEODE), funds research ($16.6 million to about 300 organisations since 2022, by its own count) and writes the regional cases (The Future of Geothermal in Texas and its sequels). Whether plants are built turns mostly on cost, finance, demand and policy. The reference class is the non-commercial work that speeds a new energy technology (public research and demonstration programmes, data, standards, convening, advocacy for the policies that support it, all groups together); for next-generation geothermal, a young field where public programmes (the Department of Energy's FORGE laboratory and demonstrations) and private investment in 2022-2024 were of similar size, it is a larger share than for a mature industry. Giving Green's own back-of-the-envelope estimate for US non-profits' geothermal advocacy (its geothermal strategy sheet: 15 percentage points more chance of the ambitious pathway, 5 years sooner, for six years of their spending) implies more, about 7% of the pathway's difference for three years' work. Our judgment, 3% (0.7% to 10%) over the three years, for power and heat. A share of a broad trend, not one bet, so no single-event tag."
+      "explainer": "Project InnerSpace wins no laws in this period: it maps resources (GeoMap), convenes (Geothermal House, GEODE), funds research ($16.6 million to about 300 organisations since 2022, by its own count) and writes the regional cases (The Future of Geothermal in Texas and its sequels). The share of the deployment due to all groups' enabling work in 2022-2024 is built from three named parts above: the share of the deployment that rests on the field's own resources (half), enabling work's effect-weighted share of those resources in the period ({{row:noncommercial_effective_share}}: $0.8 billion against $1.26 billion of commercial investment), and the period's share of the years whose work shapes deployment around 2040 (3 of 20). {{row:p_success}} at the defaults, for power and heat. Giving Green's back-of-the-envelope estimate on its own scope (its geothermal strategy sheet) credits US non-profits' advocacy alone, $15 million a year for six years ($90 million), with 15 percentage points more chance of the ambitious US pathway and 5 years sooner: about 7.5 points for three years' work, $45 million. On this chain, $45 million is about 6% of the period's enabling work, so it is credited with about 0.16% of the deployment: Giving Green credits each non-profit dollar with several tens of times more. A share of a broad trend, not one bet, so no single-event tag.",
+      "formula": "field_resources_share_of_deployment * noncommercial_effective_share * period_share_of_enabling_years"
     },
     {
       "id": "years_of_impact",
@@ -807,7 +911,15 @@
       "label": "Share of the pathway's 2050 level reached by that year",
       "format": "percent",
       "formula": "(pathway_gw_2035 * min(1, max(0, (pathway_middle_year - pathway_start_year) / (pathway_year_2035 - pathway_start_year))) + (pathway_gw_2050 - pathway_gw_2035) * min(1, max(0, (pathway_middle_year - pathway_year_2035) / (pathway_last_year - pathway_year_2035)))) / pathway_gw_2050",
-      "explainer": "The pathway read at the middle of the years counted, straight between its published points (about nothing in 2025, 120 GW in 2035, 800 GW in 2050) and at most its 2050 level, the same reading as every technology pathway on the site. About 0.46 at the defaults (about 370 GW in 2040). Heat is read the same way."
+      "explainer": "The pathway read at the middle of the years counted, straight between its published points (about nothing in 2025, 120 GW in 2035, 800 GW in 2050) and at most its 2050 level, the same reading as every technology pathway on the site. About 0.46 at the defaults (about 370 GW in 2040). Heat is read on its own pathway (next row)."
+    },
+    {
+      "id": "heat_counted_share",
+      "section": "effect",
+      "label": "Share of the heat pathway's 2050 level reached by that year",
+      "format": "percent",
+      "formula": "(heat_pj_2035 * min(1, max(0, (pathway_middle_year - pathway_start_year) / (pathway_year_2035 - pathway_start_year))) + (heat_pj_2050 - heat_pj_2035) * min(1, max(0, (pathway_middle_year - pathway_year_2035) / (pathway_last_year - pathway_year_2035)))) / heat_pj_2050",
+      "explainer": "The heat pathway read the same way, straight between its own points (about nothing in 2025, 3,000 PJ in 2035, 10,000 PJ in 2050): {{row:heat_counted_share}} at the defaults, against power's {{row:pathway_counted_share}}, since the IEA has heat further along by 2035."
     },
     {
       "id": "power_downstream",
@@ -822,7 +934,7 @@
       "section": "effect",
       "label": "Heat: expected tonnes before adjustments",
       "format": "number",
-      "formula": "heat_tonnes_per_year * pathway_counted_share * p_success * discounted_years",
+      "formula": "heat_tonnes_per_year * heat_counted_share * p_success * discounted_years",
       "unit": "t CO₂e"
     },
     {
@@ -899,18 +1011,181 @@
       "explainer": "No study measures the effect of this kind of work, so there is no study's effect to discount: that is the missing-data step below. That projections of new technologies run ahead of what gets built is in the built share above."
     },
     {
-      "id": "power_counterfactual_adj",
+      "id": "aps_displaced_vs_coal",
       "domain": "share",
+      "section": "adjustments",
+      "label": "Power, in a world that keeps its pledges (the IEA's Announced Pledges Scenario): CO₂ per MWh of what the plants displace, relative to coal",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.03,
+        "high": 0.08
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 88-90",
+        "quote": "The first installations of next-generation geothermal capacity would displace other low-emissions dispatchable options such as nuclear, hydro, bioenergy and CSP, as well as coal- and gas-fired carbon capture and storage (CCS) and hydrogen-fuelled turbines. ... Solar PV and wind ... displace unabated fossil fuels to 2050 in the APS. This remains true even with the rapid development of next-generation geothermal in the low-cost case.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The scenario the yardstick comes from. There the plants displace clean firm power: in China hydro, then nuclear, and new wind and solar (p. 89); in the United States bioenergy, then new nuclear and some wind, solar and batteries (p. 90); in India solar-thermal, hydro and bioenergy, while avoiding some new coal plants (p. 90). Only the carbon-capture plants' uncaptured CO₂ (about a tenth of an unabated plant's) and India's avoided coal carry fossil tonnes. Our judgment, 3% (1% to 8%) of coal's tonnes."
+    },
+    {
+      "id": "steps_power_co2_mt_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "World CO₂ from electricity and heat plants in 2040, in a world that follows today's policies (Stated Policies Scenario)",
+      "format": "integer",
+      "value": 9469,
+      "kind": "observed",
+      "unit": "Mt CO₂",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.4a: World CO2 emissions (Stated Policies), Electricity and heat sectors, 2040",
+        "quote": "Electricity and heat sectors 12 513 14 943 15 262 13 311 10 968 9 469 7 757",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Includes heat-only plants' CO₂, which slightly overstates the CO₂ per MWh of electricity below."
+    },
+    {
+      "id": "steps_generation_twh_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "World electricity generation in 2040, Stated Policies Scenario",
+      "format": "integer",
+      "value": 48409,
+      "kind": "observed",
+      "unit": "TWh",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.3a: World electricity sector (Stated Policies), Total generation, 2040",
+        "quote": "Total generation 21 511 29 145 29 863 37 489 42 766 48 409 58 352",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "steps_average_tco2_per_mwh",
+      "section": "adjustments",
+      "label": "Average CO₂ per MWh of the world's electricity in 2040, Stated Policies Scenario",
+      "format": "number",
+      "unit": "t CO₂ / MWh",
+      "formula": "steps_power_co2_mt_2040 / steps_generation_twh_2040",
+      "explainer": "About 0.20 tonnes, a fifth of a coal MWh's 1.05."
+    },
+    {
+      "id": "steps_marginal_vs_average",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CO₂ per MWh of the power a new firm plant displaces, against the average MWh (Stated Policies Scenario)",
+      "format": "multiple",
+      "value": {
+        "low": 1.3,
+        "best": 2,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "In a world slower than its pledges, unabated coal still makes 5,650 TWh and gas 6,405 TWh in 2040 (World Energy Outlook 2024, Table A.3a), a quarter of the world's power. Hydro, nuclear and wind and solar already built run first, so a new firm plant mostly displaces the firm capacity that would otherwise be built or kept: in China, India and Southeast Asia, where most of the pathway is, often coal and gas. Our judgment, twice the average (1.3 to 3 times)."
+    },
+    {
+      "id": "steps_displaced_vs_coal",
+      "section": "adjustments",
+      "label": "Power, in a world that follows today's policies: CO₂ per MWh of what the plants displace, relative to coal",
+      "format": "percent",
+      "formula": "min(1, steps_average_tco2_per_mwh * steps_marginal_vs_average / @climate.us_coal_tco2_per_mwh)",
+      "explainer": "{{row:steps_displaced_vs_coal}} of coal's tonnes at the defaults."
+    },
+    {
+      "id": "aps_world_weight",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the counted geothermal output built in a world that keeps its pledges",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "The worlds that build much of the pathway are the ones with cleaner grids, so the two scenarios are weighted by the output each builds, not by their chances. For example, a one-in-three chance of a world near its pledges that builds half of the low-cost pathway, against a world near today's policies that builds a sixth, comes to the built share above (about 30%) and puts three fifths of the expected output in the first. Our judgment, 60% (30% to 85%)."
+    },
+    {
+      "id": "aps_coal_co2_mt_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CO₂ from coal in electricity and heat plants in 2040, Announced Pledges Scenario",
+      "format": "integer",
+      "value": 2831,
+      "kind": "observed",
+      "unit": "Mt CO₂",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.4b: World CO2 emissions (Announced Pledges), Electricity and heat sectors: Coal, 2040",
+        "quote": "Coal 8 952 10 944 11 269 8 425 4 917 2 831 1 330",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "aps_gas_co2_mt_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CO₂ from natural gas in electricity and heat plants in 2040, Announced Pledges Scenario",
+      "format": "integer",
+      "value": 2053,
+      "kind": "observed",
+      "unit": "Mt CO₂",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.4b: World CO2 emissions (Announced Pledges), Electricity and heat sectors: Natural gas, 2040",
+        "quote": "Natural gas 2 621 3 177 3 211 2 965 2 437 2 053 1 461",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "steps_coal_co2_mt_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CO₂ from coal in electricity and heat plants in 2040, Stated Policies Scenario",
+      "format": "integer",
+      "value": 6134,
+      "kind": "observed",
+      "unit": "Mt CO₂",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.4a: World CO2 emissions (Stated Policies), Electricity and heat sectors: Coal, 2040",
+        "quote": "Coal 8 952 10 944 11 269 9 607 7 460 6 134 4 583",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "steps_gas_co2_mt_2040",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CO₂ from natural gas in electricity and heat plants in 2040, Stated Policies Scenario",
+      "format": "integer",
+      "value": 3012,
+      "kind": "observed",
+      "unit": "Mt CO₂",
+      "source": {
+        "title": "IEA (2024), World Energy Outlook 2024",
+        "url": "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+        "page": "Annex A, Table A.4a: World CO2 emissions (Stated Policies), Electricity and heat sectors: Natural gas, 2040",
+        "quote": "Natural gas 2 621 3 177 3 211 3 239 3 126 3 012 2 929",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "power_counterfactual_adj",
       "section": "adjustments",
       "label": "Power: CO₂ per MWh of the power the plants replace, relative to coal",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.55
-      },
-      "kind": "judgment",
-      "explainer": "The plants join grids in the late 2030s and 2040s that are cleaner than today's: the world average today is a little under half of a coal MWh's CO₂ and falling as wind and solar grow. In the IEA's own scenario for this pathway, the first next-generation plants displace other low-emission firm power (nuclear, hydro, bioenergy, fossil plants with carbon capture) before unabated fossil fuels (p. 87), while in a world slower than its pledges more of it replaces coal and gas, above all in China and India. Our judgment, 30% (10% to 55%) of coal's tonnes."
+      "explainer": "The two scenarios' readings above, weighted by the output each builds: {{row:power_counterfactual_adj}} of coal's tonnes at the defaults (from about 5% if nearly all the output is in a world keeping its pledges, to about 40% if most is in a world near today's policies). Most of the tonnes come from the second world, where the displaced power is fossil.",
+      "formula": "aps_world_weight * aps_displaced_vs_coal + (1 - aps_world_weight) * steps_displaced_vs_coal"
     },
     {
       "id": "heat_counterfactual_adj",
@@ -927,18 +1202,34 @@
       "explainer": "Industrial and district heat is still mostly from coal and gas, and the alternatives (large heat pumps, electric boilers, bioenergy) are slower to arrive than in power; gas heat has about 56% of coal heat's CO₂ (EPA factors: 53.06 against 94.67 kg per mmBtu). The IEA has geothermal displacing new gas and bioenergy combined heat and power, with heat pumps competing at a similar cost (p. 97). Our judgment, 40% (15% to 75%) of coal heat's tonnes."
     },
     {
+      "id": "pi_spend_period",
+      "section": "adjustments",
+      "label": "Project InnerSpace's spending, 2022-2024",
+      "format": "usd",
+      "formula": "total_expenses_2022 + total_expenses_2023 + total_expenses",
+      "explainer": "Its total expenses in the three years, as filed (in each year's dollars, like the total it is set against)."
+    },
+    {
+      "id": "hub_factor",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "How much Project InnerSpace's work counts against its share of the money",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "It is the hub of several pieces others use (GeoMap, GEODE's convening of the oil and gas industry, the Future of Geothermal reports), which argues for more than its money's share; much of the public money buys laboratory and field research it doesn't do, and Giving Green found no policy decision yet traced to GeoMap, which argues for less. Our judgment, 1 (half to 3)."
+    },
+    {
       "id": "attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Project InnerSpace's share of the period's non-commercial enabling work",
       "format": "percent",
-      "value": {
-        "low": 0.005,
-        "best": 0.02,
-        "high": 0.06
-      },
-      "kind": "judgment",
-      "explainer": "Its share among those who did the same enabling work in 2022-2024, by resources: Project InnerSpace spent $15.6 million in the three years (its returns), against the US Department of Energy's Geothermal Technologies Office (about $106 million a year in 2021 and 2022, more since, US Senate letter of May 2022), other governments' geothermal research (the EU, Japan, New Zealand, Iceland, Germany), the World Bank's and IRENA's geothermal programmes and other non-profits (about $15 million a year in the US by Giving Green's estimate, Clean Air Task Force's superhot rock work among them): together roughly $0.6-1 billion. Companies and governments that build the plants are the adopters, under the mobiliser's share, not in this one (docs/normalization.md 2.24). Its money is about 1.5-2.5% of that; it is the hub of several pieces others use (GeoMap, GEODE, the Future of Geothermal reports), which the upper end allows. Our judgment, 2% (0.5% to 6%)."
+      "explainer": "Its share among those who did the same enabling work in 2022-2024, by resources: its $15.6 million against the period's enabling work (row enabling_resources_period, about $0.8 billion), times how much its work counts beyond its money. Companies and governments that build the plants are the adopters, under the mobiliser's share, not in this one (docs/normalization.md 2.24). {{row:attribution_share_shared}} at the defaults. Read on the same total as the enabling work's share of the deployment, so a larger total raises that share and lowers this one: the credit to Project InnerSpace's dollars doesn't hang on the total.",
+      "formula": "pi_spend_period / enabling_resources_period * hub_factor"
     },
     {
       "id": "mobiliser_share",
@@ -1053,11 +1344,211 @@
       "explainer": "Zero here; kept so a credit or grant can be netted against the power line's tonnes over the same years, wait and adjustments (docs/normalization.md 2.23)."
     },
     {
+      "id": "power_cost_gap_usd_per_mwh",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Power: what the plants save per MWh against the firmed wind and solar they compete with (negative: they cost more)",
+      "format": "usd",
+      "unit": "USD (2023) / MWh",
+      "value": {
+        "low": -10,
+        "best": 5,
+        "high": 15
+      },
+      "kind": "judgment",
+      "shape": "normal",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 87",
+        "quote": "the VALCOE for next-generation geothermal is USD 40-55/MWh, and for solar PV paired with battery storage it is around USD 50-60/MWh in the United States and China, and up to USD 75/MWh in Europe. For onshore wind paired with storage, the VALCOE is around USD 45-50/MWh in the United States and China, and up to nearly USD 80/MWh in the European Union.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The IEA's value-adjusted costs in 2035 in its low-cost case: geothermal $40-55 a MWh (middle $47.5) against $45-60 for wind or solar with storage in the United States and China (middle about $51) and up to $75-80 in Europe; nuclear, which it also displaces, costs more. So where it is built on cost it saves a few dollars a MWh. Plants built before costs fall that far, or for policy rather than cost (a smaller built share means costs fell less), cost more. Our judgment, a $5 saving (from $10 dearer to $15 cheaper), in 2023 dollars."
+    },
+    {
+      "id": "build_share_chn",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in China",
+      "format": "percent",
+      "value": 0.4,
+      "kind": "observed",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 89",
+        "quote": "China has the largest market potential, with around 40% of global capacity in 2050.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Where the plants are built decides who gains or pays for their power."
+    },
+    {
+      "id": "build_share_three",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in China, the United States and India together",
+      "format": "percent",
+      "value": 0.75,
+      "kind": "observed",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 89",
+        "quote": "China, the United States and India have the greatest market potential for next-generation geothermal electricity in our analysis, together accounting for three-quarters of global potential in the low-cost case.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Three quarters of the pathway."
+    },
+    {
+      "id": "usa_share_of_usa_ind",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The United States' share of the United States' and India's capacity together",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.65,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The IEA names the United States the second-largest market and India the third (p. 90), which split the 35% left by China; its figure of the share of generation growth puts India well below the United States. Our judgment, 65% (50% to 80%) to the United States: about 23% of the pathway, India about 12%."
+    },
+    {
+      "id": "mid_share_of_rest",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Middle-income countries' share of the capacity outside China, the United States and India",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The IEA names Southeast Asia (coal-dependent, fast-growing demand) as the next market, then Europe and Japan (p. 89-90); Latin America, Africa and the Middle East make up the rest. Our judgment, 60% (40% to 80%) of the last quarter in middle-income countries, valued at China's consumption as a stand-in; the rest at the site's European figure."
+    },
+    {
+      "id": "build_share_usa",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in the United States",
+      "format": "percent",
+      "formula": "(build_share_three - build_share_chn) * usa_share_of_usa_ind"
+    },
+    {
+      "id": "build_share_ind",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in India",
+      "format": "percent",
+      "formula": "(build_share_three - build_share_chn) * (1 - usa_share_of_usa_ind)"
+    },
+    {
+      "id": "build_share_mid",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in other middle-income countries",
+      "format": "percent",
+      "formula": "(1 - build_share_three) * mid_share_of_rest"
+    },
+    {
+      "id": "build_share_rest",
+      "section": "adjustments",
+      "label": "Share of the pathway's capacity in Europe and other high-income countries",
+      "format": "percent",
+      "formula": "(1 - build_share_three) * (1 - mid_share_of_rest)"
+    },
+    {
+      "id": "payer_consumption_chn",
+      "section": "adjustments",
+      "label": "Consumption per person of those who pay for power in China (and other middle-income countries), survey scale",
+      "format": "usd",
+      "formula": "@survey_consumption.chn_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_chn",
+      "explainer": "National-accounts consumption per person times the shared survey ratio (docs/normalization.md 2.14), as in the other climate models that value power customers' money."
+    },
+    {
+      "id": "payer_consumption_ind",
+      "section": "adjustments",
+      "label": "Consumption per person of those who pay for power in India, survey scale",
+      "format": "usd",
+      "formula": "@survey_consumption.ind_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_ind",
+      "explainer": "National-accounts consumption per person times the shared survey ratio (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "payer_consumption_usa",
+      "section": "adjustments",
+      "label": "Consumption per person of those who pay for power in the United States, survey scale",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The Consumer Expenditure Survey per person, the site's US survey scale."
+    },
+    {
+      "id": "payer_consumption_rest",
+      "section": "adjustments",
+      "label": "Consumption per person of those who pay for power in Europe and other high-income countries, survey scale",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's European figure (UK consumption on the survey scale), as the other climate models value European payers."
+    },
+    {
+      "id": "power_payer_weight",
+      "section": "adjustments",
+      "label": "Power payers' weight: each region's share of the capacity over its payers' consumption",
+      "format": "small",
+      "formula": "build_share_chn / payer_consumption_chn + build_share_usa / payer_consumption_usa + build_share_ind / payer_consumption_ind + build_share_mid / payer_consumption_chn + build_share_rest / payer_consumption_rest",
+      "explainer": "On the log scale a dollar gained by someone is worth 1 over their consumption; weighted by where the plants are."
+    },
+    {
+      "id": "power_money_uov",
+      "section": "adjustments",
+      "label": "Power customers' money from the credited plants, units of value (negative if they pay more)",
+      "format": "number",
+      "formula": "pathway_gw_2050 * built_share * capacity_factor * hours_per_year * 1000 * pathway_counted_share * p_success * discounted_years * evidence_adj * attribution_share * missing_data_adj * power_cost_gap_usd_per_mwh * @cpi.usa_2024 / @cpi.usa_2023 * power_payer_weight * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "The credited plants' output (MWh a year, all of it, whatever it displaces) × the saving per MWh in 2024 dollars × the payers' weight, over the same discounted years as the tonnes and with the same chance, credit and missing-data steps; at the shared payer multiple for costs passed on through power bills (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "heat_cost_gap_usd_per_gj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Heat: what geothermal heat saves per GJ of fossil fuel it displaces (negative: it costs more)",
+      "format": "usd",
+      "unit": "USD (2023) / GJ of fuel",
+      "value": {
+        "low": -2,
+        "best": 1,
+        "high": 4
+      },
+      "kind": "judgment",
+      "shape": "normal",
+      "source": {
+        "title": "IEA (2024), The Future of Geothermal Energy",
+        "url": "https://iea.blob.core.windows.net/assets/cbe6ad3a-eb3e-463f-8b2a-5d1fa4ce39bf/TheFutureofGeothermal.pdf",
+        "page": "Chapter 4, p. 92-93",
+        "quote": "the levelised cost of heat falls to around USD 5/GJ. At this level, next-generation geothermal would be cost-competitive with fossil fuel-based and other low-emissions heating technologies. ... Based on a cost-competitiveness analysis within the APS, if next-generation geothermal develops as projected under the low-cost case, it could economically displace about 3 EJ of fossil fuel consumption",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The IEA counts heat only where geothermal is the cheaper option (its cost-competitiveness analysis, with fuel prices of $2-20 per million Btu of gas and carbon prices of $0-160 a tonne), so where it is built on cost it saves something; in its medium-cost case geothermal heat costs $22 a GJ in 2035, far above fossil heat, and plants built before costs fall that far cost more. Our judgment, a $1 saving per GJ of fuel displaced (from $2 dearer to $4 cheaper), in 2023 dollars."
+    },
+    {
+      "id": "heat_money_uov",
+      "section": "adjustments",
+      "label": "Heat customers' money from the credited heat, units of value (negative if they pay more)",
+      "format": "number",
+      "formula": "heat_pj_2050 * built_share * heat_counted_share * p_success * discounted_years * evidence_adj * attribution_share * missing_data_adj * 1000000 * heat_cost_gap_usd_per_gj * @cpi.usa_2024 / @cpi.usa_2023 * power_payer_weight * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "The credited heat's fuel displaced (GJ a year: a PJ is a million GJ) × the saving per GJ in 2024 dollars × the payers' weight, over the same years and with the same steps as the heat's tonnes. Industrial heat markets sit in much the same countries as the power (China, the United States, Europe, India: IEA p. 94), so the power payers' weight stands in."
+    },
+    {
+      "id": "money_uov_per_year",
+      "section": "adjustments",
+      "label": "Money effects per year of the period, units of value",
+      "format": "number",
+      "formula": "(power_money_uov + heat_money_uov + public_cost_uov) / period_years",
+      "explainer": "Power and heat customers' money and the public money (none counted), per year of the period, into the main chain through the bridge below (docs/normalization.md 2.21, 2.23)."
+    },
+    {
       "id": "tco2e_from_uov",
       "section": "bridges",
       "label": "The public money's cost to its payers, in tonnes of CO₂e (negative)",
       "format": "number",
-      "formula": "public_cost_uov / (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly)",
+      "formula": "money_uov_per_year / (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly)",
       "unit": "t CO₂e",
       "explainer": "Units of value into tonnes by the site's fixed bridge (docs/normalization.md 2.6). Fixed."
     },
@@ -1068,7 +1559,7 @@
       "format": "number",
       "formula": "((power_downstream * power_total_adj + heat_downstream * heat_total_adj) / period_years * (1 + geothermal_harm_share) + tco2e_from_uov) * (1 + unmodelled_benefits_adj)",
       "unit": "t CO₂e / year",
-      "explainer": "Each line's expected tonnes × its own adjustments, summed and spread over the period's three years, with the side effect as a share; the other work's share applies to the net."
+      "explainer": "Each line's expected tonnes × its own adjustments, summed and spread over the period's three years, with the side effect as a share and power customers' money through the bridge; the other work's share applies to the net."
     },
     {
       "id": "tco2e_per_dollar",
@@ -1090,17 +1581,34 @@
         "title": "Project InnerSpace Inc, Form 990 for 2024 (IRS e-file data; ProPublica Nonprofit Explorer)",
         "url": "https://projects.propublica.org/nonprofits/organizations/873285334",
         "page": "Part IX, lines 5-10, column (A)",
-        "note": "Officers 505,260; other salaries 1,992,416; benefits 54,595; payroll taxes 129,692: 2,681,963. Other fees for services (line 11g) were 4,253,076, mostly research, data and report contracts.",
+        "note": "Officers 505,260; other salaries 1,992,416; benefits 54,595; payroll taxes 129,692: 2,681,963. Other fees for services (line 11g) 4,253,076; Schedule O: scientific research/program consulting 4,006,165, report writing 175,714, payroll processing and HR 49,610, videography and design 21,587.",
         "retrieved": "2026-12-10"
       },
-      "explainer": "Its own staff's pay. The contractors (line 11g, $4.25 million) mostly did research, data and report work for GeoMap, GEODE and the Future of Geothermal series, closer to grants than to staff, so they are left out."
+      "explainer": "Its own staff's pay. Of the other fees for services (line 11g, $4.25 million), Schedule O puts $4.0 million on scientific research and programme consulting and $0.18 million on report writing: research contracts, closer to grants than to staff. Two individuals among the contractors paid over $100,000 work like staff and are counted in the next row."
+    },
+    {
+      "id": "staff_like_contractors",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Individual contractors who work like staff, 2024",
+      "format": "usd",
+      "value": 381899,
+      "kind": "observed",
+      "source": {
+        "title": "Project InnerSpace Inc, Form 990 for 2024 (IRS e-file data; ProPublica Nonprofit Explorer)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/873285334",
+        "page": "Part VII, Section B: independent contractors paid over $100,000",
+        "note": "Daniel Penrod, advisory, 240,000; Smita Satiani, programming, 141,899 (individuals). The other three listed are firms: Foley Hoag LLP (legal) 280,242, YPTC (accounting) 235,349, Biospheric AI LLC (consulting) 189,930; seven contractors were paid over $100,000.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Individuals paid for ongoing advisory and programming work, counted as staff (templates.md Convention 1). Firms and research contracts are not. The other two contractors over $100,000 aren't named; leaving them out moves the result up slightly, and only when the resource-share setting is on."
     },
     {
       "id": "staff_cost_share",
       "section": "donor",
-      "label": "Staff pay as a share of cost",
+      "label": "Staff pay (with staff-like contractors) as a share of cost",
       "format": "percent",
-      "formula": "staff_pay / total_expenses"
+      "formula": "(staff_pay + staff_like_contractors) / total_expenses"
     },
     {
       "id": "salary_gap",
