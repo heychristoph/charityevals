@@ -323,3 +323,71 @@ million healthy years: one healthy year per year of its unique history.
 
 Adding up, for any of them: all species × 1,300 is about 6 times world GDP a year forever, × 20,000 about 90 times.
 Values this high are an intrinsic-value stance, not what anyone would pay for all species.
+
+## Addendum 2, 10 December 2026: approaches that do not go through money
+
+The owner's point: what people pay is one approach, not many. Five further searches built approaches that never
+convert dollars. Healthy years per random species; "judgment" marks a stated stance or input. The full reports'
+quotes are summarised here; key sources are listed at the end.
+
+| # | Approach | Low | Best | High | Key assumption |
+|---|---|---|---|---|---|
+| A | One identified person against a species (Woinarski et al. 2024 survey; ESA §7(p), wildfire doctrine) | 5 | 9 | 35 | a snail or shrub extinction scored 0.25 of one person; rules put a life at immediate risk first |
+| B | Money-based (all earlier sections) | 0.1 | 400 | 4,000 | what people pay or say they'd pay |
+| C | Irreplaceable human works, value per item, no time scaling | 72 | 720 | 1,840 | five works from 16 to 46,000 years old all sit at US$0.1-2.4 billion |
+| D | Human jobs and health given up under the ESA (spotted owl 1992; delta smelt) | 160 | 2,800-10,000 | 26,000 | job losses × 0.1-1.5 life-years each (Sullivan & von Wachter 2009) |
+| E | All other life together counts as a share of humanity's extinction, as the site counts it (4.2e11 healthy years at 4%) | 480 (1%) | 4,800 (10%) to 48,000 (100%) | 1.2 million (100%, 0.1% discount) | the share is the stance |
+| F | Dworkin's "natural investment": value per year of a species' 6.36 million years | 6,400 (0.001 a year) | 17,400 (1 healthy day a year) | 6.4 million (1 healthy year a year) | the rate is the stance |
+| G | Moral parliament over theories (welfarist 0; preferences; biocentric/Dworkin; strong intrinsic) | 100 (equal say) | 4,600 (log mean) | 644,000 (expected value) | credences 40/30/20/10%; expected value is set by the strongest view |
+| H | Survey trading species against national life expectancy (Pegg et al. 2024, UK pilot) | 67,000 | 940,000 | 1.7 million | "100 saved species" = +1.6 years of life expectancy, × 67 million people |
+| I | Work evolution did: embodied energy (emergy, Odum) ÷ a person-year's emergy | 9,700 | 85 million | 3.8e11 | the biosphere's flows split equally over 8.7 million species × 6.36 Myr |
+| J | Work evolution did: plant growth over the lineage ÷ a person-year's share | | 34 billion | | 104.9 Pg C a year (Field 1998) |
+| K | Work evolution did: computation to re-evolve, in human brain-years | 460 million | 7.3 billion | 2.3e13 | Cotra's evolution anchor ~1e25 FLOP/s, split equally |
+| L | Floor: re-synthesising its DNA, if the sequence were known | 5 | 27 | 2,300 | US$0.07-0.15 a base pair |
+| M | The lineage's own future: individuals × welfare range × net welfare | 0 under site rules | 2e15 undiscounted (+1%) | | lives that never start count 0 on the site; wild welfare's sign unknown; at 4% only ~25 years count |
+| N | Descendant species it would seed | × 1 | × 1 | × 116 (undiscounted, to Earth's end) | any positive discount rate erases them |
+
+Clusters, about a thousand times apart each:
+- **A species against one person at risk now: under 35.** Rules and surveys put the identified life first.
+- **What people pay: 0.1 to 4,000.**
+- **Species against humanity's own value, life expectancy, jobs, moral theory: about 1,000 to 1 million, centre
+  about 10,000 to 50,000.** E, F, G (log mean), D and the earlier taxon-neutral stated value (21,700) cluster here.
+- **The work evolution did: 10 million to 10 billion person-year equivalents.** Costs of production, not values:
+  the work is spent either way. They show the "eons" are not small by any physical measure.
+
+### Revised recommendation (withdraws the earlier ones)
+
+- **Default about 20,000** (17,400 if set exactly at one healthy day per year of evolution). It is where the
+  non-money approaches meet: one healthy day of a person's life for each year of a species' unique history (F);
+  all other life together about 40% of humanity's extinction as the site counts it (E); a charismatic species'
+  stated value applied to every species (21,700); and about twice the spotted owl's accepted cost in jobs (D).
+- **Range 480 to 1.2 million**: from all other life at 1% of humanity's loss to all of it equal to humanity's loss
+  with the future counted at the discount floor; the survey of life expectancy (H) and the moral parliament's
+  expected value (G) sit at the top.
+- **Slider to 10 million** (now 1 million), so one healthy year per year of evolution (6.4 million) can be set.
+- **The adding-up test changes frame**: from world income to humanity's own value. All species × 20,000 =
+  1.7e11 healthy years, about 40% of humanity's extinction loss at the site's defaults.
+- Effect: conservation models × 4 to × 17 (Rainforest Foundation US #353 → #291 of 499); the diet models × 2 to 4.
+
+Sources (as read by the searches):
+- Woinarski, Garnett & Zander 2024 (Conservation Biology), https://doi.org/10.1111/cobi.14230: "respondents
+  prioritized protection of 1 human life even if the choice led to extinction of a species."
+- TVA v. Hill, 437 U.S. 153 (1978), https://www.law.cornell.edu/supremecourt/text/437/153: "whatever the cost".
+- Spotted owl (USA Today, 1992): "costs the Pacific Northwest an estimated 32,100 jobs" against "only 14,990 jobs";
+  Sullivan & von Wachter 2009 (QJE): "loss in life expectancy of 1.0–1.5 years for a worker displaced at age forty".
+- Delta smelt (Howitt & Michael 2010): "the pumping restrictions alone accounted for 1,500 to 3,000 fewer farm jobs".
+- Pegg et al. 2024 (Eur. J. Environ. Public Health), https://doi.org/10.29333/ejeph/15212: "to have the same effect
+  as 100 saved species from extinction, life expectancy would have to increase by 1.6 years" (pilot, n = 508).
+- Dworkin, Life's Dominion p. 75 (quoted by McMahan): "we tend to treat distinct animal species (though not
+  individual animals) as sacred."
+- MacAskill, Bykvist & Ord, Moral Uncertainty (2020): "the expected choice-worthiness will be dominated by theories
+  according to which most moral situations are incredibly high stakes".
+- Campbell et al. 2014 (Frontiers in Energy Research 2:41): "we use the 9.26E+24 semj/y baseline"; Odum 1996 via
+  Abel 2023: "Develop new tree species | 7.7×10^20".
+- Field et al. 1998 (Science 281:237): "104.9 petagrams of carbon per year"; Krausmann et al. 2013 (PNAS): "14.8
+  GtC/y in 2005".
+- Cotra 2020: "(~1e16 seconds) * (~1e25 FLOP/s) = ~1e41 FLOP".
+- Heritage: Highways England Stonehenge survey, "£1.20 billion… Net Present Values in 2016 prices"; Manero et al.
+  2022 on Juukan Gorge, "AUD $135 million in compensation".
+- Humanity's loss on the site: facts/moral_weights.json, facts/catastrophe.json (41.0 healthy years a death; 8.14
+  billion alive; future 8.35 years a person at 4%, 965 at 0.1%).
