@@ -1,7 +1,7 @@
 # Audit: blueprint-biosecurity-charityevals, round 8 (scoped verification: staff-alumni animal harm from unweighted future years)
 Result: 1.800 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 0.1831-12.23 as audit-model prints it). Verdict: pass.
 Verdict: pass (0 high, 0 medium)
-Model-sha: fd362a4801d2d589a2e1bec297329f9d4c3bd8332588adb5fd5c54e60b807229
+Model-sha: 8b40b56a0f37feb4fdd000e1afec5d9b0c6da2cbd4c440886ec0c2c71da56cea
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
 Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
@@ -15,3 +15,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | presentation | generated | Stale simulation. | preflight | Run npx tsx scripts/summaries.ts. | none |
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.

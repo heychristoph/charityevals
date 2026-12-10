@@ -15,7 +15,7 @@ FAR.AI spent $8.6 million in 2024, according to its Form 990 (its audited statem
 
 AI carries a yearly chance of catastrophe, spread evenly to 2100. By default there is a 5% chance by 2100 that AI ends humanity's future; this is a slider. The forecasting tournament's experts expect three AI catastrophes the world survives for every one that ends it. A catastrophe the world survives is taken to kill a quarter of people.
 
-FAR.AI's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
+FAR.AI's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, without its backfire step: this model counts its own harms in healthy years (speedup_dalys). Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born. Those future lives count only where you count lives that never start (0% by default).
 
@@ -33,7 +33,7 @@ Over a quarter of the work is against misuse: about a third of the research (two
 | Funging by large funders | 1 | Counted once, in the next-dollar figure |
 | Missing data | slider | Nothing about FAR.AI's effect on the risk is measured |
 
-Side effects: other benefits add 10% (robustness work also guards against smaller harms; new organisations started at the hub). Two harms subtract 3% and 5%. Robustness research also makes AI products more reliable. Published attacks teach misusers as well as defenders.
+Side effects: other benefits add 10% (robustness work also guards against smaller harms; new organisations started at the hub). Two harms subtract {{row:safety_washing_share}} (safety-washing) and {{row:hazard_harm_share}} (published attacks teach misusers as well as defenders). A third is counted in healthy years: safety research can feed the race, at {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, valued as years of healthy life lost. Robustness research also makes AI products more reliable.
 
 FAR.AI ended 2024 with net assets of $22.5 million, about two and a half years of spending, and raised over $30 million more in 2025. The research grants run on a restricted $12 million grant from Coefficient Giving, so a donor's next dollar pays only for the other programmes. So the next dollar counts at 20% of the past average.
 
@@ -47,9 +47,9 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How much a dollar of misuse work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.063 to 4.6.
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.036 to 4.8.
-- **How much of the work is against misuse.** FAR.AI publishes no split. From 11% to 40% moves the result from 0.20 to 0.67.
+- **How much a dollar of misuse work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.089 to 6.56.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.051 to 6.77.
+- **How much of the work is against misuse.** FAR.AI publishes no split. From 11% to 40% moves the result from 0.27 to 0.97.
 - **The years a cut counts and the discount rate.** These are shared sliders.
 
 ### What isn't modelled
