@@ -14,7 +14,7 @@ Giving Green has named it one of Australia's top climate charities in 2021 and 2
 
 ### How the impact happens
 
-Beyond Zero Emissions and Giving Green list several wins in the period. The largest is the expansion of the Capacity Investment Scheme in November 2023, to 32 GW (23 GW of wind and solar, 9 GW of storage), which its National Supergrid report had recommended in January. Through the scheme, the Commonwealth underwrites the revenue of new projects, so they get built in time for the government's target of 82% renewable electricity by 2030. The government's own impact analysis puts the cut in main-grid emissions at about {{row:tonnes_per_year_if_won}} tonnes a year in 2029-30, against a case with no new measures. Most of the power it replaces is coal.
+Beyond Zero Emissions and Giving Green list several wins in the period. The largest is the expansion of the Capacity Investment Scheme in November 2023, to 32 GW (23 GW of wind and solar, 9 GW of storage), which its National Supergrid report had recommended in January. Through the scheme, the Commonwealth underwrites the revenue of new projects, so they get built in time for the government's target of 82% renewable electricity by 2030. The government's own impact analysis puts the cut in main-grid emissions at about {{row:tonnes_per_year_if_won}} tonnes a year in 2029-30, against a case with no new measures beyond the states' existing ones. Most of the power it replaces is coal.
 
 The charity's other claimed wins:
 
@@ -38,6 +38,7 @@ Its central aim, Australia exporting green iron, aluminium and ammonia in place 
 | Green-industry exports | left out | 2% | no win in the period |
 | Lower electricity prices | left out | 1% | a transfer within Australia |
 | Queensland's renewable targets | ruled out | 0% | repealed in December 2025, before any tonnes |
+| Local content rules in the scheme's tenders | left out (could be a harm) | 0% | can raise the build's cost as well as add local jobs; small either way |
 
 All the counted routes together credit Beyond Zero Emissions with a very small share of the electricity sector's emissions cut.
 
@@ -47,8 +48,8 @@ The scheme's tonnes a year in 2029-30 are multiplied by:
 
 - the share of a won climate policy that is due to advocacy at all ({{row:p_success}}, the site's shared figure);
 - the years a won reform counts, discounted for the wait until the tonnes come;
-- the share that wouldn't have happened anyway, {{row:counterfactual_adj}}: the states' own schemes would have built part of it;
-- Beyond Zero Emissions' share of the advocates' work, {{row:advocate_share}} ({{range:advocate_share}}), a judgment. The clean-energy industry, climate groups, think tanks, unions and the states all pressed for the scheme;
+- the share that wouldn't have happened anyway, {{row:counterfactual_adj}}: the government's own 2023 emissions projections, against a baseline of existing federal and state policies, credit the 82% target with 21 million tonnes in 2030, 0.6 of the impact analysis's 35 million;
+- Beyond Zero Emissions' share of the advocates' work, {{row:advocate_share}} ({{range:advocate_share}}), a judgment. The clean-energy industry, climate groups, think tanks, unions and the states all pressed for the scheme. We counted the budgets of fifteen climate and environment charities in the regulator's 2023 data and a judged share of each on grid policy. Beyond Zero Emissions is about 6% of their spending on the grid. The industry bodies, unions and states would add perhaps twice as much again, so its spending share is about 2%. We add a little for the early recommendation;
 - the share paid for by its spending rather than its volunteers' time;
 - the site's share of credit for the government that carries out a win;
 - the share actually built, {{row:implementation_adj}}.
@@ -65,12 +66,12 @@ The period's wins are set against the average yearly spending of July 2021 to Ju
 
 ### What drives the result
 
-The shared assumptions move the result most: the discount rate, how much a tonne of CO₂ harms, the years a won reform counts and the missing-data discount. After those come Beyond Zero Emissions' share of the credit, the next dollar's figure, and how much of the cut would have come anyway. The underwriting's cost to taxpayers takes about 1% off the tonnes' value.
+The shared assumptions move the result most: the discount rate, how much a tonne of CO₂ harms, the share of a government's win credited to those who pressed for it, the years a won reform counts and the missing-data discount. After those come Beyond Zero Emissions' share of the credit, the next dollar's figure, and how much of the cut would have come anyway. The underwriting's cost to taxpayers takes about 1% off the tonnes' value.
 
 ### Biggest uncertainties
 
-- **Its share of the credit.** Giving Green's experts credit its precinct and supergrid work, and its recommendation came first. But the scheme was the government's tool for a target it had set before, with wide industry support. {{row:advocate_share}} is a judgment.
-- **What would have happened anyway.** The impact analysis compares the scheme with no new measures at all, and its base-case figures are redacted.
+- **Its share of the credit.** The link between the scheme and its National Supergrid report is the charity's own claim, which Giving Green repeats; the experts Giving Green interviewed credited its precinct work in Gladstone, its manufacturing policy and the speed-up of transmission investment. Its recommendation did come first. But the scheme was the government's tool for a target it had set before, with wide industry support. {{row:advocate_share}} is a judgment.
+- **What would have happened anyway.** The impact analysis's base case is redacted and pessimistic. The government's 2023 projections give the 82% target 21 million tonnes against their own baseline, but its 2022 projections gave it 35 million: the answer depends on which baseline is right.
 - **What gets built.** Tenders have filled their targets, but projects need approval, grid connection and transmission that has run late. Queensland repealed its own renewable targets and extended its coal plants in December 2025.
 - **The underwriting's cost.** It depends on future wholesale prices and is not published.
 
@@ -86,12 +87,21 @@ Its other wins are a share of the main branch, listed above. Its green-export ag
 
 Built in December 2026 from the charity's audited accounts, its impact reports, Giving Green's deep dive and the government's impact analysis of the scheme. The independent audit rounds are recorded in audits/beyond-zero-emissions-charityevals/.
 
+Round 1 (December 2026) found no high-severity problems, three medium and five low. What changed:
+
+- **Evidence discount.** The 0.85 cut on the tonnes asked questions other rows already ask (that the tonnes are a projection, the base case, what gets built). It is now 1 (0.85 to 1.15) and asks only whether the market models displace the right fuels.
+- **What would have happened anyway.** It was 50%, reasoned as if the base case had no state policies; it does. It is now 60% (40% to 80%), from the government's 2023 emissions projections.
+- **Its share of the advocates' work.** It was 1.5%, with no arithmetic. It is now 2.5% (1% to 6%), counted from fifteen charities' budgets in the regulator's data, a judged share of each on grid policy, and a multiple for the industry bodies, unions and states.
+- **Smaller fixes.** Each July-to-June year's spending is now put into today's prices by the mean of its two calendar years' price indices. The credit share for those who press a government is named among the main drivers. The experts' credit is described as Giving Green reported it. The local content rules it won in a 2024 tender are listed as a route left out. The four-year period is labelled as a modelling choice.
+
+Together these raised the result from 0.00063 to about {{result}} years of healthy life per 1,000 dollars.
+
 ### Sources
 
-- Beyond Zero Emissions Limited, Financial Report 30 June 2025 (audited, RSM Australia); Australian Charities and Not-for-profits Commission, Annual Information Statement data 2022 and 2023.
+- Beyond Zero Emissions Limited, Financial Report 30 June 2025 (audited, RSM Australia); Australian Charities and Not-for-profits Commission, Annual Information Statement data 2022 and 2023 (also for the other advocates' budgets).
 - Beyond Zero Emissions, Impact Reports 2023, 2024 and 2025; Strategy 2025-27.
 - Giving Green (2024), Beyond Zero Emissions deep dive and spotlight.
-- DCCEEW (2023, published 2024), Capacity Investment Scheme Impact Analysis (Office of Impact Analysis).
+- DCCEEW (2023, published 2024), Capacity Investment Scheme Impact Analysis (Office of Impact Analysis); DCCEEW (2023), Australia's emissions projections 2023; Grattan Institute (2023), Australia's emissions targets.
 - PV Tech (May 2026) and Energy Storage News, Capacity Investment Scheme tender results.
 - Clean Energy Regulator (2021), National Greenhouse and Energy Reporting 2019-20 highlights; Greenpeace Australia Pacific (2020), Lethal Power, as reported by RenewEconomy.
 - Australian Government, Budget 2025-26, Budget Paper No. 1; Australian Bureau of Statistics, Average Weekly Earnings, May 2025; WWF-Australia (December 2025), on Queensland's energy legislation.
