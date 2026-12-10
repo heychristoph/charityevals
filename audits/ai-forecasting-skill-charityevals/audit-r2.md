@@ -1,6 +1,6 @@
 # Audit: ai-forecasting-skill-charityevals, round 2
 Result: 2.952e-5 daly/$ = 0.02952 years of healthy life per 1,000 dollars (range 0.000–0.3603, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3017 (×0.098). Verdict: pass.
-Model-sha: f4fc4c3b9ea098218f3e318c9b52846e341e13e9db86578f11a2bcff748e02fc
+Model-sha: 368f869be1b596b724b3c696d1ef18f0cfe15643b1d24b3a8738647f1a22d0f3
 Rules: 0.14.3
 Scope: scoped verification (round 2) of round 1's highs and mediums and the changes made for them. The scope is unchanged: an idea model (theoretical) of a new nonprofit with one product, a free open-source forecasting skill. The five-year budget is now $2.053M, up from $1.998M with the question designer's travel added (`skill_travel_cost` $15k a year in `direct_os`; `os_cost_share` stays 1 and `ai_cost_share` stays 0). Routes, recomputed by zeroing each branch in a scratch copy: funders' grant choices 50.1%, users outside funders' grants 26.8%, staff alumni (capped) 23.1%. These match the model's `routes` and the write-up (50% / 27% / 23%).
 Preflight: pass (run 10:50, after the model's last change at 10:42; no blocking line). Lows: generated/distributions.json out of date; four rows typed in prose (conditional_share, conditional_counterfactual_adj, unconditional_counterfactual_adj, crowding_out_harm_share).
@@ -49,3 +49,5 @@ Note (peers): 0.0295 is 0.098× the ranked catastrophic-risk median (0.302). The
 5. `lift_question` (judgment, Friedman et al. 2017) and `fb_counterfactual_adj` (judgment, anchored on the FutureSearch MCP): 0.017–0.058.
 
 What would most improve the model is unchanged: the pilot the write-up names (three to five grantmakers or institute analysts on live decisions for a grant cycle). It would replace `funder_reach_share`, `funder_act_record` and the lifts with measured rates.
+
+Re-stamped (10 Dec 2026): Text-only fixes of round 2's lows (explainers, summary sentence, a source URL); values unchanged. Mechanical: headline unchanged, against d5e3bcea.
