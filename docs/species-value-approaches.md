@@ -391,3 +391,43 @@ Sources (as read by the searches):
   2022 on Juukan Gorge, "AUD $135 million in compensation".
 - Humanity's loss on the site: facts/moral_weights.json, facts/catastrophe.json (41.0 healthy years a death; 8.14
   billion alive; future 8.35 years a person at 4%, 965 at 0.1%).
+
+## Addendum 3, 10 December 2026: studies that trade species directly against human health (Consensus search)
+
+Searched Consensus (400M papers) for person trade-off, life-for-species and choice studies in lives or health
+rather than money. Four studies give a number; healthy years per species extinction.
+
+| Study | Design | Framing respondents saw | Healthy years per species | How derived |
+|---|---|---|---|---|
+| Woinarski, Garnett & Zander 2024 (Conservation Biology) | best-worst scaling, n > 2,000, Australia | one person's life in a wildfire vs a snail's or plant's extinction | about 9 (5-35) | a species scored about a quarter of one life |
+| Subaşı et al. 2024 (Int J LCA), UNEP GLAM weights | choice experiment, n = 3,198, 4 income groups | 19 or 55 days of healthy life lost per person a year vs "12% of terrestrial species at risk of extinction" | about 16,000-38,000 (600 to 800,000 by reading) | weights 0.42 health, 0.31 ecosystems for equal % changes; best reading: both levels persist (health × 26 at 4%), half of species at risk are lost, 12% of 8.7M species |
+| Itsubo et al. 2015 (Int J LCA), LIME3 G20 weights | conjoint, n = 6,400, 19 countries | world DALYs a year (7.87e7) vs expected extinctions a year (102 species) | 640,000 (G20); 870,000 (G8); 330,000 (emerging); 178,000 in LIME3's money factors | ratio of preference × reference values in Table 7 |
+| Pegg et al. 2024 (Eur J Environ Public Health) | choice experiment pilot, n = 508, UK | UK life expectancy vs 100 endangered species saved or lost | 77,000 (births only) to 1.07 million (whole population); loss framing about twice | "+1.6 years" for 100 species saved |
+
+Quotes:
+- Woinarski et al. 2024, https://doi.org/10.1111/cobi.14230: "Survey respondents overwhelmingly prioritized a
+  single human life (best-worst score of 6647 …), even if that choice resulted in extinction of other species";
+  "preventing the extinction of a snail (score -329) and a plant species (-226)".
+- Subaşı et al. 2024, https://doi.org/10.1007/s11367-024-02330-w: "the weights from the econometric approach are
+  0.42, 0.31, and 0.26 for human health, ecosystem quality, and natural resources and ecosystem services";
+  "corresponding to 19days and 55days of healthy life lost per person per year"; "For EQ AoP, the NV was expressed
+  as 12% of terrestrial species at risk of extinction." Health weight 0.45 at 55 days, 0.40 at 19 days: almost
+  no response to a threefold change in health loss (insensitivity to scope).
+- Itsubo et al. 2015, https://doi.org/10.1007/s11367-015-0881-z, Table 7: G20 β × RV "-4.6E+09" for "7.87E+7 DALY"
+  and "-3.8E+09" for "1.02E+2 EINES" (expected increase in number of extinct species): (3.8e9 ÷ 102) ÷ (4.6e9 ÷
+  7.87e7) = 640,000 DALY per species. Weights "0.34" health and "0.29" biodiversity (G20). LIME3 money factors via
+  Arendt et al. 2020 (Sustainability 12:10493): "23,000 USD 2013 / DALY" and "4,100,000,000 USD 2013 / EINES".
+- Pegg et al. 2024, https://doi.org/10.29333/ejeph/15212: "In order to have the same effect as 100 species lost
+  to extinction, life expectancy would have to decrease by 2.9 years, whereas to have the same effect as 100 saved
+  species from extinction, life expectancy would have to increase by 1.6 years"; the authors: "it is not suggested
+  that the values presented in the paper be used to inform policies."
+- Not convertible but relevant: Klebl et al. 2024 (Br J Soc Psychol, n = 796 + 12,000), people "were willing to
+  sacrifice a large number of these entities to prevent a loss in diversity"; Frank & Sudarshan 2024 (AER), one
+  keystone's functional extinction (India's vultures) "increased human mortality by over 4 percent … $69.4
+  billion per year" (a use value, the tail the per-hectare services do not count).
+
+**Reading.** The per-species value falls as the number of species in the question rises: about 100 species
+(Pegg, LIME) give 10^5-10^6; "12% of all species" (GLAM) gives about 2-4 × 10^4; one species against one named
+person gives under 35. The site's unit is a share of all species times the pool, which is GLAM's framing, so GLAM
+fits best; LIME and Pegg set the upper range. The default of about 20,000 stands, with the high end of the range
+at about 1 million.
