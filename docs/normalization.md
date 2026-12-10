@@ -1586,6 +1586,8 @@ survives are `<area>_catastrophe_by_2100` less the slider, at least 0). **Sizes*
 ones where a shared forecast exists (a COVID-scale pandemic, 2% a year). **The cut**: Rethink Priorities'
 cross-cause model's typical small project per area, as a relative cut per $1 million (expected value, its
 backfire step × 0.772 included), counted `@reform_speedup.catastrophic_policy` years (`other` for research and people) (2.9) in place of Rethink's 15-25 years of
+backfire step × 0.772 included for pandemics and nuclear; AI without it since December 2026, each AI model
+counting its own harms in healthy years: speedup from the capabilities investment its work is worth, safety-washing), counted `$win_years_counted` years (2.9) in place of Rethink's 15-25 years of
 persistence, the wait discounted; the charity's own outputs enter through `evidence_adj`, a specific win through
 the policy branch, people trained through their work-years at `cost_per_work_year`. **Value**: deaths by the
 world's age split (`@death_ages.population_world_*`) at the one value of a death, losses beyond deaths a fact set
@@ -1605,6 +1607,17 @@ of work that could change that chance directly (SilverLining, by the share of th
 would take away). The `catastrophic-risk` family doesn't read it: no typical dollar's cut exists for it. A second,
 `$eco_catastrophe_chance` (ecological breakdown ending the future), was built and dropped the same day: nature
 counts for its own sake (2.28), not as an existential risk.
+
+**AI harms in healthy years** (rule ai-harms-healthy-years, 9 December 2026, inventory/rule-changes/): the AI cuts
+drop Rethink's backfire step (a fixed ×0.772 for every project), and each AI model counts its own harms, able to
+take its result below zero. The speedup: `capabilities_dollars_per_dollar`, the capabilities investment a dollar
+of the work is worth (shared facts `@catastrophe.capabilities_per_dollar_*` by kind of work, typed with reasons
+otherwise), over `ai_capabilities_investment_per_year` is the share of a year transformative AI comes earlier; that
+loses the year's `ai_safety_effort_per_year` × `speedup_preparation_multiplier` of typical safety work, valued at
+the field's misuse mix and added at `outcome_total` (`speedup_dalys`, after the missing-data step and, for ideas,
+the chance the charity runs). Evaluations and audits that laboratories cite take `safety_washing_share`; work laws
+are written on adds `regulation_grounding_share` (both side effects). `speedup_harm_share` stays only in the mixed
+models' non-AI work; pandemic and nuclear cuts keep the backfire step.
 
 ### 2.20 Aid won or kept: what that aid does per dollar (November 2026)
 

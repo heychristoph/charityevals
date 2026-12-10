@@ -1,6 +1,6 @@
 # Audit: sentinel-bio-charityevals, round 8 (scoped verification)
 Result: 2.123 years of healthy life per $1,000 (was 2.093, +1.4%). Range 0.5761 to 12.74, 0% of draws at or below zero; cause median 2.181 (x0.974). Verdict: pass.
-Model-sha: 2680f354c1c495584e9e4a353b81a4c871270ef06b7972629e3bf7cb849c837c
+Model-sha: 432089494e3e6ffaacac0d49c4a9fcf02457c3312848a5b685c8e61ae4a492ff
 Rules: 0.4.0
 Scope: rule cause-portfolios only (inventory/rule-changes/cause-portfolios.md; docs/normalization.md "November 2026: a cause's portfolio"; assumptions/default.json `portfolios`). The model file is unchanged by the rule except wording; no source or scope re-audit.
 Preflight: passes (no blocking problem); one low (stored simulation out of date).
@@ -33,3 +33,4 @@ Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 1.847 → 1.847 (+0.0014%), 9 rows changed, against the tree before the rule.
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
