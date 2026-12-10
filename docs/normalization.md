@@ -1595,7 +1595,13 @@ loses the year's `ai_safety_effort_per_year` × `speedup_preparation_multiplier`
 the field's misuse mix and added at `outcome_total` (`speedup_dalys`, after the missing-data step and, for ideas,
 the chance the charity runs). Evaluations and audits that laboratories cite take `safety_washing_share`; work laws
 are written on adds `regulation_grounding_share` (both side effects). `speedup_harm_share` stays only in the mixed
-models' non-AI work; pandemic and nuclear cuts keep the backfire step.
+models' non-AI work; pandemic and nuclear cuts keep the backfire step. **Talent to laboratories** (10 December 2026): people a
+charity moves into AI capabilities work count the same way. Those moved × the share it caused × the share the
+laboratory's next candidate would not have done (`@catastrophe.capabilities_hire_counterfactual_share`) × their
+discounted work-years × `@catastrophe.capabilities_dollars_per_work_year` is capabilities investment: part of
+`capabilities_dollars_per_dollar` in the catastrophic-risk family (`talent_capabilities_dollars_per_dollar`), and in
+careers models the same speedup valued at a dollar of AI work (`#cause:ai`, `careers_capabilities_value`), in place
+of `careers_backfire_share`. A careers model whose AI employers are modelled adds nothing: their models carry it.
 
 ### 2.20 Aid won or kept: what that aid does per dollar (November 2026)
 

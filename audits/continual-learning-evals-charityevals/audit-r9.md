@@ -2,7 +2,7 @@
 Result: -0.03169 years of healthy life per $1,000 (range -0.08301 to 0.006608, 72% of draws at or below zero); round 8: -0.03283 (range -0.08699 to 0.006287, 72%)
 Verdict: pass
 Model-sha: bb962f6204a4094b4c4b73b94d8927ae286357ad9971ad060cdcc1399b66214a
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: commit b874cf4b (false assurance / safety stamp moved out of unmodelled_benefits_adj into the shared safety_washing_share): the double count, the new best and range of unmodelled_benefits_adj against its explainer, routes, gaps and write-up, typed numbers the change touched, and any new high or medium. No source or scope re-audit.
 Previous round: round 8 (Verdict: pass).
 

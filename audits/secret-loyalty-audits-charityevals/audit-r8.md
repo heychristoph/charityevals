@@ -2,7 +2,7 @@
 Result: 0.002907 years of healthy life per $1,000 (range -0.2226 to 0.1416, 52% of draws at or below zero)
 Verdict: pass
 Model-sha: 6062b26df8c35f2c7f6373ffb3b81134421ce330a1a3449bac99b663aabbdc91
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 7's open medium (line 70 backfire wording) and the edit of b4c42945 for it, plus any new high or medium. No source or scope re-audit.
 Previous round: round 7 (Verdict: fail).
 

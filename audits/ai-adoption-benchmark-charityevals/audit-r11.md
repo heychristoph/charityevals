@@ -2,7 +2,7 @@
 Result: -6.933e-5 ced/$ = -0.06933 years of healthy life per 1,000 dollars (range -0.1681 - 2.586e-6 years per $1,000, 95% of draws at or below zero); unchanged by the edits since round 10 (headline equals audit-model.ts).
 Verdict: pass
 Model-sha: 67bb1d74763f70c8dabbb3396323685912e123368aa1e1bd279ab1b7a9ff0a1b
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 10's high and medium findings and the changes made for them (`git diff <round 10 commit>..HEAD -- writeups/ai-adoption-benchmark-charityevals.md`, commit b720aea5), the model diff since round 10, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 10 (Verdict: fail).
 

@@ -2,7 +2,7 @@
 Result: 0.07634 years of healthy life per $1,000 (range 0.002415 to 0.5973, 3% of draws at or below zero)
 Verdict: pass
 Model-sha: 06dd337d40a3b0806b3385c2e2527c13ce0cb0960b8227e3de0fe65160e96318
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round 6's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/pauseai-uk-charityevals.json writeups/pauseai-uk-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

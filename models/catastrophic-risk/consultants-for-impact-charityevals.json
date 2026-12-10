@@ -560,27 +560,35 @@
       "side_effect": "added"
     },
     {
-      "id": "careers_backfire_share",
-      "domain": "signed",
+      "id": "careers_capabilities_share",
+      "domain": "share",
       "section": "careers",
-      "label": "Backfire of the career changes (work that speeds up dangerous AI), as a share of their value",
+      "label": "Harm: share of the career changes that go into AI capabilities work",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.05,
-        "high": 0
+        "low": 0.005,
+        "best": 0.02,
+        "high": 0.08
       },
       "kind": "judgment",
-      "explainer": "A few of the roles it fills are at AI companies that also build more capable systems (Anthropic is among the employers its chief executive's profile names, consultantsforimpact.org/about), which can speed that work up. A backfire of the work itself, so in the main chain (normalization.md 2.16). −5% (−20% to 0) of the modelled value, our judgment: smaller than for a careers organisation focused on AI, since most of its catastrophic-risk placements are in government and policy roles; the catastrophic-risk models' backfire step already nets a typical project's harm out of the AI figures. Talent drawn from other good work is already netted by counting only forgone pay."
+      "explainer": "A few of the roles it fills are at AI companies that also build more capable systems (Anthropic is among the employers its chief executive's profile names, consultantsforimpact.org/about); most of its catastrophic-risk placements are in government and policy roles. 2%, our judgment, 0.5% to 8%."
+    },
+    {
+      "id": "careers_capabilities_value",
+      "section": "careers",
+      "label": "Harm: the capabilities work of people moved into it, in the units of value",
+      "format": "number",
+      "formula": "-(careers_changed * careers_capabilities_share * career_counterfactual_share * @catastrophe.capabilities_hire_counterfactual_share * career_years * @catastrophe.capabilities_dollars_per_work_year * @catastrophe.ai_safety_effort_per_year / @catastrophe.ai_capabilities_investment_per_year * @catastrophe.speedup_preparation_multiplier * #cause:ai * mobiliser_share * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj)",
+      "explainer": "Talent to laboratories (docs/normalization.md 2.19), counted in healthy years rather than as a share: career changes × the share into capabilities work × the share it caused (career_counterfactual_share) × the share the laboratory's next candidate would not have done (@catastrophe.capabilities_hire_counterfactual_share) × the discounted years × what a year of capabilities work is worth (@catastrophe.capabilities_dollars_per_work_year). That capabilities investment brings transformative AI earlier by its share of the $725 billion a year the race runs on, losing that time's safety work (@catastrophe.ai_safety_effort_per_year × speedup_preparation_multiplier), valued at a dollar of AI work (#cause:ai), at the mobiliser's share, after the wait and the missing-data discount. It replaces the share of value used before December 2026."
     },
     {
       "id": "careers_value",
       "section": "careers",
       "label": "Value of the career changes (units of value)",
       "format": "number",
-      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj * (1 + careers_backfire_share + careers_side_benefits)",
+      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj * (1 + careers_side_benefits) + careers_capabilities_value",
       "unit": "units of value",
-      "explainer": "The year's transitions, each at the shared career-change value after the wait until the work starts, counted less for missing data, net of backfire and with their side benefits."
+      "explainer": "The year's transitions, each at the shared career-change value after the wait until the work starts, counted less for missing data and with their side benefits, less the capabilities work of those who move into it (careers_capabilities_value)."
     },
     {
       "id": "evidence_adj",
@@ -790,9 +798,10 @@
       "share": 0.04,
       "decision": "modelled",
       "rows": [
-        "careers_backfire_share"
+        "careers_capabilities_share",
+        "careers_capabilities_value"
       ],
-      "note": "In the main chain (−5%, −20% to 0)."
+      "note": "In the main chain, in healthy years: the capabilities work of the people moved into it (careers_capabilities_value)."
     },
     {
       "route": "Talent drawn from other good work",

@@ -2,7 +2,7 @@
 Result: 0.2515 years of healthy life per $1,000 (range -0.2098 to 7.281, 30% of draws at or below zero); round 6: 0.2515 (range -0.2098 to 7.281, 30%)
 Verdict: pass
 Model-sha: f03a7ac01f7f03910e272f09e5fc9ac13ad4f89cae42100e4b694d4e72385513
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: commit 636cddf7 (stale notes): round 6's one medium (typed staff-alumni uncapped size in the model's gaps note and route note against the engine and the write-up), that nothing else in the model changed, and any new high or medium. No source or scope re-audit.
 Previous round: round 6 (Verdict: fail).
 

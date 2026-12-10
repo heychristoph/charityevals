@@ -1,8 +1,8 @@
 # Audit: mats-charityevals, round 13 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 3.688 years of healthy life per $1,000 (range 0.1790 - 33.92, 0% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 03bb7b4ea3058c8452be3338db092a83f0ee4d8858f720cbd735b14a24a9ad57
-Rules: 0.15.2
+Model-sha: 5501474c4db6d32416e2aed85d39a92d21b97febdd996b87a22702a60bb69a59
+Rules: 0.15.3
 Scope: only the previous round's (round 12) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/mats-charityevals.md models/catastrophic-risk/mats-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |
@@ -16,3 +16,4 @@ Scope: only the previous round's (round 12) open high and medium findings and th
 - No `0.772` and no claim that the result cannot be negative in the write-up (grep).
 - audit-model: exit 0, no high finding.
 
+Re-stamped (10 Dec 2026), rule talent-to-labs: Talent to laboratories: people a charity moves into AI capabilities work count as capabilities investment, in healthy years (MATS, 80,000 Hours, Consultants for Impact); High Impact Professionals drops its backfire share, its AI employers' models carry the harm. Mechanical: headline 3.688 → 3.693 (+0.15%), 15 rows changed, against the tree before the rule.

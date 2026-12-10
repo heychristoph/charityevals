@@ -2,7 +2,7 @@
 Result: 0.006243 years of healthy life per $1,000 (range -1.285 - 0.1666, 62% of draws at or below zero); unchanged by the edits since round 7 (headline equals audit-model.ts).
 Verdict: pass
 Model-sha: 0abd9172be2de6186ff9e53f68f22018221becf6a6f4a29344b40f3772032d91
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 7's high and medium findings and the changes made for them (`git diff <round 7 commit>..HEAD -- writeups/misleadingness-evaluations-charityevals.md`, commit b720aea5), the model diff since round 7, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 7 (Verdict: fail).
 

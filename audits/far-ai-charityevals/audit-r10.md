@@ -2,7 +2,7 @@
 Result: 0.6773 years of healthy life per $1,000 (range -0.1623 - 11.47, 8% of draws at or below zero), unchanged
 Verdict: pass
 Model-sha: 9ebafde1c42c95796a12069e483dc8271ba13de3d7f3f06451f7566182b77ce0
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only the previous round's (round 9) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/far-ai-charityevals.md models/catastrophic-risk/far-ai-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

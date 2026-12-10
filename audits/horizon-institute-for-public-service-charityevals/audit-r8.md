@@ -2,7 +2,7 @@
 Result: 1.305 years of healthy life per $1,000 (range 0.1148 - 8.747, 0% of draws at or below zero), unchanged
 Verdict: pass
 Model-sha: 53d5f4476d170fb743cc2d3ea2dbd1721554039844a0d21534f3903338ae6e13
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only the previous round's (round 7) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/horizon-institute-for-public-service-charityevals.md models/catastrophic-risk/horizon-institute-for-public-service-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

@@ -2,7 +2,7 @@
 Result: 1.005 years of healthy life per $1,000 (range -3.996 - 17.85, 32% of draws at or below zero)
 Verdict: pass
 Model-sha: 4639f9de133476205e110b2116ac9835f74931f7fc9a54e8118f0644d9bdb706
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round 5's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/frontier-capabilities-observatory-charityevals.json writeups/frontier-capabilities-observatory-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

@@ -2,7 +2,7 @@
 Result: -1.011e-4 ced/$ = -0.1011 years of healthy life per 1,000 dollars (range -0.1092 - 4.277e-5 years per $1,000, 94% of draws at or below zero)
 Verdict: pass
 Model-sha: 37bd1d87ff27a80941c3163ea67ee5a5622b39bcfa4dcbf099f3e0d88c8db216
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round 5's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/ai-research-work-benchmark-charityevals.json writeups/ai-research-work-benchmark-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

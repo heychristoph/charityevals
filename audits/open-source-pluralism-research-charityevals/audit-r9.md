@@ -2,7 +2,7 @@
 Result: 0.03045 years of healthy life per $1,000 (range -1.274 to 2.127, 53% of draws at or below zero).
 Verdict: pass
 Model-sha: 7d2b357c71187b716cb8198b670052718e785072754acdc5e1af13fc8d193409
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only round 8's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/open-source-pluralism-research-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
 Previous round: round 8 (Verdict: fail).
 

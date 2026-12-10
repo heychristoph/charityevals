@@ -2,7 +2,7 @@
 Result: 0.4972 years of healthy life per $1,000 (range 0.05847 - 3.453, 0% of draws at or below zero); 0.4871 before the rule.
 Verdict: pass
 Model-sha: 7caa6104d3b1210a0ea22582620b5e3237b7181f1265d5538aebe60feaca802e
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: the rule ai-harms-healthy-years (`git diff 61efceb0 HEAD` on the model and write-up): the speedup block, the harm and good shares in the outcome formulas, the removed speedup_harm_share, the capabilities_dollars_per_dollar category, and whether the write-up still reads true. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

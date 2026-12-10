@@ -2,7 +2,7 @@
 Result: 4.655e-4 ced/$ = 0.4655 years of healthy life per 1,000 dollars (range 0.000 - 5.151, 26% of draws at or below zero); unchanged by the edits since round 13 (headline equals audit-model.ts).
 Verdict: pass
 Model-sha: 8edc9800727068bb6161224ea022483dbf6cd2bd554b58bc4b9f22e942ecdaf0
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 13's high and medium findings and the changes made for them (`git diff <round 13 commit>..HEAD -- writeups/ai-risk-forecasting-service-charityevals.md`, commit b720aea5), the model diff since round 13, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 13 (Verdict: fail).
 

@@ -2,7 +2,7 @@
 Result: 2.831 years of healthy life per $1,000 (range 0.3679 to 17.50, 0% of draws at or below zero); 2.775 at round 13, the intended +2%.
 Verdict: pass
 Model-sha: 9bc9e43c00b7676199c8ed11c78049ff963f7a37c1cdc299f76d2cc8f3c87293
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only round 13's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/securebio-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
 Previous round: round 13 (Verdict: fail).
 

@@ -2,7 +2,7 @@
 Result: 0.3545 years of healthy life per $1,000 (range 0.000 to 4.078, 22% of draws at or below zero, as audit-model prints them); was 0.2795 before the rule (the inventory's before and after table).
 Verdict: pass
 Model-sha: f7b73249bea0f57ebfa0d87df1692be9f6a5beff761f1a0dc725c622330325ec
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: scoped verification of rule `ai-harms-healthy-years` on this model only (`git diff 61efceb0 HEAD -- models/catastrophic-risk/rogue-incident-detection-charityevals.json writeups/rogue-incident-detection-charityevals.md`; docs/normalization.md 2.19 "AI harms in healthy years"; facts/catastrophe.json rows `ai_capabilities_investment_per_year`, `ai_safety_effort_per_year`, `speedup_preparation_multiplier`, `capabilities_per_dollar_*`, `safety_washing_share_*` and the four AI `*_cut_per_million` rows). No source or scope re-audit.
 Previous round: round 7's accepted findings are unchanged by this rule; the plausibility mediums audit-model prints (far-below the cause median) are the earlier rounds' accepted ones.
 

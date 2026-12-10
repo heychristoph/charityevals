@@ -2,7 +2,7 @@
 Result: 1.207 years of healthy life per $1,000 (range 0.000 - 11.20, 19% of draws at or below zero); unchanged by the edits since round 6 (headline equals audit-model.ts).
 Verdict: pass
 Model-sha: fe68a31e9ea8a60a7387e580ec2c2747a0dac67a84636c6bd07a92700d3f5e33
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 6's high and medium findings and the changes made for them (`git diff <round 6 commit>..HEAD -- writeups/frontier-lab-accountability-charityevals.md`, commit b720aea5), the model diff since round 6, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 6 (Verdict: fail).
 

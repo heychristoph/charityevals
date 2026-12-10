@@ -2,7 +2,7 @@
 Result: 0.01686 years of healthy life per $1,000 (range -1.679 to 0.4240, 63% of draws at or below zero); unchanged from round 5 (model numbers unchanged).
 Verdict: pass
 Model-sha: 16661383fc96355d23203d30961377344cfa5e54eafb21ee55a79b4df92c5b8e
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round's high and medium findings and the write-up edits of b720aea5 (`git diff d92c63ef..HEAD -- models/catastrophic-risk/robot-ai-safety-evaluations-charityevals.json writeups/robot-ai-safety-evaluations-charityevals.md`); rule ai-cut-wording (0.15.2). No source or scope re-audit.
 Previous round: round 5 (Verdict: fail).
 

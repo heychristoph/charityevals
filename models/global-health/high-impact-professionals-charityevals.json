@@ -686,27 +686,13 @@
       "side_effect": "added"
     },
     {
-      "id": "careers_backfire_share",
-      "domain": "signed",
-      "section": "careers",
-      "label": "Backfire of the career changes (work that speeds up dangerous AI), as a share of their value",
-      "format": "percent",
-      "value": {
-        "low": -0.1,
-        "best": -0.02,
-        "high": 0
-      },
-      "kind": "judgment",
-      "explainer": "A few of the AI roles may speed up more capable systems; the employers it names in AI (MATS, Epoch AI, FAR.AI, LawAI, the Center for AI Policy, IAPS) are safety, research and policy organisations, not AI companies, so −2% (−10% to 0) of the modelled value, our judgment; the catastrophic-risk models' backfire step already nets a typical project's harm out of the AI figures. Talent drawn from other good work is already netted by counting only forgone pay."
-    },
-    {
       "id": "careers_value",
       "section": "careers",
       "label": "Value of the career changes (units of value)",
       "format": "number",
-      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj * (1 + careers_backfire_share + careers_side_benefits)",
+      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj * (1 + careers_side_benefits)",
       "unit": "units of value",
-      "explainer": "The year's transitions, each at the shared career-change value after the wait until the work starts, counted less for missing data, net of backfire and with their side benefits."
+      "explainer": "The year's transitions, each at the shared career-change value after the wait until the work starts, counted less for missing data and with their side benefits. Harm from AI roles is in the employers' own models (MATS, Epoch AI, FAR.AI and the others career_employer_value reads), which count their speedup in healthy years, so none is added here."
     },
     {
       "id": "evidence_adj",
@@ -968,9 +954,9 @@
       "share": 0.02,
       "decision": "modelled",
       "rows": [
-        "careers_backfire_share"
+        "career_employer_value"
       ],
-      "note": "In the main chain (−2%, −10% to 0)."
+      "note": "In the employers' own models, which count their speedup harm in healthy years (docs/normalization.md 2.19); the AI employers it names are safety, research and policy organisations, not AI companies."
     },
     {
       "route": "Talent drawn from other good work",

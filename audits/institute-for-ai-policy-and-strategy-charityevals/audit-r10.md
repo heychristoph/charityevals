@@ -2,7 +2,7 @@
 Result: 2.649 years of healthy life per $1,000 (range 0.1363 - 24.70, 0% of draws at or below zero); unchanged by the edits since round 9 (headline equals audit-model.ts).
 Verdict: pass
 Model-sha: 9322c4dcd7e8ae8ece08a95d397c70b933c9eda7ae72fa86eaea8ee19ee94513
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: round 9's high and medium findings and the changes made for them (`git diff <round 9 commit>..HEAD -- writeups/institute-for-ai-policy-and-strategy-charityevals.md`, commit b720aea5), the model diff since round 9, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 9 (Verdict: fail).
 

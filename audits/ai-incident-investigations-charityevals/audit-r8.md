@@ -2,7 +2,7 @@
 Result: 0.4297 years of healthy life per $1,000 (range 0.000 - 4.779, 24% of draws at or below zero), unchanged from round 7
 Verdict: pass
 Model-sha: 6e3ef0b7c626ff389e774e12d23805af8e0b07de80467660f201ec4dfef8ac2e
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only the previous round's (round 7) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/ai-incident-investigations-charityevals.md models/catastrophic-risk/ai-incident-investigations-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

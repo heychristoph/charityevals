@@ -2,7 +2,7 @@
 Result: -6.014e-6 daly/$ = -0.006014 years of healthy life per $1,000 (range -0.01012 - 0.001240, 59% of draws at or below zero); unchanged from round 9.
 Verdict: pass
 Model-sha: 3734dc6f0ed774d10ce4f91c873b6b908790b4fab2e92e4e4e9d8d5e3ef0986f
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round's high and medium findings and the write-up edits of b720aea5 (`git diff d92c63ef..HEAD -- models/catastrophic-risk/epoch-ai-charityevals.json writeups/epoch-ai-charityevals.md`); rule ai-cut-wording (0.15.2). No source or scope re-audit.
 Previous round: round 9 (Verdict: fail).
 

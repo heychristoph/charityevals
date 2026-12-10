@@ -2,7 +2,7 @@
 Result: 0.01101 years of healthy life per $1,000 (range -2.426 - 1.408, 36% of draws at or below zero)
 Verdict: pass
 Model-sha: 5f9caab967f25362ae21a897ff10435867e63762b7edb4321a36c886d7da8581
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round 10's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/metr-charityevals.json writeups/metr-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

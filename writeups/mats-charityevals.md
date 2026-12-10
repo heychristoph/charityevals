@@ -38,7 +38,7 @@ These shares are of the result before the staff alumni route, which adds {{row:a
 
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to both branches: nothing about MATS's effect on the risk is measured, and its alumni survey has no comparison group.
 
-Side effects: other benefits +5% (organisations alumni founded, smaller AI harms, the community), speeding up AI counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work: alumni at the laboratories, research skills that transfer) and −1% for published evaluations and attacks.
+Side effects: other benefits +5% (organisations alumni founded, smaller AI harms, the community), speeding up AI counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work: {{row:talent_capabilities_dollars_per_dollar}} from the {{row:talent_capabilities_share}} of scholars MATS sends into capabilities work, the rest from research skills that transfer and the rare capabilities company an alumnus founds) and −1% for published evaluations and attacks.
 
 MATS ended 2024 with about a year of spending in reserve, and its main funder paid for a much larger 2025. The next dollar counts at 31.5% of the past average.
 

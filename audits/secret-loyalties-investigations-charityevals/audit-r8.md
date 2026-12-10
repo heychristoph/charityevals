@@ -2,7 +2,7 @@
 Result: 0.03565 years of healthy life per $1,000 (range -0.1320 to 1.483, 35% of draws at or below zero)
 Verdict: pass
 Model-sha: 1483490b3ddb89ff5ad240bc61b4d0e86d472706a8bf11a86ccbae43afc47c38
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round 7's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/secret-loyalties-investigations-charityevals.json writeups/secret-loyalties-investigations-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |

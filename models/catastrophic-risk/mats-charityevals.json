@@ -1705,19 +1705,51 @@
       }
     },
     {
-      "id": "capabilities_dollars_per_dollar",
+      "id": "talent_capabilities_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Harm: share of scholars who go into AI capabilities work because of MATS",
+      "format": "percent",
+      "value": {
+        "low": 0.003,
+        "best": 0.01,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "MATS's survey of its first four cohorts found 1.4% of respondents working on capabilities (72 respondents, 46% of alumni, self-reported), and the debate on whether AI-safety money made AI safer names alumni of safety programmes who moved to capabilities work. Only the part MATS brought about counts, as for the safety work (fb_share_working: about a third). 1%, our judgment, 0.3% to 5% (non-respondents more often in industry, and roles at laboratories that blur into capabilities)."
+    },
+    {
+      "id": "talent_capabilities_dollars_per_dollar",
+      "section": "adjustments",
+      "label": "Harm: capabilities investment the scholars who move into capabilities work add, per dollar",
+      "unit": "$ / $",
+      "format": "number",
+      "formula": "fb_people * talent_capabilities_share * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.capabilities_dollars_per_work_year * @catastrophe.capabilities_hire_counterfactual_share / cost_total",
+      "explainer": "Talent to laboratories (docs/normalization.md 2.19): scholars × the share MATS sends into capabilities work × their discounted work-years × what a year of capabilities work is worth (@catastrophe.capabilities_dollars_per_work_year) × the share the laboratory's next candidate would not have done (@catastrophe.capabilities_hire_counterfactual_share), per dollar of MATS's spending."
+    },
+    {
+      "id": "capabilities_other_dollars_per_dollar",
       "domain": "positive",
+      "section": "adjustments",
+      "label": "Harm: other capabilities investment a dollar of this work is worth (US dollars)",
+      "unit": "$ / $",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 2,
+        "high": 20
+      },
+      "kind": "judgment",
+      "explainer": "Beyond the alumni who move into capabilities work (talent_capabilities_dollars_per_dollar): research skills taught for safety transfer to capabilities work, safety research at the laboratories that makes their models easier to deploy, and the rare alumnus who founds a capabilities company (the debate's examples: Mechanize's founders, Aschenbrenner). 2, our judgment, 0.2 to 20: the earlier single judgment (3, 0.3 to 30) less the part now counted from the alumni."
+    },
+    {
+      "id": "capabilities_dollars_per_dollar",
       "section": "adjustments",
       "label": "Harm: AI capabilities investment one dollar of this work is worth (US dollars)",
       "unit": "$ / $",
       "format": "number",
-      "value": {
-        "low": 0.3,
-        "best": 3,
-        "high": 30
-      },
-      "kind": "judgment",
-      "explainer": "Some alumni take capabilities roles at the laboratories or found capabilities companies (the debate's examples: Mechanize's founders, Aschenbrenner), and research skills taught for safety transfer to capabilities work. The push is stated as the capabilities investment a dollar of this work is worth: 3 at the best guess, 0.3 to 30, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step and the capped share of value used before December 2026."
+      "explainer": "The capabilities investment a dollar of MATS's work is worth: the alumni who move into capabilities work (talent_capabilities_dollars_per_dollar) plus the rest (capabilities_other_dollars_per_dollar). Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good.",
+      "formula": "talent_capabilities_dollars_per_dollar + capabilities_other_dollars_per_dollar"
     },
     {
       "id": "speedup_base_dollars",

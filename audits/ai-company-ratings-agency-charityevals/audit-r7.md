@@ -2,7 +2,7 @@
 Result: 1.943e-4 ced/$ = 0.1943 years of healthy life per 1,000 dollars (range -0.1477 - 7.829, 26% of draws at or below zero); unchanged from round 6.
 Verdict: pass
 Model-sha: abf7a750e96b90d9be36acbca88b5835598765fd29b8a60148362c5efa1f4e0c
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round's high and medium findings and the write-up edits of b720aea5 (`git diff d92c63ef..HEAD -- models/catastrophic-risk/ai-company-ratings-agency-charityevals.json writeups/ai-company-ratings-agency-charityevals.md`); rule ai-cut-wording (0.15.2). No source or scope re-audit.
 Previous round: round 6 (Verdict: fail).
 

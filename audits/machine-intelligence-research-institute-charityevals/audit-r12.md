@@ -2,7 +2,7 @@
 Result: 3.900e-5 daly/$ = 0.0390 years of healthy life per $1,000 (range -0.2572 - 1.490, 19% of draws at or below zero); unchanged from round 11.
 Verdict: pass
 Model-sha: dd747f0e53a0d6a7e21164f453f8cc379232b5e62a87ed65ce1c93cb84dcfe74
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: previous round's high and medium findings and the write-up edits of b720aea5 (`git diff d92c63ef..HEAD -- models/catastrophic-risk/machine-intelligence-research-institute-charityevals.json writeups/machine-intelligence-research-institute-charityevals.md`); rule ai-cut-wording (0.15.2). No source or scope re-audit.
 Previous round: round 11 (Verdict: fail).
 

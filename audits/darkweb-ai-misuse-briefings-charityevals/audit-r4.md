@@ -2,7 +2,7 @@
 Result: 5.508e-5 ced/$ = 0.05508 years of healthy life per 1,000 dollars (range -0.2920 - 1.713 years per $1,000, 39% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
 Model-sha: 4c2d76a13302967d763b8d6d40e0c0d87255facc1982602987ae0218d713371d
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/darkweb-ai-misuse-briefings-charityevals.json writeups/darkweb-ai-misuse-briefings-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 3 (not re-opened).
 

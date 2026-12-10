@@ -2,7 +2,7 @@
 Result: 3.173 years of healthy life per $1,000 (range 0.2905 - 28.79, 0% of draws at or below zero).
 Verdict: pass
 Model-sha: ac6dcfc885711359a5d9ccd20b3715a52f6532c8162f8bd2ebc24a99428cb219
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only round 15's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/govai-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
 Previous round: round 15 (Verdict: fail).
 

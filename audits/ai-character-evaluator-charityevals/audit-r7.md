@@ -2,7 +2,7 @@
 Result: -5.152e-6 ced/$ = -0.005152 years of healthy life per 1,000 dollars (range -0.7606 - 0.9747 years per $1,000, 51% of draws at or below zero).
 Verdict: pass
 Model-sha: 682524a6c664b06fcb10d2b42d994af40f3adc2d11ed427822b613d75619245a
-Rules: 0.15.2
+Rules: 0.15.3
 Scope: only round 6's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/ai-character-evaluator-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
 Previous round: round 6 (Verdict: fail).
 
