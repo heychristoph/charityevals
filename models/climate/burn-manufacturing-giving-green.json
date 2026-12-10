@@ -1,0 +1,905 @@
+{
+  "id": "burn-manufacturing-giving-green",
+  "name": "BURN Manufacturing: carbon credits from its fuel-efficient cookstoves (Giving Green, 2022)",
+  "kind": "charity",
+  "cause": "climate",
+  "beneficiaries": {"world":0.13,"KEN":0.87},
+  "beneficiaries_note": "Shares of the result at the defaults: the households' fuel money, time and cleaner air at home, and the outdoor smoke the charcoal no longer makes (87%), are in Kenya, where Giving Green's figures come from (Berkouwer and Dean's Nairobi trial); the warming the tonnes avoid (13%) spares people everywhere, spread by world population. BURN also sells credited stoves in other African countries, which the model doesn't split out.",
+  "missing_data": {"thin_share":0.5,"note":"Partly thin (50%): the charcoal saved, the money and time it saves and the stove's persistence come from a randomised trial of BURN's own Jikokoa stove (Berkouwer and Dean 2022), but the cost of an additional stove is BURN's urban-Kenya figure raised by Giving Green's guessed 50% for rural and other countries, and the household air-pollution deaths rest on self-reported health and research on other stoves."},
+  "estimate_basis": "unit_cost",
+  "charity": "burn-manufacturing",
+  "owner": "giving-green",
+  "mobilised": false,
+  "summary": "BURN Manufacturing, a for-profit company based in Kenya, makes fuel-efficient charcoal and wood cookstoves and sells carbon credits whose revenue subsidises stoves for low-income households. A re-implementation of Giving Green's 2022 estimate of what a buyer's money spent on BURN's carbon credits costs per tonne of CO₂e avoided: offset money pays for additional stoves at about $76 each, and each stove cuts a household's charcoal by about a third for five years, by a randomised trial of BURN's stove. Giving Green counts only the greenhouse gases; our view also counts the households' savings on charcoal, the cook's time and the smoke in the home, and asks how much of an offset dollar reaches stoves. It models buying BURN's credits, not the company's overall work.",
+  "source": {
+    "publisher": "Giving Green",
+    "title": "BURN (Corporate Climate Solutions), and its cost-effectiveness model '[Published] Giving Green: BURN Cookstoves cost-effectiveness model, 2022-11-30'",
+    "url": "https://www.givinggreen.earth/research/burn",
+    "sheet": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+    "published": "2022-11-30",
+    "retrieved": "2026-12-10",
+    "license": "© Giving Green Research Group; all rights reserved (site terms). Numbers cited as facts with their source."
+  },
+  "resources": [
+    {
+      "title": "Giving Green, BURN (last updated November 2022)",
+      "url": "https://www.givinggreen.earth/research/burn",
+      "type": "evaluation",
+      "note": "Recommended for businesses wanting offsets; Giving Green has paused its work on offsets and doesn't plan to update it."
+    },
+    {
+      "title": "Giving Green, BURN Cookstoves cost-effectiveness model (published 2022-11-30)",
+      "url": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+      "type": "model"
+    },
+    {
+      "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review",
+      "url": "https://doi.org/10.1257/aer.20210766",
+      "type": "study",
+      "note": "Randomised trial of BURN's Jikokoa among about 1,000 Nairobi households: 39% less charcoal, $119 a year saved, 54 minutes a day less cooking."
+    },
+    {
+      "title": "Giving Green, Fuel-efficient cookstoves",
+      "url": "https://www.givinggreen.earth/research/fuel-efficient-cookstoves",
+      "type": "evaluation",
+      "note": "Giving Green's overview of cookstove offsets."
+    },
+    {
+      "title": "WHO Global Health Observatory: household air pollution",
+      "url": "https://www.who.int/data/gho/data/themes/air-pollution/household-air-pollution",
+      "type": "data"
+    },
+    {
+      "title": "BURN: carbon credits",
+      "url": "https://www.burnstoves.com/carbon",
+      "type": "charity"
+    }
+  ],
+  "evaluator": {
+    "name": "Giving Green",
+    "assumptions": {}
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost"
+    },
+    {
+      "id": "emissions",
+      "title": "Emissions avoided per stove"
+    },
+    {
+      "id": "bottom",
+      "title": "Cost-effectiveness"
+    },
+    {
+      "id": "per_dollar",
+      "title": "From cost per tonne to tonnes per dollar",
+      "kind": "ours",
+      "explainer": "charityevals' steps after Giving Green's bottom line: Giving Green reports dollars per tonne; the site needs tonnes per dollar, how much of an offset dollar pays for additional stoves, the wait until they are in use, and what the tonnes are made of: how much outdoor smoke goes with them and how much is methane from the kilns (docs/normalization.md 2.5)."
+    },
+    {
+      "id": "households",
+      "title": "The households' own gains",
+      "kind": "ours",
+      "explainer": "charityevals' steps, not Giving Green's, which counts only greenhouse gases. A stove that burns a third less charcoal also saves the household money, saves the cook time and cuts the smoke in the home. Each is valued the site's way (a rise in consumption, deaths by age), counted for the same stoves, years and discounting as the tonnes, and put into tonnes by the bridge between units (docs/normalization.md 2.6). They are side effects of the offsets: the slider \"Side effects count\" scales them."
+    }
+  ],
+  "story": {
+    "sentence": "Giving Green estimates that **{cost_per_tonne|$}** spent on BURN's carbon credits keeps **one tonne of CO₂e** out of the air, by paying for fuel-efficient stoves that cut a household's charcoal by about a third. The same stoves save the households money and time and cut the smoke in their homes.",
+    "questions": {
+      "offset_money_to_stoves": "How much of the money for BURN's credits pays for extra stoves?",
+      "hap_risk_cut": "How much of a household's risk of dying from cooking smoke does the stove remove?",
+      "stove_lifetime_years": "How many years is a stove used?",
+      "offset_cost_per_stove": "How much does it cost to get one more stove into a home?",
+      "charcoal_exposure_vs_average": "How risky is a charcoal stove's smoke compared with Kenya's average smoky kitchen?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "spent on BURN's carbon credits"
+      },
+      {
+        "op": "÷ {1 / stoves_per_dollar|$}",
+        "text": "per additional stove in use, after the part of the money that doesn't reach stoves and the wait"
+      },
+      {
+        "total": "1000 * stoves_per_dollar",
+        "text": "more stoves in Kenyan homes"
+      },
+      {
+        "op": "× {result * tco2e_per_dollar / tco2e_per_donor_dollar / (1000 * stoves_per_dollar)}",
+        "text": "years of healthy life per stove from the greenhouse gases and outdoor smoke it avoids"
+      },
+      {
+        "total": "result * tco2e_per_dollar / tco2e_per_donor_dollar|y",
+        "text": "years of healthy life from less warming and outdoor smoke"
+      },
+      {
+        "op": "+ {result * tco2e_from_uov / tco2e_per_donor_dollar|y}",
+        "text": "from the households' fuel money, the cook's time and cleaner air at home"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "route": "Offset money pays for subsidised stoves; households burn less charcoal, so less forest is cut and fewer kiln and stove gases are released",
+      "actor": "BURN and the households who get its stoves",
+      "outcome": "greenhouse gases avoided (warming)",
+      "sign": "good",
+      "share": 0.13,
+      "decision": "modelled",
+      "rows": [
+        "offset_cost_per_stove",
+        "fuel_saved_kg_per_household_year",
+        "production_tco2e_per_kg",
+        "combustion_tco2e_per_kg",
+        "stove_lifetime_years",
+        "cost_per_tonne",
+        "offset_money_to_stoves",
+        "years_until_avoided",
+        "tco2e_per_dollar",
+        "methane_share"
+      ],
+      "note": "Giving Green's chain, then our share of the money reaching stoves and the wait. Methane from kilns (about 12% of the tonnes) is valued by its own warming and ozone in the site's conversion."
+    },
+    {
+      "route": "Less charcoal burned in town homes means less smoke in the outdoor air",
+      "actor": "neighbours in the households' towns",
+      "outcome": "outdoor air-pollution deaths avoided",
+      "sign": "good",
+      "share": 0.13,
+      "decision": "modelled",
+      "rows": [
+        "fuel_share",
+        "fuel_smoke_factor",
+        "air_pollution_weight"
+      ],
+      "note": "The tonnes' air-pollution part, through the site's climate conversion; only the combustion share of the tonnes carries smoke near people."
+    },
+    {
+      "route": "Households spend less on charcoal and spend the money on food, school fees and household goods",
+      "actor": "the households",
+      "outcome": "higher consumption",
+      "sign": "good",
+      "share": 0.27,
+      "decision": "modelled",
+      "rows": [
+        "fuel_savings_per_household_year",
+        "bought_fuel_share",
+        "household_income_per_week",
+        "household_size",
+        "savings_ln_gain_per_household_year",
+        "uov_per_stove"
+      ],
+      "note": "Measured in Berkouwer and Dean's trial of the same stove ($119 a year)."
+    },
+    {
+      "route": "The stove lights faster, freeing the cook's time",
+      "actor": "the cook, mostly women",
+      "outcome": "time for other work or rest",
+      "sign": "good",
+      "share": 0.1,
+      "decision": "modelled",
+      "rows": [
+        "cooking_hours_saved_per_day",
+        "time_freed_share",
+        "working_hours_per_year",
+        "time_ln_gain_per_household_year"
+      ],
+      "note": "54 minutes a day in the trial, mostly waiting for charcoal to light; valued at consumption per working hour, the share freed our judgment."
+    },
+    {
+      "route": "Less smoke in the home",
+      "actor": "the households",
+      "outcome": "household air-pollution deaths avoided",
+      "sign": "good",
+      "share": 0.37,
+      "decision": "modelled",
+      "rows": [
+        "kenya_hap_deaths",
+        "kenya_polluting_fuel_population",
+        "hap_death_rate",
+        "charcoal_exposure_vs_average",
+        "hap_risk_cut",
+        "hap_deaths_averted_per_household_year",
+        "uov_per_hap_death"
+      ],
+      "overlap": "Outdoor smoke is the route above; this is the household's own exposure, which WHO and GBD count apart from outdoor air.",
+      "note": "WHO's household air-pollution deaths for Kenya per person cooking with polluting fuels, times our judgments of a charcoal kitchen's risk and the share the stove removes; deaths valued by age."
+    },
+    {
+      "route": "Less smoke in the home: illness short of death (breathing problems, eye irritation)",
+      "actor": "the households",
+      "outcome": "illness avoided",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "In gaps: small beside the deaths."
+    },
+    {
+      "route": "Less charcoal demand: forests and wildlife kept",
+      "actor": "charcoal producers and forests",
+      "outcome": "habitat kept",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "In gaps: the forest carbon is in the tonnes; the habitat is not."
+    },
+    {
+      "route": "Harm: charcoal producers and traders sell less",
+      "actor": "charcoal producers and traders",
+      "outcome": "lower income",
+      "sign": "harm",
+      "decision": "left-out",
+      "note": "In gaps."
+    },
+    {
+      "route": "Harm: a buyer uses the credits to claim its own emissions are offset and cuts them less",
+      "actor": "the buyer",
+      "outcome": "emissions not cut elsewhere",
+      "sign": "harm",
+      "decision": "ruled-out",
+      "note": "The site counts money given: a reader who buys credits as a gift and retires them claims nothing. A company that buys credits instead of cutting its own emissions undoes the tonnes by its own choice, which is not the stoves' effect."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Less smoke in the home: illness short of death",
+      "handling": "left-out",
+      "note": "Only the deaths from household smoke are counted. Illness short of death is a small part of household air pollution's burden in WHO's figures (mostly deaths from pneumonia, stroke, heart and lung disease), and the trial's self-reported respiratory symptoms can't be sized; leaving it out lowers the result slightly."
+    },
+    {
+      "what": "Less charcoal demand: forests and wildlife kept",
+      "handling": "left-out",
+      "note": "The forest carbon lost to charcoal is in Giving Green's tonnes (FAO's production figure counts forest degradation), but the habitat and species kept are not: the site values nature per hectare (docs/normalization.md 2.28), and no source gives the hectares a stove spares. Leaving it out lowers the result."
+    },
+    {
+      "what": "Harm: charcoal producers and traders sell less",
+      "handling": "left-out",
+      "note": "Part of the households' saving is lost sales for charcoal burners, transporters and traders, mostly poor rural workers, though they also save the labour and wood. No source sizes their net loss; leaving it out raises the result a little."
+    },
+    {
+      "what": "Wood gathered rather than bought (BURN's wood stoves)",
+      "handling": "partial",
+      "note": "The money saved is the trial's charcoal households'; for wood-stove households who gather fuel, the saving is time spent collecting wood, which isn't counted (the share of fuel bought is lowered instead). Leaving it out lowers the result."
+    },
+    {
+      "what": "Households' own payment for the stove",
+      "handling": "partial",
+      "note": "Giving Green assumes offset money pays a stove's whole $76.28; BURN said in 2022 that carbon revenue subsidises stoves to $15-25 (Jikokoa) or $0-10 (Kuniokoa), which households pay. Counting that would give more stoves per offset dollar (raising the result), and the households' payment would be their own cost and, with credit by share of resources, a co-contribution (lowering it); the two roughly offset, so the model keeps Giving Green's assumption."
+    },
+    {
+      "what": "Where BURN's credited stoves go",
+      "handling": "stand-in",
+      "note": "Giving Green's figures come from one trial in Nairobi's informal settlements; BURN now sells credited stoves in about 12 African countries and in rural areas, where fuel use, prices, incomes, smoke and costs differ. Giving Green's population adjustment (1) and its 50% higher cost stand in for the difference; the result could move either way."
+    }
+  ],
+  "rows": [
+    {
+      "id": "offset_cost_per_stove",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Offset dollars needed for each additional stove",
+      "format": "usd",
+      "value": {
+        "low": 50.85,
+        "best": 76.28,
+        "high": 101.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, BURN Cookstoves cost-effectiveness model (published 2022-11-30)",
+        "url": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+        "cell": "Sheet1!B3",
+        "note": "Giving Green: 'In 2021 we used $50.85, which reflected the average cost in urban Kenya... we have increased the cost by 50%'. Assumption (D3): 'offset dollar goes towards purchasing a stove at market rate'."
+      },
+      "explainer": "BURN's production-to-delivery cost of a stove in its offset-funded projects. Giving Green's 2021 model used $50.85, BURN's average in urban Kenya; as BURN moved into rural areas and other countries, where it says distribution costs significantly more but had no new figure, Giving Green raised it by 50%, a guess, so the row is a judgment. Giving Green assumes the whole cost is paid by offset money (none by the household). Range is ours: from the urban Kenya figure ($50.85) to twice it ($101.70)."
+    },
+    {
+      "id": "fuel_saved_kg_per_household_year",
+      "domain": "positive",
+      "section": "emissions",
+      "label": "Reduction in charcoal (kg per household per year)",
+      "format": "number",
+      "value": {
+        "low": 246,
+        "best": 331,
+        "high": 399
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review 112(10): 3291-3330",
+        "url": "https://doi.org/10.1257/aer.20210766",
+        "cell": "Sheet1!B4",
+        "note": "Median household spends $255 a year on charcoal, 849 kg; adoption cut charcoal spending by 39% (95% CI 29-47%), $2.28 a week; 12 months later 43%."
+      },
+      "explainer": "From the randomised trial of BURN's Jikokoa charcoal stove among about 1,000 households in Nairobi's informal settlements: the median household burns 849 kg of charcoal a year and the stove cuts it by 39%, measured both by text-message reports of charcoal spending and by weighing the ash. Range is ours, from the trial's 95% confidence interval (29% to 47% of 849 kg)."
+    },
+    {
+      "id": "production_tco2e_per_kg",
+      "domain": "positive",
+      "section": "emissions",
+      "label": "Tonnes of CO₂e from producing a kg of charcoal",
+      "format": "small",
+      "value": {
+        "low": 0.0072,
+        "best": 0.0081,
+        "high": 0.009
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "FAO (2017), The charcoal transition: greening the charcoal value chain to mitigate climate change and improve local livelihoods",
+        "url": "https://www.fao.org/3/i6934e/i6934e.pdf",
+        "cell": "Sheet1!B5 (=8.1/1000)",
+        "note": "FAO's summary: 'the emission of GHGs in charcoal production (including due to forest degradation and deforestation) can be as high as 9 kg CO2e per kg charcoal produced'."
+      },
+      "explainer": "Giving Green takes the middle of FAO's 7.2 to 9.0 kg of CO₂e per kg of charcoal produced: the kiln's gases (carbon dioxide, methane) and the forest carbon lost where the wood isn't regrown. The range is FAO's."
+    },
+    {
+      "id": "combustion_tco2e_per_kg",
+      "domain": "positive",
+      "section": "emissions",
+      "label": "Tonnes of CO₂e from burning a kg of charcoal",
+      "format": "small",
+      "value": {
+        "low": 0.0022,
+        "best": 0.002361,
+        "high": 0.0026
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Bhattacharya, Albina and Salam (2002), Emission factors of wood and charcoal-fired cookstoves, Biomass and Bioenergy 23(6): 453-469",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0961953402000089",
+        "cell": "Sheet1!B6",
+        "note": "Berkouwer and Dean (2022, footnote 32) quote the same study as 2.2-2.6 kg per kg; the range is theirs."
+      },
+      "explainer": "The gases a charcoal stove gives off per kg burned. Range from Berkouwer and Dean's reading of the same study (2.2 to 2.6 kg)."
+    },
+    {
+      "id": "tco2e_per_household_year",
+      "section": "emissions",
+      "label": "Fuel converted to greenhouse gas averted (tonnes CO₂e per household per year)",
+      "format": "number",
+      "formula": "fuel_saved_kg_per_household_year * (production_tco2e_per_kg + combustion_tco2e_per_kg)",
+      "expected": 3.462591
+    },
+    {
+      "id": "population_adj",
+      "domain": "share",
+      "section": "emissions",
+      "label": "Population adjustment",
+      "format": "percent",
+      "value": 1,
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, BURN Cookstoves cost-effectiveness model (published 2022-11-30)",
+        "url": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+        "cell": "Sheet1!B8"
+      },
+      "explainer": "Giving Green's adjustment for BURN's buyers using the stove less than the trial's low-income households (more affluent households might cook less with it): 1, no adjustment."
+    },
+    {
+      "id": "rebound_adj",
+      "domain": "share",
+      "section": "emissions",
+      "label": "Rebound effect adjustment",
+      "format": "percent",
+      "value": 1,
+      "kind": "judgment",
+      "source": {
+        "title": "Giving Green, BURN Cookstoves cost-effectiveness model (published 2022-11-30)",
+        "url": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+        "cell": "Sheet1!B9",
+        "note": "Berkouwer and Dean find no rebound: 72% of adopters cook the same amount of food, and cooking time fell by 54 minutes a day."
+      },
+      "explainer": "1 if the fuel saved isn't burned some other way. Berkouwer and Dean find no sign of a rebound, so Giving Green makes none."
+    },
+    {
+      "id": "adjusted_tco2e_per_household_year",
+      "section": "emissions",
+      "label": "Adjusted CO₂e averted (tonnes per household per year)",
+      "format": "number",
+      "formula": "tco2e_per_household_year * population_adj * rebound_adj",
+      "expected": 3.462591
+    },
+    {
+      "id": "stove_lifetime_years",
+      "domain": "positive",
+      "section": "emissions",
+      "label": "Stove lifetime (years)",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 3,
+        "best": 5,
+        "high": 7
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Giving Green, BURN (2022), citing BURN correspondence of 15 November 2022",
+        "url": "https://www.givinggreen.earth/research/burn",
+        "cell": "Sheet1!B11",
+        "note": "BURN's lifetime analyses: 5-7 years; field surveys lose about 6% of owners a year. Berkouwer and Dean: 508 of 517 adopters still had the stove a year later; they assume two years of use."
+      },
+      "explainer": "BURN's testing and field data put the lifetime of stoves subsidised by carbon credits at 5 to 7 years. BURN loses track of about 6% of surveyed owners a year, and if those have stopped using the stove the lifetime is shorter, so Giving Green takes the lower end, 5 years. Range is ours: 3 years (Berkouwer and Dean's trial assumes 2, conservatively; 98% of adopters still had the stove after a year) to BURN's 7."
+    },
+    {
+      "id": "carbon_discount_rate",
+      "section": "emissions",
+      "label": "Future carbon discount",
+      "format": "percent",
+      "formula": "$discount_rate",
+      "published": 0.03,
+      "source": {
+        "title": "Giving Green, BURN Cookstoves cost-effectiveness model (published 2022-11-30)",
+        "url": "https://docs.google.com/spreadsheets/d/18mN2n4yxlJQf1LWlcVRMRCuglOFxwk9jEMJtuzS5yxY/edit",
+        "cell": "Sheet1!B12",
+        "note": "Giving Green cites Carbon Brief's Q&A on the social cost of carbon, https://www.carbonbrief.org/qa-social-cost-carbon"
+      },
+      "explainer": "Changed for consistency: our view discounts the stove's later years at the site's discount rate under Your values, like every future benefit on the site; Giving Green's own rate, 3%, is in `published`, so the evaluator view reproduces its $4.81."
+    },
+    {
+      "id": "lifetime_tco2e",
+      "section": "emissions",
+      "label": "Adjusted tonnes of CO₂e averted over the stove's lifetime, per household",
+      "format": "number",
+      "formula": "adjusted_tco2e_per_household_year * stove_lifetime_years",
+      "expected": 17.312955,
+      "explainer": "Assumes the cut measured in the trial's first year holds every year of the stove's life (Giving Green, D11); Berkouwer and Dean's one-year follow-up found it held (43%)."
+    },
+    {
+      "id": "discounted_lifetime_tco2e",
+      "section": "emissions",
+      "label": "Discounted tonnes of CO₂e averted over the stove's lifetime, per household",
+      "format": "number",
+      "formula": "pv(carbon_discount_rate, stove_lifetime_years, -adjusted_tco2e_per_household_year)",
+      "expected": 15.85765289,
+      "explainer": "The spreadsheet's =PV(B12,B11,-B10): each year's tonnes discounted from the end of that year."
+    },
+    {
+      "id": "cost_per_tonne_undiscounted",
+      "section": "bottom",
+      "label": "$ per tonne of CO₂e averted (no discounting)",
+      "format": "usd",
+      "formula": "offset_cost_per_stove / lifetime_tco2e",
+      "expected": 4.405949187
+    },
+    {
+      "id": "cost_per_tonne",
+      "section": "bottom",
+      "label": "$ per tonne of CO₂e averted, with discounting",
+      "format": "usd",
+      "formula": "offset_cost_per_stove / discounted_lifetime_tco2e",
+      "expected": 4.810295731,
+      "explainer": "Giving Green's bottom line: $4.81 of offsets avoids a tonne of CO₂e ($4.41 without discounting). Giving Green notes this is below the price BURN charged for a credit on its website ($30 a tonne in November 2022): what a buyer's money does depends on the total spent, not the price per credit. Its write-up describes 17.31 tonnes as the discounted figure; in the sheet 17.31 is undiscounted and 15.86 discounted, which gives the $4.81."
+    },
+    {
+      "id": "years_until_avoided",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Years from the purchase until the stoves are in use",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0.25,
+        "best": 0.75,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Credits are issued for stoves already in use, so a purchase pays for the next projects' stoves: the subsidised stoves go out within months to a couple of years. The sheet already discounts each year of use from the end of that year, so this is only the wait before the first year starts. Discounted at the site's rate, like every wait on the site."
+    },
+    {
+      "id": "offset_money_to_stoves",
+      "domain": "share",
+      "section": "per_dollar",
+      "label": "Share of an offset dollar that pays for additional stoves",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.75,
+        "high": 1
+      },
+      "kind": "judgment",
+      "published": 1,
+      "source": {
+        "title": "Giving Green, BURN (2022): project-level and marginal additionality",
+        "url": "https://www.givinggreen.earth/research/burn",
+        "note": "BURN's carbon page (https://www.burnstoves.com/carbon, retrieved 2026-12-10): 'BURN has delivered 60% of total carbon revenues in customer subsidies'."
+      },
+      "explainer": "A step Giving Green leaves at 100%: it assumes each offset dollar buys stoves at cost. Giving Green itself rates BURN's project-level additionality only 'medium' and says it can't verify that extra offset revenue buys extra stoves: money is fungible, and a company can book it as profit, pay or marketing; BURN says its offset projects are break-even and that since 2022 every stove it sells is subsidised by credits. BURN's own page now says 60% of its carbon revenue has gone to customer subsidies (the rest pays for the projects' delivery, monitoring and verification, and any margin). Households would rarely buy the stove unsubsidised (in the trial fewer than 1% would pay its $40 price), so stoves the money does subsidise are mostly additional. Our judgment: three quarters (40% to 100%). 100% in `published`."
+    },
+    {
+      "id": "tco2e_per_dollar",
+      "section": "per_dollar",
+      "label": "Tonnes of CO₂e averted per dollar",
+      "format": "small",
+      "unit": "t CO₂e per $",
+      "formula": "1 / cost_per_tonne * offset_money_to_stoves * (1 + $discount_rate) ^ -years_until_avoided",
+      "explainer": "One over Giving Green's cost per tonne, times the share of an offset dollar that pays for additional stoves, discounted for the wait until the stoves are in use. The households' own gains are added below."
+    },
+    {
+      "id": "fuel_share",
+      "section": "per_dollar",
+      "label": "Share of these tonnes from fuel burned in people's homes",
+      "format": "percent",
+      "formula": "combustion_tco2e_per_kg / (production_tco2e_per_kg + combustion_tco2e_per_kg)",
+      "explainer": "The charcoal not burned in the home: its combustion gases over the combustion and production gases together, {{row:fuel_share}}. The rest of the tonnes come from charcoal kilns and forest loss in the countryside, where kiln smoke reaches few people. The household's own exposure to its stove's smoke is counted on its own, below (household air pollution), not here."
+    },
+    {
+      "id": "fuel_smoke_factor",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Outdoor smoke deaths per tonne of CO₂ from household charcoal, relative to the fossil-fuel average",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "McDuffie et al. (2021), Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales, Nature Communications 12: 3594",
+        "url": "https://doi.org/10.1038/s41467-021-23853-y",
+        "note": "Solid biofuel burned in homes and elsewhere: about 767,000 outdoor air-pollution deaths in 2017 (20% of the total); fossil fuels 1.05 million (27%)."
+      },
+      "explainer": "Our judgment. Solid fuels burned at home are a large source of outdoor fine particles: McDuffie et al. attribute about 767,000 outdoor air-pollution deaths a year to solid biofuel, from roughly 2.5 to 3 billion tonnes of its CO₂ (traditional biomass, about 25 exajoules a year at about 110 tonnes of CO₂ per terajoule), about 2.6 deaths per 10,000 tonnes, against the 1.46 behind the site's fossil-fuel average. Charcoal gives off fewer particles than wood per meal, and Nairobi's air also carries traffic and dust. Best guess the average (1), 0.3 to 3."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "per_dollar",
+      "label": "Outdoor air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "fuel_share * fuel_smoke_factor",
+      "explainer": "The row the site's climate conversion reads (docs/normalization.md 2.5): the outdoor air-pollution deaths each of these tonnes avoids, as a multiple of the fossil-fuel average behind the shared rate. The share of the tonnes from fuel burned in homes times household charcoal's outdoor smoke per tonne."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Air-pollution deaths averted per tonne, counted directly by the evaluator (none here)",
+      "format": "small",
+      "value": 0,
+      "kind": "judgment",
+      "explainer": "A row every climate model has, which the site's conversion reads (docs/normalization.md 2.5). Giving Green counts no deaths, so 0; the deaths from smoke in the home are valued by age below, with the households' other gains, rather than here at the outdoor air-pollution ages."
+    },
+    {
+      "id": "methane_share",
+      "domain": "share",
+      "section": "per_dollar",
+      "label": "Share of these tonnes that are methane",
+      "format": "percent",
+      "value": {
+        "low": 0.06,
+        "best": 0.12,
+        "high": 0.28
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pennise et al. (2001), Emissions of greenhouse gases and other airborne pollutants from charcoal making in Kenya and Brazil, Journal of Geophysical Research 106(D20): 24143-24155",
+        "url": "https://doi.org/10.1029/2000JD000041",
+        "note": "Kilns in Kenya and Brazil: 32-62 g of methane per kg of charcoal produced. Earth-mound kilns in Ethiopia (Mulugeta et al. 2024, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11699203/): 87-131 g, 106 on average."
+      },
+      "explainer": "Traditional kilns give off methane as wood smoulders into charcoal: 32 to 62 g per kg of charcoal in Pennise et al.'s Kenyan and Brazilian kilns, about 1.3 kg of CO₂e at a 100-year warming potential of about 28 (0.9 to 1.7), out of the 10.5 kg Giving Green counts per kg of charcoal: about 12%. High end from Ethiopian earth-mound kilns (106 g, about 28%); low end the cleanest Kenyan kilns with little from the stove itself. The site's conversion values methane by its own, earlier warming and its ozone. Giving Green, like every evaluator, counts all its tonnes alike."
+    },
+    {
+      "id": "stoves_per_dollar",
+      "section": "households",
+      "label": "Additional stoves in use per dollar",
+      "format": "small",
+      "formula": "offset_money_to_stoves * (1 + $discount_rate) ^ -years_until_avoided / offset_cost_per_stove",
+      "explainer": "Giving Green's cost per additional stove, the share of the money that pays for stoves and the wait, as for the tonnes above."
+    },
+    {
+      "id": "stove_years_pv",
+      "section": "households",
+      "label": "Discounted years of use per stove",
+      "format": "number",
+      "unit": "years",
+      "formula": "pv($discount_rate, stove_lifetime_years, -1)",
+      "explainer": "The stove's years of use, each discounted from the end of that year at the site's rate, as the sheet discounts the tonnes."
+    },
+    {
+      "id": "household_size",
+      "domain": "positive",
+      "section": "households",
+      "label": "People in the household",
+      "format": "number",
+      "value": 4.73,
+      "kind": "observed",
+      "source": {
+        "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review 112(10): 3291-3330",
+        "url": "https://doi.org/10.1257/aer.20210766",
+        "cell": "Table 1",
+        "note": "Mean 4.73 (SD 2.08)."
+      },
+      "explainer": "The trial's households, whose fuel savings and income the rows below use."
+    },
+    {
+      "id": "household_income_per_week",
+      "domain": "positive",
+      "section": "households",
+      "label": "Household income (USD per week)",
+      "format": "usd",
+      "value": 47.79,
+      "kind": "observed",
+      "source": {
+        "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review 112(10): 3291-3330",
+        "url": "https://doi.org/10.1257/aer.20210766",
+        "cell": "Table 1",
+        "note": "Mean 47.79 (median 35); energy spending $8.60 a week, charcoal $5.65."
+      },
+      "explainer": "The trial's households live in four of Nairobi's lowest-income informal settlements; their income stands in for their consumption."
+    },
+    {
+      "id": "fuel_savings_per_household_year",
+      "domain": "positive",
+      "section": "households",
+      "label": "Money saved on charcoal per household per year (USD)",
+      "format": "usd",
+      "value": 119,
+      "kind": "observed",
+      "side_effect": "added",
+      "source": {
+        "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review 112(10): 3291-3330",
+        "url": "https://doi.org/10.1257/aer.20210766",
+        "cell": "Section IV.A",
+        "note": "'US$2.28 per week corresponds to US$119 per year: one month of income for the average respondent.' 50% of respondents say they spent it on more food, 23% on school fees."
+      },
+      "explainer": "A side effect of the offsets (the main chain is the tonnes): the household spends less on charcoal, $2.28 a week in the trial, still $2.50 a week a year later. The same 39% cut that gives Giving Green's 331 kg."
+    },
+    {
+      "id": "bought_fuel_share",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of the fuel saved that households would have bought",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Most of BURN's credited stoves are the Jikokoa, for charcoal, which households buy; some are the Kuniokoa, for wood, which rural households partly gather. Wood gathered and not bought saves time rather than money, not counted here. Best guess 80% (50% to 100%)."
+    },
+    {
+      "id": "savings_ln_gain_per_household_year",
+      "section": "households",
+      "label": "Fuel savings: rise in ln(consumption) a year, summed over the household",
+      "format": "number",
+      "formula": "ln(1 + fuel_savings_per_household_year * population_adj * bought_fuel_share / (household_income_per_week * 52)) * household_size",
+      "explainer": "Each person's consumption rises by the savings over the household's yearly income, summed over its members, the site's way of valuing a rise in income (units of value per ln(consumption)). Giving Green's population adjustment applies as it does to the tonnes."
+    },
+    {
+      "id": "cooking_hours_saved_per_day",
+      "domain": "positive",
+      "section": "households",
+      "label": "Cooking time saved per day (hours)",
+      "format": "number",
+      "unit": "hours",
+      "value": 0.9,
+      "kind": "observed",
+      "side_effect": "added",
+      "source": {
+        "title": "Berkouwer and Dean (2022), Credit, Attention, and Externalities in the Adoption of Energy Efficient Technologies by Low-Income Households, American Economic Review 112(10): 3291-3330",
+        "url": "https://doi.org/10.1257/aer.20210766",
+        "cell": "Table 4, column 2; Section IV.H",
+        "note": "'a decrease of 54 minutes per day', 'likely driven by a reduction in the time spent lighting charcoal'."
+      },
+      "explainer": "A side effect: the stove lights faster, so the cook (95% of them women in the trial) spends 54 minutes a day less cooking."
+    },
+    {
+      "id": "time_freed_share",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of the time saved that is freed for other use",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.4,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. The saving is mostly time spent waiting for the charcoal to light, which cooks may partly fill with other work; Berkouwer and Dean note evidence (Hussam et al. 2021) that people value time spent idling differently from time spent working. Berkouwer and Dean value the whole hour at the respondents' median earnings ($0.34 a day, about as much as the fuel savings). Best guess 40% (10% to 100%)."
+    },
+    {
+      "id": "working_hours_per_year",
+      "domain": "positive",
+      "section": "households",
+      "label": "Working hours in a year",
+      "format": "integer",
+      "unit": "hours",
+      "value": 2000,
+      "kind": "judgment",
+      "explainer": "An hour of time is valued at a year's consumption over a 2,000-hour working year, the method of the site's shared figure for water-fetching time (facts: water.time_saved_consumption_share)."
+    },
+    {
+      "id": "time_ln_gain_per_household_year",
+      "section": "households",
+      "label": "Time saved: rise in ln(consumption) a year, for the cook",
+      "format": "number",
+      "formula": "ln(1 + cooking_hours_saved_per_day * 365 * time_freed_share / working_hours_per_year)",
+      "explainer": "The cook's freed hours a year as a share of her working year, valued as that rise in her consumption."
+    },
+    {
+      "id": "kenya_hap_deaths",
+      "domain": "positive",
+      "section": "households",
+      "label": "Deaths from household air pollution in Kenya, 2023",
+      "format": "integer",
+      "value": {
+        "low": 21115,
+        "best": 25384,
+        "high": 29213
+      },
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Observatory, household air pollution attributable deaths (AIR_11), Kenya, 2023",
+        "url": "https://ghoapi.azureedge.net/api/AIR_11?$filter=SpatialDim%20eq%20'KEN'",
+        "note": "Both sexes, all causes: 25,384 (21,115-29,213); lower respiratory infections 15,683, stroke 4,545, ischaemic heart disease 3,557, COPD 1,178, lung cancer 421. DALYs 980,263 (AIR_15)."
+      },
+      "explainer": "Deaths from smoke of cooking with polluting fuels (wood, charcoal, dung, kerosene) in Kenya. The range is WHO's."
+    },
+    {
+      "id": "kenya_polluting_fuel_population",
+      "domain": "positive",
+      "section": "households",
+      "label": "People in Kenya cooking mainly with polluting fuels, 2023",
+      "format": "integer",
+      "value": 37851878,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Observatory, population with primary reliance on polluting fuels and technologies for cooking (PHE_HHAIR_POP_POLLUTING_FUELS), Kenya, 2023",
+        "url": "https://ghoapi.azureedge.net/api/PHE_HHAIR_POP_POLLUTING_FUELS?$filter=SpatialDim%20eq%20'KEN'",
+        "note": "37.85 million (28.55-45.93), 68.4% of the population; urban 6.11 million (37.4%)."
+      },
+      "explainer": "Everyone exposed to household air pollution, the people the deaths above come from."
+    },
+    {
+      "id": "hap_death_rate",
+      "section": "households",
+      "label": "Household air-pollution deaths per person a year, among those cooking with polluting fuels",
+      "format": "small",
+      "formula": "kenya_hap_deaths / kenya_polluting_fuel_population"
+    },
+    {
+      "id": "charcoal_exposure_vs_average",
+      "domain": "positive",
+      "section": "households",
+      "label": "Smoke risk of a household cooking on a charcoal stove, relative to Kenya's average polluting-fuel household",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Kenya's household air-pollution deaths are mostly in rural homes cooking on open wood fires; charcoal gives off far fewer fine particles than wood (though much carbon monoxide), and urban homes cook more often outside the living space. Best guess half the average risk (a quarter to the full average)."
+    },
+    {
+      "id": "hap_risk_cut",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of the household's smoke-related death risk the stove removes",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "source": {
+        "title": "Giving Green, BURN (2022): co-benefits",
+        "url": "https://www.givinggreen.earth/research/burn",
+        "note": "BURN's research: the Jikokoa cuts indoor PM2.5 and CO by 65%, the Kuniokoa smoke by 82%. Berkouwer and Dean: a 0.5 standard deviation improvement in self-reported health and respiratory symptoms, one month and one year after adoption."
+      },
+      "explainer": "A side effect, and our judgment. The stove burns 39% less charcoal, and BURN's tests find 65% less fine particles and carbon monoxide indoors; adopters report better respiratory health. But the risk of the diseases household smoke causes falls far less than the smoke itself at the high levels of solid-fuel kitchens (the exposure-response curves flatten), and randomised trials of improved biomass stoves, short of clean fuels, have mostly found little effect on pneumonia or other outcomes (Mortimer et al. 2017, Malawi). Best guess 15% (2% to 40%)."
+    },
+    {
+      "id": "hap_deaths_averted_per_household_year",
+      "section": "households",
+      "label": "Household air-pollution deaths averted per stove a year",
+      "format": "small",
+      "formula": "hap_death_rate * household_size * charcoal_exposure_vs_average * hap_risk_cut"
+    },
+    {
+      "id": "hap_share_under5",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of household air-pollution deaths under age 5",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "WHO Global Health Observatory, household air pollution attributable deaths and DALYs, Kenya, 2023",
+        "url": "https://ghoapi.azureedge.net/api/AIR_11?$filter=SpatialDim%20eq%20'KEN'",
+        "note": "980,263 DALYs over 25,384 deaths: 38.6 a death. Globally about 237,000 of 3.2 million household air-pollution deaths are of children under 5 (WHO)."
+      },
+      "explainer": "Our judgment, from the DALYs per death: WHO gives no age split for Kenya. 38.6 DALYs a death fits about a fifth of the deaths being young children's (about 88 years of life lost each) and the rest adults' strokes, heart disease, lung disease and pneumonia (about 25 each). 10% to 30%."
+    },
+    {
+      "id": "hap_share_5_14",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of household air-pollution deaths at ages 5 to 14",
+      "format": "percent",
+      "value": 0.02,
+      "kind": "judgment",
+      "explainer": "Our judgment: lower respiratory infections kill few school-age children; about the ambient air-pollution share's order (GBD)."
+    },
+    {
+      "id": "hap_share_15_49",
+      "domain": "share",
+      "section": "households",
+      "label": "Share of household air-pollution deaths at ages 15 to 49",
+      "format": "percent",
+      "value": 0.13,
+      "kind": "judgment",
+      "explainer": "Our judgment: lower respiratory infections (many HIV-related) and some strokes among younger adults; above the world's ambient air-pollution share (5%) because Kenya's population and its deaths are younger."
+    },
+    {
+      "id": "hap_share_50plus",
+      "section": "households",
+      "label": "Share of household air-pollution deaths at age 50 or older",
+      "format": "percent",
+      "formula": "1 - hap_share_under5 - hap_share_5_14 - hap_share_15_49"
+    },
+    {
+      "id": "uov_per_hap_death",
+      "section": "households",
+      "label": "Value of a household air-pollution death averted (units of value)",
+      "format": "number",
+      "formula": "(hap_share_under5 * @moral_weights.uov_per_death_under5 + hap_share_5_14 * @moral_weights.uov_per_death_age_5_14 + hap_share_15_49 * @moral_weights.uov_per_death_age_15_49 + hap_share_50plus * @moral_weights.uov_per_death_age_50_74) * $life_value_multiplier",
+      "explainer": "Each death valued at GiveWell's moral weight for its age band, like every death on the site, times the value of a life you set."
+    },
+    {
+      "id": "uov_per_stove",
+      "section": "households",
+      "label": "Households' gains per stove (units of value)",
+      "format": "number",
+      "formula": "(savings_ln_gain_per_household_year + time_ln_gain_per_household_year) * $uov_per_ln_consumption * stove_years_pv + hap_deaths_averted_per_household_year * stove_years_pv * uov_per_hap_death",
+      "explainer": "The fuel money and the cook's time, valued as rises in consumption, and the household air-pollution deaths averted, over the stove's discounted years of use. Illness short of death is not counted (see What isn't modelled)."
+    },
+    {
+      "id": "uov_bridged",
+      "section": "households",
+      "label": "Households' gains per dollar (units of value)",
+      "format": "small",
+      "unit": "uov",
+      "formula": "uov_per_stove * stoves_per_dollar"
+    },
+    {
+      "id": "tco2e_from_uov",
+      "section": "households",
+      "label": "Households' gains, in tonnes of CO₂e",
+      "format": "small",
+      "formula": "uov_bridged / (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly)",
+      "explainer": "The bridge between outcome units (docs/normalization.md 2.6): the households' gains in units of value, put into tonnes at what a tonne of these is worth on the site, so the headline counts each through its own unit's conversion."
+    },
+    {
+      "id": "tco2e_per_donor_dollar",
+      "section": "households",
+      "label": "Tonnes of CO₂e averted per dollar, with the households' gains",
+      "format": "small",
+      "unit": "t CO₂e per $",
+      "formula": "tco2e_per_dollar + tco2e_from_uov",
+      "explainer": "The tonnes per dollar plus the households' gains expressed in tonnes. The site turns these into years of healthy life through the deaths a tonne causes (\"Deaths caused by one more tonne of CO₂\") and its conversion. BURN is a company paying market wages, so no staff-pay step applies."
+    }
+  ],
+  "output": {
+    "row": "tco2e_per_donor_dollar",
+    "unit": "tco2e",
+    "label": "Tonnes of CO₂e averted per dollar, with the households' gains",
+    "native": {
+      "row": "cost_per_tonne",
+      "unit": "$ per tonne CO₂e"
+    }
+  }
+}

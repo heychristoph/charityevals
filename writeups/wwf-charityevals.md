@@ -7,8 +7,7 @@ Two things shape this figure:
 - Most of WWF-US's work keeps carbon in forests and grassland. On the site's scale, a tonne of CO₂ kept out of the air is worth little in healthy years.
 - WWF-US is one of many parties behind the deals, policies and company programmes. Governments, donors, companies and communities carry out the work and pay for most of it.
 
-The permanence deals (Project Finance for Permanence) give about a quarter of the result, grassland kept on Great Plains ranches about a third, protection policy about an eighth and companies' forests about a seventh. In the forest branches much of that is the species the forest holds, counted for their own sake at a value the reader sets, and the least grounded step, a small cut in pandemic risk from the forest kept. Mangroves, clean energy and the incomes of the people the mangrove project and the deals support give the rest.
-Nearly all of the result, about 94% at the default value of a species, is the species the land kept holds, counted for their own sake at a value the reader sets. By branch, the permanence deals (Project Finance for Permanence) give about two fifths of it, protection policy about a fifth, companies' forests and mangroves about a sixth each and grassland kept on Great Plains ranches under a tenth. Clean energy, the least grounded step (a small cut in pandemic risk from the forest kept) and the incomes of the people the mangrove project and the deals support give the rest.
+Nearly all of the result, about 90% at the default value of a species, is the species the land kept holds, counted for their own sake at a value the reader sets. By branch, the permanence deals (Project Finance for Permanence) give about two fifths of it, protection policy and companies' forests about a fifth each, grassland kept on Great Plains ranches about a tenth and mangroves about 9%. Clean energy, the least grounded step (a small cut in pandemic risk from the forest kept) and the incomes of the people the mangrove project and the deals support give the rest.
 
 Every programme is modelled from the research on that kind of work, using WWF-US's own spending and the reach it reports. None is measured against a comparison group, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -52,7 +51,7 @@ The cost is all of WWF-US's programme spending with its overhead, {{row:cost_tot
 
 ### What drives the result
 
-At the defaults the permanence deals give about a quarter of the result, the Great Plains grasslands about a third, protection policy about an eighth, companies' forests about a seventh and the mangroves about a tenth; clean energy and the mangrove project's livelihoods a few percent together; the deals' and conservancies' incomes and the schools almost nothing.
+At the defaults the permanence deals give about two fifths of the result, protection policy and companies' forests about a fifth each, the Great Plains grasslands about a tenth and the mangroves about 9%; clean energy and the mangrove project's livelihoods a few percent together; the deals' and conservancies' incomes and the schools almost nothing.
 
 The biggest swings:
 
@@ -91,6 +90,8 @@ Built with the build-cea skill on 2026-11-27 as one item of a parallel batch, in
 Together these moved the result from 1.7e-4 to 1.2e-4 years per $1,000.
 
 A verification round (audit-r2.md) found 1 medium and 2 low findings, all fixed. The medium: the loss-rate calibration used ARPA for Life's 6 of 60 million new hectares, while ARPA's 104 million tonnes cover the whole programme since 2003, which created about 25 million. The rate is now 0.06% (0.03-0.3%). The lows: the mangrove livelihoods read the deals' livelihood evidence row, and storm protection is counted in one unmodelled-benefits row only. The result moved to 1.1e-4.
+
+On 10 December 2026 the mangrove branch's species moved from the tropical-forest richness figure (3.5 times average land) to a new shared mangrove figure (1.2, 0.5-3.5; `nature.richness_mangrove_vs_average`), built from the land vertebrates found only in mangroves (Luther & Greenberg 2009): mangroves are a biome of their own, poorer in species found nowhere else than tropical forest. The result fell by about 9%, and the shares above are restated. The same day a check of that figure (Wetlands International's audit round 2) found it divided mangroves' species by their share of natural land, while the tropical-forest and temperate figures divide by all land; on the same base it is 2.0 (0.8-3.5). The result rose by about 3%, and the mangroves' share from about 6% to 9%.
 
 The build added two shared facts that every forest-protection model now reads: the protected-area effect (`climate.protected_area_forest_loss_cut`) and the weight of better management of an existing protected area (`climate.improved_management_weight`).
 
