@@ -3,6 +3,205 @@
   "label": "Puerto Rico",
   "rows": [
     {
+      "id": "consumption_per_person_2024",
+      "domain": "positive",
+      "label": "Household consumption per person, Puerto Rico, 2024 (current US$)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 30344,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, World Development Indicators: households and NPISHs final consumption expenditure (NE.CON.PRVT.CD) ÷ population (SP.POP.TOTL), Puerto Rico, 2024",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD?locations=PR",
+        "quote": "NE.CON.PRVT.CD 2024: 97,177,600,000; SP.POP.TOTL 2024: 3,202,521",
+        "note": "https://api.worldbank.org/v2/country/PRI/indicator/NE.CON.PRVT.CD?format=json&date=2021:2024 and https://api.worldbank.org/v2/country/PRI/indicator/SP.POP.TOTL?format=json&date=2021:2024; 97.1776e9 / 3,202,521 = 30,344. The Puerto Rico Planning Board's figure for fiscal 2024 is close: personal consumption expenditure $95,626.3 million at current prices (Oficina de Gerencia y Presupuesto, Economía de Puerto Rico 2024 al 2026, Tabla 2).",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "What an average person in Puerto Rico consumes in a year by the national accounts. Puerto Rico has no consumption survey on the US Consumer Expenditure Survey's scale; models put it on the survey scale the site uses for the United States (docs/normalization.md 2.14) by the US ratio of survey to national-accounts consumption, @united_states.ce_expenditure_per_person_2024 / @united_states.consumption_per_person_2024 (0.56), about $17,000 a person."
+    },
+    {
+      "id": "electricity_customers",
+      "domain": "positive",
+      "label": "Electricity customers in Puerto Rico",
+      "unit": "customers",
+      "format": "integer",
+      "value": 1500000,
+      "kind": "observed",
+      "source": {
+        "title": "U.S. Energy Information Administration (2025), Even without hurricanes, customers in Puerto Rico lose about 27 hours of power per year (Today in Energy, 13 August 2025)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65925",
+        "retrieved": "2026-12-10",
+        "quote": "In September 2022, Hurricane Fiona left all 1.5 million electricity customers in Puerto Rico without power."
+      },
+      "explainer": "Customer accounts of the island's one grid (LUMA Energy's transmission and distribution system), homes and businesses."
+    },
+    {
+      "id": "electricity_sales_mwh_2021",
+      "domain": "positive",
+      "label": "Electricity sold to customers in Puerto Rico, 2021 (MWh)",
+      "unit": "MWh / year",
+      "format": "integer",
+      "value": 16457112,
+      "kind": "observed",
+      "source": {
+        "title": "U.S. Energy Information Administration, Electric Power Annual, Table 12.2: Puerto Rico, sales of electricity to ultimate customers by sector, 2015 through 2025",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_12_02.html",
+        "quote": "2021 ... All Sectors 16,457,112.00 (megawatthours); 2023 17,169,139.00; 2024 17,781,142.00",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The same year as the greenhouse-gas inventory's power-sector emissions (power_tco2e_2021), so the two give the tonnes per MWh sold (about 1.14, losses on the wires included)."
+    },
+    {
+      "id": "power_tco2e_2021",
+      "domain": "positive",
+      "label": "Greenhouse gases from Puerto Rico's power supply, 2021 (t CO₂e)",
+      "unit": "t CO₂e / year",
+      "format": "integer",
+      "value": 18700000,
+      "kind": "observed",
+      "source": {
+        "title": "Applied Economics Clinic for the Puerto Rico Department of Natural and Environmental Resources (2023), Puerto Rico 2019 and 2021 Greenhouse Gas Inventory Report, p. 21",
+        "url": "https://www.drna.pr.gov/wp-content/uploads/2023/07/Puerto-Rico-2019-and-2021-Greenhouse-Gas-Inventory-Report-English.pdf",
+        "quote": "Providing Puerto Rico's households and businesses with electricity, the Power Supply sector results in more than half of all economy-wide greenhouse gas emissions: 18.4 MMT CO2e in 2019 and 18.7 MMT CO2e in 2021 ... Eighty percent of Puerto Rico's total 2021 Power Supply sector emissions came from the combustion of coal, distillate fuel oil (sometimes also called diesel) and residual fuel oil; the remaining 20 percent came from natural gas combustion.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The inventory the Department published in July 2023 under a court order (El Puente v. DRNA, the mandamus of 2022); AR6 warming potentials."
+    },
+    {
+      "id": "total_tco2e_2021",
+      "domain": "positive",
+      "label": "Puerto Rico's greenhouse-gas emissions, all sectors, 2021 (t CO₂e)",
+      "unit": "t CO₂e / year",
+      "format": "integer",
+      "value": 34300000,
+      "kind": "observed",
+      "source": {
+        "title": "Applied Economics Clinic for the Puerto Rico Department of Natural and Environmental Resources (2023), Puerto Rico 2019 and 2021 Greenhouse Gas Inventory Report, executive summary",
+        "url": "https://www.drna.pr.gov/wp-content/uploads/2023/07/Puerto-Rico-2019-and-2021-Greenhouse-Gas-Inventory-Report-English.pdf",
+        "quote": "Puerto Rico's greenhouse gas emissions totaled 33.4 MMT CO2e in 2019 and 34.3 MMT CO2e in 2021",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Net of forest sequestration; power supply is 52% of it, transport about a quarter."
+    },
+    {
+      "id": "power_smoke_factor",
+      "domain": "positive",
+      "label": "Air-pollution deaths per tonne cut in Puerto Rico's power plants, relative to the fossil-fuel average",
+      "format": "number",
+      "value": {
+        "low": 0.013,
+        "best": 0.04,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Applied Economics Clinic for the Puerto Rico Department of Natural and Environmental Resources (2023), Puerto Rico 2019 and 2021 Greenhouse Gas Inventory Report, p. 21",
+        "url": "https://www.drna.pr.gov/wp-content/uploads/2023/07/Puerto-Rico-2019-and-2021-Greenhouse-Gas-Inventory-Report-English.pdf",
+        "quote": "Eighty percent of Puerto Rico's total 2021 Power Supply sector emissions came from the combustion of coal, distillate fuel oil (sometimes also called diesel) and residual fuel oil; the remaining 20 percent came from natural gas combustion.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment between the shared figures for US power: the US mix (@climate.us_power_smoke_factor, 0.013, mostly gas) and US coal plants (@climate.us_coal_power_smoke_factor, 0.067). Puerto Rico's tonnes are 80% coal and fuel oil, residual oil being as sulphurous as coal, burnt in coastal plants beside towns (San Juan, Palo Seco, Aguirre, Guayama). 0.04 (0.013, the US mix, to 0.1, above coal for the oil plants' density of people)."
+    },
+    {
+      "id": "outage_hours_per_customer_year",
+      "domain": "positive",
+      "label": "Hours without power a Puerto Rico customer has in a typical year, major events included (Maria-scale collapses left out)",
+      "unit": "hours / customer / year",
+      "format": "number",
+      "value": {
+        "low": 55,
+        "best": 80,
+        "high": 130
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "U.S. Energy Information Administration (2025), Even without hurricanes, customers in Puerto Rico lose about 27 hours of power per year (Today in Energy, 13 August 2025)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65925",
+        "retrieved": "2026-12-10",
+        "quote": "customers in Puerto Rico experienced on average 27 hours of power grid interruptions per year between 2021 and 2024 ... On average in 2024, customers in Puerto Rico went without electricity for more than 73 hours, of which 43 hours were attributed to major events such as hurricanes ... The average customer in Puerto Rico experienced almost 200 hours of electricity interruptions that year [2022]",
+        "note": "EIA, Today in Energy, 10 August 2026 (https://www.eia.gov/todayinenergy/detail.php?id=67926): in 2025 an average of 36 hours of interruptions not caused by major events, and major events added 23 hours."
+      },
+      "explainer": "Our judgment from EIA's figures: 2022, almost 200 hours (Hurricane Fiona); 2024, 73; 2025, 59; outside major events 27 a year in 2021-2024 and 36 in 2025. A five-year average with one Fiona in it is about 80 hours (55 if storms are rarer, 130 if Fiona-sized events come every three or four years). Maria-scale collapses of months are a separate fact (grid_collapse_*)."
+    },
+    {
+      "id": "outage_cost_per_customer_hour",
+      "domain": "positive",
+      "label": "Direct cost of an hour without power to a Puerto Rico customer (US$)",
+      "unit": "usd / customer-hour",
+      "format": "usd",
+      "value": {
+        "low": 14,
+        "best": 28,
+        "high": 45
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Baik, LaCommare, Larsen et al. (2025), Estimates of the Economic Impacts of Long-Duration, Widespread Power Disruptions in Puerto Rico, Lawrence Berkeley National Laboratory, executive summary",
+        "url": "https://www.osti.gov/servlets/purl/2544253",
+        "quote": "We estimate that a territory-wide power outage may cost customers $1, $5 and $29 billion during one-, 14-, and 30-day interruptions, respectively. However, these are lower-bound estimates because our study focused on direct economic costs",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "A territory-wide day costs $1 billion: $1e9 ÷ (24 hours × 1.5 million customers) = $28 a customer-hour, mostly businesses' losses (residential customers' median willingness to pay to avoid a one-day outage was $15). Shorter outages cost less per hour once backup generators (over half of customers) are counted, unplanned ones more: $14 to $45."
+    },
+    {
+      "id": "outage_cost_welfare_share",
+      "domain": "share",
+      "label": "Share of the reported direct cost of outages that is a real loss of consumption",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Baik, LaCommare, Larsen et al. (2025), Estimates of the Economic Impacts of Long-Duration, Widespread Power Disruptions in Puerto Rico, Lawrence Berkeley National Laboratory, executive summary",
+        "url": "https://www.osti.gov/servlets/purl/2544253",
+        "quote": "Damage to equipment and material were consistently reported as cost drivers for both the SMNR and LNRP groups for shorter duration outages, while lost revenue, especially for LNRP customers, grew significantly with longer duration outages.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment. Businesses report lost revenue, part of which is made up later or moves to firms that kept power, and gross revenue exceeds the value added lost; equipment damage and spoiled goods are real losses, and the study leaves out indirect losses and health. 70% (40% to 100%)."
+    },
+    {
+      "id": "grid_collapse_annual_chance",
+      "domain": "share",
+      "label": "Chance in a year of a Maria-scale collapse of Puerto Rico's grid (months without power for most of the island)",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.04,
+        "high": 0.08
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kishore et al. (2018), Mortality in Puerto Rico after Hurricane Maria, New England Journal of Medicine 379:162-170",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMsa1803972",
+        "quote": "On average, households went 84 days without electricity, 68 days without water, and 41 days without cellular telephone coverage after the hurricane and until December 31, 2017.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment: hurricanes of category 4 or 5 struck Puerto Rico in 1928, 1932 and 2017 (about one in 33 years); warming makes the strongest storms more frequent and the grid remains fragile (Fiona, a category 1 storm, blacked out the whole island in 2022, but for weeks). 4% a year (2% to 8%)."
+    },
+    {
+      "id": "grid_collapse_outage_cost_usd",
+      "domain": "positive",
+      "label": "Direct cost to customers of a Maria-scale collapse of the grid (US$)",
+      "unit": "usd",
+      "format": "usd",
+      "value": {
+        "low": 29000000000,
+        "best": 50000000000,
+        "high": 100000000000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Baik, LaCommare, Larsen et al. (2025), Estimates of the Economic Impacts of Long-Duration, Widespread Power Disruptions in Puerto Rico, Lawrence Berkeley National Laboratory, executive summary",
+        "url": "https://www.osti.gov/servlets/purl/2544253",
+        "quote": "We estimate that a territory-wide power outage may cost customers $1, $5 and $29 billion during one-, 14-, and 30-day interruptions, respectively.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment from the study's cost curve: $29 billion for 30 days territory-wide, the floor; after Maria households went 84 days without power on average (Kishore et al. 2018), with power back for 65% by the end of January 2018, so the cost of such a collapse is higher, $50 billion ($29 billion to $100 billion). Only the cost of the lost power, not the storm's other damage."
+    },
+    {
       "id": "acs_per_capita_income_2020_2024",
       "domain": "positive",
       "label": "Income per person, Puerto Rico, 2020-2024 (American Community Survey, US$)",
@@ -70,6 +269,44 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "The deaths above the expected number in the months the grid was down after Hurricane María, which left the whole island without power for months (Puerto Rico's longest blackout). The anchor for the deaths a grid collapse brings, of which loss of power at home is a part."
+    },
+    {
+      "id": "grid_collapse_death_share",
+      "domain": "share",
+      "label": "Share of a Maria-scale hurricane's excess deaths caused by the months without power",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kishore et al. (2018), Mortality in Puerto Rico after Hurricane Maria, New England Journal of Medicine 379:162-170",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMsa1803972",
+        "quote": "In our survey, interruption of medical care was the primary cause of sustained high mortality rates in the months after the hurricane, a finding consistent with the widely reported disruption of health systems",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment. The power loss drove much of the interrupted care (respiratory equipment needing electricity was the second most reported problem, 9.5% of households; closed facilities, no water, no refrigeration of medicines), but roads, telephones, water and damaged homes failed with it. 50% (30% to 80%)."
+    },
+    {
+      "id": "grid_collapse_death_share_50plus",
+      "domain": "share",
+      "label": "Share of excess deaths after a Maria-scale grid collapse at age 50 or older",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "George Washington University, GW Today (28 August 2018), GW Researchers: 2,975 Excess Deaths Linked to Hurricane Maria (the Milken Institute School of Public Health study the government adopted as the official count)",
+        "url": "https://gwtoday.gwu.edu/node/9876",
+        "retrieved": "2026-12-10",
+        "quote": "Certain groups—those in lower-income areas and the elderly—faced the highest risk. ... The study found that older, male Puerto Ricans had a risk of death that was 35 percent higher than expected."
+      },
+      "explainer": "Our judgment: the excess was concentrated among older people with chronic conditions, as most deaths in Puerto Rico are; 85% at 50 or older (70% to 95%), the rest at 15 to 49."
     },
     {
       "id": "residential_price_per_kwh_2026",
