@@ -6,9 +6,9 @@ Rules 0.15.2 → 0.15.3 (minor); 48 receipts moved to 0.15.3, the 3 to verify st
 
 ## Verification list
 
-- [ ] **80000-hours-charityevals**: rule talent-to-labs moved the headline 0.2418 → 0.2644 (+9.3%); rows changed: value_destinations, moved_dollar_value, prior_dollar_value, moved_dollar_net_value +9. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
-- [ ] **consultants-for-impact-charityevals**: rule talent-to-labs moved the headline 1.104 → 1.157 (+4.7%); rows changed: value_destinations, moved_dollar_value, prior_dollar_value, moved_dollar_net_value +9. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
-- [ ] **high-impact-professionals-charityevals**: rule talent-to-labs moved the headline 2.853 → 2.898 (+1.6%); rows changed: value_destinations, moved_dollar_value, moved_dollar_net_value, moved_value +7. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
+- [x] **80000-hours-charityevals**: rule talent-to-labs moved the headline 0.2418 → 0.2644 (+9.3%); rows changed: value_destinations, moved_dollar_value, prior_dollar_value, moved_dollar_net_value +9. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
+- [x] **consultants-for-impact-charityevals**: rule talent-to-labs moved the headline 1.104 → 1.157 (+4.7%); rows changed: value_destinations, moved_dollar_value, prior_dollar_value, moved_dollar_net_value +9. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
+- [x] **high-impact-professionals-charityevals**: rule talent-to-labs moved the headline 2.853 → 2.898 (+1.6%); rows changed: value_destinations, moved_dollar_value, moved_dollar_net_value, moved_value +7. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
 
 ## Before and after
 
