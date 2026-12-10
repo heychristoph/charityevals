@@ -24,7 +24,7 @@ The model has two branches.
 - **Research and policy engagement**, valued as typical AI safety work. About a fifth of it is about US competitiveness and ordinary national security rather than catastrophes; it counts as a share of other benefits. None of the measures it worked on had become law or rule by the end of 2025, so there is no policy-win branch.
 - **The fellowship.** It counts the fellows who go on to work on AI risk because of it (20%), the years they stay (5), and the fellowship's share among those who trained the same people (all of it at the default: no other programme is known to have trained the same fellows). The employers who pay for the alumni's work are not in that share: their work is mobilised, and the site's one mobiliser setting covers it.
 
-The fellowship gives most of the result (about 85% at the defaults, as a share of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result), the research and policy work the rest. Each adjustment is set branch by branch and weighted by the healthy years each branch gives:
+The fellowship gives most of the result (about 85% at the defaults), the research and policy work the rest. Each adjustment is set branch by branch and weighted by the healthy years each branch gives:
 
 | Adjustment | Research | Fellowship |
 |---|---|---|
@@ -38,12 +38,11 @@ Side effects: other benefits +10% (national-security work short of catastrophe, 
 
 At the end of 2025 about two years of spending was set aside for IAPS, and it has grown since. The next dollar counts at 38.5% of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for IAPS over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at IAPS's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of IAPS's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Leaving them out lowers the result.
 
 ### What drives the result
 
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
+The fellowship gives most of the result, so the share of fellows who go on to work on AI risk because of it ({{range:fb_share_working}}) matters most, after the shared AI catastrophe chance and Rethink's cut per dollar.
 
 ### Biggest uncertainties
 
@@ -61,7 +60,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. The first audit round found no high-severity problem. It raised the share of work counted as misuse from 15% to 20%, since two of the year's eight major items are cyber work. It also corrected the fellowship's source and narrowed the range of the sponsor's central costs so none are counted twice. Two verification rounds checked the changes. A later round (credit rule 2.24) took the employers out of the fellowship's pro-rata share and re-checked the branch shares. The audit rounds are in audits/institute-for-ai-policy-and-strategy-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 6).
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision).
 
 ### Sources
 

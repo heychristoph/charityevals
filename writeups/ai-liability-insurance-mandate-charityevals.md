@@ -36,7 +36,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 62% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
-| Staff who go on to other AI-safety jobs | modelled, capped | 20% | the site's family rule (9 December 2026): the career uplift the job causes only, at this model's own mix of work, capped at 30% (10% to 50%) of the value without it |
+| Staff who go on to other AI-safety jobs | left out | 20% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
 | Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
@@ -69,7 +69,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
   - *The site's missing-data discount* ({{row:missing_data_adj}}, 10% to 100%): nothing here is measured, so the result is multiplied by it, a shared setting readers can move.
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event; a campaign that closes wins nothing. The chance of enactment is a separate event.
   - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from a mandate that comes with a liability cap of {{row:hazard_harm_share}}, and from moral hazard and cheaper cover of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years.
-  - *Staff alumni, capped.* People employed over the span ({{row:fb_staff_people}}) go on to other AI-safety work. Only the extra field work the job causes counts ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), valued at this model's own mix of work, and the route is capped at {{row:alumni_cap_share}} of the model's value without it, so it counts {{row:alumni_cap_factor}} of its uncapped size.
+  - *Staff who move on.* The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026).
 
 ### What drives the result
 
@@ -78,7 +78,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 - The chance a mandate is enacted within five years, {{range:pol_p_success}}.
 - Whether it arrives with a liability cap, {{range:hazard_harm_share}} of the modelled value.
 - The share of the credit that is this charity's, {{range:pol_counterfactual_adj}} for what no one else would have brought about, against others' resources, {{range:others_resources_musd}} million dollars.
-- The missing-data discount, {{row:missing_data_adj}} (10% to 100%), and the staff-alumni cap, {{row:alumni_cap_share}} (10% to 50%).
+- The missing-data discount, {{row:missing_data_adj}} (10% to 100%).
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
 ### Biggest uncertainties
@@ -91,7 +91,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs, beyond the cap.** Counted only as the career uplift, capped. Their later work is credited to their next employers' models.
+- **Staff who go on to other AI-safety jobs.** Left out for every charity (owner decision of 10 December 2026); counting them would raise the result. Their later work is their next employer's, counted in that employer's model.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: victims of everyday AI harm compensated, the requirement copied elsewhere.
 - **Harms in the hazard and speed-up shares**: a mandate that comes with a liability cap or a safe harbour ({{row:hazard_harm_share}}), and moral hazard and cheaper cover ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 - **Left out:** insurers' audit demands (credited to the audit work's own model), politicisation of AI liability (about ±3%), and smaller AI disasters (killing fewer than a tenth of people): no published forecast, so not counted.
@@ -108,12 +108,11 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Credit and counterfactual | our judgments | a priced list of non-adopter co-advocates; the substitutes named above; no study of a new advocacy group's marginal effect |
 | Budget | ours | roles at BLS medians; early Form 990s: the Center for AI Policy spent $301,463 in 2023, its first year, and the Center for AI Safety Action Fund $139,139 in 2023 and $2,394,762 in 2024 |
 | Harms (cap, moral hazard) | our judgments | Price-Anderson, Illinois SB 3444, the cyber record |
-| Staff-alumni uplift and cap | the site's family rule, judgments | no measure for a nonprofit's staff |
 | Chance the charity survives and the scale a survivor reaches | the site's shared figures | no evidence found that moves them for a small team, so the shared figure is kept |
 
 ### How this model was checked
 
-Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template's policy-win branch, as the advocacy alternative to the AI risk insurance data idea, from the owner's change list. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and reads no other model's result. Every source was fetched where the page could be reached; the papers' abstracts were read and paraphrased, and the Rhode Island bill's page (HTTP 403) is taken from a search summary, to check against the page. Staff alumni are counted by the site's new family rule (9 December 2026: counterfactual uplift, capped); verification audit pending. Independent audit pending.
+Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template's policy-win branch, as the advocacy alternative to the AI risk insurance data idea, from the owner's change list. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and reads no other model's result. Every source was fetched where the page could be reached; the papers' abstracts were read and paraphrased, and the Rhode Island bill's page (HTTP 403) is taken from a search summary, to check against the page. The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity). Independent audit pending.
 
 ### Sources
 

@@ -27,7 +27,7 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 | Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 2.9% | +5% |
 | Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.3% | −7% |
 | Harm: fellows push AI acceleration and race framing | own row | 2.9% | counted in healthy years (speedup_dalys), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work |
-| Staff who go on to other jobs in the field | modelled | 3.9% | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
+| Staff who go on to other jobs in the field | left out | 3.9% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 | Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.4% each | small in 2024 |
 | Privately paid staff shaping policy in their funders' interest | left out | 0.96% | no unit prices it |
 | Displacing whoever else would have filled the alumni's later roles | left out | 13% | about −21% of the result; not counted in any field-building model of the family until a proposal (2026-12-03, field-building displacement) adds it family-wide |
@@ -59,13 +59,11 @@ Funging by large funders is 1, counted once in the next-dollar figure. Side effe
 
 Horizon ended 2024 with net assets of $19.9 million, about 3.8 years of that year's spending, after a $7.8 million surplus. It grew fast in 2025, so the reserve is perhaps two years of its new spending, but money is not its main constraint. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for Horizon over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at the same mix of AI and pandemic work as its fellows, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff alumni.** The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026). Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
 The biosecurity fellows give most of the result, both their placements and their later careers. The AI fellows' part rests mostly on how much of their work is against misuse, which Rethink Priorities' figures value far above other AI work.
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -91,7 +89,7 @@ Founders Pledge (2024) and Coefficient Giving's AI policy team (2026), which fun
 
 The model was built from the catastrophic-risk template from Horizon's Form 990 for 2024, its fellows roster and its own outcome counts. Round 1 of the independent audit found two high issues. The counterfactual step had been used for a second question, whether someone else would have filled the fellows' roles, which no other model of the family asks and which the placement value already nets out; it was set back to the template's meaning, and displacement is now listed as left out, pending a proposal to add it to every field-building model at once. The fellows' later careers had been counted from the year of the spending; they are now discounted for the placement they follow. The round also narrowed how far the fellows' work may beat or trail a typical project to 1 (0.6 to 1.6), since it had no reference class, and corrected the story sentence, which had shown deaths before any adjustment. Together these raised the result by about a sixth. Round 2 found that the proposal the displacement route pointed to didn't cover this family; a new one now does, and some stale text was corrected. Round 3 passed, with three low findings fixed without changing the result. Independent audits are in audits/horizon-institute-for-public-service-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); the earlier staff-alumni verification round no longer applies to the result.
 
 ### Sources
 

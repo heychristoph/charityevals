@@ -32,7 +32,7 @@ Each branch then takes the share that wouldn't have happened anyway (40-60%) and
 
 ### What drives the result
 
-The result is a small net harm: funders' giving counts for what it gains over an ordinary charity, and on the site's values the climate portfolio (the charities the Giving Green Fund paid) does less, so steering money there loses more than companies' changes add. The biggest swings are how much giving follows its guidance, the shared multiple for an ordinary charity against the ranked ones, and Drawdown's share of the work behind a funder's choice.
+The result is small: funders' giving counts only for what it gains over an ordinary charity, valued at the site's live results for the climate portfolio (the charities the Giving Green Fund paid) against an ordinary climate charity, so the gain is thin and can turn negative within the ranges. The biggest swings are how much giving follows its guidance, the shared multiple for an ordinary charity against the ranked ones, and Drawdown's share of the work behind a funder's choice.
 
 ### Biggest uncertainties
 

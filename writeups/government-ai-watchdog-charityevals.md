@@ -37,7 +37,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Harm: slower adoption of useful government AI | left out | under 1% | small, no anchor |
 | Version: a European watchdog | ruled out | — | lower: the AI Act exempts national-security systems |
 | Version: audits of who can steer an AI inside the companies (Catalyze Impact's other example) | ruled out | — | another idea on the site |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
+| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 
 **The version modelled.** A US watchdog of frontier AI in national security and the executive, the source's own example. A European version sees least where power could concentrate, since the AI Act exempts national-security systems; audits of the companies' side are their own idea on the site. The nuclear slice is part of the modelled programme, not another version: the watchdog already covers the military, and AI in nuclear command and control is its highest-stakes deployment.
 
@@ -61,7 +61,7 @@ The same register reaches a second risk. AI is entering nuclear command, control
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: good for everyday harms of government AI the same work exposes ({{row:unmodelled_benefits_adj}}), and harms: a register read as complete when the classified systems are missing, and pressure read as ceding ground to rivals ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years); details that help adversaries, and a watchdog read as partisan hardening the secrecy it works against ({{row:hazard_harm_share}}).
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026): no evaluator counts them, and counting them for some causes only would favour those causes. Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
@@ -72,11 +72,9 @@ Nearly all of the result at the defaults comes from the small slice of the work 
 - how much difference the register and investigations make against a typical project ({{row:watchdog_uptake_adj}}, from 0.15 to 2), which moves both slices;
 - the share of the nuclear work no one else would do ({{row:nuclear_counterfactual_adj}}, from 15% to 50%).
 
-The power-concentration work, most of the budget, adds only a little: the chance of an AI catastrophe, the shared share of a power grab's harm that comes as a counted catastrophe ({{row:power_catastrophe_share}}, from 5% to 45%) and the uplift for systems that apply force ({{row:force_systems_uplift}}, from 1 to 2) move the result little. None of the work counts as work against weapons or cyber misuse; counting 5% of the AI work at the misuse figures would raise the result by about 40%.
+The power-concentration work, most of the budget, adds only a little: the chance of an AI catastrophe, the shared share of a power grab's harm that comes as a counted catastrophe ({{row:power_catastrophe_share}}, from 5% to 45%) and the uplift for systems that apply force ({{row:force_systems_uplift}}, from 1 to 2) move the result little. None of the work counts as work against weapons or cyber misuse; counting 5% of the AI work at the misuse figures would raise the result by about 50%.
 
 About one draw in five of the simulation is zero: the new charity closes.
-
-The staff alumni route adds about 30% to the result (0.0325 to 0.0434 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -94,14 +92,14 @@ The staff alumni route adds about 30% to the result (0.0325 to 0.0434 years of h
 - The companies' controls on training (secret loyalties): another idea's work, left out here so that nothing counts twice.
 - Everyday harms of government AI (benefits, immigration, policing errors) are in the benefits share; adversaries helped, politicisation and false completeness are in the harm shares.
 - The founders' and funders' alternatives are not subtracted, as for every charity on the site.
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs** are not counted (owner decision of 10 December 2026, as for every charity); their later work is credited to their next employers' models. Leaving them out lowers the result.
 - Slower adoption of useful government AI: a small harm, no anchor, left out.
 
 ### How this model was checked
 
 Built with the build-idea-cea skill on the catastrophic-risk template plus the shared idea rows; the research was done by the builder, without a separate research subagent. The independent audit (audit-cea, idea models) ran in round 1 and found no high, three medium and seven low findings. The share of the work no one else would do went from 50% to 40%, after naming four groups that already track parts of the register (the Revolving Door Project's deployment tracker, Tech Inquiry, Public Citizen's request on Grok, The Intercept's lawsuit for the CDAO contracts). The credit share went from 60% to 70%, so that groups doing the same work on their own are taken out once, in that counterfactual share, and not again. The share of a power grab's harm that comes as a counted catastrophe became one shared figure (20%, from 5% to 45%), with this model's case for systems that apply force as a separate ranged step (1.25, from 1 to 2). Among the lows, the designation of Anthropic is now cited to Nextgov, a second small watchdog's accounts anchor the budget, and the harm shares say that only their sign is firm. Together these lowered the result about 7%. Round 2, a scoped verification of those fixes, passed with no high or medium finding. A later, independent review of the routes by which the work could do good found one the model missed: AI in nuclear command, control and early warning, part of the military deployments the watchdog already follows. It is now a nuclear slice of the work, valued at the nuclear figures, which raised the result many times over. Round 3 of the audit checked that change and found one medium: the share of the nuclear work no one else would do left out that human control of launch decisions is already US policy and law (the 2022 Nuclear Posture Review, section 1638 of the FY2025 defence act, the Biden–Xi statement and its 2026 reaffirmation) and that Encode and the Arms Control Association already press and track it. It is now 30% (15% to 50%), down from 40%, which lowered the result by about a quarter, to {{result}}; the lows (the source article's title, the access factor read against the watchdog's other classified work) were fixed too. Round 4, a scoped verification of those fixes, passes with no high or medium finding.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 6).
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision, as for every charity); the verification round of 9 December 2026 was done (audit round 6).
 
 ### Sources
 

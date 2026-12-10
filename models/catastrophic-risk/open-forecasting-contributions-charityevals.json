@@ -214,7 +214,7 @@
       },
       {
         "op": "× {result / (1000 * deaths_averted * total_adj / cost_total * donor_cost_share)}",
-        "text": "years of healthy life for each: the future kept, less new risks, plus the staff who go on to other AI-safety work (capped)"
+        "text": "years of healthy life for each: the future kept, less new risks"
       },
       {
         "total": "result|y",
@@ -412,11 +412,11 @@
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's staff, then their later employers",
-      "outcome": "AI catastrophe risk lowered by the staff alumni's added later work (typical AI-safety work-years)",
+      "outcome": "AI catastrophe risk lowered (staff who later do AI-safety work elsewhere)",
       "sign": "good",
-      "share": 0.231,
+      "share": 0,
       "decision": "left-out",
-      "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
+      "overlap": "Not counted. Their later work is their next employer's model's, if at all.",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     },
     {
@@ -1957,7 +1957,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "The grant pays engineers at an existing platform that decides the question set and distribution: it may drop the work, close it or put it behind a paywall. Reasons for doubt: Metaculus now sells a paid AI forecaster (Autocast, launched 2 December 2026) that a capped free API would compete with; AIRO is funded by one funder (Coefficient Giving) and run as a dashboard with no stated API. Reasons for trust: AIRO's code is already public under the MIT licence and the host chose the work; a funded grant has terms. 70%, our judgment, no comparable found; 30% to 90%. Applied on the open-source and funders' branches (os_evidence_adj, fb_credit_share), not on the staff alumni. It sits beside the shared new-project success step (success_adj), which the site requires for any not-yet-proven project and which stays: together they may overlap a little, which errs low."
+      "explainer": "The grant pays engineers at an existing platform that decides the question set and distribution: it may drop the work, close it or put it behind a paywall. Reasons for doubt: Metaculus now sells a paid AI forecaster (Autocast, launched 2 December 2026) that a capped free API would compete with; AIRO is funded by one funder (Coefficient Giving) and run as a dashboard with no stated API. Reasons for trust: AIRO's code is already public under the MIT licence and the host chose the work; a funded grant has terms. 70%, our judgment, no comparable found; 30% to 90%. Applied on the open-source and funders' branches (os_evidence_adj, fb_credit_share). It sits beside the shared new-project success step (success_adj), which the site requires for any not-yet-proven project and which stays: together they may overlap a little, which errs low."
     },
     {
       "id": "os_attribution_share_shared",
@@ -2290,11 +2290,11 @@
     {
       "id": "staff_work_year_cost",
       "section": "reach",
-      "label": "Staff alumni: a staff work-year's full cost in this charity",
+      "label": "A staff work-year's full cost in this charity",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) / (founder_ml_fte + founder_policy_fte + engineer_fte + analyst_fte + qdesign_fte + au_manual_fte * (1 - au_automation_share))",
       "unit": "USD / work-year",
-      "explainer": "A full-size year's whole budget over the staff it pays (the founders' time, the engineers and analysts, at the model's own typed pay and on-costs), so compute, hosting and review are in the work-year's full cost, as the field's figure holds them. Used only to turn the programme's spending into the people it employs; the later work of the alumni is valued at the field's shared cost of a work-year."
+      "explainer": "A full-size year's whole budget over the staff it pays (the founders' time, the engineers and analysts, at the model's own typed pay and on-costs), so compute, hosting and review are in the work-year's full cost, as the field's figure holds them. Used only to turn the programme's spending into the people it employs; not used in the result, since the later careers of the charity's own staff are not counted (owner decision, as for every charity)."
     },
     {
       "id": "cost_shares_total",
@@ -3079,11 +3079,11 @@
     {
       "id": "outcome_without_alumni",
       "section": "outcome",
-      "label": "Years of healthy life, without the staff alumni",
+      "label": "Years of healthy life, before the speed-up harm",
       "format": "number",
       "unit": "DALYs",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share + misleading_forecast_harm_share + crowding_out_harm_share)",
-      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the staff-alumni route."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the speed-up harm."
     },
     {
       "id": "outcome_total",
@@ -3092,7 +3092,7 @@
       "format": "number",
       "formula": "outcome_without_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "The charity's own work plus the staff alumni's counterfactual career uplift, capped (alumni_value): every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments, less the speed-up harm. The later careers of the charity's own staff are not counted (owner decision, as for every charity)."
     },
     {
       "id": "dalys_per_dollar",

@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation, a few actuaries, a data engineer and part-time analysts, that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, collected from court records and filings by agents and pipelines with analysts reviewing them, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, and the shared missing-data discount (counting only {{row:missing_data_adj}} of the result, 10% to 100%, because nothing here is measured), it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), cyber insurance has so far been a weak lever on companies' security, and cheaper cover can make insured companies less careful and speed deployment. Staff who go on to other AI-safety jobs are counted by the site's family rule, only the career uplift the job causes, at this organisation's own mix of work and capped at {{row:alumni_cap_share}} of the rest. The advocacy version of the idea, for mandatory AI liability insurance, is a separate idea model, an alternative to this one, not an addition. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
+  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation, a few actuaries, a data engineer and part-time analysts, that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, collected from court records and filings by agents and pipelines with analysts reviewing them, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, and the shared missing-data discount (counting only {{row:missing_data_adj}} of the result, 10% to 100%, because nothing here is measured), it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), cyber insurance has so far been a weak lever on companies' security, and cheaper cover can make insured companies less careful and speed deployment. The later careers of the charity's own staff are not counted, as for every charity. The advocacy version of the idea, for mandatory AI liability insurance, is a separate idea model, an alternative to this one, not an addition. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI risk insurance data, an idea for a new charity (2026)",
@@ -338,10 +338,10 @@
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.23,
+      "share": 0,
       "decision": "left-out",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them).",
-      "overlap": "Counted only as the career uplift the job causes (fb_staff_share_working), capped at a share of the model's own value; their later work beyond that is credited to their next employer's model, never here."
+      "overlap": "Their later work is their next employer's, credited to that employer's model."
     },
     {
       "route": "Harm: moral hazard, and insurance that makes risky AI deployment easier and sooner",
@@ -954,7 +954,7 @@
       "label": "Staff in the first year (full-time, all roles)",
       "format": "number",
       "formula": "actuary_fte_year_1 + pipeline_engineer_fte_year_1 + coding_analyst_fte_year_1 + legal_fte_year_1 + operations_fte_year_1",
-      "explainer": "The sum of the year-one roles above: {{row:fte_year_1}}. Used only to size the staff-alumni route."
+      "explainer": "The sum of the year-one roles above: {{row:fte_year_1}}. Feeds the staff work-years below, which no longer enter the result."
     },
     {
       "id": "fte_later",
@@ -962,7 +962,7 @@
       "label": "Staff in each later year at full size (full-time, all roles)",
       "format": "number",
       "formula": "actuary_fte_later + engineer_fte_later + coding_analyst_fte_later + legal_fte_later + operations_fte_later",
-      "explainer": "The sum of the later-year roles above: {{row:fte_later}}. Used only to size the staff-alumni route."
+      "explainer": "The sum of the later-year roles above: {{row:fte_later}}. Feeds the staff work-years below, which no longer enter the result."
     },
     {
       "id": "staff_work_years",
@@ -978,7 +978,7 @@
       "label": "This organisation's full cost of a staff work-year (US dollars)",
       "format": "usd",
       "formula": "total_expenses / staff_work_years",
-      "explainer": "Total budget over staff work-years, non-pay costs included, the way the shared cost of a work-year in the field is the field's spending over its full-time researchers (facts: catastrophe.cost_per_work_year): {{row:own_work_year_cost}}. Used instead of the shared $250,000 because this model prices its own team."
+      "explainer": "Total budget over staff work-years, non-pay costs included: {{row:own_work_year_cost}}. Not used for the result since the later careers of the charity's own staff are not counted (owner decision, 10 December 2026)."
     },
     {
       "id": "later_years_scale_share",
@@ -1712,7 +1712,7 @@
       "section": "effect",
       "label": "Field-building: share of the cost spent training or placing people",
       "format": "percent",
-      "explainer": "0: no training or placement programme. The route that counts is the staff's own later work (fb_staff_*), a by-product of the job, so no spending is split off.",
+      "explainer": "0: no training or placement programme.",
       "formula": "0"
     },
     {
@@ -1720,7 +1720,7 @@
       "section": "reach",
       "label": "Field-building: people trained or placed in the year",
       "format": "integer",
-      "explainer": "0: no one is trained or placed in a programme of this charity; its own staff are fb_staff_people.",
+      "explainer": "0: no one is trained or placed in a programme of this charity; the later careers of its own staff are not counted.",
       "formula": "0"
     },
     {
@@ -1735,7 +1735,7 @@
         "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "Not used for programme participants (fb_people is 0); the staff route has its own share, fb_staff_share_working."
+      "explainer": "Not used: fb_people is 0 (no one is trained or placed); the template's range kept for the switched-on check."
     },
     {
       "id": "fb_work_years",
@@ -1749,7 +1749,7 @@
     {
       "id": "fb_work_dollars",
       "section": "effect",
-      "label": "Field-building: the alumni's added work, in dollars of typical work",
+      "label": "Field-building: participants' added work, in dollars of typical work",
       "format": "usd",
       "formula": "fb_people * fb_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year",
       "explainer": "Work-years added × what a year of such work costs its employer (@catastrophe.cost_per_work_year), so it is valued at the area's typical dollar."
@@ -1771,16 +1771,16 @@
     {
       "id": "fb_deaths_per_million",
       "section": "effect",
-      "label": "Field-building: deaths averted a year by a typical $1 million of the alumni's work",
+      "label": "Field-building: deaths averted a year by a typical $1 million of participants' work",
       "format": "small",
       "formula": "ai_deaths_per_million",
       "unit": "deaths / year / $1M",
-      "explainer": "Deaths averted a year by a typical $1 million of work in this model's own mix of misuse and misalignment (the AI area's rows), used for the staff alumni's later work: they keep their specialisation, so the field's typical mix is not used."
+      "explainer": "Deaths averted a year by a typical $1 million of work in this model's own mix of misuse and misalignment (the AI area's rows), for the work of people the charity trains or places (none here)."
     },
     {
       "id": "fb_future_per_million",
       "section": "effect",
-      "label": "Field-building: future healthy years kept a year by a typical $1 million of the alumni's work",
+      "label": "Field-building: future healthy years kept a year by a typical $1 million of participants' work",
       "format": "small",
       "formula": "ai_future_per_million",
       "unit": "DALYs / year / $1M",
@@ -1789,15 +1789,15 @@
     {
       "id": "fb_deaths_raw",
       "section": "effect",
-      "label": "Staff alumni: deaths averted before the cap (expected, before adjustments)",
+      "label": "Field-building: deaths averted before adjustments (expected)",
       "format": "number",
       "formula": "(fb_work_dollars * fb_deaths_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "explainer": "The alumni's added work at this model's own mix of misuse and misalignment work (fb_deaths_per_million, the AI area's rows as this model has them), not the field's typical mix: staff keep their specialisation, and the field-mix valuation is what produced outliers of +1,000% to +3,700% in the quick estimates (a misuse project cuts survivable catastrophes about 450 times more per dollar than a misalignment one)."
+      "explainer": "The work of people the charity trains or places, valued at this model's own mix of misuse and misalignment work (fb_deaths_per_million). Zero, since no one is trained or placed."
     },
     {
       "id": "fb_future_raw",
       "section": "effect",
-      "label": "Staff alumni: future healthy years kept before the cap (expected, before adjustments, before the weight on lives that never start)",
+      "label": "Field-building: future healthy years kept (expected, before adjustments, before the weight on lives that never start)",
       "format": "number",
       "formula": "(fb_work_dollars * fb_future_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "explainer": "As fb_deaths_raw, for the future healthy years.",
@@ -1810,7 +1810,7 @@
       "format": "small",
       "formula": "fb_deaths_raw",
       "unit": "deaths",
-      "explainer": "The staff-alumni route, capped (alumni_cap_factor): the family rule counts only a small share of the model's value."
+      "explainer": "The field-building deaths averted, as fb_deaths_raw (zero here)."
     },
     {
       "id": "fb_future_dalys",
@@ -1948,15 +1948,15 @@
     {
       "id": "ai_misuse_death_share",
       "section": "adjustments",
-      "label": "Share of the AI deaths averted that come from the misuse part (deaths only), for the cap",
+      "label": "Share of the AI deaths averted that come from the misuse part (deaths only)",
       "format": "percent",
       "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
-      "explainer": "ai_misuse_value_share without the future terms, so the cap reads no row that depends on the route it caps. The route's future years and the AI work's have the same mix as their deaths (the same per-million rows), so the cap's ratio is exact whatever the weight on lives that never start."
+      "explainer": "ai_misuse_value_share without the future terms (deaths only). A helper for the two rows below, not used for the result since the later careers of the charity's own staff are not counted (owner decision, 10 December 2026)."
     },
     {
       "id": "ai_cf_cap",
       "section": "adjustments",
-      "label": "Share no one else would have done, AI work, for the cap",
+      "label": "Share no one else would have done, AI work (helper)",
       "format": "percent",
       "formula": "(1 - ai_misuse_death_share) * autonomous_counterfactual + ai_misuse_death_share * misuse_counterfactual",
       "explainer": "ai_counterfactual_adj on ai_misuse_death_share."
@@ -1964,7 +1964,7 @@
     {
       "id": "ai_attr_cap",
       "section": "adjustments",
-      "label": "Credit share, AI work, for the cap",
+      "label": "Credit share, AI work (helper)",
       "format": "percent",
       "formula": "((1 - ai_misuse_death_share) * autonomous_counterfactual * attr_autonomous + ai_misuse_death_share * misuse_counterfactual * attr_misuse) / ai_cf_cap * mobiliser_share",
       "explainer": "ai_attribution_share on ai_misuse_death_share."
@@ -1975,7 +1975,7 @@
       "label": "Value of the AI work after its adjustments (units of value)",
       "format": "number",
       "formula": "ai_deaths_averted * value_per_death * ai_evidence_adj * ai_cf_cap * ai_attr_cap",
-      "explainer": "The AI work's deaths averted in units of value times its own evidence, counterfactual and credit: the model's value before the staff-alumni route, the base of the cap (deaths only; the future years follow the deaths in the same proportion)."
+      "explainer": "The AI work's deaths averted in units of value times its own evidence, counterfactual and credit (deaths only); a helper, not used for the result since the later careers of the charity's own staff are not counted (owner decision, 10 December 2026)."
     },
     {
       "id": "mobiliser_share",

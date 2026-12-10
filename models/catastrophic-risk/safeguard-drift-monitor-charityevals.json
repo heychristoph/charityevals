@@ -104,7 +104,7 @@
       },
       {
         "op": "× {result / (1000 * deaths_averted * total_adj / cost_total * donor_cost_share)}",
-        "text": "years of healthy life for each death prevented (and any future kept, where counted), plus the staff who go on to other AI-safety work (capped)"
+        "text": "years of healthy life for each death prevented (and any future kept, where counted)"
       },
       {
         "total": "result|y",
@@ -324,11 +324,11 @@
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's staff, then their later employers",
-      "outcome": "AI catastrophe risk lowered by the staff alumni's added later work (typical AI-safety work-years)",
+      "outcome": "AI catastrophe risk lowered by the staff's later work (typical AI-safety work-years)",
       "sign": "good",
-      "share": 0.231,
+      "share": 0,
       "decision": "left-out",
-      "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
+      "overlap": "Not counted, so nothing to double count: the later work of the staff belongs to their next employer's model.",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     },
     {
@@ -1639,11 +1639,11 @@
     {
       "id": "staff_work_year_cost",
       "section": "reach",
-      "label": "Staff alumni: a staff work-year's full cost in this charity",
+      "label": "A staff work-year's full cost in this charity",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) / human_staff_fte",
       "unit": "USD / work-year",
-      "explainer": "A full-size year's whole budget over its human staff (the lead and the humans who review the agents' work), so the agents, compute, queries and labelling are in the work-year's full cost, as the field's figure holds them. Used only to turn the programme's spending into the people it employs; the later work of the alumni is valued at the field's shared cost of a work-year."
+      "explainer": "A full-size year's whole budget over its human staff (the lead and the humans who review the agents' work), so the agents, compute, queries and labelling are in the work-year's full cost, as the field's figure holds them. Not used in the result: the later careers of the charity's own staff are not counted."
     },
     {
       "id": "cost_shares_total",
@@ -2489,11 +2489,11 @@
     {
       "id": "outcome_without_alumni",
       "section": "outcome",
-      "label": "Years of healthy life, without the staff alumni",
+      "label": "Years of healthy life, before the speed-up harm",
       "format": "number",
       "unit": "DALYs",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + safety_washing_share + hazard_harm_share)",
-      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the staff-alumni route."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments, before the speed-up harm."
     },
     {
       "id": "outcome_total",
@@ -2502,7 +2502,7 @@
       "format": "number",
       "formula": "outcome_without_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "The charity's own work plus the staff alumni's counterfactual career uplift, capped (alumni_value): every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments, plus the speed-up harm (a negative number)."
     },
     {
       "id": "dalys_per_dollar",

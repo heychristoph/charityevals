@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-09"
   },
-  "summary": "An idea, not a charity: a free, open AI scorer built by charityevals' owner as a module of charityevals (not a separate organisation with a founding team) that gives high-impact grantmakers' reviewers a fully automated first read of the applications to their open rounds (calls like Coefficient Giving's requests for proposals, the Transformative AI Fund (which replaced the Long-Term Future Fund), the Survival and Flourishing Fund, the EA Animal Welfare Fund), with humans still deciding. It is improved and validated against grant track records and outcome forecasts, tested and checked by a third party, and its failures and its calibration (its scores against the grants' later track records and outcome forecasts, by cause and funder) published. The model counts the chance the validation fails, and a failed validation stops the programme after its first year (the budget is counted in expectation: about {{row:total_expenses}} against {{row:total_expenses_full}} if it validates), (the best open model in the one large test agreed with individual reviewers less than reviewers agree with each other, 0.19 against 0.24) and the gain if it succeeds. Counting a dollar as part of its first five years' cost, about {{row:cost_total}}, mostly compute, the funded test set and reviewers' labels, plus the owner's time at fair value, it would do good by three routes: grantmakers fund a slightly better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI would not have done the same, across its market's causes (about nine tenths catastrophic-risk rounds; animal-welfare and meta rounds each a vertical branch at its own value per dollar; the global-health research call added earlier in the day is taken out after a critical check: valued as the research it funds it adds about nothing, and it carried about 60% of the result at Top Charity value), net of the grant it displaced, with the shared chance a new effort succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: whether the scorer validates, and how many funders would adopt it. A conflict of interest: the idea is the owner's, the scorer is his project and it would run on his site. The model holds only with these safeguards: no fees, an independent board majority, third-party evaluation, published calibration, and funders' and applicants' data staying with them; the write-up says what changes if they don't hold. The grant-evaluation route is counted only in this model, not in charityevals' own. Staff alumni are counted by the site's family rule (counterfactual uplift, capped) but the plan hires no staff, so the route is zero at the best guess.",
+  "summary": "An idea, not a charity: a free, open AI scorer built by charityevals' owner as a module of charityevals (not a separate organisation with a founding team) that gives high-impact grantmakers' reviewers a fully automated first read of the applications to their open rounds (calls like Coefficient Giving's requests for proposals, the Transformative AI Fund (which replaced the Long-Term Future Fund), the Survival and Flourishing Fund, the EA Animal Welfare Fund), with humans still deciding. It is improved and validated against grant track records and outcome forecasts, tested and checked by a third party, and its failures and its calibration (its scores against the grants' later track records and outcome forecasts, by cause and funder) published. The model counts the chance the validation fails, and a failed validation stops the programme after its first year (the budget is counted in expectation: about {{row:total_expenses}} against {{row:total_expenses_full}} if it validates), (the best open model in the one large test agreed with individual reviewers less than reviewers agree with each other, 0.19 against 0.24) and the gain if it succeeds. Counting a dollar as part of its first five years' cost, about {{row:cost_total}}, mostly compute, the funded test set and reviewers' labels, plus the owner's time at fair value, it would do good by three routes: grantmakers fund a slightly better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI would not have done the same, across its market's causes (about nine tenths catastrophic-risk rounds; animal-welfare and meta rounds each a vertical branch at its own value per dollar; the global-health research call added earlier in the day is taken out after a critical check: valued as the research it funds it adds about nothing, and it carried about 60% of the result at Top Charity value), net of the grant it displaced, with the shared chance a new effort succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: whether the scorer validates, and how many funders would adopt it. A conflict of interest: the idea is the owner's, the scorer is his project and it would run on his site. The model holds only with these safeguards: no fees, an independent board majority, third-party evaluation, published calibration, and funders' and applicants' data staying with them; the write-up says what changes if they don't hold. The grant-evaluation route is counted only in this model, not in charityevals' own. The later careers of the charity's own staff are not counted (owner decision, as for every charity).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: a free open AI grant evaluator module, an idea (2026)",
@@ -477,15 +477,15 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "The plan has no hired staff: the owner (who stays), outside reviewers paid honoraria and an independent evaluator (paid fees). So the staff-alumni route is 0 at the best guess; at the high end a part-time engineer or analyst for a couple of years (0.5 work-years in all). Judgment from the plan's own cost rows (owner_time_year_1, owner_time_later), not the shared cost of a team of founders.",
+      "explainer": "The plan has no hired staff: the owner (who stays), outside reviewers paid honoraria and an independent evaluator (paid fees). The later careers of these staff are not counted (owner decision, as for every charity); at the high end a part-time engineer or analyst for a couple of years (0.5 work-years in all). Judgment from the plan's own cost rows (owner_time_year_1, owner_time_later), not the shared cost of a team of founders.",
       "unit": "work-years"
     },
     {
       "id": "fb_work_years",
       "section": "cost",
-      "label": "Staff alumni: years of later field work counted",
+      "label": "Years of later field work a person placed stays in it (not used for staff)",
       "format": "number",
-      "explainer": "Years a person placed in work on catastrophic risks stays in it: the shared figure (catastrophe.field_work_years, 5, from 2 to 10), the same one every catastrophic-risk model's field-building branch reads. Zero staff at the best guess, so it only matters in the simulation's tail.",
+      "explainer": "Years a person placed in work on catastrophic risks stays in it: the shared figure (catastrophe.field_work_years, 5, from 2 to 10), the same one every catastrophic-risk model's field-building branch reads. The later careers of the charity's own staff are not counted, so this figure does not move the result.",
       "formula": "@catastrophe.field_work_years"
     },
     {
@@ -1446,11 +1446,11 @@
     {
       "id": "outcome_before_alumni",
       "section": "outcome",
-      "label": "Total value before the staff-alumni route (units of value)",
+      "label": "Total value from the moved donations and spending (units of value)",
       "format": "number",
       "unit": "units of value",
       "formula": "downstream_value * total_adj + moved_value",
-      "explainer": "The donations it moves and the spending it changes (moved_value); it wins no policy itself. What the staff-alumni cap is a share of."
+      "explainer": "The donations it moves and the spending it changes (moved_value); it wins no policy itself."
     },
     {
       "id": "outcome_total",
@@ -1458,7 +1458,7 @@
       "label": "Total value (units of value)",
       "format": "number",
       "formula": "outcome_before_alumni",
-      "explainer": "The value without the staff-alumni route plus the capped route."
+      "explainer": "The value of the moved donations and spending."
     },
     {
       "id": "uov_per_dollar",
@@ -1708,11 +1708,11 @@
       "actor": "hired analysts and engineers",
       "outcome": "their later work in the cause areas",
       "sign": "good",
-      "decision": "modelled",
+      "decision": "left-out",
       "rows": [
         "staff_hired_work_years"
       ],
-      "note": "Counted by the site's staff-alumni family rule (counterfactual career uplift only, capped at a share of the model's value without it). The plan hires no staff (the owner stays; reviewers and evaluators are contracted), so 0 at the best guess; at most a part-time analyst at the high end. (Share 0 at the best guess.)",
+      "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them). The plan hires no staff in any case (the owner stays; reviewers and evaluators are contracted).",
       "share": 0
     },
     {

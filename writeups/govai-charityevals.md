@@ -42,13 +42,11 @@ Side effects: other benefits +15% (the economics work, smaller attacks, events, 
 
 GovAI doubled its spending in 2025 and plans more growth; the UK office alone held about eight months of spending in cash at the year's end. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for GovAI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at GovAI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff who move on.** The later careers of GovAI's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Leaving them out lowers the result.
 
 ### What drives the result
 
 A fifth of GovAI's catastrophe research is aimed at misuse, which Rethink's typical project values far above misalignment work.
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -68,7 +66,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. The first audit round moved the Code of Practice into the policy branch, split the counterfactual by branch so the training's is not counted twice, and lowered the research's uptake factor to 1. The second round put GovAI's part of the Code into the counterfactual and credit rows, counted it over its safety chapter's 9 drafters, anchored the Code's cut on the AI Act and Rethink's rate (0.1%), and chained the adjustments so each branch keeps its own product. The third credited GovAI's part of the Code by its share of everyone's resources behind it (about 1%, not 1 in 9 drafters) and weighted the adjustments by healthy years. The audit rounds are in audits/govai-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); verification audit pending.
 
 ### Sources
 

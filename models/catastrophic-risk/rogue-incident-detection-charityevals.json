@@ -217,11 +217,11 @@
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
-      "outcome": "AI catastrophe risk lowered by the staff alumni's added later work (typical AI-safety work-years)",
+      "outcome": "AI catastrophe risk lowered by the staff's added later work (typical AI-safety work-years)",
       "sign": "good",
-      "share": 0.231,
+      "share": 0,
       "decision": "left-out",
-      "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
+      "overlap": "The staff's later work belongs to their next employers' models.",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     },
     {
@@ -360,7 +360,7 @@
       },
       {
         "op": "× {cost_total * result / (1000 * deaths_averted * total_adj * donor_cost_share)}",
-        "text": "years of healthy life for each death kept from happening (and for the future generations kept, at the weight you give them), plus the staff who go on to other AI-safety work (capped)"
+        "text": "years of healthy life for each death kept from happening (and for the future generations kept, at the weight you give them)"
       },
       {
         "total": "result|y",
@@ -1381,11 +1381,11 @@
     {
       "id": "staff_work_year_cost",
       "section": "reach",
-      "label": "Staff alumni: a staff work-year's full cost in this charity",
+      "label": "A staff work-year's full cost in this charity",
       "format": "usd",
       "formula": "@catastrophe.cost_per_work_year",
       "unit": "USD / work-year",
-      "explainer": "The model's team is priced at the field's shared full cost of a work-year (@catastrophe.cost_per_work_year), so that is its own cost of a staff work-year too. Used only to turn the programme's spending into the people it employs; the later work of the alumni is valued at the field's shared cost of a work-year."
+      "explainer": "The model's team is priced at the field's shared full cost of a work-year (@catastrophe.cost_per_work_year), so that is its own cost of a staff work-year too. Not used in the result: the later careers of the charity's own staff are not counted (owner decision, as for every charity)."
     },
     {
       "id": "cost_shares_total",
@@ -2276,11 +2276,11 @@
     {
       "id": "outcome_without_alumni",
       "section": "outcome",
-      "label": "Years of healthy life, without the staff alumni",
+      "label": "Years of healthy life, before the speed-up harm",
       "format": "number",
       "unit": "DALYs",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share)",
-      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the staff-alumni route."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments."
     },
     {
       "id": "outcome_total",
@@ -2289,7 +2289,7 @@
       "format": "number",
       "formula": "outcome_without_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "The charity's own work plus the staff alumni's counterfactual career uplift, capped (alumni_value): every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "The value before the speed-up harm plus the speed-up harm, in healthy years."
     },
     {
       "id": "dalys_per_dollar",

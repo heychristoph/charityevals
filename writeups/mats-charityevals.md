@@ -34,21 +34,17 @@ Training gives nearly all of the result, about 98%. Each adjustment is set branc
 | Work no one else would have done now | 0.6 | 0.85 |
 | MATS's share of the resources | 0.5 | 0.42 |
 
-These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
-
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to both branches: nothing about MATS's effect on the risk is measured, and its alumni survey has no comparison group.
 
 Side effects: other benefits +5% (organisations alumni founded, smaller AI harms, the community), speeding up AI counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work: {{row:talent_capabilities_dollars_per_dollar}} from the {{row:talent_capabilities_share}} of scholars MATS sends into capabilities work, the rest from research skills that transfer and the rare capabilities company an alumnus founds) and −1% for published evaluations and attacks.
 
 MATS ended 2024 with about a year of spending in reserve, and its main funder paid for a much larger 2025. The next dollar counts at 31.5% of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for MATS over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at MATS's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff alumni.** The later careers of the charity's own staff are not counted (owner decision, as for every charity).
 
 ### What drives the result
 
 Most of the result comes from the scholars who go on to work on AI risk because of MATS, and the years they work. Only 10% of MATS's research is aimed at misuse, and stipends paid by AI Safety Support and mentors' time lower its share of the credit.
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -67,7 +63,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. No audit round found a high-severity problem. The first showed that the scholars' own research during the ten weeks was undervalued by the model's own arithmetic, and corrected several sources: the stipends, the research tracks and the next-dollar quote. The second moved that research out of other benefits into the training branch, where the branch's own adjustments apply. A later round checked the changes. The audit rounds are in audits/mats-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
+9 December 2026: a staff-alumni verification round was done. On 10 December 2026 the later careers of the charity's own staff stopped being counted (owner decision).
 
 ### Sources
 

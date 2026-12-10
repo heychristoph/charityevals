@@ -209,11 +209,11 @@
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's researchers and lawyers, then their later employers",
-      "outcome": "AI catastrophe risk lowered (the counterfactual career uplift of staff who later do AI-safety work elsewhere)",
+      "outcome": "AI catastrophe risk lowered (staff who later do AI-safety work elsewhere)",
       "sign": "good",
-      "share": 0.23,
-      "decision": "modelled",
-      "note": "Counted by the site's family rule (9 December 2026): about 3.7 people employed over the five years (programme spending ÷ the model's own $240,000 full cost of a research work-year ÷ about 2.5 years each × the running scale) × 10% of their later field work-years the job adds (3% to 25%) × about 0.85 for the wait, valued at the model's own mix of work, not the field's (the field-mix valuation gave +1,000% to +3,700% outliers elsewhere). Uncapped about +430% of the value before it; capped at 30% of it (10% to 50%, judgment), so 23% of the result. The rest of their later work is their next employer's, credited to that employer's model.",
+      "share": 0,
+      "decision": "left-out",
+      "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them). Their later work is their next employer's, credited to that employer's model if at all.",
       "rows": [
         "own_cost_per_work_year",
         "fb_people",
@@ -1638,7 +1638,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Credit for the alumni's added work among others who contribute to the same work: the family's range, with no further cut here beyond the uplift share: 1, from 0.5 to 1."
+      "explainer": "Credit for the added work of people the charity trains or places, among others who contribute to the same work: the family's range, 1, from 0.5 to 1. Not used while fb_people is 0."
     },
     {
       "id": "fb_deaths_per_million",
@@ -1647,7 +1647,7 @@
       "format": "small",
       "formula": "ai_deaths_per_million",
       "unit": "deaths / year / $1M",
-      "explainer": "The model's own mix: alumni keep their specialisation (power-concentration work, valued at the misalignment preset with the ranged misuse share of ai_misuse_cost_share), not the field's typical mix, which would credit them with the misuse cuts that are about 450 times the misalignment ones per dollar and was what produced +1,000% outliers elsewhere. Fixed."
+      "explainer": "The model's own mix of work (power-concentration work, valued at the misalignment preset with the ranged misuse share of ai_misuse_cost_share), not the field's typical mix. Not used while fb_people is 0. Fixed."
     },
     {
       "id": "fb_future_per_million",
@@ -2035,7 +2035,7 @@
       "section": "adjustments",
       "label": "Field-building: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "The alumni's work keeps this model's mix of work, so the share of it that bears on counted catastrophes is the model's own catastrophe_relevant_share, with no uptake factor (no benchmark is being adopted): {{row:fb_evidence_adj}}.",
+      "explainer": "The share of the work of people the charity trains or places that bears on counted catastrophes: the model's own catastrophe_relevant_share, with no uptake factor (no benchmark is being adopted): {{row:fb_evidence_adj}}. Not used while fb_people is 0.",
       "formula": "catastrophe_relevant_share"
     },
     {
@@ -2254,7 +2254,7 @@
       "section": "adjustments",
       "label": "Field-building: this charity's share among those who worked for it",
       "format": "percent",
-      "explainer": "1: the alumni's work is theirs and their employers'; the job's share of it is the uplift share (fb_share_working).",
+      "explainer": "1: no further split of credit among co-workers. Not used while fb_people is 0.",
       "formula": "1"
     },
     {
@@ -2264,7 +2264,7 @@
       "format": "percent",
       "formula": "fb_attribution_share_shared",
       "credit": "delivery",
-      "explainer": "The uplift share already is the charity's credit for the alumni's later work, so the mobiliser's share (the credit for companies' own changes the charity prompts) is not applied again, which would cut twice. Fixed."
+      "explainer": "Not used while fb_people is 0. The mobiliser's share (the credit for companies' own changes the charity prompts) is not applied to the field-building branch. Fixed."
     },
     {
       "id": "evidence_adj",

@@ -155,7 +155,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the research-engineering-weighted version of charityevals' owner's AI adoption benchmark, an ALTERNATIVE to the owner's pitch as written (all occupations; one or the other would be founded; results are not additive). A small nonprofit of about {{row:staff_fte}} staff pays a consenting panel of AI researchers and engineers, whose employers agree, to record their real work across tools, turns the records into graded tasks with AI agents drafting and experts reviewing, tests frontier AI agents on them twice a year and publishes an index of how much of AI research-engineering work AI can do, for AI security institutes, AI-policy staff and funders, with a smaller labour-market index for ministries. The owner's company DoneThat holds records of this kind, so this is the owner's idea about the owner's own field, a conflict of interest the write-up names; the model holds only for a version that buys nothing from the owner's company and has the owner off its board, and is built to be read critically. Counting a dollar as part of its first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}}. Staff who later work on AI safety elsewhere count only for the career uplift the job causes, capped (about {{row:alumni_share}} of the result). The biggest uncertainties are how much of this work METR and others already publish, whether a measure of AI's progress on research work changes any decision, and the harm of handing AI companies a map of the research work left to automate; the future lost is counted only where you count lives that never start (0% by default).",
+  "summary": "An idea, not a charity: the research-engineering-weighted version of charityevals' owner's AI adoption benchmark, an ALTERNATIVE to the owner's pitch as written (all occupations; one or the other would be founded; results are not additive). A small nonprofit of about {{row:staff_fte}} staff pays a consenting panel of AI researchers and engineers, whose employers agree, to record their real work across tools, turns the records into graded tasks with AI agents drafting and experts reviewing, tests frontier AI agents on them twice a year and publishes an index of how much of AI research-engineering work AI can do, for AI security institutes, AI-policy staff and funders, with a smaller labour-market index for ministries. The owner's company DoneThat holds records of this kind, so this is the owner's idea about the owner's own field, a conflict of interest the write-up names; the model holds only for a version that buys nothing from the owner's company and has the owner off its board, and is built to be read critically. Counting a dollar as part of its first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}}. The later careers of the charity's own staff are not counted (owner decision, as for every charity). The biggest uncertainties are how much of this work METR and others already publish, whether a measure of AI's progress on research work changes any decision, and the harm of handing AI companies a map of the research work left to automate; the future lost is counted only where you count lives that never start (0% by default).",
   "story": {
     "sentence": "A new nonprofit testing AI on a consented record of real AI research-engineering work. Every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given in its first five years prevents one death in an AI catastrophe, in expectation, counting the chance the new charity fails, and some public money for workers is spent better.",
     "questions": {
@@ -181,7 +181,7 @@
       },
       {
         "op": "× {result / (1000 * deaths_averted * total_adj * donor_cost_share / cost_total)}",
-        "text": "years of healthy life for each: the future kept and better-used labour-market spending, plus staff who go on to other AI-safety work (capped), less the speed-up and privacy harms"
+        "text": "years of healthy life for each: the future kept and better-used labour-market spending, less the speed-up and privacy harms"
       },
       {
         "total": "result|y",
@@ -292,7 +292,7 @@
       "actor": "the new charity's engineers and analysts, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.23,
+      "share": 0,
       "decision": "left-out",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     },
@@ -2785,11 +2785,11 @@
     {
       "id": "value_before_alumni",
       "section": "outcome",
-      "label": "Value before the staff-alumni route (healthy years)",
+      "label": "Value before the speed-up harm (healthy years)",
       "format": "number",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share)",
       "unit": "DALYs",
-      "explainer": "Every other route's outcome times the adjustments (the old outcome_total)."
+      "explainer": "Every counted route's outcome times the adjustments."
     },
     {
       "id": "outcome_total",
@@ -2798,7 +2798,7 @@
       "format": "number",
       "formula": "value_before_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "The value before the alumni route plus the capped alumni route, in healthy years."
+      "explainer": "The value before the speed-up harm plus the speed-up harm, in healthy years."
     },
     {
       "id": "dalys_per_dollar",

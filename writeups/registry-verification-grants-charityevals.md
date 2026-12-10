@@ -34,7 +34,7 @@ The routes are those of the sibling idea, which the sizes there describe; they a
 | Other agents query the record before they cooperate or transact | modelled | 5% | inside the same uptake judgment |
 | Operators and developers fix agents to keep a clean record, and the norms spread | modelled | 5% | inside the same uptake judgment |
 | Developers fix deception or mandate-breaking that the record shows across a model family | modelled | 1% | the misalignment part, at the smaller misalignment cut |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the site's family rule of 9 December 2026: only the extra field work the job causes, valued at this model's own mix, capped at {{row:alumni_cap_share}} of the result without it |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision, as for every charity) |
 | Everyday fraud and scams by agents made costlier | in a catch-all | 3% | +10%, no anchor |
 | The record as early-warning evidence for researchers and regulators | in a catch-all | 1% | +5% |
 | Standards add incident-history fields to agent IDs | in a catch-all | under 1% | +2% |
@@ -57,7 +57,7 @@ The routes are those of the sibling idea, which the sizes there describe; they a
 - **The effect.** All of the spending is AI work, split {{row:ai_misuse_cost_share}} against operators' misuse (Rethink Priorities' misuse preset) and the rest against agents' own misbehaviour (the misalignment preset), at the site's shared figures with the AI chance your slider. The work dollars are the budget times the success share ({{row:scale_share_if_running}}), the chance a registry takes it up ({{row:host_agrees}}).
 - **Timing.** The money is spent on average about {{row:spend_wait_years}} years after the gift; platforms and agents act on the record about {{row:work_to_effect_years}} years later. Both are discounted at the shared rate.
 - **Adjustments.** The same as the sibling idea: each part's catastrophe-relevant share ({{row:catastrophe_relevant_share}} of the misuse, {{row:autonomous_relevant_share}} of agents' own misbehaviour) times uptake ({{row:uptake_adj}}, one figure with the arithmetic in its explainer, range {{low:uptake_adj}} to {{high:uptake_adj}}); the share no one else would have done ({{row:ai_counterfactual_adj}}); its share of the credit ({{row:ai_attribution_share_shared}}) times the mobiliser's share; the missing-data discount; the shared success step ({{row:organisation_success}}: the funded project keeps going, drawn as one event; a registry that never takes it up is host_agrees, a separate event); and side effects ({{row:unmodelled_benefits_adj}} net, hazard {{row:hazard_harm_share}}, speed-up {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
-- **Staff alumni.** About {{row:fb_staff_people}} people work on the project over the years; those who later do field work elsewhere are counted by the site's family rule of 9 December 2026: only the extra field work the job causes ({{range:fb_staff_share_working}}), valued at this model's own mix, capped at {{row:alumni_cap_share}} ({{range:alumni_cap_share}}) of the result without the route. The cap binds.
+- **Staff alumni.** The later careers of the charity's own staff are not counted (owner decision, as for every charity).
 - **Owner's planning assumptions and evidence.** The owner's: no new organisation, 'plausibly cheaper, perhaps a fifth of the budget' (not used for the value: each idea is valued at its own spend). Evidenced: salaries, compute prices, the automation share, the report flow. Our judgments with no anchor: the chance a registry hosts it ({{range:host_agrees}}), the time per report, the staff job's uplift. The shared chance of success is kept as for a new organisation: no evidence says a funded project at an existing registry closes less or more often.
 
 ### What drives the result
@@ -66,7 +66,6 @@ The routes are those of the sibling idea, which the sizes there describe; they a
 - The small share of the misuse record that bears on catastrophe, {{range:catastrophe_relevant_share}}, valued at the misuse cut.
 - How far platforms, payment networks and agents act on the record ({{range:uptake_adj}}) and how much of it others would keep anyway ({{range:misuse_counterfactual}}).
 - Whether a registry takes it up, {{range:host_agrees}}, and the host's in-kind staff work, {{range:host_inkind_per_year}} a year.
-- The staff-alumni cap, {{range:alumni_cap_share}} of the rest of the result.
 - The weight given to future generations and the discount rate.
 
 ### Biggest uncertainties
@@ -78,7 +77,7 @@ The routes are those of the sibling idea, which the sizes there describe; they a
 
 ### What isn't modelled
 
-- **Staff alumni beyond the cap**: the uncapped value is several hundred times larger; counting beyond the cap would raise the result.
+- **The later careers of the charity's own staff**: left out for every charity (owner decision); counting them would raise the result.
 - **Other good and harm in a net catch-all share** ({{row:unmodelled_benefits_adj}}) and the hazard share, and the capabilities push counted in healthy years, as in the sibling idea.
 - **Errors of the automated pipeline** that neither the control sample nor disputes find: lowers the result, no anchor.
 - **The host's own work** beyond the in-kind charge: lowers the result.

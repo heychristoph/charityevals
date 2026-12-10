@@ -144,7 +144,7 @@
       },
       {
         "op": "× {result / (1000 * deaths_averted * total_adj / cost_total * donor_cost_share)}",
-        "text": "years of healthy life for each: the future kept, less new risks, plus the staff who go on to other AI-safety work (capped)"
+        "text": "years of healthy life for each: the future kept, less new risks"
       },
       {
         "total": "result|y",
@@ -358,11 +358,11 @@
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
-      "outcome": "AI catastrophe risk lowered by the staff alumni's added later work (typical AI-safety work-years)",
+      "outcome": "AI catastrophe risk lowered by the staff's later work (typical AI-safety work-years)",
       "sign": "good",
-      "share": 0.231,
+      "share": 0,
       "decision": "left-out",
-      "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
+      "overlap": "Not counted. The staff's later work at other employers is their next employer's model's.",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them)."
     }
   ],
@@ -2102,7 +2102,7 @@
       "label": "Harm: AI capabilities investment one dollar of this work is worth (US dollars)",
       "unit": "$ / $",
       "format": "number",
-      "explainer": "Tests and audits of model behaviour help developers fix product failures, and making models more reliable removes a brake on deploying them faster (Young, 'Alignment Engineering vs. Misalignment Science', 2026); most of the work only reports, so the push is small. The push is stated as the capabilities investment a dollar of this work is worth: 0.5 at the best guess, 0.05 to 8, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step and the capped share of value used before December 2026. The figure is the shared one for work of this kind (capabilities_per_dollar_safety_evals).",
+      "explainer": "Tests and audits of model behaviour help developers fix product failures, and making models more reliable removes a brake on deploying them faster (Young, 'Alignment Engineering vs. Misalignment Science', 2026); most of the work only reports, so the push is small. The push is stated as the capabilities investment a dollar of this work is worth: 0.5 at the best guess, 0.05 to 8, our judgment. Against the $725 billion a year the race runs on (ai_capabilities_investment_per_year), it brings transformative AI earlier, and a month earlier is a month less of everyone's work on making it safe (speedup_safety_dollars_lost). This is the charity's own harm, counted in healthy years and able to exceed its good, in place of the shared backfire step used before December 2026. The figure is the shared one for work of this kind (capabilities_per_dollar_safety_evals).",
       "formula": "@catastrophe.capabilities_per_dollar_safety_evals"
     },
     {
@@ -2250,11 +2250,11 @@
     {
       "id": "outcome_without_alumni",
       "section": "outcome",
-      "label": "Years of healthy life, without the staff alumni",
+      "label": "Years of healthy life",
       "format": "number",
       "unit": "DALYs",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + safety_washing_share + hazard_harm_share)",
-      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the staff-alumni route."
+      "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result."
     },
     {
       "id": "outcome_total",
@@ -2263,7 +2263,7 @@
       "format": "number",
       "formula": "outcome_without_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "The charity's own work plus the staff alumni's counterfactual career uplift, capped (alumni_value): every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
     },
     {
       "id": "dalys_per_dollar",

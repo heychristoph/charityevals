@@ -51,7 +51,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: a methods-only research group | ruled out | — | about half the uptake; the academic framework exists, and the pitch asks for measurement |
 | Version: a safeguard-drift monitor for hosted systems, misuse tests only | ruled out here, modelled as an alternative idea | — | about seven times this model's result on the shared figures; modelled as its own idea, [the safeguard-drift monitor](/safeguard-drift-monitor), and an alternative to this one: one or the other would be founded, never both |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | below the modelled version: open-weight safeguards can be removed on purpose for cents, so screening catches only accidental removal |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it |
+| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 
 **The version modelled.** Measurement of systems that change after release in every way they change now, and in their weights when that ships. Waiting for weight-level learning alone would leave most of the five years with nothing to measure.
 
@@ -89,7 +89,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Survival and the new charity's growth | shared figures; no evidence found by team size or burn | shared |
 | What a typical dollar cuts in the risk | Rethink Priorities' presets | shared, placeholders by its own account |
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from the lead, the build engineer and the human staff, counted directly from the model's team) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026). Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
@@ -102,8 +102,6 @@ Every route by which the charity could do good or harm, listed before the chain 
 - the charity's share of the credit.
 
 About one draw in five of the simulation is zero: the new charity closes.
-
-The staff alumni route is capped; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -121,7 +119,7 @@ The staff alumni route is capped; the cap binds at the defaults, so its size is 
 - **Harms**: attack recipes, in the harm share; the speed-up is a modelled chain in healthy years.
 - **The misuse-only safeguard-drift monitor**: an alternative idea, modelled on its own page; not added here (about seven times this result).
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site.
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs** are not counted (owner decision, as for every charity); their later work is credited to their next employers' models.
 
 ### How this model was checked
 
@@ -133,7 +131,7 @@ Round 1 of the independent audit (a separate reviewer, audit-cea) found three hi
 
 Round 2 (a scoped check of these fixes, by an independent reviewer) found two medium and two low problems, now fixed. (1) The page gave reasons for not modelling the misuse-only version that do not hold once sized (the providers' own checks were already priced in its quick estimate, and its uptake was unsized); it now says plainly that the version scores higher on the site's figures, about seven times and still twice at the low end of uptake, and is not modelled because this is the owner's idea. (2) Drift in a user's own memory was counted at the misuse cut, though an attacker can shape his own memory on purpose, the same reason open-weight refusal drift counts at the misalignment cut; it now counts there too, and the misuse share is {{row:ai_misuse_cost_share}} (was 10%), lowering the result by about a sixth. Lows: a red-teaming firm's page that no longer loads is no longer cited, and the simulation is re-run.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); verification audit pending.
 
 ### Sources
 

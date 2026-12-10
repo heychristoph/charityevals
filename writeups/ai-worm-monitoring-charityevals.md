@@ -60,10 +60,10 @@ Every route by which the charity could do good or harm was listed before the cha
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Platforms, framework maintainers and model developers block and patch worms that people launch, warned early (misuse) | modelled | 73% | the owner's pitch; nearly all of the value apart from the alumni, at the misuse cut |
+| Platforms, framework maintainers and model developers block and patch worms that people launch, warned early (misuse) | modelled | 73% | the owner's pitch; nearly all of the value, at the misuse cut |
 | Developers harden models after agents relay instructions no attacker intended (warning shot) | modelled | under 1% (0.7%) | about a fifth of the effort, at the misalignment cut |
 | Developers, platforms and AI security institutes act after lures catch deceptive or rogue agents (misalignment) | modelled | 3% | the owner's second aim; about a quarter of the effort, but at the misalignment cut, with rare catches |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision, as for every charity) |
 | The ordinary harm of the worms found (fraud, data theft, spam), limited sooner | in a catch-all | under 1% | +1%, by a quick estimate of outbreak losses mostly borne by high-income users |
 | A public library of captured payloads that developers train against and vendors filter with | in a catch-all | 5% | +7%, only attacks stopped elsewhere |
 | Platforms and frameworks adopt defaults that break infection loops | in a catch-all | 2% | +3% |
@@ -104,7 +104,7 @@ The chain runs like this. A worm that spreads through agents with privileges ove
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes stops watching.
   - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}: worms' ordinary harm limited sooner, the payload library, safer defaults. Harm of {{row:hazard_harm_share}} from published samples, infected decoys, false alarms and published lure designs.
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from the security core and the people beyond it, counted directly from the model's team) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted (owner decision, as for every charity): their later work belongs to their next employers' models.
 
 ### What drives the result
 
@@ -114,7 +114,6 @@ The chain runs like this. A worm that spreads through agents with privileges ove
 - How much of the effort goes to worms people launch, {{range:ai_misuse_cost_share}}: moving effort to the rogue-agent lures lowers the result on the default settings.
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
-The staff alumni route adds about 30% to the result; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -128,7 +127,7 @@ The staff alumni route adds about 30% to the result; the cap binds at the defaul
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs** are not counted (owner decision, as for every charity); their later work belongs to their next employers' models.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value:
   - the ordinary harm of the worms found (fraud, data theft, spam, sabotage), limited sooner;
   - a public library of payloads that developers and vendors use;
@@ -166,7 +165,7 @@ Round 1 of the independent audit (audit-cea, idea models) found no high-severity
 
 The lows were fixed too: the ordinary harm of worms, now sized by a quick estimate at about 1% rather than 10%; Palisade Research's honeypot correctly dated; a second copy of the Moltbook report; deterrence listed as a route left out; and the summary and story wording. Together these lowered the result by about three quarters. Round 2, a check of these fixes, is pending.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are not counted (owner decision, as for every charity).
 
 ### Sources
 

@@ -25,7 +25,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Developers train against the agentic power-concentration evaluation, so deployed agents help a power grab less often | modelled | 2% | the source's own gap (the Dictatorship Eval's agentic follow-up); a branch of the evaluation's spending |
 | Developers fix values that drift in long autonomous runs or long reflection | modelled | 3% | the other half of the evaluation; a branch |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it |
+| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Other evaluators reuse the open agentic scenarios | in a catch-all | under 1% | a speed-up of others' work only (+10%), no anchor |
 | Government use of the evaluations (no named measure) | left out | 1% | no named measure to anchor a chance (+20% if one appeared) |
 | Everyday character: fairness, political even-handedness, care for users | in a catch-all | under 1% | +10%, already in the benefits share |
@@ -60,7 +60,7 @@ Uptake is far from assured. Of five independent evaluations of character or hone
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: good for everyday character, fairness and care for users, and other evaluators reusing the agentic scenarios sooner ({{row:unmodelled_benefits_adj}}), and harms: training to the test and models made less controllable by being taught to refuse instructions, and evaluations of values read as partisan ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years), and published scenarios that show how to get a model's help ({{row:hazard_harm_share}}).
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts them, and counting them only for some causes would favour those causes. Leaving them out lowers the result.
 
 ### What drives the result
 
@@ -71,8 +71,6 @@ Uptake is far from assured. Of five independent evaluations of character or hone
 - the share of the testing no one else would do (values {{row:values_counterfactual_adj}}, power concentration {{row:power_counterfactual_adj}}), and the charity's share of the credit.
 
 About one draw in five of the simulation is zero: the new charity closes.
-
-The staff alumni route is capped (the result is {{result}} years of healthy life per $1,000 with it); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -89,15 +87,15 @@ The staff alumni route is capped (the result is {{result}} years of healthy life
 - **Power concentration valued as misalignment**: a stand-in, since the site has no figure for power grabs (see above).
 - **Everyday character**: fairness, political even-handedness and care for users, and **other evaluators' reuse** of the open agentic scenarios (the speed-up only), in the side-effect share for benefits.
 - **Harms**: training to the test, false reassurance, less controllable models and politicisation of character evaluations, and published scenarios, in the harm shares.
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs** are not counted (owner decision, as for every charity); their later work is their next employers' models'.
 - **Government use of the evaluations** (no named measure, about +20% if one appeared), **funders informed** (+2%) and **what the field learns** (+3%): left out, each raising the result.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. Round 1 of the independent audit (audit-cea, idea models) found two high, two medium and four low findings, all fixed: the power-concentration testing had taken Rethink Priorities' misuse cut, and now takes the misalignment cut as a stand-in, as the site's other ideas on power concentration do (the result fell about fiftyfold); the counterfactual was split by evaluation, the values evaluation's set lower for the evaluators who already test scheming and deception; year one now reads the shared first-year budget plus research work-years, with comparable organisations' first-year accounts as cross-checks; the share of power-concentration testing that bears on catastrophes got numbered anchors and fell from 30% to 20%; and the funder's continued listing, a fifth evaluation in the uptake reference class and the hazard's anchor were added. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added other evaluators' reuse to the benefits share and politicisation to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
+Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. Round 1 of the independent audit (audit-cea, idea models) found two high, two medium and four low findings, all fixed: the power-concentration testing had taken Rethink Priorities' misuse cut, and now takes the misalignment cut as a stand-in, as the site's other ideas on power concentration do (the result fell about fiftyfold); the counterfactual was split by evaluation, the values evaluation's set lower for the evaluators who already test scheming and deception; year one now reads the shared first-year budget plus research work-years, with comparable organisations' first-year accounts as cross-checks; the share of power-concentration testing that bears on catastrophes got numbered anchors and fell from 30% to 20%; and the funder's continued listing, a fifth evaluation in the uptake reference class and the hazard's anchor were added. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added other evaluators' reuse to the benefits share and politicisation to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision); verification audit pending.
 
 ### Sources
 

@@ -376,10 +376,10 @@
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.23,
+      "share": 0,
       "decision": "left-out",
       "note": "Not counted: a charity's own staff's later careers are left out for every charity (owner decision 10 December 2026; no evaluator counts them).",
-      "overlap": "Their later work is credited to their next employers' models; only the extra field work the job causes ({{row:fb_staff_share_working}} of their later years, {{range:fb_staff_share_working}}) is counted here, and never more than the cap share of the rest of the result."
+      "overlap": "Their later work is credited to their next employers' models, if at all."
     },
     {
       "route": "Harm: surveillance and privacy (behaviour records tied to operators and people)",
@@ -998,7 +998,7 @@
       "label": "People on the payroll once running (full-time)",
       "format": "number",
       "formula": "lead_fte + engineer_fte + ops_fte + analyst_fte",
-      "explainer": "Lead, engineers, coordinator and analysts: about {{row:staff_fte_at_scale}}. Used for the cost of a staff work-year below."
+      "explainer": "Lead, engineers, coordinator and analysts: about {{row:staff_fte_at_scale}}. Used for the cost of a staff work-year below (not used in the result)."
     },
     {
       "id": "full_cost_per_staff_year",
@@ -1006,7 +1006,7 @@
       "label": "Full cost of a staff work-year, all costs included (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale - host_inkind_per_year + variable_costs_later_years) / staff_fte_at_scale",
-      "explainer": "Full-size yearly budget, without the host's in-kind work (the host's staff are not hired by this grant), over the people on the payroll: {{row:full_cost_per_staff_year}}. This model's own figure (it types its pay, so the shared catastrophe.cost_per_work_year is not used for its staff); it sizes how many people the programme spending employs."
+      "explainer": "Full-size yearly budget, without the host's in-kind work (the host's staff are not hired by this grant), over the people on the payroll: {{row:full_cost_per_staff_year}}. This model's own figure (it types its pay, so the shared catastrophe.cost_per_work_year is not used for its staff)."
     },
     {
       "id": "later_years_scale_share",
@@ -2751,10 +2751,10 @@
     {
       "id": "value_before_alumni",
       "section": "outcome",
-      "label": "Years of healthy life before the staff-alumni route",
+      "label": "Years of healthy life before the speed-up harm",
       "format": "number",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + hazard_harm_share)",
-      "explainer": "Every outcome of the modelled work, each in healthy years, times the adjustments (outcome_total without the alumni route)."
+      "explainer": "Every outcome of the modelled work, each in healthy years, times the adjustments (outcome_total without the speed-up harm)."
     },
     {
       "id": "outcome_total",
@@ -2763,7 +2763,7 @@
       "format": "number",
       "formula": "value_before_alumni + speedup_dalys",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments, plus the staff-alumni route at its cap (alumni_value)."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments, less the speed-up harm. The later careers of the charity's own staff are not counted (owner decision, as for every charity)."
     },
     {
       "id": "dalys_per_dollar",

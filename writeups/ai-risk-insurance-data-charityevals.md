@@ -45,7 +45,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Regulators and legislators use the models to set liability or insurance requirements for frontier developers | modelled | 4% | requirements scaled to dangerous capabilities need risk models; inside the same uptake judgment; counts only the requirement a regulator would set on the data's own account, and is zero if the mandate version is also funded |
 | Frontier developers face premiums and audits as insurers move from agents to models | modelled | 3% | AIUC is extending to frontier models; inside the same uptake judgment |
 | Industry or NIST shared incident database makes the charity redundant (the July 2026 blueprint) | modelled in the counterfactual | — | priced in the counterfactual shares, not as an extra route |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the site's family rule (9 December 2026): only the career uplift the job causes, at this model's own mix of work, capped at 30% (10% to 50%) of the value without it; their later work beyond that is their next employer's model's |
+| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Everyday AI losses priced better and victims compensated | in a catch-all | 1% | +8%, no anchor |
 | Accumulation scenarios show reinsurers and regulators correlated losses | in a catch-all | under 1% | +3%; below catastrophe size |
 | Funders and researchers use the loss data | in a catch-all | under 1% | +1% |
@@ -78,7 +78,7 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
   - *The share no one else would have done* ({{row:ai_counterfactual_adj}}), weighted by where the value lies: {{row:ai_misuse_value_share}} of the deaths averted come from the misuse part.
   - *Its share of the credit* among the researchers who build the taxonomy, the incident databases it reuses and co-funders ({{row:ai_attribution_share_shared}}), times the site's mobiliser share for the carriers, companies and regulators who act on the data. The carriers who contribute claims also price on them, so they are credited once, as adopters.
   - *The site's missing-data discount* ({{row:missing_data_adj}}, 10% to 100%): nothing here is measured, so the chain's result is multiplied by it, a shared setting readers can move.
-  - *Staff alumni, capped.* People employed over the span ({{row:fb_staff_people}}, the programme's spending over this organisation's own cost of a staff work-year, {{row:own_work_year_cost}}, over the average stay) go on to other AI-safety work. Only the extra field work the job causes counts ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), valued at this model's own mix of misuse and misalignment work, not the field's typical mix, and the route is capped at {{row:alumni_cap_share}} of the model's value without it, so it counts {{row:alumni_cap_factor}} of its uncapped size. Their later work beyond the uplift is their next employer's model's.
+  - *Staff who move on.* The later careers of the charity's own staff are not counted, as for every charity on the site (owner decision, 10 December 2026).
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes leaves data no one updates.
   - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from moral hazard and faster deployment of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years, and from false precision of {{row:hazard_harm_share}}.
 
@@ -89,7 +89,7 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
 - How far prices and rules change practice, {{range:uptake_adj}}, with the cyber-insurance record as the reference class.
 - Moral hazard and cheaper cover speeding deployment, {{range:capabilities_dollars_per_dollar}} of capabilities investment per dollar.
 - How much of the data and models others would have published anyway, {{range:misuse_counterfactual}}.
-- The missing-data discount, {{row:missing_data_adj}} (10% to 100%), and the staff-alumni cap, {{row:alumni_cap_share}} (10% to 50%).
+- The missing-data discount, {{row:missing_data_adj}} (10% to 100%).
 - How much of the collection agents can do, {{range:court_records_automation_share}}: it moves the cost and so the credit per dollar.
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
@@ -103,7 +103,7 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs, beyond the cap.** Counted only as the career uplift, capped; the uncapped route at this model's own mix would be many times the model's value (the data themselves are valued far below a typical project), which is why the cap binds. The cap binds in nearly all draws, so this route's value is the cap share times the model's own value and the staff-count ranges barely move it. Their later work is credited to their next employers' models.
+- **Staff who go on to other AI-safety jobs.** Not counted, as for every charity on the site (owner decision, 10 December 2026): no evaluator counts a charity's own staff's later careers. Their later work is credited to their next employers' models.
 - **Cheaper delivery buying more data per dollar** is counted only through the automation multiples (a stand-in).
 - **The advocacy version** for mandatory AI liability insurance is a separate alternative model, never added to this one; this model's regulators route counts only the requirement a regulator would set on the data's own account and is zero if the mandate version is also funded.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: everyday losses priced better and victims compensated, accumulation scenarios below catastrophe size, funders' and researchers' use of the data, plaintiffs using it in tort claims, and carriers excluding AI (either way).
@@ -114,7 +114,7 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
 
 ### How this model was checked
 
-**Reworked on 9 December 2026 to the owner's new plan:** automated collection from court records and filings in place of analysts and modellers by hand, with the team and cost rebuilt from roles at fair pay, sourced prices for compute and court data, and the missing-data discount stated as a number; the advocacy version modelled as a separate alternative idea; and staff alumni counted by the site's new family rule (counterfactual uplift, capped; 9 December 2026). Independent audit pending. The rest of this section is the earlier checks.
+**Reworked on 9 December 2026 to the owner's new plan:** automated collection from court records and filings in place of analysts and modellers by hand, with the team and cost rebuilt from roles at fair pay, sourced prices for compute and court data, and the missing-data discount stated as a number; the advocacy version modelled as a separate alternative idea; and, on 10 December 2026, the later careers of the charity's own staff no longer counted (owner decision). Independent audit pending. The rest of this section is the earlier checks.
 
 Built with the build-idea-cea skill on the catastrophic-risk template. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, laid out on the family's template; it reads no other model's result. Preflight passes. The builder checked the key quotes against their pages (RAND's report and Woods and Moore's paper from their PDFs) and listed the impact routes from the owner's pitch and the lenses. Round 1 of the independent audit (audit-cea, idea models) found three high and two medium problems, all fixed:
 
@@ -136,7 +136,6 @@ Together these lowered the result by about five sixths. Round 2, a check of thes
 | Pay of each role | evidenced | Bureau of Labor Statistics medians, May 2025, plus employer costs (our estimate, the same figure the other reworked AI-safety ideas use) |
 | Compute and court-records data | evidenced prices, judged volumes | Anthropic's published prices; PACER's fee schedule |
 | Uptake, relevance to catastrophe, moral hazard | our judgments | the cyber-insurance record (Woods and Moore), RAND |
-| Staff-alumni uplift and cap | the site's family rule, judgments | counterfactual career uplift 3% to 25%, cap 10% to 50%; no measure for a nonprofit's staff |
 | Chance the charity survives and the scale a survivor reaches | the site's shared figures | no evidence found that moves them for a small low-cost team, so the shared figure is kept |
 
 ### Sources

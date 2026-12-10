@@ -49,18 +49,16 @@ Side effects: other benefits +5%, mainly CORI's help to health departments in or
 
 The Center's main funder halved its general support in 2023, and that grant ends in 2026, so money is likelier than usual to be the constraint. CORI is paid by a restricted CDC grant, so a gift buys the policy research and training, which the model values more highly. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
-**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for the Center over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at the Center's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+**Staff alumni.** The later careers of the charity's own staff are not counted, as for every charity (owner decision of 10 December 2026): no evaluator counts them, and counting them for some causes only would favour those causes. Their later work is their next employer's, counted in that employer's model.
 
 ### What drives the result
 
-Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the result. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 57.
-
-Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
+Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. These shares are of the result. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 44.
 
 ### Biggest uncertainties
 
-- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: 1.7 to 18.
-- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.68 to 9.7.
+- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: 1.4 to 14.
+- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.54 to 7.7.
 - **The Center's budget.** We built it from its grants. The result barely moves with it, because the cut is counted per dollar.
 - **How likely catastrophic pandemics are.** The superforecasters put an extinction-level pandemic at about a hundredth of the experts' chance.
 
@@ -74,7 +72,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found no high issues and two medium ones. The first was the next-dollar figure: a gift cannot buy CORI, which a restricted CDC grant pays for, so it now buys the higher-valued policy work and the figure rose from 53% to 64%. The second was the other benefits, now 5% with an anchor instead of 15%. The low findings were fixed too: the university's and the School's assessments on gifts, funging at 0.9, and the grant terms. A verification round checked those changes. Later the evidence multiplier was applied to each branch's own value instead of blended by spending, checked in a further round. The rounds are in audits/johns-hopkins-center-for-health-security-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
+10 December 2026: the later careers of the charity's own staff are no longer counted (owner decision, as for every charity); the verification round of 9 December 2026 was done.
 
 ### Sources
 

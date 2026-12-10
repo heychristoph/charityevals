@@ -20,7 +20,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Companies strengthen misuse evaluations and safeguards after public technical reviews of their system-card claims | modelled | 75% | the source's own example; most of the value, at the misuse cut |
 | Companies change safety frameworks, risk reports and alignment claims after review | modelled | 2% | about 2% of the value, at the misalignment cut |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 | Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office) | left out | under 1% | about +1% beyond the evidence step |
 | Journalists, advocates and company safety staff cite and use the reviews | ruled out | 0 | causes of the company route |
 | Investors, insurers and employees act on the reviews | left out | 2% | +2%, no anchor |
@@ -48,7 +48,7 @@ The evidence that rating companies changes them is mixed. Firms first rated poor
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: good for everyday harms the reviews also cover ({{row:unmodelled_benefits_adj}}), and harms: credibility lent to weak safety cases and companies improving documents rather than practice ({{row:safety_washing_share}} of the value), elicitation methods published in replications ({{row:hazard_harm_share}}), and making models more reliable removes a brake on deployment ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 
-**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+**Staff who move on.** The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity). Leaving them out lowers the result.
 
 ### What drives the result
 
@@ -58,8 +58,6 @@ The evidence that rating companies changes them is mixed. Firms first rated poor
 - the share of the misuse reviews no one else would do, and the charity's share of the credit.
 
 About one draw in five of the simulation is zero: the new charity closes.
-
-The staff alumni route adds about 30% to the result (0.926 to 1.207 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -82,7 +80,7 @@ The staff alumni route adds about 30% to the result (0.926 to 1.207 years of hea
 
 Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. An independent audit (audit-cea, idea models) found in its first round that the counterfactual left out the groups already checking the companies' misuse claims, where almost all the value sits (now named, with the counterfactual split by kind of claim), and that the credit share mixed substitutes, the companies' own staff and journalists with co-advocates (now each group sits in one row: substitutes in the counterfactual, the companies, regulators and journalists under the mobiliser's share, and the credit shared by resources among the independent graders only). It also had the misuse share built from the mix of documents and claims instead of a midpoint of two anchors, the budget set against METR's and the Midas Project's early accounts, the compute priced at published API prices, the spending wait computed from the budget, and the boundary with the frontier capabilities observatory stated. Its second round moved claims about harmful manipulation from the misuse side to the loss-of-control side, set the share of system cards among the documents from a count of the companies' 2025 releases, and marked the misuse part of the future kept as lives that never start. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: verification audit pending. The later careers of the charity's own staff are not counted (owner decision, 10 December 2026).
 
 ### Sources
 
