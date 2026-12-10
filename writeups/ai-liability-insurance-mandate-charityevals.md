@@ -11,7 +11,7 @@ A dollar counts as part of the new charity's first five years, about {{row:cost_
 - the share of the credit that is this charity's, against the academics, legislators and others campaigning for it;
 - less harms: a mandate that arrives with a liability cap, and moral hazard.
 
-**This is one or the other, not both.** The data version and this one are alternatives: a founder would start one or the other, so their results are never added. This version's result is {{result}}; its range runs from nothing (no mandate passes, in most draws) to far above that, and it rests mainly on the multiple of a typical project's cut that a mandate equals.
+**This is one or the other, not both.** The data version and this one are alternatives: a founder would start one or the other, so their results are never added. This version's result is {{result}}; its range runs from below zero (in most draws no mandate passes, and the campaign's push to AI capabilities still costs healthy years) to a little above it, and it rests mainly on the multiple of a typical project's cut that a mandate equals and on the size of that push.
 
 **Conflict of interest.** The idea is the owner's, outside his own businesses, so it is modelled critically, like his other ideas of this kind. The page does not lean on the owner's pitch for any number: the pitch gives no team, budget, jurisdiction or chance of passing, and all of those are ours.
 
@@ -35,12 +35,12 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 62% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
+| A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 52% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
 | Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
-| Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
+| Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 2.5% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
-| Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
-| Harm: moral hazard and cheaper cover | in a catch-all | 2% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
+| Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 8% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
+| Harm: moral hazard and cheaper cover | modelled, in healthy years (speedup_dalys) | 35% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Harm: politicisation of AI liability | left out | 1% | about ±3%, no anchor |
 | Version: tort-law strict liability without an insurance requirement | ruled out | — | a different measure, the Rhode Island and New York bills; the requirement is what makes liability collectable and priced; the chain is the same, never counted twice |
 | Version: government reinsurance or a liability cap | ruled out | — | the cap is the harm counted above, not a version to campaign for |
@@ -74,6 +74,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 ### What drives the result
 
 - The chance of an AI catastrophe and a typical project's cut per dollar (your slider and the site's shared figures).
+- The campaign's push to AI capabilities, {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work (from $0.02 to $3, the shared figure for policy work): counted in healthy years, it takes back about three-fifths of the good at the best guess and can exceed it.
 - How much of the yearly risk a mandate removes: the multiple of a typical project's cut, {{range:mandate_state_multiple}} for a state alone and {{range:mandate_frontier_multiple}} frontier-wide, and the frontier-wide share of enactments, {{range:pol_frontier_share}}.
 - The chance a mandate is enacted within five years, {{range:pol_p_success}}.
 - Whether it arrives with a liability cap, {{range:hazard_harm_share}} of the modelled value.
@@ -83,7 +84,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 
 ### Biggest uncertainties
 
-- **Whether any mandate passes.** No bill requiring insurance exists; the nearest strict-liability bills died in committee; the Illinois bill moving in 2026 is a shield. The model's 6% (2% to 25%) is a judgment against a quarter of all state bills being enacted, which says little about a novel, contested liability bill.
+- **Whether any mandate passes.** No bill requiring insurance exists; the nearest strict-liability bills died in committee; the Illinois bill moving in 2026 is a shield. The model's {{row:pol_p_success}} ({{range:pol_p_success}}) is a judgment against a quarter of all state bills being enacted, which says little about a novel, contested liability bill.
 - **Whether a mandate bites on catastrophe.** Insurers cannot cover the tail, cyber insurance has been a weak lever, and the mandate may come with a cap. The multiples are judgments anchored on the family's policy models, over two orders of magnitude.
 - **Which jurisdiction.** A US state requirement covers the developers that sell there, which includes most of the frontier developers for California; a federal or EU one more. The range of the cut covers it.
 - **Credit.** The academics who wrote the papers are credited in the share of resources, and the legislators who file the bills in the substitutes; a new group's marginal contribution is a judgment ({{row:pol_counterfactual_adj}}).

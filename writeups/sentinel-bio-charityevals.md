@@ -33,12 +33,12 @@ At the end of 2024 Sentinel held $9.1 million, six times what it spent from May 
 
 ### What drives the result
 
-The grant to the Council on Strategic Risks brings about two fifths of the result, the three grants valued as typical pandemic work about three tenths, and the fellowships about a quarter; the advised gift brings under 1%. Epoch AI's grant adds almost nothing, because Epoch's figure on the site is small: most of its work is on AI trends, not pandemics. Catastrophes the world survives count for more than extinction does. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 27.
+The grant to the Council on Strategic Risks brings about two fifths of the result, the three grants valued as typical pandemic work almost half, and the fellowships about a tenth; the advised gift brings under 2%. Epoch AI's grant adds almost nothing, because Epoch's figure on the site is small: most of its work is on AI trends, not pandemics. Catastrophes the world survives count for more than extinction does. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 26.
 
 ### Biggest uncertainties
 
 - **How much a dollar of pandemic work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way.
-- **The discount rate and how many years a cut counts.** These are shared sliders: a cut counted for one year gives about 0.45, and the Long-run value set (a 0.1% discount rate, lives that never start in full) about 27.
+- **The discount rate and how many years a cut counts.** The discount rate is a shared slider; the years a cut counts are the shared figure for reforms of no listed kind (reform_speedup, 5 years, from 1 to 12): at 1 year the result is about 1.0 and at 12 about 3.0. The Long-run value set (a 0.1% discount rate, lives that never start in full) gives about 26.
 - **What the next dollar does.** Sentinel's spending has grown fast, so the room it has for more money is hard to judge. The figure runs from 17% to 90%.
 - **How far the grants beat or trail a typical project.** Their results weren't out by the end of 2024, and nothing about them is measured.
 

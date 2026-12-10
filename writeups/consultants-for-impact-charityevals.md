@@ -44,8 +44,8 @@ Where people go is valued by cause. It publishes no split of its transitions, so
 
 ### What drives the result
 
-- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result from about 0.15 to 5.1.
-- **The missing-data discount** (a slider): from 10% to full credit, 0.18 to 2.5.
+- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result from about 0.15 to 5.4.
+- **The missing-data discount** (a slider): from 10% to full credit, 0.18 to 2.6.
 - **The pay a consultant gives up**: $10,000 to $90,000 a year moves it about ninefold.
 - **The share of each move it caused and the years people stay**, the site's shared career figures: each moves it four- to sixfold across its range.
 - **The next dollar against the average one**: 15% to 60% moves it fourfold.
@@ -60,7 +60,7 @@ Where people go is valued by cause. It publishes no split of its transitions, so
 
 ### What isn't modelled
 
-- **Transitions outside its causes**, about a fifth, are left out. Valued as an ordinary charity's work, they would add about 1–3%.
+- **Transitions outside its causes**, about a fifth, are left out. Valued as an ordinary charity's work, they would add about 1%.
 - **Better hires.** Hiring managers say its candidates advance more often than other applicants. The shared rule credits only the pay given up, not people doing the work better than the next candidate.
 - **The fellowship pilot** funded in 2024: no participants or outcomes were found.
 

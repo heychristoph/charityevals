@@ -25,8 +25,8 @@ The deaths averted are valued like every death on the site, across the world's a
 The model has three branches.
 
 - **Research and policy engagement**, valued as typical AI safety work. About a fifth of the research is on AI's economic effects and US competitiveness rather than catastrophes; it counts as a share of other benefits, not through the catastrophe chances.
-- **The Code of Practice**, a policy win. We judge that its safety chapter removes 0.1% of the AI catastrophe risk while in force, beyond what the AI Act already requires; most signatories already had safety frameworks. GovAI's director of policy was one of the 9 people who drafted that chapter, but the other drafters and advisers put in more: we put the resources of those who drafted and advised alongside GovAI at about $7 million (the AI Office and the companies are under the setting for what others do because of GovAI, not in this share), so GovAI's $240,000 is about 3% of them. About half of its part another expert in the seat would have written. This branch gives about 7% of the result.
-- **Training.** It counts the fellows and scholars who go on to work on AI risk because of it (17%), and the years they stay (5). The employers who pay for that work are not in the training's share: the setting for what others do because of GovAI covers them. No other programme is named as training the same people, so the training keeps the whole credit that its alumni's own accounting leaves it. It gives about 79% of the result, the research about 14%.
+- **The Code of Practice**, a policy win. We judge that its safety chapter removes 0.1% of the AI catastrophe risk while in force, beyond what the AI Act already requires; most signatories already had safety frameworks. GovAI's director of policy was one of the 9 people who drafted that chapter, but the other drafters and advisers put in more: we put the resources of those who drafted and advised alongside GovAI at about $7 million (the AI Office and the companies are under the setting for what others do because of GovAI, not in this share), so GovAI's $240,000 is about 3% of them. About half of its part another expert in the seat would have written. This branch gives about 6% of the result.
+- **Training.** It counts the fellows and scholars who go on to work on AI risk because of it (17%), and the years they stay (5). The employers who pay for that work are not in the training's share: the setting for what others do because of GovAI covers them. No other programme is named as training the same people, so the training keeps the whole credit that its alumni's own accounting leaves it. It gives about 80% of the result, the research about 14%.
 
 Each adjustment is set branch by branch and weighted by the healthy years each branch gives:
 
@@ -51,7 +51,7 @@ A fifth of GovAI's catastrophe research is aimed at misuse, which Rethink's typi
 ### Biggest uncertainties
 
 - **How likely an AI catastrophe is.** The slider moves the result many-fold.
-- **What the Code does and how much of it is GovAI's.** Both are our judgments, but the Code gives only about 7% of the result.
+- **What the Code does and how much of it is GovAI's.** Both are our judgments, but the Code gives only about 6% of the result.
 - **How much of the alumni's later work is the training's.** The share who work on these risks because of it (17%) and the years they stay: the training is now most of the result.
 - **How much a dollar of misuse work cuts the risk.** Rethink's figure runs ten times either way.
 - **The years a cut counts and the discount rate.** The years move the result several-fold; the discount rate moves it little unless lives that never start count.

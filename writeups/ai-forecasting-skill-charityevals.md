@@ -43,8 +43,8 @@ What evidence there is: national security professionals given numeric probabilit
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| AI safety funders' grant staff run the skill on pending grant decisions | modelled | about 50% | a grant decision is the case decision forecasts fit best; flagged, no funder committed |
-| Policy and AI security institute analysts, AI companies' policy teams, researchers and journalists run it on their own questions | modelled | about 27% | uptake from the record times the lifts, capped; valued at the users' own misuse mix ({{row:os_misuse_share}}) |
+| AI safety funders' grant staff run the skill on pending grant decisions | modelled | about 44% | a grant decision is the case decision forecasts fit best; flagged, no funder committed |
+| Policy and AI security institute analysts, AI companies' policy teams, researchers and journalists run it on their own questions | modelled | about 23% | uptake from the record times the lifts, capped; valued at the users' own misuse mix ({{row:os_misuse_share}}) |
 | Ambient use: a forecast asked for decisions that never got one | inside the timing lift | | counted once, in the branches above |
 | Reproducibility and auditability | in the open value judgment | | inside os_open_value_adj |
 | Open code others fork | in a catch-all | | small; open alternatives exist |
@@ -52,10 +52,10 @@ What evidence there is: national security professionals given numeric probabilit
 | The public AI-risk question set cited by people who never run the skill | left out | about +3% to 5% | AIRO already publishes free policy-conditional forecasts |
 | Funders shift money between causes on the forecasts | left out | small | no anchor |
 | Version: a one-cycle pilot with a few grantmakers | considered | | the cheapest test of the lifts, not the idea itself |
-| Harms: misleading numbers and a quick forecast replacing deliberation ({{row:misleading_forecast_harm_share}}, no human panel to catch errors), crowding out human panels, the race, pointing attackers to gaps | in catch-alls | | small |
+| Harms: misleading numbers and a quick forecast replacing deliberation ({{row:misleading_forecast_harm_share}}, no human panel to catch errors), crowding out human panels, the race, pointing attackers to gaps | in catch-alls; the race modelled, in healthy years (speedup_dalys) | about 26% | the race takes back over a third of the good at the best guess; the others are small |
 | Version: fund an existing platform to host the forecaster | ruled out | | owner decision, 10 December 2026: it should be a new, independent organisation |
 | Version: the skill as one product of the merged forecasting service | ruled out here | | the merged service is its own model; an alternative, not additive |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about {{row:fb_staff_people}} people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%). Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision, as for every charity) |
 
 A funder's grant improved by a forecast is counted once, on the funders' route; the users' route counts only the share of use outside funders' grants ({{row:os_unbriefed_share}}). Briefings and audits are not part of this idea, so the merged model's branches for them have zero weight here.
 
@@ -67,7 +67,7 @@ A funder's grant improved by a forecast is counted once, on the funders' route; 
 - **Funders**: {{row:funder_share_bearing}} of AI safety grants (about {{row:funder_grants_per_year}} a year) turn on an outcome a forecast can inform (the merged service's figure; the grantmaker's own questions are in the question lift, once); the choice gain is {{row:funder_choice_gain}} (shared, no AI-specific anchor); the forecasts realise {{row:funder_gain_realised}} of it: a forecast resolves {{row:funder_resolution}} of a question, funders act on it {{row:funder_act_rate}} of the time when they run it, and their staff run it on {{row:funder_reach_share}} of the grants it bears on (mostly whether Coefficient Giving's grant staff adopt it: about $409M of $570M of 2025 AI safety grants; **flagged: unsourced; no funder has committed**). Of that, {{row:fb_counterfactual_adj}} is new, since grant staff can pay for FutureSearch's MCP server.
 - **Success**: the shared chance that a new organisation succeeds ({{row:success_adj}} after the failure branch).
 - **Side effects**: benefits beyond catastrophe, including the skill used outside AI risk, {{row:unmodelled_benefits_adj}}; misleading numbers {{row:misleading_forecast_harm_share}}; crowding out {{row:crowding_out_harm_share}}; the race {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years; attackers {{row:hazard_harm_share}}.
-- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}) who later do AI-safety work elsewhere; only what the job adds counts ({{row:fb_staff_share_working}} of their later field work-years), capped at {{row:alumni_cap_share}} of the result without it: {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds.
+- **Staff alumni.** The later careers of the charity's own staff are not counted (owner decision, as for every charity). Their later work is their next employer's model's.
 
 **Owner's planning assumptions against evidenced figures.** Owner's: that the organisation is independent and its product is the skill; that the skill fixes question formulation, trust and timing (taken as lifts whose ranges reach below no lift, not as given). Evidenced: ML pay (BLS), the benchmark gap (FutureSearch's leaderboard), the existing alternatives (AIRO, FutureSearch's MCP server, forecast-scaffold), forecasting's record (the 2026 debate), and that numeric probabilities change officials' choices in experiments (Friedman, Lerner and Zeckhauser). Everything else is judgment with a range.
 
@@ -75,7 +75,7 @@ A funder's grant improved by a forecast is counted once, on the funders' route; 
 
 The shared cut per dollar and the AI catastrophe slider; the users' misuse mix ({{row:os_misuse_share}}); the share of the effect that alternatives do not give ({{row:os_open_value_adj}}, {{row:os_gap_adj}}, and the funders' {{row:fb_counterfactual_adj}}); the funders' choice gain, reach and record; the question lift; forecasting's record.
 
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): at the best guess the result moves with the cap.
+- The race: {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work (from $0.02 to $3, the shared figure for policy work), counted in healthy years; it takes back over a third of the good at the best guess and can exceed it.
 
 ### Biggest uncertainties
 
@@ -86,7 +86,7 @@ The shared cut per dollar and the AI catastrophe slider; the users' misuse mix (
 
 ### What isn't modelled
 
-Smaller disasters and benefits beyond the benefits share; the skill's use outside AI risk (in the benefits share); overlap with the merged organisation (an alternative, never netted); forecasts that improve AI forecasters; staff alumni's later work beyond the job's uplift (their next employer's model's); the reasons forecasts go unused that the skill does not touch (left in the record, no lift).
+Smaller disasters and benefits beyond the benefits share; the skill's use outside AI risk (in the benefits share); overlap with the merged organisation (an alternative, never netted); forecasts that improve AI forecasters; the later careers of the charity's own staff (not counted, owner decision); the reasons forecasts go unused that the skill does not touch (left in the record, no lift).
 
 ### How this model was checked
 

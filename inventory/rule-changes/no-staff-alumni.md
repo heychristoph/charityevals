@@ -159,3 +159,7 @@ Rules 0.15.3 → 0.16.0 (major); 0 receipts moved to 0.16.0, the 68 to verify st
 ## Follow-up (10 Dec 2026)
 
 Every model on the verification list has a passing round on its current Model-sha. The rounds found leftover text (route-table shares, sentences still counting staff, gap names, models without a gaps list), all fixed as text, and one value change: the two ideas that grade laboratories (ai-company-ratings-agency, frontier-lab-accountability) typed 0.3 for their capabilities push with the shared safety-evals explainer, and now read `@catastrophe.capabilities_per_dollar_safety_evals` (0.5): 0.1469 → 0.1394 and 0.926 → 0.918.
+
+## Merge with main (rules 0.17.0)
+
+Main's reform-speedup and species-value rules were merged in. 56 receipts restamped (headline unchanged against their audited version); 12 models whose headline moved got scoped verification rounds on their text (all pass). ai-forecasting-skill-charityevals, main's rename of open-forecasting-contributions-charityevals, got this rule after the merge and was verified (round 5).

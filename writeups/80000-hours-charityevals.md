@@ -1,6 +1,6 @@
 ### Summary
 
-80,000 Hours helps people find careers that work on the world's most pressing problems. Since 2025 it focuses mainly on risks from advanced AI. Our model of its work comes to **{{result}} years of healthy life per $1,000**. It credits 80,000 Hours with the careers it changed from 2012 to 2022, each valued by what the person gives up to do the work and what a dollar of work in their new cause achieves on this site. The figure moves most with how much we discount for missing outcome data, with the site's sliders for AI risk and for how long a win counts (through the AI models it reads), with what a career change gives up, and with how much the next dollar does compared with the past average.
+80,000 Hours helps people find careers that work on the world's most pressing problems. Since 2025 it focuses mainly on risks from advanced AI. Our model of its work comes to **{{result}} years of healthy life per $1,000**. It credits 80,000 Hours with the careers it changed from 2012 to 2022, each valued by what the person gives up to do the work and what a dollar of work in their new cause achieves on this site. The figure moves most with how much we discount for missing outcome data, with the site's AI-risk slider and its figure for the years a won AI policy counts (through the AI models it reads), with what a career change gives up, and with how much the next dollar does compared with the past average.
 
 ### What the charity does
 
@@ -45,7 +45,7 @@ The value of a dollar of work depends on the cause. A donation now buys today's 
 - **The AI models it reads**: how likely an AI catastrophe is, and the years a won AI policy counts (@reform_speedup.catastrophic_policy), move the AI destinations and so this one.
 - **Pay given up, years stayed and the share caused**: each moves the result threefold to sixfold across its range.
 - **The next dollar**: 15% to 75% moves it fivefold.
-- **The split by cause**: a career in biosecurity or global health counts far more than one in AI safety. About two fifths of the result comes from global health careers, two fifths from AI and a fifth from biosecurity and nuclear.
+- **The split by cause**: a career in biosecurity or global health counts far more than one in AI safety. About a third of the result comes from global health careers, nearly half from AI and under a quarter from biosecurity and nuclear.
 
 ### Biggest uncertainties
 

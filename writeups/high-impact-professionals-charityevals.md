@@ -47,7 +47,7 @@ Pledges are valued by Giving What We Can's figures for its pledgers: what a 10% 
 
 ### What drives the result
 
-- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result about thirtyfold.
+- **The mobiliser's share** (a slider in Your values): from 5% to full credit moves the result about thirty-fivefold.
 - **The missing-data discount** (a slider): from 10% to full credit, more than tenfold.
 - **The next dollar against the average one**: from 20% to 95% moves it nearly fivefold.
 - **The pay given up**: $5,000 to $45,000 a year moves it about fivefold.
