@@ -2,7 +2,7 @@
 
 Result: 0.0001118 years of healthy life per $1,000 (range 3.219e-5 – 5.279e-4, 0% of draws at or below zero, as audit-model prints them). Round 5 was 0.0001225 (−9%). Composition at the defaults (41.03 healthy years a year): by branch permanence deals 32%, Great Plains ranches 23%, protection policy 17%, companies' forests 14%, mangroves 10%, the rest 4%; by kind carbon 42%, species 31%, pandemic risk, pollination, breakdown risk and incomes the rest.
 Verdict: pass
-Model-sha: 3e2d10732a7d2a318e8beb139226a2bceffda31d4e469db6b8c1533eaa2494ba
+Model-sha: 446b4bbec6aeb41924fc0ec6bd0518eb5d8afa8349e7b9487094f98d4d896bd5
 Rules: 0.10.0
 Scope: only round 5's findings and the fix (`git diff b36c2df4..e2c8e91f`): new rows `mkt_intactness_lost`, `mkt_species_per_intact_ha`, `eco_temperate_species_per_intact_ha`, `ranch_intact_ha`; `mkt_intact_ha`, `eco_intact_ha_kept`, `species_kept`, the ranch and companies' weight rows, the summary and write-up. Everything else as in round 5, not re-audited.
 Preflight: 2 blocking lines (gaps; methane_share), both pre-existing on main, out of scope. No new blocking line. audit-model: no finding.
@@ -28,3 +28,5 @@ Checks (all pass unless a finding says otherwise):
 `$species_existence_value` first (7.7e-5 at 4, 0.0045 at 50,000); then the discount rate, the missing-data discount, the mobiliser's share, the years a win counts and the next-dollar figure, as before. `mkt_tropical_share` now also moves the companies' species.
 
 Re-stamped (9 Dec 2026), rule climate-growth-damages: Summary/write-up figures restated for the climate-growth-damages rule (shared fact 0.6 -> 2.05); rows unchanged; audited under that rule change's round 1. Mechanical: headline 0.0001118 → 0.0001529 (+37%), 33 rows changed, against e2c8e91f.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.0001529 → 0.001896 (+1.1e+3%), 21 rows changed, against aba27395.

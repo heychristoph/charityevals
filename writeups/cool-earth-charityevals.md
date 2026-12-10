@@ -2,10 +2,10 @@
 
 Cool Earth backs Indigenous and local communities in Peru, Papua New Guinea and Cameroon to keep their rainforest standing, mostly with cash given directly to households and community committees. Our model of its year to 31 January 2026 comes to **{{result}} years of healthy life per $1,000**.
 
-About two thirds of it is the cash, not the forest:
+About nine tenths of it is the forest, and about a tenth the cash:
 
+- The forest kept is worth little in healthy years for its carbon, as land carbon is everywhere on the site. Nearly all of the forest's part is the species it holds, counted for their own sake at a value the reader sets (about 86% of the result at the default value of a species); a small cut in pandemic risk adds a little. How much clearing Cool Earth's support actually prevents is a judgment.
 - About £1.2 million of the year's £3.3 million of programme spending reached communities as cash. They are among the poorest people in Peru and Papua New Guinea, so the money raises their consumption by a lot. The model values that the way it values any cash transfer.
-- The forest kept is worth little in healthy years for its carbon, as land carbon is everywhere on the site. Most of the forest's third is the species it holds, counted for their own sake at a value the reader sets, and a small cut in pandemic risk. And how much clearing Cool Earth's support actually prevents is a judgment.
 
 Neither branch is measured against a comparison group, so both take the site's missing-data discount.
 

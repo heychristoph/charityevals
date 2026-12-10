@@ -4,9 +4,9 @@ Rainforest Foundation US (RFUS) backs Indigenous peoples in Peru, Brazil, Guyana
 
 Most of that is not the forest's carbon:
 
-- About a third is the species the forest kept holds, counted for their own sake at a value the reader sets.
-- About a third is a small cut in the chance of a new pandemic from tropical forest kept standing. That is the least grounded step in the model.
-- Over a quarter is the forest's carbon. Land carbon is worth little in healthy years, as everywhere on the site.
+- Nearly all of it, about 96% at the default value of a species, is the species the forest kept holds, counted for their own sake at a value the reader sets.
+- About 2% is a small cut in the chance of a new pandemic from tropical forest kept standing. That is the least grounded step in the model.
+- About 1.5% is the forest's carbon. Land carbon is worth little in healthy years, as everywhere on the site.
 - The rest is what intact forest does for people beyond these (its pollination, and its share of the risk that ecosystems break down) and the pay RFUS's community patrollers bring home, in some of the poorest households of the Amazon.
 
 The forest effect rests on a randomised trial of RFUS's own monitoring programme in Peru. Peru's monitoring today is that programme, delivered the same way, so it counts as measured; Peru's territories are about seven tenths of the result. The other branches take the site's missing-data discount.

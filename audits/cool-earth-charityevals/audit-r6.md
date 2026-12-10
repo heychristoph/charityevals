@@ -2,7 +2,7 @@
 
 Result: 0.01604 years of healthy life per $1,000 (range 0.005560 – 0.05761, 2% of draws at or below zero, as audit-model prints them). Main (844622f8) was 0.01393 (+15%). Composition at the defaults (81.1 healthy years a year): cash 69%, species 12%, pandemic risk 12%, carbon 5%, pollination and breakdown risk 1%.
 Verdict: pass
-Model-sha: a3cffa79581bdeabfaa98855a621679a9574d0edc709f78ca6eac702976848e2
+Model-sha: 6eb3343632b841dccb4b73a01970913f1b8a568c8493feaf8b05dbf84054252d
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, 38 rows): the tipping factor and species term in `dalys_from_tco2e`; the conservation rows (`for_intact_ha`, `for_amazon_share`, `eco_*`, `species_kept`, `existence_dalys`) and their sums; `for_unmodelled_benefits_adj` (−5% to −10%, biodiversity and water taken out); the summary, story step and write-up. Cash branch, cost and reach as in round 5, not re-audited.
 Preflight: 1 blocking line (gaps), pre-existing on main, out of scope. No new blocking line. audit-model's far-above medium is pre-existing (21× on main).
@@ -28,3 +28,5 @@ Checks (all pass unless a finding says otherwise):
 `$species_existence_value` is now first in the tornado (0.014 at 4, 0.26 at 50,000); then the missing-data discount and the cash branch's judgments. The rule's model-specific inputs (Amazon share, intactness class) move the result under 1%.
 
 Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline unchanged, against b36c2df4.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.01604 → 0.1161 (+6.2e+2%), 24 rows changed, against e2c8e91f.
