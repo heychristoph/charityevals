@@ -32,7 +32,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Chilling: fewer public predictions, and defamation threats | in a catch-all | under 1% | about −2%, netted in the benefits share |
 | Version: all topics, the source's 'well-known pundits' (pandemic and nuclear-escalation claims among them) | ruled out | — | about twice, but almost all from a nuclear slice with no evidence behind it |
 | Version: sell reliability assessments of corporate statements to finance firms | ruled out | — | no change per donor dollar |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 
 **The version modelled.** A tracker of public statements about AI only, scoring predictions, factual claims and promises, Forethought's three classes. A tracker on all topics would add pandemic and nuclear claims, but almost all of its gain would rest on a small nuclear slice with no evidence that scoring nuclear pundits changes nuclear decisions; selling assessments to finance firms would be a different organisation.
 

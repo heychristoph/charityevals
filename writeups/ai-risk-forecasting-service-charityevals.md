@@ -126,7 +126,7 @@ About one draw in five is zero: the new organisation closes.
 - Forecasts and audit data that improve the AI forecasters; value of information inside the AI companies.
 - Overlap with neighbouring ideas, and the alternative idea of a contribution to AIRO or Metaculus.
 - Founders' and funders' alternatives (as for every charity on the site).
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs**: not counted. The later careers of the charity's own staff are left out for every charity (owner decision of 10 December 2026).
 
 ### How this model was checked
 

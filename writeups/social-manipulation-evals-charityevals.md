@@ -53,7 +53,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Companies and companion apps change their models so fewer users are drawn into dependence, reinforced delusions or crises handled badly | modelled | 15% | about half of the modelled value; anchored on OpenAI's prevalence figures |
 | The same changes to crisis handling avert suicides among users who show suicidal planning | modelled | 8% | about a third of the modelled value; a death is not a change in a living person's life satisfaction, so it gets its own rows |
 | Companies change models and frameworks so models manipulate and deceive less, and track persuasion capability (catastrophe risk) | modelled | under 1% | about a fifth of the modelled value |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Regulators adopt the evaluations as a standard (the EU AI Act's ban on manipulative AI, California's companion-chatbot law, the US Federal Trade Commission's inquiry) | ruled out as a separate route | — | the same change: a rule works by making companies change their models, counted once in the branches |
 | Courts and plaintiffs use the results as evidence | ruled out as a separate route | — | the same change; plaintiffs' lawyers share the credit |
 | Parents, schools and users choose safer apps | in a catch-all | under 1% | +5%, no anchor |

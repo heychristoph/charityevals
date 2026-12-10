@@ -51,7 +51,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: a methods-only research group | ruled out | — | about half the uptake; the academic framework exists, and the pitch asks for measurement |
 | Version: a safeguard-drift monitor for hosted systems, misuse tests only | ruled out here, modelled as an alternative idea | — | about seven times this model's result on the shared figures; modelled as its own idea, [the safeguard-drift monitor](/safeguard-drift-monitor), and an alternative to this one: one or the other would be founded, never both |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | below the modelled version: open-weight safeguards can be removed on purpose for cents, so screening catches only accidental removal |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 
 **The version modelled.** Measurement of systems that change after release in every way they change now, and in their weights when that ships. Waiting for weight-level learning alone would leave most of the five years with nothing to measure.
 

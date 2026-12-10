@@ -36,7 +36,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | A binding liability-insurance or financial-responsibility requirement for frontier developers is enacted and takes effect | modelled | 62% | the policy branch: chance enacted × its cut in the risk while in force × this charity's credit. Insurers' pricing, underwriters' audits and developers' exposure all follow from the one requirement and are counted once, in its cut |
-| Staff who go on to other AI-safety jobs | left out | 20% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
 | Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |

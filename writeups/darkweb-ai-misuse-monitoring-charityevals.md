@@ -57,7 +57,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Labs tighten safeguards and misuse evaluations, and governments set misuse policy, on ground truth | modelled | 47% | the owner's pitch, both actors it names; one change, counted once at the misuse cut |
-| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Police and platforms disrupt criminal AI services sooner (fraud, phishing, ransomware) | in a catch-all | 4% | +8%, no anchor |
 | Defenders and vendors use the open data | in a catch-all | 2% | +4%, the increase only |
 | Researchers and evaluators calibrate uplift studies on the series | in a catch-all | 1% | +3% |

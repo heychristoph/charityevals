@@ -86,7 +86,7 @@ Officials who see what a model can do with a large budget today, and how much be
 
 ### How this model was checked
 
-Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
+Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out (owner decision of 10 December 2026, as for every charity).
 
 - **Round 1** (1 high, 2 medium, 6 low). High: the counterfactual missed the US government's own evaluator, CAISI, which publishes cyber assessments of new models, and applied one share to all the work although the cyber work carries the result; it is now judged for each part and weighted by value, the cyber part lower. Medium: the uptake judgment's best guess had been lowered for thin evidence and its ends restated the chance of staying small, both counted elsewhere, so it is now a typical project's; the observatory's share of the credit had counted Palisade Research and CivAI again after the counterfactual, so they are now only there. Lows: Palisade's cyber share corrected to about half, CivAI's pay total corrected, the harm anchors named, the boundary with the independent AI auditors idea stated, and the unused branches filed as the template says.
 

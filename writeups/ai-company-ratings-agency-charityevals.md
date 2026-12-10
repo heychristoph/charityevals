@@ -37,7 +37,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: a rating weighted to misuse defences (the frameworks' bio, chemical, nuclear and cyber thresholds) | ruled out | — | about +52%, but it is the row's own high end and users need the whole framework graded |
 | Version: paid ratings for investors and insurers | ruled out | — | no change per donor dollar |
 | Companies beyond the ten rated | left out | under 1% | about +2% |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 
 **The version modelled.** A donor-funded agency that grades the ten leading companies across the whole safety framework, as Catalyze Impact describes it. The audit firm, the source's other example, is its own idea on the site; a rating weighted to misuse defences would score about half again higher, but only because of the gap between the misuse and misalignment presets, and a rating's users need the whole framework graded.
 

@@ -54,7 +54,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Acting before AI automates training (timing) | ruled out | — | the same change as the company routes |
 | Version: audit companies' pipelines instead | ruled out | — | the separate investigations idea, an alternative to this one, not additive, and not the owner's pitch |
 | Version: closed frontier models only | ruled out | — | about a third lower per dollar: a company whose leaders planted a loyalty would refuse access |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 
 **The version modelled.** Audits of the models, open-weight ones in full and closed ones where access is granted. The open-weight audits need no one's consent, which matters most where the threat is a company's own leaders.
 

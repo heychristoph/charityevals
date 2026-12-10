@@ -52,7 +52,7 @@ Only part of Epoch's work bears on catastrophic risk, it aims to inform rather t
 - **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the misuse figure alone moves the result from 0.0019 at its low end to -0.221 at its high end, since a bigger cut also raises the safety work the speed-up destroys.
 - **How much of the work counts as misuse work.** At none the result is -0.048; at 8% of spending it is 0.093.
 - **Whether Epoch's information makes AI safer or faster.** The capabilities investment per dollar of the work runs from 0.5 to 50, which moves the result from 0.034 to -0.702, and the uptake from 0.3 to 1.2 of a typical project. The result is below zero in 64% of draws.
-- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.188.
+- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.087.
 
 ### What isn't modelled
 

@@ -32,7 +32,7 @@ Every way the work could do good or harm, and what the model does with it:
 | Others copy its method | Catch-all | 2% | Side effects |
 | Lawmakers act on smaller AI harms | Catch-all | 2% | Side effects |
 | Funders give more to AI advocacy | Left out | 1% | No money moved to others is recorded |
-| Staff go on to other AI-risk work | Left out | 23% | The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff go on to other AI-risk work | Left out | — | The later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Harm: feeding an AI race | Catch-all | 2% | Harms |
 | Harm: backlash and polarisation from a ban demand | Catch-all | 5% | Harms: the shared figure for campaigns for a pause or ban |
 | Harm: crowding out other advocates | Catch-all | 1% | Harms: ControlAI's own |

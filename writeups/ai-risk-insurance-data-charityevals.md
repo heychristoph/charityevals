@@ -45,7 +45,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Regulators and legislators use the models to set liability or insurance requirements for frontier developers | modelled | 4% | requirements scaled to dangerous capabilities need risk models; inside the same uptake judgment; counts only the requirement a regulator would set on the data's own account, and is zero if the mandate version is also funded |
 | Frontier developers face premiums and audits as insurers move from agents to models | modelled | 3% | AIUC is extending to frontier models; inside the same uptake judgment |
 | Industry or NIST shared incident database makes the charity redundant (the July 2026 blueprint) | modelled in the counterfactual | — | priced in the counterfactual shares, not as an extra route |
-| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Everyday AI losses priced better and victims compensated | in a catch-all | 1% | +8%, no anchor |
 | Accumulation scenarios show reinsurers and regulators correlated losses | in a catch-all | under 1% | +3%; below catastrophe size |
 | Funders and researchers use the loss data | in a catch-all | under 1% | +1% |

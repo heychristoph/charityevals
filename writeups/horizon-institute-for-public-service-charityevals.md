@@ -27,7 +27,7 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 | Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 2.9% | +5% |
 | Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.3% | −7% |
 | Harm: fellows push AI acceleration and race framing | own row | 2.9% | counted in healthy years (speedup_dalys), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work |
-| Staff who go on to other jobs in the field | left out | 3.9% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
+| Staff who go on to other jobs in the field | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 | Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.4% each | small in 2024 |
 | Privately paid staff shaping policy in their funders' interest | left out | 0.96% | no unit prices it |
 | Displacing whoever else would have filled the alumni's later roles | left out | 13% | about −21% of the result; not counted in any field-building model of the family until a proposal (2026-12-03, field-building displacement) adds it family-wide |

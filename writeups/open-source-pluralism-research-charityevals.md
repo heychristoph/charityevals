@@ -43,7 +43,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Timing: open-weights rules being set now | left out | under 1% | scales the good and the push alike; under 5% net |
 | Version: a case for open-source as such | ruled out | — | negative by a quick estimate; the pitch asks for a tested case |
 | Version: the pitch as framed, a case for open-source diversity with its conclusion stated first | ruled out | — | lower than the modelled result by the same model (the neutral study scores {{result}}) |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 
 **The version modelled.** A neutral oversight study: it tests which monitors to combine and publishes the answer either way, and the pluralism question is the hypothesis tested, not the pitch. The owner's change list asked for this version as the main one, because it scores higher. The pitch's own framing, "steelman safety through open-source diversity", would state its conclusion first: by the same model (push 1.5% from -1% to 5%, uptake 0.5, a capabilities push about twice the study's ({{row:capabilities_dollars_per_dollar}}), multi-agent harm at -2.5%, a case against dominance worth +10%) it scores lower than the neutral study's {{result}}: the harm route is larger and the racing push and the multi-agent harm are larger. A plain case for open weights would carry the misuse harm with little of the oversight gain. A founder choosing the framing should know what the case costs.
 

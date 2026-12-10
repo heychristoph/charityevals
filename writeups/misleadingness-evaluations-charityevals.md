@@ -32,7 +32,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | AI companies change training (drop gameable RL environments) so models mislead less on hard-to-check AI-safety work | modelled | 48% | the source's own aim; the whole branch |
-| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Safety researchers outside the companies calibrate how far to trust AI-produced safety work | in a catch-all | 19% | +33% (+10% to +90%) on the field's about 600 technical researchers, a multiplier on others' work counted as the increase only; no anchor for its shares |
 | Governments use the method and ratings (AI security institutes' tests, federal 'truth-seeking' procurement) | in a catch-all | under 1% | +5%, mostly everyday honesty |
 | Journalists and the public use the case collection, pressing companies | ruled out | 0 | a cause of the company route, not a change of its own |
@@ -100,7 +100,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added outside researchers' calibration and governments' use to the benefits share and an early hand-off of safety research to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs counted by the site's staff-alumni rule from 9 December 2026 (counterfactual uplift, capped).
+Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added outside researchers' calibration and governments' use to the benefits share and an early hand-off of safety research to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out (owner decision of 10 December 2026, as for every charity).
 
 An independent audit (audit-cea, idea models) found in round 1:
 

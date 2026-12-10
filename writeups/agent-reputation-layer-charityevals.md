@@ -50,7 +50,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Other agents query the record before they cooperate or transact | modelled | 5% | the "without central control" part; inside the same uptake judgment |
 | Operators and developers fix agents to keep a clean record, and the norms spread | modelled | 5% | the owner's "spreads safety norms"; inside the same uptake judgment |
 | Developers fix deception or mandate-breaking that the record shows across a model family | modelled | 1% | the misalignment part of the effort, with its own catastrophe-relevant share, at the smaller misalignment cut |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 | Everyday fraud and scams by agents made costlier | in a catch-all | 3% | +10%, no anchor |
 | The record as early-warning evidence for researchers and regulators | in a catch-all | 1% | +5%; incident databases already do this for systems and companies |
 | Standards add incident-history fields to agent IDs | in a catch-all | under 1% | +2% |

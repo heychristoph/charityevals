@@ -18,7 +18,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Credible accounts of misuse incidents (AI-run cyber campaigns, weapons attempts) lead developers and governments to close the holes | modelled | 44% | most of the value: a small share of the work at the misuse cut |
 | Credible accounts of rogue-agent incidents lead labs to secure sandboxes and change evaluation practice | modelled | 4% | the source's rogue-agent incidents, at the misalignment cut |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted for any charity (owner decision, 10 December 2026) |
 | A government sets up an official AI incident investigator (the source's NTSB analogy) | in a catch-all | 10% | the source's own analogy; +20% (+5% to +60%) with no anchor for the chance or the body's size, under a fifth |
 | Governments write incident-reporting rules using the team's judgments | left out | 2% | +3%, the same measure as the official investigator |
 | Stopping a minor incident being read as a disaster avoids overreaction | ruled out | 0 | the same change as the main routes |
@@ -63,7 +63,7 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 
 - Detecting incidents no one has reported, the separate initiative on rogue incident detection, is left out, with its cost and its good.
 - AI incidents smaller than a catastrophe have no shared forecast. These include intrusions, malicious packages and data taken, along with the harm the findings help prevent. With the incidents that don't bear on catastrophe, they are in the unmodelled-benefits share ({{row:unmodelled_benefits_adj}} in all), which also carries the chance that a government sets up an official AI incident investigator on the team's methods and people (about +20%, no anchor for the chance or the body's size).
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs**: not counted. The later careers of the charity's own staff are left out for every charity (owner decision of 10 December 2026).
 - Incident-reporting rules informed by the team's judgments (about +3%, the same measure as an official investigator) and insurers' and courts' use of the findings (about +2%) are left out.
 - Labs sharing less with a public referee is in the harm share ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 - No recipe values a published judgment directly. The work is valued as a typical AI safety project's dollar, weighted for the part bearing on catastrophe and its uptake, as the site's models of research and evaluation groups are.

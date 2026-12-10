@@ -45,7 +45,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Cybersecurity of robot fleets: fleet-security testing (update channels, data poisoning, supply chain), a research stream the source lists | left out | 12% | about +22% by a quick estimate; the programme has no security stream |
 | Version: a field-building fellowship, workshops and course (the source's own programme) | ruled out | — | PAISI already runs it |
 | A base or partner reaching Chinese makers (most humanoids shipped) | left out | — | unsized: no anchor for access; up |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 
 **The version modelled.** A public evaluator of released robot foundation models, the source's research agenda run as tests. The source's own programme, a field-building fellowship, is already run by the Physical AI Safety Institute; fleet-security testing, another stream the source lists, would add about a fifth and needs security staff, so it is left out with its size.
 

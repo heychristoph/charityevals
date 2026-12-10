@@ -37,7 +37,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Harm: slower adoption of useful government AI | left out | under 1% | small, no anchor |
 | Version: a European watchdog | ruled out | — | lower: the AI Act exempts national-security systems |
 | Version: audits of who can steer an AI inside the companies (Catalyze Impact's other example) | ruled out | — | another idea on the site |
-| Staff who go on to other AI-safety jobs | left out | 23% | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
+| Staff who go on to other AI-safety jobs | left out | — | the later careers of the charity's own staff are not counted (owner decision of 10 December 2026, as for every charity); leaving them out lowers the result |
 
 **The version modelled.** A US watchdog of frontier AI in national security and the executive, the source's own example. A European version sees least where power could concentrate, since the AI Act exempts national-security systems; audits of the companies' side are their own idea on the site. The nuclear slice is part of the modelled programme, not another version: the watchdog already covers the military, and AI in nuclear command and control is its highest-stakes deployment.
 

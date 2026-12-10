@@ -119,7 +119,7 @@ The chain runs like this. Governments and labs set their misuse defences on what
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
+- **Staff who go on to other AI-safety jobs**: not counted. The later careers of the charity's own staff are left out for every charity (owner decision of 10 December 2026).
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value:
   - criminal services disrupted sooner (less than in the public version: briefings go to labs and institutes, not to police and platforms);
   - institutes' calibration of uplift studies.

@@ -25,7 +25,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Developers train against the agentic power-concentration evaluation, so deployed agents help a power grab less often | modelled | 2% | the source's own gap (the Dictatorship Eval's agentic follow-up); a branch of the evaluation's spending |
 | Developers fix values that drift in long autonomous runs or long reflection | modelled | 3% | the other half of the evaluation; a branch |
-| Staff who go on to other AI-safety jobs | left out | 23% | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
+| Staff who go on to other AI-safety jobs | left out | — | not counted: a charity's own staff's later careers are left out for every charity (owner decision, 10 December 2026) |
 | Other evaluators reuse the open agentic scenarios | in a catch-all | under 1% | a speed-up of others' work only (+10%), no anchor |
 | Government use of the evaluations (no named measure) | left out | 1% | no named measure to anchor a chance (+20% if one appeared) |
 | Everyday character: fairness, political even-handedness, care for users | in a catch-all | under 1% | +10%, already in the benefits share |
