@@ -64,9 +64,9 @@ const toc = [
   { id: "value-sets", label: "Value sets" },
   { id: "people", label: "People" },
   { id: "animals", label: "Animals" },
+  { id: "nature", label: "Nature and climate" },
   { id: "near-and-far", label: "Near and far" },
   { id: "catastrophic", label: "Catastrophic risks" },
-  { id: "nature", label: "Nature" },
   { id: "evidence", label: "Evidence, age and risk" },
   { id: "credit", label: "How credit is shared" },
   { id: "ranges", label: "Reading the rankings" },
@@ -217,6 +217,29 @@ const toc = [
     The default of about 430 chickens is what people's own spending on chicken welfare implies: they value a hen-year out of a cage at about 1/10,000 of a person's healthy year, and that year spares a hen about 38 days of disabling pain. Researchers who rate how much a chicken can suffer put it at 3.
   </p>
 
+  <h2 id="nature">Nature and climate</h2>
+  <p>
+    Biodiversity counts here mainly for its own sake: a species kept from extinction is worth what you set, apart from anything it does for people. That is a value judgment. Many effective altruists would set it near 0, because a species is not a being that can suffer; only its members are. It is counted for forest kept standing, for every tonne of CO₂ (warming sets species on a path to extinction) and for the land that meat not eaten would have used.
+  </p>
+  <p>
+    Ways of putting a number on it span a million-fold. What keeping species costs, about $200,000 a species a year, comes to about 4 years of healthy life; what people say they would pay to keep a species they will never see, summed over the rich world's households and divided by 10, about 4,000. Neither adds up over the 8.7 million species the setting counts. Studies that ask people to trade species directly against human health give more: about 9 when one named person's life is at stake, 16,000 to 38,000 a species when the question is a share of all species (the UN's life-cycle survey of 3,198 people in four income groups), 300,000 to 1 million when it is about 100 species. Other routes land in the same span: one healthy day of a person's life for each year of a species' unique evolution, about 6.4 million years, is 17,400; all other life together worth half of what the site counts for humanity's extinction is about 19,000. The default, {speciesDefault} years of healthy life, is where these meet; the range runs from 480 to 1.2 million, and the slider to 10 million.
+  </p>
+  <p>
+    What nature does for people is counted separately and does not move with this setting: land kept intact also counts for its carbon, for the diseases its clearing would let loose, for the pollination it gives and for its share of the risk that ecosystems' services fail.
+  </p>
+  <Setting client:load ids={["species_existence_value"]} />
+
+  <h3 id="climate">Climate</h3>
+  <p>
+    A tonne of CO₂ is valued by the deaths it causes: about 1.9 per 10,000 tonnes (Rethink Priorities), three quarters from the air pollution of burning fuel and a quarter from heat. Pollution deaths come at once, but only tonnes from burning less fuel avert them; heat deaths come about 60 years later and are discounted. Damage that isn't death, such as lost harvests, property and work, adds 60% more (30–110%, the EPA's 2023 split of the social cost of carbon), counted as a side effect.
+  </p>
+  <Setting client:load ids={["deaths_per_tco2e"]} />
+
+  <p>
+    One more chance has no forecast behind it, only Toby Ord's estimate in The Precipice: that climate change itself ends humanity's future. It is read by research on cooling the planet in an emergency.
+  </p>
+  <Setting client:load ids={["climate_catastrophe_chance"]} />
+
   <h2 id="near-and-far">Near and far</h2>
   <p>
     Future good is discounted, a wait before it starts included. Where work changes how many people or animals ever live, the suffering in those lives always counts and their good years as much as you set, 0% by default. A life saved changes that too: parents have fewer later births, the survivor has children, and all of them eat animals. By default a life counts the same wherever it is; set where you live and a discount to count lives further away less.
@@ -225,21 +248,9 @@ const toc = [
 
   <h2 id="catastrophic">Catastrophic risks</h2>
   <p>
-    Work on AI, pandemics and nuclear war is valued by how much it cuts the chance of a catastrophe this century. How likely each catastrophe is, is yours to set. The default for AI is the median answer of 1,321 AI researchers in 2023; those for pandemics and nuclear war are the median expert forecasts in a 2022 forecasting tournament. One more chance has no forecast behind it, only Toby Ord's estimate in The Precipice: that climate change itself ends humanity's future. It is read by research on cooling the planet in an emergency.
+    Work on AI, pandemics and nuclear war is valued by how much it cuts the chance of a catastrophe this century. How likely each catastrophe is, is yours to set. The default for AI is the median answer of 1,321 AI researchers in 2023; those for pandemics and nuclear war are the median expert forecasts in a 2022 forecasting tournament. The chance that climate breakdown ends humanity's future is under <a href="#climate">Nature and climate</a>.
   </p>
-  <Setting client:load ids={["ai_catastrophe_chance", "bio_catastrophe_chance", "nuclear_catastrophe_chance", "climate_catastrophe_chance"]} />
-
-  <h2 id="nature">Nature</h2>
-  <p>
-    Biodiversity counts here mainly for its own sake: a species kept from extinction is worth what you set, apart from anything it does for people. That is a value judgment. Many effective altruists would set it near 0, because a species is not a being that can suffer; only its members are. It is counted for forest kept standing, for every tonne of CO₂ (warming sets species on a path to extinction) and for the land that meat not eaten would have used.
-  </p>
-  <p>
-    Two ways of putting a number on it lie a thousand times apart. What keeping species costs, about $200,000 a species a year to move every threatened species a step back from extinction, comes to about 4 years of healthy life. What people say they would pay to keep a species they will never see, summed over the rich world's households and divided by 10, comes to about 4,000. The second fails a simple test: such answers don't add up. The setting counts every one of the world's 8.7 million species, and over all of them only about 4 a species comes to less than a year of the rich world's whole income: 125 (the exact middle of the two anchors on a scale of ratios) comes to about 29 years of it, 400 to about 91 and 4,000 to about 900. The first is a cost, not a worth. The default, {speciesDefault} years of healthy life, is a judgment within that span: anything well above 4 expresses a view that species count in themselves, not a sum anyone would pay for all of them.
-  </p>
-  <p>
-    What nature does for people is counted separately and does not move with this setting: land kept intact also counts for its carbon, for the diseases its clearing would let loose, for the pollination it gives and for its share of the risk that ecosystems' services fail.
-  </p>
-  <Setting client:load ids={["species_existence_value"]} />
+  <Setting client:load ids={["ai_catastrophe_chance", "bio_catastrophe_chance", "nuclear_catastrophe_chance"]} />
 
   <h2 id="evidence">Evidence, age and risk</h2>
   <h3 id="estimate-age">Old estimates</h3>
@@ -290,12 +301,6 @@ const toc = [
   <p id="hits">
     At 10 every charity counts at its average result, as <a href="https://coefficientgiving.org/research/hits-based-giving/">hits-based giving</a> (Coefficient Giving) and most evaluators count. The default, 3, ranks charities most like their best guesses do; it is the moderate setting of <a href="https://www.rethinkpriorities.org/publications/how-can-risk-aversion-affect-your-cause-prioritization">Rethink Priorities' model</a>.
   </p>
-
-  <h3 id="climate">Climate</h3>
-  <p>
-    A tonne of CO₂ is valued by the deaths it causes: about 1.9 per 10,000 tonnes (Rethink Priorities), three quarters from the air pollution of burning fuel and a quarter from heat. Pollution deaths come at once, but only tonnes from burning less fuel avert them; heat deaths come about 60 years later and are discounted. Damage that isn't death, such as lost harvests, property and work, adds 60% more (30–110%, the EPA's 2023 split of the social cost of carbon), counted as a side effect.
-  </p>
-  <Setting client:load ids={["deaths_per_tco2e"]} />
 
   <h3 id="next-dollar">The next dollar, and reforms</h3>
   <p>
