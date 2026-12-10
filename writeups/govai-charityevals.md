@@ -16,7 +16,7 @@ The only audited accounts are the US entity's short first return for 2024 ($0.9 
 
 AI carries a yearly chance of catastrophe: the site's shared 5% by 2100 that AI ends humanity's future, and three times that again for a catastrophe the world survives. You can move the 5% with a slider.
 
-GovAI's research cuts that yearly risk by the share a typical AI project does per dollar, from Rethink Priorities' cross-cause model (its chance that a project backfires included). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We take a fifth of GovAI's catastrophe research as misuse work, mainly its Threat Modelling Team, and Rethink's misuse projects cut far more risk per dollar. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
+GovAI's research cuts that yearly risk by the share a typical AI project does per dollar, from Rethink Priorities' cross-cause model (without its backfire step: this model counts its own harms in healthy years, in speedup_dalys). Rethink has two kinds of AI project. Work against misuse cuts the misuse part of the risk, which is most of the deaths in catastrophes the world survives. Other work cuts the misalignment part. We take a fifth of GovAI's catastrophe research as misuse work, mainly its Threat Modelling Team, and Rethink's misuse projects cut far more risk per dollar. The cut counts for the years such progress would otherwise have taken to come, each year discounted.
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
@@ -38,7 +38,7 @@ Each adjustment is set branch by branch and weighted by the healthy years each b
 
 Funging by large funders is 1, counted once in the next-dollar figure. The missing-data slider applies to every branch, because nothing about GovAI's effect on the risk is measured.
 
-Side effects: other benefits +15% (the economics work, smaller attacks, events, the Policy Program), −2% for speeding up AI (its US competitiveness work) and −3% for published threat models that could draw attackers' attention.
+Side effects: other benefits +15% (the economics work, smaller attacks, events, the Policy Program), speeding up AI is counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, from its US competitiveness work), not as a share of the result, and −3% for published threat models that could draw attackers' attention.
 
 GovAI doubled its spending in 2025 and plans more growth; the UK office alone held about eight months of spending in cash at the year's end. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 

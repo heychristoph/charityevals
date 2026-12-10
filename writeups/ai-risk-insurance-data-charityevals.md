@@ -80,14 +80,14 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
   - *The site's missing-data discount* ({{row:missing_data_adj}}, 10% to 100%): nothing here is measured, so the chain's result is multiplied by it, a shared setting readers can move.
   - *Staff alumni, capped.* People employed over the span ({{row:fb_staff_people}}, the programme's spending over this organisation's own cost of a staff work-year, {{row:own_work_year_cost}}, over the average stay) go on to other AI-safety work. Only the extra field work the job causes counts ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), valued at this model's own mix of misuse and misalignment work, not the field's typical mix, and the route is capped at {{row:alumni_cap_share}} of the model's value without it, so it counts {{row:alumni_cap_factor}} of its uncapped size. Their later work beyond the uplift is their next employer's model's.
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes leaves data no one updates.
-  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from moral hazard and faster deployment of {{row:speedup_harm_share}}, and from false precision of {{row:hazard_harm_share}}.
+  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}. Harm from moral hazard and faster deployment of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years, and from false precision of {{row:hazard_harm_share}}.
 
 ### What drives the result
 
 - The shared chance of an AI catastrophe, and a typical misuse project's cut in it per dollar (your slider and the site's shared figures).
 - The share of what insurers price that bears on catastrophe, {{range:loss_data_catastrophe_share}}.
 - How far prices and rules change practice, {{range:uptake_adj}}, with the cyber-insurance record as the reference class.
-- Moral hazard and cheaper cover speeding deployment, {{range:speedup_harm_share}} of the modelled value.
+- Moral hazard and cheaper cover speeding deployment, {{range:capabilities_dollars_per_dollar}} of capabilities investment per dollar.
 - How much of the data and models others would have published anyway, {{range:misuse_counterfactual}}.
 - The missing-data discount, {{row:missing_data_adj}} (10% to 100%), and the staff-alumni cap, {{row:alumni_cap_share}} (10% to 50%).
 - How much of the collection agents can do, {{range:court_records_automation_share}}: it moves the cost and so the credit per dollar.
@@ -107,7 +107,7 @@ The chain runs like this. Open loss data and models let insurers price AI risk b
 - **Cheaper delivery buying more data per dollar** is counted only through the automation multiples (a stand-in).
 - **The advocacy version** for mandatory AI liability insurance is a separate alternative model, never added to this one; this model's regulators route counts only the requirement a regulator would set on the data's own account and is zero if the mandate version is also funded.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: everyday losses priced better and victims compensated, accumulation scenarios below catastrophe size, funders' and researchers' use of the data, plaintiffs using it in tort claims, and carriers excluding AI (either way).
-- **Harms in the speed-up and hazard shares**: moral hazard and faster deployment ({{row:speedup_harm_share}}), and false precision or insurance offered instead of regulation ({{row:hazard_harm_share}}).
+- **Harms in the speed-up and hazard shares**: moral hazard and faster deployment ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years), and false precision or insurance offered instead of regulation ({{row:hazard_harm_share}}).
 - **Left out:** public and media attention (about +1%), an early taxonomy becoming the standard (under 5%, either way), the information value of learning whether AI losses can be priced (about ±1%), and leaks of contributed claims data (under 1%).
 - **Smaller AI disasters**, killing fewer than a tenth of people: no published forecast, so not counted.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site. The staff's forgone pay counts as part of the cost when credit by share of resources is on.

@@ -16,7 +16,7 @@ METR takes no money from AI companies, though they give it access to their model
 
 AI carries a yearly chance of catastrophe, spread evenly to 2100. By default there is a 5% chance by 2100 that AI ends humanity's future; this is a slider. The forecasting tournament's experts expect three AI catastrophes the world survives for every one that ends it. A catastrophe the world survives is taken to kill a quarter of people.
 
-METR's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
+METR's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, without its backfire step: this model counts its own harms in healthy years. Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born. Those future lives count only where you count lives that never start (0% by default).
 
@@ -34,7 +34,7 @@ All the work counts as work against AI escaping control. Some of its tasks are c
 | Funging by its main funders | 1 | Counted once, in the next-dollar figure |
 | Missing data | slider | Nothing about METR's effect on the risk is measured |
 
-Side effects: other benefits add 10% (its measures inform governments and the public about AI progress). Two harms subtract 10% and 2%. A report that finds nothing dangerous can make a release look safe, and its benchmarks give developers targets and feed the race. Its published methods show a little about building autonomous agents.
+Side effects: other benefits add 10% (its measures inform governments and the public about AI progress). Harms: lending credibility to releases ({{row:safety_washing_share}}), published methods ({{row:hazard_harm_share}}), and speeding up AI, counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work). Good: laws and frameworks written on its measurements ({{row:regulation_grounding_share}}).
 
 METR ended 2024 with net assets of $5.4 million, about five months of spending. But The Audacious Project committed about $17 million in October 2024, and METR raised commitments of about $71 million in the six months to August 2026. Money is not its main constraint, so the next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
@@ -48,10 +48,10 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.0023 to 0.30.
-- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.0088 to 0.25.
-- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.32.
-- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.84.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.00084 to 0.110.
+- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.020 to 0.319.
+- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.461.
+- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 1.176.
 
 ### What isn't modelled
 

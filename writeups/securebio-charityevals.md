@@ -19,7 +19,7 @@ Management cost $0.87 million, including a $175,000 legal settlement. The audite
 
 Pandemics carry a yearly chance of catastrophe, from the domain experts' forecasts in the 2022 Existential Risk Persuasion Tournament, spread evenly to 2100. There is also a 2% yearly chance of a pandemic as deadly as COVID-19. AI's chance of disaster is the site's slider.
 
-SecureBio's spending cuts that yearly risk by the share a typical project in the area does per dollar. That share comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. The cut counts for the years such progress would otherwise have taken to come (5 by default), with each year discounted.
+SecureBio's spending cuts that yearly risk by the share a typical project in the area does per dollar. That share comes from Rethink Priorities' cross-cause model, including its chance that a project backfires (for the pandemic and nuclear cuts; the AI cut has none). The cut counts for the years such progress would otherwise have taken to come (5 by default), with each year discounted.
 
 The deaths averted are valued like every death on the site, by age. A COVID-scale pandemic kills mostly older people, so its deaths take COVID's age mix. A catastrophe that kills a share of the world takes the world's age mix. One that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
@@ -38,7 +38,7 @@ The adjustments, each applied to its own branch:
 | SecureBio's share of the resources | 0.72 | Donated services, plus partners' work on samples, testing and model access |
 | Missing data | slider | Nothing about SecureBio's effect on the risk is measured |
 
-Side effects: other benefits +5%, from the Observatory's open data for tracking ordinary viruses. The Virology Capabilities Test is a benchmark AI developers could tune toward, at −2%. Published findings about where AI helps attackers cost −3%.
+Side effects: other benefits +5%, from the Observatory's open data for tracking ordinary viruses. The Virology Capabilities Test is a benchmark AI developers could tune toward; that push is counted in healthy years ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work), not as a share. Published findings about where AI helps attackers cost −3%.
 
 SecureBio held about a year of unrestricted reserves at the end of 2024, and its main funder renewed its support. A gift can no longer buy SecureDNA, so it buys detection and AI evaluations. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
@@ -46,7 +46,7 @@ SecureBio held about a year of unrestricted reserves at the end of 2024, and its
 
 ### What drives the result
 
-Pandemics that end humanity's future bring about half the pandemic work's share of the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring a little over a third and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 26. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result. The pandemic work gives most of the result; a dollar of the AI evaluations averts about as many deaths as a dollar of pandemic work, but little of the future, because the misuse disasters it guards against are mostly ones the world survives.
+Pandemics that end humanity's future bring about half the pandemic work's share of the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring a little over a third and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 27. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result. The pandemic work gives most of the result; a dollar of the AI evaluations averts about as many deaths as a dollar of pandemic work, but little of the future, because the misuse disasters it guards against are mostly ones the world survives.
 
 Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
