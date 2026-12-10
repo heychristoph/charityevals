@@ -182,7 +182,7 @@ healthy years                      = chicken-equivalent days × $chicken_vs_pers
   (src/engine/chicken-calibration.test.ts checks it).
 - Dogs and cats (November 2026, companion-animal models): Rethink Priorities publishes no figure, so
   `@welfare_ranges.dog_vs_chicken` and `cat_vs_chicken` are a ranged judgment anchored on Rethink's
-  pig, the mammal it estimated (as cattle already are), labelled as ours.
+  pig, the mammal it estimated (as cattle are: below), labelled as ours.
 - `$daly_per_sad`: healthy life lost per day of a person's disabling pain (0.0011, about 10 hours).
 - `to_common` for `ced` = `$chicken_vs_person * $daly_per_sad * $uov_per_daly`.
   1 chicken-equivalent day per dollar = 0.00265 healthy years per $1,000 at the default (0.00011 at
@@ -195,7 +195,7 @@ estimates, medians and 90% intervals, already adjusted for probability of sentie
 
 | Species | RP median (vs person) | 5th–95th | vs chicken (median ÷ 0.332) | Use for |
 |---|---|---|---|---|
-| Pig | 0.515 | 0.005–1.031 | 1.55 | pigs; proxy for cattle (decision 6) |
+| Pig | 0.515 | 0.005–1.031 | 1.55 | pigs; anchor for cattle (below) |
 | Chicken | 0.332 | 0.002–0.869 | **1** | hens, broilers; proxy for turkeys, ducks |
 | Octopus | 0.213 | 0.004–1.471 | 0.64 | |
 | Carp | 0.089 | 0–0.568 | 0.27 | farmed fish (with salmon) |
@@ -279,6 +279,38 @@ Mood & Brooke 2024) plus 25% unrecorded catch and discards, about 224 a year × 
 mammals 0.61 (pigs with their sows' share, dairy cows 852.9 days a life, beef cattle 76.5, sheep 8.8). That is about 288
 days a person-year, 0.09 SADs (2024 units) a meal, 56% fish, 34% chickens, 10% mammals (`sad_factors.sads_per_meal_replaced`
 and `meal_sads_share_*`; `lives.sads_per_person_year` 98.4). Farmed shrimp are not in the mix yet (about +10% on the fish part).
+
+*Cattle and live transport (rule cattle-transport, 2026-12-10; corrected by rule cattle-transport-fixes the same day).*
+Cattle have their own figures, built item by item in hours of pain by intensity at v2 pain weights
+(scripts/_cattle-transport-facts.py; each item sourced in the fact's note): a dairy cow's life 342 days (91–853), a
+dairy cow-year in the milking herd 65.4 (15–166; lameness, heat stress and confinement the largest parts), a dairy calf's
+first weeks 1.73 (1.2–3.2), a veal calf 2.49, a beef animal 30.6 feedlot-finished and 44.4 pasture-raised, with its share
+of its dam's year. Each range is the 5th to 95th percentile of the row's components combined: each component drawn
+independently between its own low and high, as the simulation draws a ranged number (not the sum of every end at once).
+*Itemised builds against an evaluator's figure:* where our itemised build and an evaluator's figure for the same animal
+differ more than twofold and neither can be reconciled item by item (the evaluator publishes no breakdown), the best guess
+is their geometric middle, taken at the level the evaluator publishes, and the larger is the high end; the itemised 5th
+percentile is the low end. Two cases so far: the broiler (rule sads-v2: AIM's breed-change figure and Welfare Footprint's,
+two external estimates) and cattle (rule cattle-transport: our build against AIM's dairy cow, 852.9 days a life, and beef
+cow, 76.5). The dairy cow is blended over her life (itemised 137, √(137 × 852.9) = 342); her cow-year is what that life
+leaves for her 5.06 years in milk once her calf weeks and rearing years are taken out at our figures. Live transport is a
+per-animal, per-journey term (`sad_factors.sads_transport_*_2026`: broilers 0.039, pigs 0.061 short and 0.18 long, cattle
+0.13 short, 0.36 long and 1.1 by sea, sheep 0.048 short and 1.4 by sea), from loading to unloading; lairage, stunning and
+slaughter stay in the slaughter rows (which count breaches only: lawful slaughter is in no row), and laying hens' journeys
+are in their figure already. The meal mix's own judgments are ranged with anchors in the meal's note: 4.5 calvings a dairy
+cow and 3.5 calves sold (FAO GLEAM's herd parameters), a quarter of beef animals dairy-bred (GLEAM: 44% of beef from the
+dairy herd, culled cows included), valued at the feedlot figure without the dam, 30% of beef-bred animals feedlot-finished
+(USDA NASS against FAOSTAT's world slaughter), and journeys per animal (EU TRACES via EFSA's transport opinions, live-export
+counts). Cattle's welfare range is our judgment, `@welfare_ranges.cattle_vs_chicken` 1.48 (0.014–3.1): the pig's times
+AIM's chance cattle are sentient over a pig's (0.955), the pig's high end kept. The replaced meal has four shares, each
+stored to four figures: fish 0.5732, chickens 0.3574, pigs and other non-ruminant mammals 0.0397, and cattle, sheep and
+goats 0.0296 (`meal_sads_share_cattle`, stored at AIM's 2024 cattle weight, `@aim_sads.cattle_2024` 0.586), 0.0870 SADs a
+meal (`lives.sads_per_person_year` 95.2); every model that counted cattle as pigs has `sads_cattle` and `ced_cattle`, and
+the lives-added rows (`animal_dalys_per_person_year_*`, 2.25) read the cattle share too, scaled by the group's beef,
+buffalo, sheep and goat meat over the world's (`lives.bovine_supply_*`, FAOSTAT): a person-year of the world's average
+diet is 133 chicken days (141 before the rule). The dairy serving is the cow's life, her 3.5 calves sold and their
+journeys over 4.5 lactations of 2,750 kg, 0.0041 at the cattle weight (0.00071–0.010: the cow's figures and the yield,
+2,000 to 9,000 kg, drawn separately; it was 852.9 days at the pig weight, 0.0109).
 
 *Broiler breeders (rule broiler-breeders, 2026-12-09).* `sads_per_broiler_bcc` adds the parent stock's chronic hunger, which slower-growing breeds' parents are largely spared (Welfare Footprint, broilers ch. 6: at least about 1,800 h disabling and 2,700 h hurtful a breeder female, 130 broilers each, 0.79 days a broiler on v2 weights), to the broiler's own 1.4 days. The space-only, alarm and selection facts stay on the broiler's own part.
 

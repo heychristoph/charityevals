@@ -1,6 +1,6 @@
 # Audit: prosocial-movement-charityevals, round 10
 Result: 0.1384 uov/$ = 2.710 years of healthy life per 1,000 dollars (range 0.3437–18.15, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3366 (×8.05). Verdict: pass.
-Model-sha: 9a51c7d534e6f0e6e29173122f734a41578ff27601b451dd04f32e87dae74760
+Model-sha: 932f46f6c1b1400e017abae2810ab965c88f093440a08306d5387ae37f916544
 Rules: 0.12.2
 Scope: unchanged from rounds 1 to 9 (an idea model, `theoretical`, five years of budget, $2.37M). This round is a scoped verification of one change since round 9 and the text it moved, on branch claude/prosocial-takeoff-179638970113675 at 275db51a (clean tree):
 - the cost fix from a Codex review (fdf82a0e): `later_cost_per_member = takeoff_cost_per_member * prior_dollar_value * mobiliser_share * join_wait_discount`, and the row's explainer;
@@ -79,3 +79,5 @@ On the page, the long-shot setting moves the figure most: about 0.05 at setting 
 What would most improve the model now is wording (R10-1, R10-2) and the proposal's recipe (R10-3). No number is in question.
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 2.709 → 2.705 (−0.15%), 16 rows changed, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule cattle-transport: Cattle get their own suffering figures and welfare range, and live transport is counted: the replaced meal, its species shares (a new cattle, sheep and goats share at Ambitious Impact's 2024 cattle weight), the alternative-protein meal, the dairy serving and the person-year are rebuilt on the shared dairy, calf, veal and beef figures and the per-journey transport figures (facts built by scripts/_cattle-transport-facts.py); welfare_ranges.cattle_vs_chicken becomes cattle's own judgment (the pig's range times Ambitious Impact's cattle-to-pig sentience ratio); every model that counted cattle in its pig row gets sads_cattle and ced_cattle; Compassion in World Farming's other campaigns get a live-export branch (Stena Line's end of calf shipments from Ireland to France) in place of part of their catch-all. Mechanical: headline 2.73 → 2.73 (+0.00013%), 36 rows changed, against the tree before the rule.

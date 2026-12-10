@@ -75,7 +75,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to Animal Equality's education and media work shows its iAnimal films and talks to **{1000 * edu_viewers / cost_total} people** and brings **{1000 * (media_video_views + media_press_views) / cost_total} views** of its videos and press stories, sparing fish, chickens and pigs **{1000 * (ced_fish + ced_chicken + ced_pig)} days of a hen's suffering**.",
+    "sentence": "$1,000 to Animal Equality's education and media work shows its iAnimal films and talks to **{1000 * edu_viewers / cost_total} people** and brings **{1000 * (media_video_views + media_press_views) / cost_total} views** of its videos and press stories, sparing fish, chickens and pigs **{1000 * (ced_fish + ced_chicken + ced_pig + ced_cattle)} days of a hen's suffering**.",
     "questions": {
       "years_of_impact": "How long does a viewer's change in diet last?",
       "media_press_vs_trial": "How much does reading or watching a news story about a farm investigation change what someone eats, against watching the whole film?",
@@ -89,11 +89,11 @@
         "text": "given to Animal Equality's education, media and rescue work"
       },
       {
-        "op": "× {ced_fish + ced_chicken + ced_pig}",
+        "op": "× {ced_fish + ced_chicken + ced_pig + ced_cattle}",
         "text": "days of animals' suffering spared per dollar, counted in hens' days, after what would have happened anyway and the missing-data step"
       },
       {
-        "total": "1000 * (ced_fish + ced_chicken + ced_pig)",
+        "total": "1000 * (ced_fish + ced_chicken + ced_pig + ced_cattle)",
         "text": "days of suffering spared, counted in hens' days"
       },
       {
@@ -1313,6 +1313,22 @@
       "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)"
     },
     {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_cattle",
+      "explainer": "The shared split of a replaced meal's SADs by species: cattle, sheep and goats (dairy cows and their calves, beef animals, with their journeys), stored at Ambitious Impact's 2024 cattle weight."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "small",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
       "id": "methane_share",
       "section": "species",
       "label": "Climate: methane's share of the tonnes",
@@ -1387,7 +1403,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence"
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence"
     }
   ],
   "output": {
@@ -1401,7 +1417,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   }
 }

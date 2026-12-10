@@ -1667,9 +1667,9 @@
    "section": "species",
    "label": "Pigs and other mammals: SADs averted",
    "format": "number",
-   "formula": "diet_sads * (meat_sads_share * @sad_factors.meal_sads_share_pig + 1 - meat_sads_share - egg_sads_share)",
+   "formula": "diet_sads * meat_sads_share * @sad_factors.meal_sads_share_pig",
    "unit": "SADs",
-   "explainer": "The meat meals' mammal share and the dairy."
+   "explainer": "The meat meals' share for pigs and other non-ruminant mammals."
   },
   {
    "id": "ced_pig",
@@ -1681,11 +1681,29 @@
    "explainer": "The species step."
   },
   {
+   "id": "sads_cattle",
+   "section": "species",
+   "label": "Cattle, sheep and goats: SADs averted",
+   "format": "number",
+   "formula": "diet_sads * (meat_sads_share * @sad_factors.meal_sads_share_cattle + 1 - meat_sads_share - egg_sads_share)",
+   "unit": "SADs",
+   "explainer": "The meat meals' ruminant share and the dairy (dairy cows and their calves)."
+  },
+  {
+   "id": "ced_cattle",
+   "section": "species",
+   "label": "Cattle, sheep and goats: chicken-equivalent pain days",
+   "format": "number",
+   "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+   "unit": "ced",
+   "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+  },
+  {
    "id": "ced_total",
    "section": "species",
    "label": "Chicken-equivalent pain days averted",
    "format": "number",
-   "formula": "ced_fish + ced_chicken + ced_pig",
+   "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle",
    "unit": "ced",
    "explainer": "All species."
   },

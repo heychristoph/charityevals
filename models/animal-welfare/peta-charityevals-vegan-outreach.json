@@ -62,7 +62,7 @@
         "text": "days of farm animals' suffering spared"
       },
       {
-        "op": "× {(ced_fish + ced_chicken + ced_pig) / sads_per_donor_dollar}",
+        "op": "× {(ced_fish + ced_chicken + ced_pig + ced_cattle) / sads_per_donor_dollar}",
         "text": "counted in days of a hen's suffering"
       },
       {
@@ -727,7 +727,7 @@
       "label": "Plant milk: SADs averted per dairy serving replaced",
       "format": "number",
       "formula": "@sad_factors.sads_per_dairy_meal_replaced",
-      "explainer": "The site's one figure for a dairy serving (about 250 ml of milk, a latte's worth), our judgment in 2024 SADs counted as pigs and other mammals."
+      "explainer": "The site's one figure for a dairy serving (about 250 ml of milk, a latte's worth): a dairy cow's life, her calves sold and their journeys over her milk (sad_factors.sads_per_dairy_meal_replaced), stored at the 2024 cattle weight and counted as cattle."
     },
     {
       "id": "mlk_production_response",
@@ -1412,10 +1412,10 @@
     {
       "id": "sads_pig",
       "section": "species",
-      "label": "SADs averted per dollar you give: pigs, cows and other mammals",
+      "label": "SADs averted per dollar you give: pigs and other mammals",
       "format": "number",
-      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_pig + sads_per_donor_dollar * (1 - mixed_meal_share)",
-      "explainer": "Mixed meals split by the site's species shares of a replaced meal; dairy servings (cows) all here, as mammals counted as pigs."
+      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_pig",
+      "explainer": "Mixed meals split by the site's species shares of a replaced meal: pigs and other non-ruminant mammals."
     },
     {
       "id": "ced_pig",
@@ -1424,6 +1424,22 @@
       "format": "number",
       "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
       "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figures above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
+    },
+    {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_cattle + sads_per_donor_dollar * (1 - mixed_meal_share)",
+      "explainer": "Mixed meals' ruminant share, and the dairy servings (cows and their calves) all here."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
       "id": "tco2e_bridged",
@@ -1476,7 +1492,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly + ced_from_existence",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days, and the climate and eaters' health through their bridges."
     }
@@ -1492,7 +1508,8 @@
     "species": [
       "fish",
       "chicken",
-      "pig"
+      "pig",
+      "cattle"
     ]
   }
 }

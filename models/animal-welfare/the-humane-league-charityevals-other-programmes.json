@@ -2288,8 +2288,8 @@
       "section": "species",
       "label": "SADs averted per dollar you give: pigs",
       "format": "number",
-      "formula": "sads_per_donor_dollar * (def_sads_sows + apa_sads_mixed * @sad_factors.meal_sads_share_pig + apa_sads_dairy) / branch_sads",
-      "explainer": "Sows under Proposition 12, pigs' share of a replaced mixed meal, and the dairy servings (cows counted as pigs; 2024 SADs)."
+      "formula": "sads_per_donor_dollar * (def_sads_sows + apa_sads_mixed * @sad_factors.meal_sads_share_pig) / branch_sads",
+      "explainer": "Sows under Proposition 12 and pigs' share of a replaced mixed meal (2024 SADs)."
     },
     {
       "id": "sads_fish",
@@ -2340,6 +2340,22 @@
       "explainer": "Ambitious Impact's 2024 pig weight out, Rethink Priorities' in."
     },
     {
+      "id": "sads_cattle",
+      "section": "species",
+      "label": "SADs averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * (apa_sads_mixed * @sad_factors.meal_sads_share_cattle + apa_sads_dairy) / branch_sads",
+      "explainer": "Ruminants' share of a replaced mixed meal and the dairy servings (2024 SADs, at the cattle weight)."
+    },
+    {
+      "id": "ced_cattle",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: cattle, sheep and goats",
+      "format": "number",
+      "formula": "sads_cattle / @aim_sads.cattle_2024 * if($rp_species_weights, @welfare_ranges.cattle_vs_chicken, @aim_sads.cattle_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
+    },
+    {
       "id": "ced_fish",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give: fish",
@@ -2352,7 +2368,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_chicken_2025 + ced_pig + ced_fish + ced_from_uov",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_pig + ced_cattle + ced_fish + ced_from_uov",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days, less the defended laws' compliance costs through their bridge."
     }
@@ -2368,7 +2384,8 @@
     "species": [
       "chicken",
       "pig",
-      "fish"
+      "fish",
+      "cattle"
     ]
   }
 }
