@@ -1,6 +1,6 @@
 # Audit: ai-forecasting-skill-charityevals, round 2
 Result: 2.952e-5 daly/$ = 0.02952 years of healthy life per 1,000 dollars (range 0.000–0.3603, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3017 (×0.098). Verdict: pass.
-Model-sha: 6a59320daba5509e5f81ec50ee749a52336cf51cbe24e690c22dd8d9cf3c28fa
+Model-sha: bf967cf08025a65314bbb43deaf888407e17c81fe24c6410650074b32ef5ddc9
 Rules: 0.14.3
 Scope: scoped verification (round 2) of round 1's highs and mediums and the changes made for them. The scope is unchanged: an idea model (theoretical) of a new nonprofit with one product, a free open-source forecasting skill. The five-year budget is now $2.053M, up from $1.998M with the question designer's travel added (`skill_travel_cost` $15k a year in `direct_os`; `os_cost_share` stays 1 and `ai_cost_share` stays 0). Routes, recomputed by zeroing each branch in a scratch copy: funders' grant choices 50.1%, users outside funders' grants 26.8%, staff alumni (capped) 23.1%. These match the model's `routes` and the write-up (50% / 27% / 23%).
 Preflight: pass (run 10:50, after the model's last change at 10:42; no blocking line). Lows: generated/distributions.json out of date; four rows typed in prose (conditional_share, conditional_counterfactual_adj, unconditional_counterfactual_adj, crowding_out_harm_share).
@@ -53,3 +53,5 @@ What would most improve the model is unchanged: the pilot the write-up names (th
 Re-stamped (10 Dec 2026): Text-only fixes of round 2's lows (explainers, summary sentence, a source URL); values unchanged. Mechanical: headline unchanged, against d5e3bcea.
 
 Re-stamped (10 Dec 2026), rule ai-harms-healthy-years: Merged main: rule ai-harms-healthy-years ported (the race harm is now capabilities_dollars_per_dollar, the shared policy-and-forecasting figure, counted in healthy years in speedup_dalys, replacing speedup_harm_share; the shared cut without its backfire step); the idea's display name shortened for the Ideas page. Mechanical: headline 0.02952 → 0.02745 (−7.0%), 45 rows changed, against b3c00a85.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main (#130-#132) into the reform-speedup branch: both sides' changes combined. Mechanical: headline unchanged, 1 row changed, against 06e4fd3b.
