@@ -1,6 +1,6 @@
 # Audit: oxfam-charityevals-campaigns, round 3
 Result: 0.001073 years of healthy life per 1,000 dollars (range 1.817e-08 – 6.106, as the page shows it). Verdict: pass.
-Model-sha: ea4e3fba042d299884d0eaa8568d22f967a009e89bb79f490eba9325e43f0bc4
+Model-sha: f05d92cb4a9bae6d3575e726f665ee94d93c3d13a18308fd25bbed178c33cada
 Rules: 0.7.1
 Scope: A scoped verification (round 3) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.00672 → 0.001073. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r2): pass.
@@ -13,3 +13,5 @@ Checks:
 No open high or medium.
 
 Re-stamped (4 Dec 2026), rule double-counting-2026-12: a discount applied twice is applied once (double-counting audit, 4 Dec 2026): evidence_adj is 1 where no study measures the effect (2.12), counterfactual_adj asks only about the years counted (Convention 5), one next-dollar figure per average (2.10), evaluator credit shares re-judged without the adopters (2.24). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

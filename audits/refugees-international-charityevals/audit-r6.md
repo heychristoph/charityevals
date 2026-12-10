@@ -1,6 +1,6 @@
 # Audit: refugees-international-charityevals, round 6
 Result: 0.004239 years of healthy life per 1,000 dollars (range 8.75e-08 – 21.55, as the page shows it). Verdict: pass.
-Model-sha: 1cd32dc4a9cb1190bd607675266db4121e746e8fed4ebc5631f7e075275cb966
+Model-sha: fb9ec9da16c0a7ef01b033deec9680518d06d5a678eebc4319053995705f0211
 Rules: 0.7.1
 Scope: A scoped verification (round 6) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.03446 → 0.004239. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r5): pass.
@@ -11,3 +11,5 @@ Checks:
 3. Applied as it says: the headline falls to 0.123 of what it was: its income part (or what it values like income) now counts 0.045 of what it did, its health and deaths as before.
 
 No open high or medium.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

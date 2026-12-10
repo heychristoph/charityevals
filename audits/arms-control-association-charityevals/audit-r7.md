@@ -1,7 +1,7 @@
 # Audit: arms-control-association-charityevals, round 7 (scoped verification: staff-alumni animal harm from unweighted future years)
 Result: 13.72 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 1.196-117.9 as audit-model prints it). Verdict: pass.
 Verdict: pass (0 high, 0 medium)
-Model-sha: 7e413c92f307de4f0a906bf7936454dda0634f2470b36cd09e9709a804581769
+Model-sha: 4cfd8fa3c655cb30f19fb0bb43f0a72ecca693a37b3a12e4067333454cb07ef9
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
 Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
@@ -15,3 +15,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | presentation | generated | Stale simulation. | preflight | Run npx tsx scripts/summaries.ts. | none |
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.

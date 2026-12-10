@@ -1,7 +1,7 @@
 # Audit: threat-modeling-institute-charityevals, round 8 (scoped verification of round 7)
 Result: 3.493e-4 daly/$ = 0.3493 years of healthy life per 1,000 dollars (range 0.000-3.096, 20% of draws at or below zero, as audit-model prints them: the page's); cause median not re-read this round (unchanged result). Verdict: pass.
 Verdict: pass
-Model-sha: 61dd82480963776d2d3b0c997c3c1f1b485aacc021b79c4ec7f856a09aabb8a8
+Model-sha: dd7127faa399a9f567b83f3fc953a3d95b3212ef4b1cf49c08eddae2e1a4381e
 Rules: 0.10.1
 Scope: unchanged from round 7; only round 7's open high.
 Preflight: pass (no blocking line); only the stale generated/distributions.json low (out of scope).
@@ -14,3 +14,5 @@ None re-fetched; round 7's list stands (CLTR Wayback snapshot unreachable throug
 
 ## Drivers
 Unchanged: ai_catastrophe_chance (shared judgment), the shared misuse cut, mobiliser_share, win_years_counted, missing_data_discount.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

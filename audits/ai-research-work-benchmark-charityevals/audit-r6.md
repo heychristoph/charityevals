@@ -1,8 +1,8 @@
 # Audit: ai-research-work-benchmark-charityevals, round 6 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: -1.011e-4 ced/$ = -0.1011 years of healthy life per 1,000 dollars (range -0.1092 - 4.277e-5 years per $1,000, 94% of draws at or below zero)
 Verdict: pass
-Model-sha: 37bd1d87ff27a80941c3163ea67ee5a5622b39bcfa4dcbf099f3e0d88c8db216
-Rules: 0.15.3
+Model-sha: ffed7e52aced676da3711e53af31e719ccbca1a0d764a046b926883eacd64555
+Rules: 0.15.2
 Scope: previous round 5's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/ai-research-work-benchmark-charityevals.json writeups/ai-research-work-benchmark-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |
@@ -15,3 +15,5 @@ Scope: previous round 5's high and medium findings and the edits made for them (
 - Grep of the write-up for backfire, 0.772, speedup_harm and "harm share": no stale hit.
 - Every {{row:...}} / {{range:...}} placeholder in the write-up names a row that exists in the model (checked by script).
 - audit-model (`npx tsx scripts/audit-model.ts ai-research-work-benchmark-charityevals`): exit 0, no high; audit-receipt Model-sha above (changed only by the explainer text).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

@@ -1697,7 +1697,9 @@ export function inv21(lib: Library, av = asWritten(lib)): InvariantReport {
 export const USED_SHARE = /(^|_)attribution_share$/;
 /** What marks a win in charityevals' own models: a chance of success, or the shared years a win counts. */
 const WIN_CHANCE = /(^|_)p_success$/;
-const WIN_YEARS = "win_years_counted";
+const SPEEDUP = "reform_speedup";
+/** Whether a row reads one of the per-kind figures for the years a won reform counts (facts/reform_speedup.json). */
+const readsSpeedup = (r: { factDeps: string[] }) => r.factDeps.some((d) => d.replace(/^@/, "").startsWith(`${SPEEDUP}.`));
 /** Costs of the resources a win mobilises (compliance costs 2.21, public money 2.23): part of the good
  * done with them, so they take the share with the benefit. */
 export const MOBILISED_COST = /(^|_)(compliance|public_cost)_uov$/;
@@ -1717,7 +1719,7 @@ export function mobilisedPatterns(m: ResolvedModel, path = rowsFeeding(m)) {
   const careers = path.has(CAREER_ANCHOR) ? [CAREER_ANCHOR] : [];
   const own = isOwnBuild(m);
   const shares = own ? onPath.filter((r) => USED_SHARE.test(r.id)) : [];
-  const win = own && (onPath.some((r) => WIN_CHANCE.test(r.id) || r.assumptionDeps.includes(WIN_YEARS)) || shares.some((r) => r.credit === "win" || r.credit === "research"));
+  const win = own && (onPath.some((r) => WIN_CHANCE.test(r.id) || readsSpeedup(r)) || shares.some((r) => r.credit === "win" || r.credit === "research"));
   const direct = !money.length && !spending.length && path.has("moved_dollar_value");
   return { money, spending, careers, win, shares, direct, any: money.length + spending.length + careers.length > 0 || win || direct };
 }
@@ -1786,7 +1788,7 @@ export function inv22(lib: Library, av = asWritten(lib)): InvariantReport {
           if (r.credit === "delivery") continue;
           if (!readsShare(m, r.id)) flag(m, `reach win ${r.id}`, `${r.id} is a branch's used share in a model with wins${r.credit ? ` (class ${r.credit})` : ""}, but doesn't read ${S}: multiply the share among co-advocates by ${S}, or mark the branch \`"credit": "delivery"\` (own services, grants or purchases)`);
         }
-        if (!p.shares.length && !reads) flag(m, "reach win", `has a win (a chance of success or $${WIN_YEARS}) but no used share on the path and no row reading ${S}`);
+        if (!p.shares.length && !reads) flag(m, "reach win", `has a win (a chance of success or a @${SPEEDUP}.<kind> figure) but no used share on the path and no row reading ${S}`);
       }
       // An import says which side of the line it is on.
       if (!isOwnBuild(m)) {
@@ -1828,7 +1830,7 @@ export function inv22(lib: Library, av = asWritten(lib)): InvariantReport {
   }
   return {
     id: "INV-22", title, status: "checked", checked: models.length, violations,
-    how: `Every model with a result in common units (not templates). Only the row ${S} = $${S} reads the assumption. (a) Reach (not variants): every row *moved_dollar_net_value, *shifted_dollar_value and career_change_value on the path to the output reads ${S}, itself or through its rows; a model that reads moved_dollar_value without them (a result already in counterfactual dollars) reads it somewhere on the path; in a charityevals model with a win (a row *p_success on the path, one reading $${WIN_YEARS}, or a share of class win or research) every used share on the path (attribution_share, <branch>_attribution_share) reads it or carries \`"credit": "delivery"\`; an imported model declares \`mobilised\`, and reads ${S} on the path if true. (b) Once, for a model whose rows read it, the models it reads live held: the headline at the default, half and a quarter of the share lies on a straight line; the part of the headline behind each mobilised row (headline minus headline with the row at 0) halves exactly with the share, and so does the part behind each cost of mobilised resources (*compliance_uov, *public_cost_uov, not their sums, not a delivery branch's). (c) A model with an evaluator view that reads it pins it to 1, reads it only in rows of an ours section, and its evaluator headline is the same at half the share (the evaluator view also reads other models at 1). (d) A model with none of the patterns of (a) (an import: \`mobilised\` not true) reads no ${S}, and a delivery share doesn't either. (e) Every model the share can move has a finite headline at the slider's low end.`,
+    how: `Every model with a result in common units (not templates). Only the row ${S} = $${S} reads the assumption. (a) Reach (not variants): every row *moved_dollar_net_value, *shifted_dollar_value and career_change_value on the path to the output reads ${S}, itself or through its rows; a model that reads moved_dollar_value without them (a result already in counterfactual dollars) reads it somewhere on the path; in a charityevals model with a win (a row *p_success on the path, one reading a @${SPEEDUP}.<kind> fact, or a share of class win or research) every used share on the path (attribution_share, <branch>_attribution_share) reads it or carries \`"credit": "delivery"\`; an imported model declares \`mobilised\`, and reads ${S} on the path if true. (b) Once, for a model whose rows read it, the models it reads live held: the headline at the default, half and a quarter of the share lies on a straight line; the part of the headline behind each mobilised row (headline minus headline with the row at 0) halves exactly with the share, and so does the part behind each cost of mobilised resources (*compliance_uov, *public_cost_uov, not their sums, not a delivery branch's). (c) A model with an evaluator view that reads it pins it to 1, reads it only in rows of an ours section, and its evaluator headline is the same at half the share (the evaluator view also reads other models at 1). (d) A model with none of the patterns of (a) (an import: \`mobilised\` not true) reads no ${S}, and a delivery share doesn't either. (e) Every model the share can move has a finite headline at the slider's low end.`,
   };
 }
 
@@ -1854,35 +1856,37 @@ export const WON_REFORM_WAIVERS: Record<string, string> = {
 };
 
 /** INV-23 (docs/normalization.md 2.9): every imported model that credits a won policy or commitment (a
- * mobilised import with a row on the path that reads like one) reads $win_years_counted on the path to
- * its output, the evaluator's years in `published`; its evaluator view doesn't move with the setting. */
+ * mobilised import with a row on the path that reads like one) reads a @reform_speedup fact on the path to
+ * its output, the evaluator's years in `published`; its evaluator view doesn't move with the fact. */
 export function inv23(lib: Library, av = asWritten(lib)): InvariantReport {
-  const W = WIN_YEARS;
-  const title = "An import that credits a won policy or commitment counts the shared years";
+  const W = SPEEDUP;
+  const title = "An import that credits a won policy or commitment counts its kind's years";
   const violations: Violation[] = [];
-  if (!(W in av)) return { id: "INV-23", title, status: "not checked", checked: 0, violations, how: `No $${W} in the assumptions.` };
+  const speedups = [...lib.facts.keys()].filter((k) => k.startsWith(`${W}.`));
+  if (!speedups.length) return { id: "INV-23", title, status: "not checked", checked: 0, violations, how: `No @${W} facts.` };
   const models = [...lib.models.values()].filter((m) => m.output && m.kind !== "template" && m.kind !== "variant" && !isOwnBuild(m) && m.mobilised && headlineConversion(lib, m.output.unit));
   let checked = 0;
   for (const m of models) {
     const path = rowsFeeding(m);
     const onPath = m.rows.filter((r) => path.has(r.id));
-    const reads = onPath.some((r) => r.assumptionDeps.includes(W));
+    const reads = onPath.some(readsSpeedup);
     const sign = onPath.find((r) => WON_REFORM.test(r.label));
     if (!sign && !reads) continue;
     checked++;
     if (m.id in WON_REFORM_WAIVERS) {
-      if (reads) violations.push({ inv: "INV-23", model: m.id, where: "waiver", detail: `waived (${WON_REFORM_WAIVERS[m.id]}) but reads $${W}: remove the waiver` });
+      if (reads) violations.push({ inv: "INV-23", model: m.id, where: "waiver", detail: `waived (${WON_REFORM_WAIVERS[m.id]}) but reads a @${W} fact: remove the waiver` });
       continue;
     }
-    if (!reads) { violations.push({ inv: "INV-23", model: m.id, where: W, detail: `credits a won policy or commitment ("${sign!.label}") but no row on the path to the output reads $${W}: count the win for the shared years in our view, the evaluator's years in \`published\` (docs/normalization.md 2.9), or waive it with a reason (WON_REFORM_WAIVERS)` }); continue; }
+    if (!reads) { violations.push({ inv: "INV-23", model: m.id, where: W, detail: `credits a won policy or commitment ("${sign!.label}") but no row on the path to the output reads a @${W} fact: count the win for the kind's years (facts/reform_speedup.json) in our view, the evaluator's years in \`published\` (docs/normalization.md 2.9), or waive it with a reason (WON_REFORM_WAIVERS)` }); continue; }
     if (m.evaluator) {
-      const e0 = headline(lib, m, av, {}, "evaluator"), e1 = headline(lib, m, { ...av, [W]: av[W] * 2 }, {}, "evaluator");
-      if (!(close(e0, e1, 1e-12) || (Number.isNaN(e0) && Number.isNaN(e1)))) violations.push({ inv: "INV-23", model: m.id, where: "evaluator view", detail: `the evaluator view moves with $${W}: ${fmt(e0)} at the default, ${fmt(e1)} at twice the years; the evaluator's years belong in \`published\`` });
+      const doubled = Object.fromEntries(speedups.map((k) => [`@${k}`, 2 * pickValue(lib.facts.get(k)!.value)]));
+      const e0 = headline(lib, m, av, {}, "evaluator"), e1 = headline(lib, m, av, doubled, "evaluator");
+      if (!(close(e0, e1, 1e-12) || (Number.isNaN(e0) && Number.isNaN(e1)))) violations.push({ inv: "INV-23", model: m.id, where: "evaluator view", detail: `the evaluator view moves with the @${W} facts: ${fmt(e0)} at the default, ${fmt(e1)} at twice the years; the evaluator's years belong in \`published\`` });
     }
   }
   return {
     id: "INV-23", title, status: "checked", checked, violations,
-    how: `Every imported model (not variants) classed mobilised with a result in common units and a row on the path to its output whose label names a chance of success or of the change coming anyway, a commitment or pledge, years brought forward or sustained, or a duration of impact: a row on the path reads $${W}, and the evaluator view is the same at twice the years. Waived with reasons (WON_REFORM_WAIVERS): outreach, services and money moved that credit no win for a number of years. charityevals' own builds read it through their templates (src/engine/templates.ts).`,
+    how: `Every imported model (not variants) classed mobilised with a result in common units and a row on the path to its output whose label names a chance of success or of the change coming anyway, a commitment or pledge, years brought forward or sustained, or a duration of impact: a row on the path reads a @${W} fact (the kind of reform's years), and the evaluator view is the same at twice the years. Waived with reasons (WON_REFORM_WAIVERS): outreach, services and money moved that credit no win for a number of years. charityevals' own builds read it through their templates (src/engine/templates.ts).`,
   };
 }
 

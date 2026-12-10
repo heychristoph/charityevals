@@ -28,7 +28,7 @@ The target's purpose is learning: early capacity makes these technologies cheape
 **For each win**, the steps are:
 
 - the share of a won policy that is advocacy's doing (a shared figure, 30%);
-- the years a won reform counts (the shared 5 years, discounted, after the wait);
+- the years a won climate policy comes earlier ({{row:years_of_impact}}, the shared climate-policy figure, 1 to 10), discounted, after the wait;
 - the share that wouldn't have happened anyway. For the target it is the eighth above. For the act it is 10%, because the motions failed by a wide margin;
 - Future Cleantech Architects' share of all the advocates' work: 10% for the target and its learning, 5% for the act.
 

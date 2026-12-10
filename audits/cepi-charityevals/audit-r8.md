@@ -1,6 +1,6 @@
 # Audit: cepi-charityevals, round 8 (scoped verification)
 Result: 0.1508 years of healthy life per $1,000 (was 0.1673, -9.8%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: 3289519f61027fd92e319b69763107e476dd6e809172cb318ce344ddce4ec7e9
+Model-sha: 826b163e428d491239a60a831062d34785034dedb48f653acbf0019eea5a31bb
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -26,4 +26,7 @@ Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value 
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
 
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

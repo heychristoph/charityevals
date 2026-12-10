@@ -1,7 +1,7 @@
 # Audit: ai-company-ratings-agency-charityevals, round 5 (scoped verification: staff-alumni family rule, 9 December 2026)
 Result: 0.1615 years of healthy life per 1,000 dollars (1.615e-4 daly/$; range not re-run), was 0.1242 (x1.30). Verdict: pass.
 Verdict: pass
-Model-sha: 91f60748334db2197da7dc745f7b373388874bee657e300f1581db009e3c1676
+Model-sha: 9e77429bb89218ef7b4d61303aa12c5ce23c061d33fa7d65fe69de52576b6bb6
 Rules: 0.10.1
 Scope: only the change since the last passing audit: the staff-alumni rule (counterfactual career uplift only, valued at the model's own mix, capped at @catastrophe.alumni_cap_share; facts/catastrophe.json staff_* and alumni_cap_share; proposal 2026-12-03-catastrophic-risk-staff-alumni.md, Status: adopted), read with `git diff origin/main` of the model and write-up. Programmes, spending year and sources are as the last passing audit.
 Preflight: 4 blocking, all pre-existing (INV-4: ai_cf_misuse x3 copies of @forecasting_org counterfactual figures, hazard_harm_share); new this change: one low (prose types fb_staff_years_per_person as 2.5). Preflight was killed for memory by other jobs twice; the third run completed.
@@ -27,3 +27,5 @@ Checks: rows and formulas as the rule says (people x share working x discounted 
 
 ## Drivers
 rating uptake, counterfactual and misuse shares, mobiliser_share, missing_data_discount; the alumni add exactly the cap (the uncapped route is 4.2x the rest, so the 30% cap, not the uplift share, sets it).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

@@ -1,7 +1,7 @@
 # Audit: silkworm-welfare-charityevals, round 6 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 0.003403 years of healthy life per $1,000 (range 0.000 – 0.02735; 18% of draws at zero or below), before 0.003184 (+6.9%). 0.5751 chicken pain days a dollar: rearers' extra income 0.5512, silkworms 0.0239 (4.2% of the result, before 2.0%). Verdict: pass.
 Verdict: pass
-Model-sha: bbf0409b00709bdc6aac5485715742f54120e983a5cdc68cea3c21066379c402
+Model-sha: 787a39434bcbed5376ba335abe80975bc256763f93be50463585fd0514446f69
 Rules: 0.11.1
 Scope: Only the shared-fact changes of rules sads-v2 (2026 SADs restatement, chicken slider re-anchored 0.0023237 to 0.0051832, replaced meal rebuilt) and broiler-breeders (Better Chicken Commitment 0.64 to 0.76) as they reach this model, plus the model's own text and judgments that type a figure those rules changed. The model file and writeup are unchanged since 6ca6ece6 (git diff empty). No re-audit of earlier rounds.
 
@@ -24,3 +24,5 @@ Checks
 
 ## Drivers
 Not re-assessed. Disease prevented beyond what farms do, and the rearers' share of the extra cocoons' value; the silkworm side is about 4% at the defaults.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

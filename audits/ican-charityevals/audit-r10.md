@@ -1,18 +1,17 @@
-# Audit: ican-charityevals, round 10 (scoped verification of rule no-staff-alumni)
-Result: 2.213 years of healthy life per $1,000 (before the rule 2.876, per inventory/rule-changes/no-staff-alumni.md; audit-model and rowvals agree with the inventory's "after").
-Verdict: pass
-Model-sha: 7e5c0d03a81406f456803fce498a3ff721a4e6bbd27a20bd189a794ea64c1cae
-Rules: 0.16.0
-Scope: the model's diff since its latest round (027fa773 (r9)) to HEAD (commits 1aa73caf and 43cce887), and the write-up; only the rule's removals, formula edits and text expected.
+# Audit: ican-charityevals, round 10 (scoped verification of rule reform-speedup)
 
-| # | Severity | Row | Finding | Fix |
-|---|---|---|---|---|
-| - | - | - | No open high or medium | - |
+Result: 1.793 years of healthy life per $1,000 (audit-model.ts, our view). Verdict: pass
+Verdict: pass
+Model-sha: 71e3695c1b36025eab725db3aa143b6c620df2528ac0a5cc8bb38ef71ca59857
+Rules: 0.15.3
+Scope: `git diff 61efceb0 HEAD` on the model and write-up: the move came only from reading @reform_speedup.<kind> in place of $win_years_counted, kind fit, stale typed years, old headline figures and the old slider name in the write-up and summary.
 
 ## Checks
-- Rows removed: the 18 staff-alumni rows; outcome_total = outcome_before_alumni; label and explainer reworded. Nothing else changed. Write-up: alumni paragraphs and "shares are of the result before the alumni route" removed; typed numbers re-checked against the engine: long-run 8.624 (text 8.6), nuclear cut 0.3911 to 20.43 (0.39 to 20), treaty 1.493 to 9.412 (1.5 to 9.4), campaign 1.035 to 5.509 (1.0 to 5.5).
-- Model diff: only the rule's removals and formula edits plus text; no other value changed; the participants' branch intact where the charity has a programme; no row left reading a removed row (engine computes). Headline equals the inventory's "after" (2.213).
-- Every {{row:...}} / {{range:...}} placeholder in model text and write-up names an existing row; no fb_staff_* or alumni_* name remains in text.
-- No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
+- Diff: the only model change is the years row's formula and its explainer wording; nothing else changed.
+- Kind: a won treaty and campaign for it: catastrophic_policy fits.
+- Text: fixed in the write-up (raw replacement): the 'shared slider runs from 1 to 20 years' line (now the kind's range, 1 to 10 years), the three typed uncertainty ranges scaled by the move (0.51-27 to 0.32-17, 1.9-12 to 1.2-7.6, 1.3-7.1 to 0.84-4.5, from the tornado) and the long-run figure (about 11 to about 6.7, recomputed with a 0.1% discount rate and never-started weight 1).
+- Preflight: no blocking line from this rule (see findings).
 
-Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+No high or medium finding. Low (pre-existing, not from this rule): see preflight (gaps list missing where flagged).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 2 rows changed, against a5172ddc.

@@ -1,7 +1,7 @@
 # Audit: social-manipulation-evals-charityevals, round 5 (scoped verification)
 Result: 4.096e-6 daly/$ = 0.004096 years of healthy life per 1,000 dollars (range 0.000–0.03312, 22% of draws at or below zero, as audit-model prints them). Verdict: pass.
 Verdict: pass
-Model-sha: 42264b2a1c76195a9d34443c0114801f01ed4d40766c976ad59f9f6b2dd1b229
+Model-sha: 15b07eb5ede780df41ca66222551097d5c8e07039d901563ae44ec233d23f1d6
 Rules: 0.10.1
 Scope: unchanged (idea).
 Preflight: pass (lows: stale generated/distributions.json and usage.json).
@@ -22,3 +22,5 @@ None touched.
 
 ## Drivers
 As r4.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

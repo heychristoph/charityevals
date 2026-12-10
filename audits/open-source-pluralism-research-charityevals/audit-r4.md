@@ -1,6 +1,6 @@
 # Audit: open-source-pluralism-research-charityevals, round 4
 Result: 2.707e-5 daly/$ = 0.0271 years of healthy life per 1,000 dollars at the risk-off best guess (was 0.0277). Verdict: pass.
-Model-sha: c603348300fc572f589d6fd207090cb424ab53701e528a7ea7f3838ffdf0aa45
+Model-sha: 258be55b89f869a3ba2ae10d95dc5fd1a28fda6c6d15c30861bcc5fb41da6c93
 Rules: 0.9.0
 Scope: a scoped check of one change: the future-generation terms in `misalign_value_per_million` and `misuse_value_per_million` now come from two new `never_started` rows, so they count times `$never_started_weight` (normalization.md 2.25, INV-25). Round 3 had no open high or medium. Idea model (theoretical).
 Preflight: pass (no blocking line). Lows: four "net near zero" simulation notes (as before), and generated/distributions.json is out of date (run `npx tsx scripts/summaries.ts`).
@@ -31,3 +31,5 @@ No source row changed; none re-fetched.
 Unchanged from round 3: `research_uptake_adj`, `proliferation_push_share`, `ai_misuse_cost_share`, `proliferation_uptake_adj`, then the AI catastrophe chance and the shared misuse cuts.
 
 The never-started weighting is correct, applied once, and the value shares behave sensibly at 0, 50% and 100%. No high or medium is open, so the round passes.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

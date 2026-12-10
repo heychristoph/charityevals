@@ -1,20 +1,18 @@
-# Audit: govai-charityevals, round 17 (scoped verification of rule no-staff-alumni)
-Result: 3.173 before -> 2.995 years of healthy life per $1,000 after the rule (range 0.2217 - 28.87, 0% of draws at or below zero); the headline equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
+# Audit: govai-charityevals, round 17, main's round 16 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
+Result: 3.173 years of healthy life per $1,000 (range 0.2905 - 28.79, 0% of draws at or below zero).
 Verdict: pass
-Model-sha: a6d26357f8fdefe2d12802a3e6d4f12616398b84699bb94e752a0a3864afe62a
-Rules: 0.16.0
-Scope: rule no-staff-alumni (commits 1aa73caf, 43cce887) only: the model diff since the last round, the headline, and model text and write-up for any description of the staff-alumni route as counted. Lows are notes.
-Previous round: round 16 (Verdict: pass).
+Model-sha: ac6dcfc885711359a5d9ccd20b3715a52f6532c8162f8bd2ebc24a99428cb219
+Rules: 0.15.2
+Scope: only round 15's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/govai-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
+Previous round: round 15 (Verdict: fail).
 
-| # | Severity | Row/line | Finding | Fix | Status |
-|---|---|---|---|---|---|
-| 1 | low | write-up | lines 29, 55 | Branch shares (training 79%, research 14%, Code 7%) predate the rule and were not recomputed; the rule does not move them (no model row of those branches changed). | Recheck at the next full round. | open (note) |
+| # | Severity | Category | Row | Finding / status | Fix | Resolved |
+|---|---|---|---|---|---|---|
+| 1 | medium (round 15) | write-up/model | writeup line 19 | Now says the cut is without the backfire step and the model counts its own harms in speedup_dalys. | - | resolved |
+| 2 | medium (round 15) | write-up/model | writeup line 41 | Now says speeding up AI is counted in healthy years via {{row:capabilities_dollars_per_dollar}}; the -3% hazard clause is kept. Placeholder exists. | - | resolved |
 
 ## Checks
-- The model diff since the last audit round's commit is the rule's only: the fb_staff_*/alumni_* rows (and the shared-fact wait/discount rows used by them alone) removed, the staff terms and alumni_cap_k taken out of the formulas that carried them, and wording; no other value or formula changed. The participants branch (fb_people, fb_work_dollars, fb_credit_share, fb_attribution_share and friends) is intact.
-- Headline from `npx tsx scripts/audit-model.ts govai-charityevals`: 2.995, equal to the inventory's after figure.
-- Every {{row:...}} and {{range:...}} placeholder in the write-up names a row that exists in the model (checked mechanically); no fb_staff_* or alumni_* id is left in the model text or write-up.
-- Typed numbers the rewrite introduced were checked against the engine where there are any.
-- The "generated/distributions.json out of date" preflight line is the regeneration step after the rule, not a model finding.
-
-Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+- The model diff since d92c63ef is the ai-cut-wording explainer change on the AI cut row only; no number changed.
+- Every {{row:...}} and {{range:...}} placeholder in the write-up names a row that exists in the model (checked mechanically).
+- Typed numbers the fixes introduced were checked against the engine (`audit-model`, `_rowvals.tmp`) where there are any; the headline above is audit-model's.
+- Grep of the write-up for the removed speed-up share, "adds about", and "backfire included": nothing stale left except as listed above.

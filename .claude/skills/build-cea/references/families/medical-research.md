@@ -12,7 +12,7 @@ doesn't touch them.
 research    disease_dalys_per_year × share_burden_addressable × p_success
             × pv(years_brought_forward) × (1 + $discount_rate)^−years_until_effect   = research_dalys
 advocacy    adv_people_affected_per_year × adv_dalys_per_person_year × adv_p_success
-            × pv($win_years_counted) × wait                                          = advocacy_dalys
+            × pv(@reform_speedup.social_policy) × wait                                          = advocacy_dalys
 (research_dalys + advocacy_dalys) × total_adj, where attribution_share_shared is the charity's share
 of the field's funding; ÷ cost_total; × $marginal_vs_past_average
 ```
@@ -28,7 +28,7 @@ The WELLBY bridge stays at 0 unless a branch measures wellbeing.
 
 ## Shared figures it reads
 
-- `$discount_rate` on the wait and on every year brought forward; `$win_years_counted` for a won
+- `$discount_rate` on the wait and on every year brought forward; `@reform_speedup.social_policy` for a won
   policy (normalization.md 2.9); `$marginal_vs_past_average` (2.10: a year's grants against what
   past grants achieved is a past average).
 - `@staff_pay.share_research_policy` / `gap_research_policy`.

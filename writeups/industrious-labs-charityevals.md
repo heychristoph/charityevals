@@ -30,7 +30,7 @@ For each rule, the model multiplies:
 
 - its effect a year (tonnes, and early deaths from cleaner local air);
 - the share of a won policy that is advocacy's doing (shared, {{row:p_success}});
-- the years a won reform counts (the shared 5, discounted, after each rule's own wait: about 16 years to the middle of Rule 1146.2's phase-in);
+- the years a won climate policy comes earlier ({{row:years_of_impact}}, the shared climate-policy figure, discounted, after each rule's own wait: about 16 years to the middle of Rule 1146.2's phase-in);
 - the share that wouldn't have happened anyway;
 - Industrious Labs' share of all the groups' work behind it (15% and 20% for the South Coast rules, about 5% for EPA's);
 - the share delivered;

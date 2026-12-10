@@ -1,7 +1,7 @@
 # Audit: open-source-pluralism-research-charityevals, round 7 (scoped verification of round 6's fixes)
 Result: 3.608e-5 daly/$ = 0.03608 years of healthy life per 1,000 dollars (range -0.006845 to 0.5784, 30% of draws at or below zero, as audit-model prints them); cause median 0.3010 (x0.120). Verdict: pass.
 Verdict: pass
-Model-sha: 1dfd3aa01723315372f73a1a87210ce3f5f0a3038ea998984cc85e3029de4d13
+Model-sha: 8a80c57aa3d1550ad7246aa4733b1cea6ba4b5fa7f9d7e8436b3c52de3e95f53
 Rules: 0.10.1
 Scope: as round 6 (neutral oversight study, idea model); only round 6's highs and mediums and what the fixes touched.
 Preflight: pass (lows: swings past zero on research_uptake_adj and proliferation_push_share, stored simulation out of date, all expected).
@@ -22,3 +22,5 @@ Checks. The ruled-out advocacy version now says only "lower", with no typed resu
 
 ## Drivers
 research_uptake_adj (judgment, no anchor, stated), proliferation_push_share (anchored), ai_catastrophe_chance, the shared misuse cut, mobiliser_share, win_years_counted.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

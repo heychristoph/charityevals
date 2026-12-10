@@ -135,9 +135,9 @@ const DEATHS_INCOME = (deaths: string, income: string): Read[] => [
 ];
 /** Outcomes in several units: each in its own, bridged into the output unit (docs/normalization.md 2.6). */
 const BRIDGED = ["uov_bridged", "dalys_from_uov", "wellbys_bridged", "dalys_from_wellby", "dalys_direct"];
-/** A won pledge, law or rule counts the shared years, the wait until it takes effect discounted (2.9). */
+/** A won pledge, law or rule counts the years it came earlier for its kind of reform (facts/reform_speedup.json), the wait until it takes effect discounted (2.9). */
 const WON_REFORM: Read[] = [
-  { row: "years_of_impact", ref: "$win_years_counted", why: "a won reform counts the site's one number of years ($win_years_counted, docs/normalization.md 2.9)" },
+  { row: "years_of_impact", ref: "@reform_speedup.", why: "a won reform counts the years it came earlier, per kind of reform (@reform_speedup.<kind>: pledges, animal_laws, health_laws, social_policy, climate_policy, institutional_food; docs/normalization.md 2.9)" },
   { row: "discounted_years", ref: "$discount_rate", why: "the years counted and the wait before them are discounted at the shared rate" },
 ];
 
@@ -282,7 +282,7 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
     [
       { row: "wait_discount", ref: "$discount_rate", why: "the wait until the result is in practice is discounted at the shared rate" },
       { row: "discounted_years", ref: "$discount_rate", why: "the years a result is brought forward are discounted at the shared rate" },
-      { row: "adv_years_of_impact", ref: "$win_years_counted", why: "a won reform counts the site's one number of years ($win_years_counted, docs/normalization.md 2.9)" },
+      { row: "adv_years_of_impact", ref: "@reform_speedup.", why: "a won reform counts the years it came earlier, per kind of reform (@reform_speedup.<kind>, docs/normalization.md 2.9)" },
       { row: "adv_discounted_years", ref: "$discount_rate", why: "the years counted and the wait before them are discounted at the shared rate" },
     ],
   ),
@@ -362,7 +362,7 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
       { row: "ai_deaths_per_million", ref: "@catastrophe.ai_misuse_extinction_cut_per_million", why: "AI work against misuse takes the site's one misuse figure, weighted by ai_misuse_cost_share" },
       { row: "bio_deaths_per_million", ref: "@catastrophe.bio_extinction_cut_per_million", why: "a typical dollar's cut in the risk is the site's one figure per area" },
       { row: "nuclear_deaths_per_million", ref: "@catastrophe.nuclear_extinction_cut_per_million", why: "a typical dollar's cut in the risk is the site's one figure per area" },
-      { row: "years_of_impact", ref: "$win_years_counted", why: "a cut in the risk counts the site's one number of years ($win_years_counted, docs/normalization.md 2.9)" },
+      { row: "years_of_impact", ref: "@reform_speedup.", why: "a cut in the risk counts the years a won policy brings it forward, or for research and people the effect's own years (@reform_speedup.catastrophic_policy or @reform_speedup.other; docs/normalization.md 2.9)" },
       { row: "pol_discounted_years", ref: "$discount_rate", why: "the years counted and the wait before them are discounted at the shared rate" },
     ],
   ),

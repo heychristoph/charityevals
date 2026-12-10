@@ -59,7 +59,7 @@ never a finding.
     averted from the treated population's rate, fading and discounted with the effect;
   - every future benefit and every wait (funds held, delivery, the middle of the protection) discounted
     at `$discount_rate`;
-  - won reforms: `$win_years_counted`, the wait discounted, the shared fulfilment rate (pig, fish,
+  - won reforms: `@reform_speedup.<kind>`, the wait discounted, the shared fulfilment rate (pig, fish,
     shrimp: a sourced judgment), production response and per-meal SADs for diet change; a stock (pressed
     pledges, running menu changes) turned into a yearly flow by templates.md's recipes, never credited
     whole to one year nor discounted twice;

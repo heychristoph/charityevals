@@ -127,7 +127,19 @@ const charityName = (id: string) => loadRepo().charities.find((c: any) => c.id =
 /** The repo's library with the run's model, facts and records added (a run's model replaces one of the same
  * id). A run's facts file holds only the rows the builder added or changed: they are merged into the repo's
  * file of that id, so rows the sandbox redacted (and the references still read) stay. */
+/** Saved runs built before rule reform-speedup read the removed `$win_years_counted` slider: they keep its
+ * last default (5 years), so a run is compared as it was built rather than skipped as stale. */
+const LEGACY_ASSUMPTIONS: Record<string, string> = { "$win_years_counted": "5" };
+function legacy(raw: any): any {
+  const rows = (raw.rows ?? []).map((x: any) => {
+    if (typeof x.formula !== "string") return x;
+    const formula = Object.entries(LEGACY_ASSUMPTIONS).reduce((f, [a, v]) => f.split(a).join(v), x.formula);
+    return formula === x.formula ? x : { ...x, formula };
+  });
+  return { ...raw, rows };
+}
 function libraryWith(raw: any, dir: string): Library {
+  raw = legacy(raw);
   const r = loadRepo();
   const extra = (sub: string) => (existsSync(join(dir, sub)) ? walk(join(dir, sub)).map(read) : []);
   const runFacts = extra("facts");

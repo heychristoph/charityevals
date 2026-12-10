@@ -39,7 +39,7 @@ footing because its largest line is one kind.
   support (other technical partners, the donors funding the same support): Convention 2.
 - **Years**: support that continues is a flow, one year's gain against one year's cost (Convention 3).
   A service the government adopted and runs after the charity stepped back is an added commitment: its
-  years are `$win_years_counted`, the years it would have come anyway subtracted as for a won reform.
+  years are `@reform_speedup.<kind>`, the years it would have come anyway subtracted as for a won reform.
   A quality gain that outlasts the training (skills kept, systems kept) needs a decay anchored on
   follow-ups of the same kind of training; without one, count the year only.
 - **Missing data** (Convention 12): thin unless a controlled evaluation measured the support's effect on

@@ -1,6 +1,6 @@
 # Audit: cearch-charityevals, round 4
 Result: 2.343 years of healthy life per 1,000 dollars (range 0.005738 – 1389, as the page shows it). Verdict: pass.
-Model-sha: c650b75c42d26b0fa298f2f74f0f768e3449557a1b8153ea931450487e9b8f0e
+Model-sha: 6dac098ad78d5eb30ab34e1769038bff8fe4064309c203309342549884d00820
 Rules: 0.7.1
 Scope: A scoped verification (round 4) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 2.839 → 2.343. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r3): pass.
@@ -11,3 +11,5 @@ Checks:
 3. Applied as it says: the headline falls to 0.825 of what it was: its income part (or what it values like income) now counts 0.045 of what it did, its health and deaths as before.
 
 No open high or medium.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

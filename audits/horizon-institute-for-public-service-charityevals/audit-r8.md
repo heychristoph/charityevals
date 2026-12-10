@@ -1,8 +1,8 @@
 # Audit: horizon-institute-for-public-service-charityevals, round 8 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 1.305 years of healthy life per $1,000 (range 0.1148 - 8.747, 0% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 53d5f4476d170fb743cc2d3ea2dbd1721554039844a0d21534f3903338ae6e13
-Rules: 0.15.3
+Model-sha: 9658b1b3a7e8f5832444cb61d39cf4a2c96d05949c0b8cfcd72ca174615e9890
+Rules: 0.15.2
 Scope: only the previous round's (round 7) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/horizon-institute-for-public-service-charityevals.md models/catastrophic-risk/horizon-institute-for-public-service-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |
@@ -17,3 +17,4 @@ Scope: only the previous round's (round 7) open high and medium findings and the
 - No `0.772` and no claim that the result cannot be negative in the write-up (grep).
 - audit-model: exit 0, no high finding.
 
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

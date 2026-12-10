@@ -1,8 +1,8 @@
 # Audit: far-ai-charityevals, round 10 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 0.6773 years of healthy life per $1,000 (range -0.1623 - 11.47, 8% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 9ebafde1c42c95796a12069e483dc8271ba13de3d7f3f06451f7566182b77ce0
-Rules: 0.15.3
+Model-sha: c58ecbf2fbd11d57452c3cecd0ec8176ccdc6cc5b8e28b5dea21b9567389552a
+Rules: 0.15.2
 Scope: only the previous round's (round 9) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/far-ai-charityevals.md models/catastrophic-risk/far-ai-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
 | # | Severity | Category | Row | Finding | Fix | Effect on result |
@@ -18,3 +18,4 @@ Scope: only the previous round's (round 9) open high and medium findings and the
 - audit-model: exit 0, no high finding.
 - Round 9 low #4 (template explainer) was the ai-cut-wording change, applied in the one-line model diff.
 
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

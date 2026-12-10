@@ -1,18 +1,19 @@
-# Audit: project-drawdown-charityevals, round 17 (scoped verification of rule no-staff-alumni)
-Result: 0.002436 before -> 0.001953 years of healthy life per $1,000 after the rule (range 2.569e-4 - 0.01377, 0% of draws at or below zero); the headline equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
-Verdict: pass
-Model-sha: b389298324d5435316ec459e830f7dc74cca028c155b38215eae87ef2af5d607
-Rules: 0.16.0
-Scope: rule no-staff-alumni (commits 1aa73caf, 43cce887) only: the model diff since the last round, the headline, and model text and write-up for any description of the staff-alumni route as counted. Lows are notes.
-Previous round: round 16 (Verdict: pass).
+# Audit: project-drawdown-charityevals, round 17 (verification of rule reform-speedup)
+Result: 0.001867 years of healthy life per 1,000 dollars (main 0.00192, -2.8%; 0.002514 tonnes of CO2e per donor dollar; range 2.303e-4 - 0.01227).
+Verdict: fail
+Model-sha: 136a28b62112cd391c2d917aa1b01471ce6e7993f157a683d216a847fe54e435
+Rules: 0.15.1
+Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.15.0 and 0.15.1): `years_of_impact` -> `@reform_speedup.climate_policy`; no other change (the row explainer was not reworded). The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
+Previous round (r16): pass; no open high or medium.
 
-| # | Severity | Row/line | Finding | Fix | Status |
-|---|---|---|---|---|---|
-| 1 | low | model | preflight | Preflight's blocking lines (the three methane-share rows that retype @diet_effects.methane_share, and no gaps list) are in the unchanged model and predate the rule; not in this diff. | Read @diet_effects.methane_share and add gaps in the model's own next round. | open (note) |
+Checks:
+- Only the rule changed: rows reading `$win_years_counted` now read the fact; nothing else in the model differs from 95314ddc.
+- Kind: this model values information that changed companies', investors' and households' budgets and habits (its own explainer: "our judgment that a changed budget, a fund's strategy or a household's habit lasts like a won reform"); no reform is won. docs/normalization.md 2.9: a model whose years are not a won reform (field building, giving, research) reads `other` until it has its own figure. The explainer also still says "the shared years a won reform counts". Preflight against main (95314ddc): identical (no blocking line main does not show; the same pre-existing lines, plus the low simulation out of date).
 
-## Checks
-- The model file is unchanged since the last round (git diff of models/climate/project-drawdown-charityevals.json since b36c2df4 is empty); the headline moves only because the models it reads moved (80,000 Hours, Consultants for Impact, High-Impact Professionals, Longview).
-- Headline from `npx tsx scripts/audit-model.ts project-drawdown-charityevals`: 0.001953, equal to the inventory's after figure.
-- Every {{row:...}} and {{range:...}} placeholder in the write-up names a row that exists in the model (checked mechanically); no fb_staff_* or alumni_* id is left in the model text or write-up.
-- Typed numbers the rewrite introduced were checked against the engine where there are any.
-- The "generated/distributions.json out of date" preflight line is the regeneration step after the rule, not a model finding.
+## Findings
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | wrong kind | `years_of_impact` | Reads `climate_policy` (4, 1 to 10) for changed corporate and investor choices and household habits, which are not a won reform. | Row explainer; normalization.md 2.9 | Read `@reform_speedup.other` (5, 1 to 12) and reword the explainer: "Our judgment that a changed budget, fund strategy or household habit lasts like a won reform, so it reads the fallback figure `other` (docs/normalization.md 2.9)". | about +2% (years 5 instead of 4 on the three non-funder branches) |
+
+## Sources checked
+No sourced number changed. `facts/reform_speedup.json` rows read for the kind each model uses.

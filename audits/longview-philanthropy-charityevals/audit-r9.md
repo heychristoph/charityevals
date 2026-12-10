@@ -1,15 +1,17 @@
-# Audit: longview-philanthropy-charityevals, round 9 (scoped verification of rule no-staff-alumni)
-Result: 0.386 years of healthy life per 1,000 dollars (before the rule: 0.4499, per inventory/rule-changes/no-staff-alumni.md; audit-model.ts prints 0.386).
-Verdict: pass (0 high, 0 medium)
-Model-sha: a22b2ca849b97bd54f2a0a46fe6896f0cd313b97e8f2d8a92aa25ae53489d488
-Rules: 0.16.0
-Scope: only the shared facts and rows the model reads moved (rule no-staff-alumni via other models' rows); the model file itself has no change since the last round; commits 1aa73caf (rule) and 43cce887 (text), against the model at the last round's commit.
-
-| # | Severity | Row/line | Finding | Evidence | Fix | Effect on result |
-|---|---|---|---|---|---|---|
-| none | | | | | | |
+# Audit: longview-philanthropy-charityevals, round 9 (verification of rule reform-speedup)
+Result: 0.3252 years of healthy life per 1,000 dollars (main 0.3365, -3.3%; range 0.1114 - 1.020).
+Verdict: pass
+Model-sha: 3495b73fffcbc5b675d5e888292a290a29892bdec7d0f9ac0d2490c6c6c5e647
+Rules: 0.15.1
+Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.15.0 and 0.15.1): `years_of_impact` only (`$win_years_counted` -> `@reform_speedup.other`); no write-up change. The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
+Previous round (r8): pass; no open high or medium.
 
 Checks:
-- Diff: No row or top-level field of the model changed since the round's commit (structural diff by row id).
-- Headline: `npx tsx scripts/audit-model.ts longview-philanthropy-charityevals` gives 0.386, the inventory's "after" figure.
-- Text: model text and write-up no longer describe the staff-alumni route as counted; no cap or alumni percentage typed in the model; placeholders all name existing rows.
+- Only the rule changed: rows reading `$win_years_counted` now read the fact; nothing else in the model differs from 95314ddc.
+- Kind: the policy branch is 0 (`units_affected_per_year` 0), so the row discounts nothing; `other` is right for a model with no won reform. The move in the headline is not this row: the money-moved branches read live sibling models (value of a dollar to the AI, nuclear and biosecurity charities), which the rule moved. Text quotes no years. Preflight against main (95314ddc): identical (no blocking line main does not show; the same pre-existing lines, plus the low simulation out of date).
+
+## Findings
+No open high or medium.
+
+## Sources checked
+No sourced number changed. `facts/reform_speedup.json` rows read for the kind each model uses.

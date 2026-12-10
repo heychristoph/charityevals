@@ -1,6 +1,6 @@
 # Audit: threat-modeling-institute-charityevals, round 5
 Result: 2.614e-4 DALY/$ = 0.2614 years of healthy life per 1,000 dollars (range 0.000–2.107, 18% of draws at or below zero, as audit-model prints them). Verdict: pass.
-Model-sha: 3bf16d84ceca66dd20a6710bb75fbeefea8ea89da6103d6d9a4ac8361d0b3397
+Model-sha: d9c5f40fe7ccdc0f5b7c1cd9acbc4b47feec616acd726368b8186be5dbd8a71c
 Rules: 0.7.1
 Scope: unchanged since round 3; this round verifies one change only (never-started weighting in the AI value shares).
 Preflight: pass (one low: the stored simulation is out of date, run `npx tsx scripts/summaries.ts`).
@@ -26,3 +26,5 @@ None this round; no source or input value changed.
 
 ## Drivers
 ai_catastrophe_chance (judgment), ai_misuse_catastrophe_cut_per_million (estimate, Rethink Priorities), mobiliser_share (judgment), win_years_counted (judgment), missing_data_discount (judgment). Unchanged by this round.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

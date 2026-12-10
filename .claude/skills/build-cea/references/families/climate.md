@@ -10,7 +10,7 @@ capture) the climate skeleton with `unit_cost`.
 ## The chain
 
 ```
-win:  tonnes_per_year (once in effect) × p_success × pv($win_years_counted) × (1+$discount_rate)^-wait
+win:  tonnes_per_year (once in effect) × p_success × pv(@reform_speedup.climate_policy) × (1+$discount_rate)^-wait
       × counterfactual × attribution (its share among co-advocates × mobiliser_share) × implementation
       × evidence_adj × missing_data_adj
 (sum of the period's wins) ÷ period years ÷ (cost × average_spend_vs_year) × @next_dollar.<charity>
@@ -23,7 +23,7 @@ conversion (ours): fuel_share × fuel_smoke_factor = air_pollution_weight; extra
   published deployment pathway. Tonnes = pathway capacity × output per unit × displaced emissions ×
   share built × share due to the policy; a technology that may never work adds a `single_event`
   chance. The pathway is read at the middle of the years counted (period's middle year + wait + half
-  of `$win_years_counted`), straight between its published points, capped at the last; the smoke
+  of `@reform_speedup.climate_policy`), straight between its published points, capped at the last; the smoke
   weights read the full level.
 - **Forest protection**: families/conservation.md (land carbon carries no fuel smoke; clearing fires
   only a little).

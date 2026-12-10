@@ -1,6 +1,6 @@
 # Audit: nuclear-threat-initiative-charityevals, round 13 (scoped verification)
 Result: 7.29 years of healthy life per $1,000 (was 7.48, -2.55%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: 69963ddb29b95498b846bb092395901d0377179faef75ed9443233d9b819db1e
+Model-sha: ff7b18852f53eed0935e6f4a44e7a5b9349288ff862c582aeecb9a3a593deb7c
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, animals-never-bred and never-started-prose only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes (only low lint range lines on four ai/nuclear "smaller" rows, not blocking)
@@ -25,3 +25,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

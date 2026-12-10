@@ -83,7 +83,7 @@ describe("lint", () => {
 
   // The site's one way (docs/normalization.md 2.7-2.11).
   const typed = (id: string, value: unknown, kind = "judgment") => ({ formula: undefined, value, kind, explainer: "Typed in by the builder, with a rationale long enough to pass the rationale check." });
-  it("flags a won reform's own years instead of $win_years_counted", () => {
+  it("flags a won reform's own years instead of a @reform_speedup fact", () => {
     expect(codes(withRow(base(), "years_of_impact", typed("years_of_impact", { low: 4, best: 15, high: 36 })))).toContain("shared:years_of_impact");
   });
   it("flags pledges kept not read from the shared fulfilment rate", () => {

@@ -1,6 +1,6 @@
 # Audit: ai-uplift-for-safety-orgs-charityevals, round 6 (scoped verification of round 5)
 Result: 1.690e-4 daly/$ = 0.169 years of healthy life per 1,000 dollars (range −0.058–2.886, 30% of draws at or below zero, as audit-model prints them: the page's). Verdict: pass.
-Model-sha: 58ee89995f040901039948b778c4546e252e3096af8f82ce116fc0df5af933d8
+Model-sha: e1381ad8618b48e6e9a562922a170fa70bdcaff71eb743504115d000ca7d9c71
 Rules: 0.9.0
 Scope: unchanged from round 5 (idea model: a vendor-neutral coaching programme for about 41 AI-safety organisations over five years, staggered uplift trial).
 Preflight: passes (no blocking line). Two lows: `fb_share_working` swing past zero (by design), and the stored simulation is out of date (L1, carried).
@@ -27,3 +27,5 @@ No new high or medium.
 
 ## Drivers
 Unchanged from round 5: `fb_share_working` (−0.062 to 0.500), `ai_catastrophe_chance`, the shared misuse cut per million, `mobiliser_share` and `win_years_counted`, then `fb_work_years`, `orgs_per_year`, `fb_evidence_adj`.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

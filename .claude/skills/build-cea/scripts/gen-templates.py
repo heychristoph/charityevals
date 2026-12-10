@@ -14,11 +14,11 @@ needs is already read from its shared fact or slider (docs/normalization.md 2.7-
   cash-income       household size @household_size.<place>, PPP @<country>, the wait before delivery
   wellbeing         household size @household_size.<place>, spillover and SD-years @wellby_factors,
                     deaths only through uov_valued_outside_wellbys -> wellbys_from_uov (INV-17)
-  corporate-campaign  $win_years_counted, the wait until the pledges take effect discounted,
+  corporate-campaign  @reform_speedup.pledges, the wait until the pledges take effect discounted,
                     pledges kept @sad_factors.commitment_fulfilment_*, @next_dollar.<charity>
   diet-change       @sad_factors.sads_per_meal_replaced x meal_mix_vs_reference,
-                    @sad_factors.production_response, $win_years_counted for won menu changes
-  policy-research-meta  won policy ($win_years_counted, the wait), money moved through the shared
+                    @sad_factors.production_response, @reform_speedup.institutional_food for won menu changes
+  policy-research-meta  won policy (@reform_speedup.social_policy or .climate_policy, the wait), money moved through the shared
                     rows of src/engine/moved-money.ts (#model-id, @meta), the career-change step,
                     @next_dollar.<charity>; a climate skeleton in tco2e with years_until_avoided,
                     air_pollution_weight, extra_deaths_per_tco2e and methane_share
@@ -432,8 +432,8 @@ T["corporate-campaign"] = model("corporate-campaign", "corporate and producer we
         f("animals_affected_per_year", "reach", "Animals per year the campaign can change", "animals_per_year * share_not_yet_compliant", None, "integer"),
         f("sads_per_animal_year", "effect", "SADs averted per animal-year under the reform", "@sad_factors.sads_per_hen_year_cage_to_aviary",
           "TEMPLATE: the shared figure for the change (facts/sad_factors.json: battery cage to aviary 2024 SADs; enriched cage to aviary, broiler BCC, shrimp stunned 2025 SADs). A new change gets a new fact with sources and a `change` note; never put a SAD figure inline or adapt the shared one. Set the species section to match, with the ced row's version the figure's.", "number", "SADs / animal-year"),
-        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "$win_years_counted",
-          "The site's one answer to how many years a won pledge, law or rule counts before it would have come anyway (Your values → How impact is counted; docs/normalization.md 2.9). Never the charity's or an evaluator's own figure.", "number", "years"),
+        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "@reform_speedup.pledges",
+          "The site's answer, for this kind of reform, to how many years a won pledge, law or rule comes earlier than it would have (@reform_speedup.pledges: evidence and range in facts/reform_speedup.json; docs/normalization.md 2.9). Never the charity's or an evaluator's own figure.", "number", "years"),
         inp("years_until_effect", "effect", "Years from winning the commitments until they take effect", {"low": 1, "best": 3, "high": 6}, "judgment",
             "the wait from the win to the deadline by which companies switch, from the commitments' own deadlines (cite them); the wait is discounted at the shared rate. For an accountability branch credited with the year's observed switches (templates.md, corporate-campaign), the lag between the pressure and the switches it causes (0–2 years), not the time left to every deadline.", "number", "years"),
         f("wait_discount", "effect", "Discount for the wait until the commitments take effect", "(1 + $discount_rate) ^ -years_until_effect", "The wait discounted at the shared rate, like every future benefit.", "percent"),
@@ -455,8 +455,8 @@ T["diet-change"] = model("diet-change", "diet change and meal replacement", "sad
         inp("meal_mix_vs_reference", "effect", "Suffering in a replaced meal here, relative to the reference meal", {"low": 0.5, "best": 1, "high": 2}, "judgment",
             "1, range 0.5–2, unless one published estimate compares this country's replaced meal with the reference meal the same way (then its ratio and range, cited). Never a ratio of two different studies, never a per-meal figure rebuilt from a meat mix of your own (docs/normalization.md 2.9).", "multiple"),
         f("production_response", "effect", "Fall in production per meal not eaten", "@sad_factors.production_response", "Fewer meals bought lowers production by less than one for one, because prices fall and others buy more (Norwood and Lusk 2011).", "percent"),
-        f("years_of_impact", "effect", "Years a won menu change counts", "$win_years_counted",
-          "TEMPLATE: a menu or procurement change the charity won counts the site's one number of years (docs/normalization.md 2.9; no wait for meal policies). If meals_replaced_per_year is the year's whole flow from all partners, old and new, set 1 (a flow is credited once). For individuals' diet change, replace with a sourced estimate of how long it lasts.", "number", "years"),
+        f("years_of_impact", "effect", "Years a won menu change counts", "@reform_speedup.institutional_food",
+          "TEMPLATE: a menu or procurement change the charity won counts the site's years for this kind of reform (@reform_speedup.institutional_food, docs/normalization.md 2.9; no wait for meal policies). If meals_replaced_per_year is the year's whole flow from all partners, old and new, set 1 (a flow is credited once). For individuals' diet change, replace with a sourced estimate of how long it lasts.", "number", "years"),
         f("discounted_years", "effect", "Discounted years of impact", "pv_annuity_due(1, $discount_rate, years_of_impact)", None, "number", "years"),
     ] + adj_rows(credit="win") + [
         f("outcome_total", "outcome", "SADs averted", "meals_replaced_per_year * discounted_years * sads_per_meal * production_response * total_adj", None, "number", "SADs"),
@@ -478,8 +478,8 @@ def policy_rows(unit_word):
             f"the downstream benefit per person or animal per year, in {unit_word}, built from the same shared figures a direct model of that benefit would use (deaths at @moral_weights × $life_value_multiplier, the site's SADs per change). Where it is the result per dollar of a program the site models, read that model live (#model-id) instead of typing its number.", "small", source=src("charityevals model of the downstream intervention")),
         inp("p_success", "effect", "Probability the change happens because of this work", {"low": 0.02, "best": 0.1, "high": 0.3}, "judgment",
             "the probability that the policy passes or the research changes decisions in the period, given the charity's work. Base it on a reference class (share of similar bills passed, of similar campaigns won) and say which. A not-yet-proven meta organisation's chance of success is @meta.success_chance_new_org, not this row.", "percent"),
-        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "$win_years_counted",
-          "The site's one answer (Your values → How impact is counted; docs/normalization.md 2.9). Never the charity's or an evaluator's own years.", "number", "years"),
+        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "@reform_speedup.social_policy",
+          "The site's answer for this kind of reform (@reform_speedup.social_policy, docs/normalization.md 2.9; pick the kind this charity's win is: pledges, animal_laws, health_laws, social_policy, climate_policy, institutional_food). Never the charity's or an evaluator's own years.", "number", "years"),
     ]
 
 POLICY_SECTIONS = SECTIONS[:4] + [MM["section"], CAREER_SECTION] + SECTIONS[4:]
@@ -524,8 +524,8 @@ T["policy-research-meta-climate"] = model("policy-research-meta", "climate polic
             "emissions avoided per year once the rule, law or technology the charity works on is in effect, from the regulator's or a modelling study's estimate (cited), in tonnes of CO₂e.", "integer", "t CO₂e / year", src("regulatory impact assessment / modelling study")),
         inp("p_success", "effect", "Probability the change happens because of this work", {"low": 0.02, "best": 0.1, "high": 0.3}, "judgment",
             "the probability that the change happens in the period because of the charity's work, from a reference class (similar rules won, similar campaigns) named here.", "percent"),
-        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "$win_years_counted",
-          "The site's one answer (docs/normalization.md 2.9).", "number", "years"),
+        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "@reform_speedup.climate_policy",
+          "The site's answer for this kind of reform (@reform_speedup.climate_policy, docs/normalization.md 2.9; pick the kind the win is).", "number", "years"),
         inp("years_until_avoided", "effect", "Years from the grant until the tonnes are avoided", {"low": 2, "best": 5, "high": 10}, "judgment",
             "the wait until the tonnes are avoided (the rule's effective date, plants re-powered, trees grown), from the policy's own dates where it has them; discounted at the shared rate.", "number", "years"),
         f("wait_discount", "effect", "Discount for the wait until the tonnes are avoided", "(1 + $discount_rate) ^ -years_until_avoided", "The wait discounted at the shared rate; the unit's conversion then discounts the heat deaths from the year the tonne is avoided, so nothing is discounted twice.", "percent"),
@@ -689,7 +689,7 @@ T["medical-research"] = model("medical-research", "medical research and disease 
             "the policy's health effect per person-year, from the evidence on that policy.", "small", source=src("study")),
         inp("adv_p_success", "effect", "Advocacy: probability the policy changes because of this work", {"low": 0.02, "best": 0.1, "high": 0.3}, "judgment",
             "from a reference class of similar campaigns; for a policy already won, the charity's share of the cause of the win.", "percent"),
-        f("adv_years_of_impact", "effect", "Advocacy: years a won reform counts", "$win_years_counted", "The site's one answer (docs/normalization.md 2.9).", "number", "years"),
+        f("adv_years_of_impact", "effect", "Advocacy: years a won reform counts", "@reform_speedup.social_policy", "The site's answer for this kind of reform (@reform_speedup.social_policy, docs/normalization.md 2.9; pick the kind the win is).", "number", "years"),
         inp("adv_years_until_effect", "effect", "Advocacy: years from the win until the policy takes effect", {"low": 0, "best": 1, "high": 3}, "judgment",
             "from the policy's own start date; discounted at the shared rate.", "number", "years"),
         f("adv_discounted_years", "effect", "Advocacy: discounted years of impact", "pv_annuity_due(1, $discount_rate, adv_years_of_impact) * (1 + $discount_rate) ^ -adv_years_until_effect", None, "number", "years"),
@@ -854,7 +854,7 @@ T["rights-advocacy"] = model("rights-advocacy", "rights and advocacy", "daly", "
             "ln(1 + income gain / consumption) where the right changes income (work permits, benefits, wages); 0 otherwise.", "small", "ln / year", src("study")),
         inp("p_success", "effect", "Probability the win happens because of this work", {"low": 0.02, "best": 0.1, "high": 0.3}, "judgment",
             "for pending cases and campaigns, the chance of winning from a reference class (the organisation's or the court's win rate in similar cases); for wins already in the year, the charity's share of the cause of the win (it led the case, joined, filed a brief). Name the reference class.", "percent"),
-        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "$win_years_counted", "The site's one answer (docs/normalization.md 2.9).", "number", "years"),
+        f("years_of_impact", "effect", "Years a won reform counts before it would have come anyway", "@reform_speedup.social_policy", "The site's answer for this kind of reform (@reform_speedup.social_policy, docs/normalization.md 2.9; pick the kind the win is).", "number", "years"),
         inp("years_until_effect", "effect", "Years from the win until it takes effect", {"low": 0, "best": 1, "high": 3}, "judgment",
             "from the ruling's or law's own dates; discounted at the shared rate.", "number", "years"),
         f("wait_discount", "effect", "Discount for the wait until the win takes effect", "(1 + $discount_rate) ^ -years_until_effect", "The wait discounted at the shared rate.", "percent"),
@@ -878,7 +878,7 @@ T["rights-advocacy"] = model("rights-advocacy", "rights and advocacy", "daly", "
 # yearly chance of a catastrophe by size (extinction-level, one that kills a share of people, a smaller one) is
 # shared (@catastrophe, the AI chance the slider $ai_catastrophe_chance); the charity's work cuts it by a relative
 # share: a typical dollar's cut (@catastrophe.<area>_*_cut_per_million) for field work, a judged cut for a policy won,
-# work-years for people trained; every cut counts $win_years_counted years, discounted. Deaths are valued like every
+# work-years for people trained; every cut counts the years of its kind (@reform_speedup.catastrophic_policy for a won policy, .other for research and people), discounted. Deaths are valued like every
 # death (world age split), the future lost by future_years_per_person.
 AREAS = [("ai", "AI", "$ai_catastrophe_chance / forecast_years", "$ai_catastrophe_chance * (@catastrophe.ai_catastrophe_vs_extinction - 1) / forecast_years", 0.3,
           "AI (technical safety research, evaluations, AI governance and policy)"),
@@ -1003,8 +1003,8 @@ T["catastrophic-risk"] = model("catastrophic-risk", "global catastrophic risks (
         FUTURE_ROW,
         f("future_dalys_if_extinct", "effect", "Future healthy years lost if humanity's future ends", "@catastrophe.world_population_long_run * future_years_per_person",
           "The long-run world population's healthy years, of people not yet born, discounted at the shared rate. These are lives that never start: the outcome counts them times your weight on such lives (docs/normalization.md 2.25).", "number", "DALYs"),
-        f("years_of_impact", "effect", "Years a cut in the risk counts before it would have come anyway", "$win_years_counted",
-          "The site's one answer (docs/normalization.md 2.9): work, a won policy or a trained person's career brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it.", "number", "years"),
+        f("years_of_impact", "effect", "Years a cut in the risk counts before it would have come anyway", "@reform_speedup.catastrophic_policy",
+          "The site's answer for this kind of reform (@reform_speedup.catastrophic_policy, docs/normalization.md 2.9; pick the kind the win is): work, a won policy or a trained person's career brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it.", "number", "years"),
     ] + [r for a in AREAS for r in area_rows(*a)] + [
         inp("climate_cost_share", "effect", "Climate: share of the cost spent on climate work (an option: 0 where there is none)", {"low": 0, "best": 0, "high": 0.3}, "judgment",
             "unused (0) by default, so no source: when the model has climate work, relabel it estimate and cite the accounts. The share of the modelled spending on climate analysis, advocacy or coverage, from the charity's programme expenses; counted in tonnes' worth at the site's own climate average, not a bridge of its own. Leave it out of the other shares. Feeds the check cost_shares_total.", "percent"),

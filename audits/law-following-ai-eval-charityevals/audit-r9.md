@@ -1,8 +1,8 @@
 # Audit: law-following-ai-eval-charityevals, round 9 (scoped verification)
 Result: -0.01596 years of healthy life per $1,000 (range -0.02830 to 0.001216, 78% of draws at or below zero); round 8: -0.01605 (range -0.02815 to 9.463e-4, 79%)
 Verdict: pass
-Model-sha: 6a40c4ef00fab2cb810dc2d91d37e1a10fcae9d34b9e2afc1e896d98f360f740
-Rules: 0.15.3
+Model-sha: 7eab71c5699b6a564fea361e293fd2e7e84ca90b61dd9abe10e191766087f889
+Rules: 0.15.2
 Scope: commit b874cf4b (false assurance / safety stamp moved out of unmodelled_benefits_adj into the shared safety_washing_share): the double count, the new best and range of unmodelled_benefits_adj against its explainer, routes, gaps and write-up, typed numbers the change touched, and any new high or medium. No source or scope re-audit.
 Previous round: round 8 (Verdict: fail).
 
@@ -18,3 +18,5 @@ Previous round: round 8 (Verdict: fail).
 - Placeholders in the model and write-up all name existing rows (checked by script).
 - Grep of model and write-up: no sentence says the AI cut includes Rethink's backfire chance (the remaining 'backfire step included' text is on the pandemic and nuclear rows, where it is true), and no speed-up share.
 - safety_washing_share is in the formula of the result; the item no longer appears in the catch-all list, its route points to it as modelled, and its gap entry is gone.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

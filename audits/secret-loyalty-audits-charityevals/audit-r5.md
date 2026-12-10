@@ -1,7 +1,7 @@
 # Audit: secret-loyalty-audits-charityevals, round 5 (scoped verification)
 Result: 7.842e-6 daly/$ = 0.007842 years of healthy life per 1,000 dollars (range 0.000–0.08092, 21% of draws at or below zero, as audit-model prints them). Verdict: pass.
 Verdict: pass
-Model-sha: 97ef783a779f12cdc9ca15ba165a334796e320e21279619dafa7485169b0b251
+Model-sha: 1ca34f86923dd2fb71059ec52a5ec29f51cf7e34542537f170145acd215131a5
 Rules: 0.10.1
 Scope: unchanged (idea).
 Preflight: pass (lows: stale generated files, the `ai_misuse_cost_share` swing).
@@ -21,3 +21,5 @@ None touched.
 
 ## Drivers
 As r4.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

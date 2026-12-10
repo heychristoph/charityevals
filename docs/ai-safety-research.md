@@ -201,7 +201,7 @@ persistence multiplier as well, or the same doubt gets counted twice (Convention
 - **Policy and advocacy** (CAIS Action Fund, Encode, CLTR, IAPS, GovAI, MIRI's treaty work,
   ControlAI): policy-research-meta's policy branch. `p_success` × `policy_risk_cut` (the policy's
   share of `p_cat`, e.g. a frontier-model law with incident reporting and evals) ×
-  `$win_years_counted` / horizon × attribution among the coalition. The result reports
+  `@reform_speedup.catastrophic_policy` / horizon × attribution among the coalition. The result reports
   `estimate_basis: past_average` with `$marginal_vs_past_average`. Reference class for `p_success`:
   state AI bills passed or vetoed in 2024–25 (SB 1047 vetoed, SB 53 signed).
 - **Field-building** (MATS, BlueDot, 80,000 Hours, CAIS courses): the careers branch.

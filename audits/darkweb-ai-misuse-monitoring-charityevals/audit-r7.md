@@ -1,7 +1,7 @@
 # Audit: darkweb-ai-misuse-monitoring-charityevals, round 7
 Result: 1.000e-4 daly/$ = 0.1000 years of healthy life per 1,000 dollars (range 0.000–1.384, 20% of draws at or below zero, as audit-model prints them). Verdict: pass.
 Verdict: pass
-Model-sha: 7079daad8acccc65ed1a44fb470257aeffec7e95f100577da337f61a66d87c5d
+Model-sha: 45e0fe25719f87eea785c3706edf025492593b946716abd888190ff255b7c899
 Rules: 0.10.1
 Scope: scoped verification of round 6's fixes (idea model; scope unchanged).
 Preflight: pass (no blocking line); low: stale generated/distributions.json.
@@ -19,3 +19,5 @@ No source touched this round.
 
 ## Drivers
 As r6.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

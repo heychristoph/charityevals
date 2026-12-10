@@ -1,6 +1,6 @@
 # Audit: prosocial-movement-charityevals, round 10
 Result: 0.1384 uov/$ = 2.710 years of healthy life per 1,000 dollars (range 0.3437–18.15, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3366 (×8.05). Verdict: pass.
-Model-sha: 5e1eb11c6815c26bd9fcd8571dde69890caa6d1e1c068ffc7a797f65e7443e9c
+Model-sha: 9a51c7d534e6f0e6e29173122f734a41578ff27601b451dd04f32e87dae74760
 Rules: 0.12.2
 Scope: unchanged from rounds 1 to 9 (an idea model, `theoretical`, five years of budget, $2.37M). This round is a scoped verification of one change since round 9 and the text it moved, on branch claude/prosocial-takeoff-179638970113675 at 275db51a (clean tree):
 - the cost fix from a Codex review (fdf82a0e): `later_cost_per_member = takeoff_cost_per_member * prior_dollar_value * mobiliser_share * join_wait_discount`, and the row's explainer;
@@ -77,3 +77,5 @@ The fix shifted the tornado's order slightly (audit-model, best guess with the l
 On the page, the long-shot setting moves the figure most: about 0.05 at setting 1, 0.42 at the default and 11 at the expected value, settled across ten seeds. The stored seed is within 3% of the ten-seed mean at the default.
 
 What would most improve the model now is wording (R10-1, R10-2) and the proposal's recipe (R10-3). No number is in question.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 2.709 → 2.705 (−0.15%), 16 rows changed, against the tree before the rule.

@@ -398,7 +398,7 @@ Ambitious Impact's idea estimate (the charities are too new for an evaluator's m
 
 Three of five within 10×; across both idea batches six of ten, the median run about a fifth of
 Ambitious Impact's figure. The battery run is a policy idea: the site's credit to the campaigner
-(`$mobiliser_share`, 30%) and the years a won rule counts (`$win_years_counted`, 5) each move it about
+(`$mobiliser_share`, 30%) and the years a won rule counts (`@reform_speedup.<kind>`, 5 for a pledge, 7 for a health law) each move it about
 3×, the missing-data discount comes next, and the rest is a narrow reach (people living near
 smelters only); those are owner-set rules that an incubator's estimate doesn't apply, not a skill
 error. Oxygen is 8× below if the charity succeeds; the gap is the chance it fails, which the site
@@ -638,7 +638,7 @@ Every fix is a rule of the site applied generally, none tuned toward an evaluato
 - **Animal weak spots.** Scope: the builder models the programmes the money pays for by spending (every
   one of a tenth or more, by funding weight) in the latest year, never a case study (DVF's gap). Reach
   and persistence of won commitments: every animal under the commitments, delivery only in the shared
-  fulfilment rate, `$win_years_counted` from the discounted wait (SWP's and THL's gaps). Per-meal SADs:
+  fulfilment rate, the kind's `@reform_speedup.<kind>` years from the discounted wait (SWP's and THL's gaps). Per-meal SADs:
   the shared figure × a meal-mix ratio from a published estimate covering both places, never rebuilt
   from a meat mix (DVF's 0.19). The lint enforces the shared reads; the critic checks scope and the
   cause's median.

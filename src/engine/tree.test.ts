@@ -118,7 +118,9 @@ describe("the headline", () => {
       if (!to) continue;
       const look = (s: string, n: string) => (s === "row" ? 0.25 : s === "fact" ? 2 : av[n]);
       const common = 0.25 * evaluate(parse(to), look);
-      expect(evaluate(headlineNode({ type: "ref", scope: "row", name: "out" }, to), look), id).toBeCloseTo(common / (av.uov_per_daly / 1000), 9);
+      // Relative: a unit worth millions (the tonne, with species value) carries float error past 1e-9 absolute.
+      const want = common / (av.uov_per_daly / 1000);
+      expect(Math.abs(evaluate(headlineNode({ type: "ref", scope: "row", name: "out" }, to), look) - want), id).toBeLessThanOrEqual(1e-12 * Math.max(1, Math.abs(want)));
     }
   });
 });

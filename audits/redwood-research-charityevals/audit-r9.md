@@ -1,6 +1,6 @@
 # Audit: redwood-research-charityevals, round 9 (scoped verification)
 Result: 0.02913 years of healthy life per $1,000 (was 0.03423, -14.9%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: a9e5133f76c5299b31011ddd32073b9241b5a7008df1b7fa048b966751ee8bc6
+Model-sha: 53faa10a6932417c74a13d27105550439c17556aefd173e93c4a82e1dd0bcbd1
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -24,3 +24,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

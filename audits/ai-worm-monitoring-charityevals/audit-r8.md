@@ -1,8 +1,8 @@
 # Audit: ai-worm-monitoring-charityevals, round 8 (re-verification of rule ai-harms-healthy-years)
 Result: 2.437e-5 ced/$ = 0.02437 years of healthy life per 1,000 dollars (range -0.2797 - 0.3653 years per $1,000, 48% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
-Model-sha: f9f2949a86ea1e637987dc3b77c98bc929f3a37ec51f7550794ec27c7be5464d
-Rules: 0.15.3
+Model-sha: 62a9a11bc6ad5e393a34d60a9651fb0b132a9318b398a88355c10c7a3da3568d
+Rules: 0.15.2
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/ai-worm-monitoring-charityevals.json writeups/ai-worm-monitoring-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 7 (not re-opened).
 
@@ -21,3 +21,5 @@ Previous round: round 7 (not re-opened).
 The capabilities investment a dollar of the work is worth (capabilities_dollars_per_dollar), ai_safety_effort_per_year over ai_capabilities_investment_per_year, speedup_preparation_multiplier, and the shared AI cut per million.
 
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

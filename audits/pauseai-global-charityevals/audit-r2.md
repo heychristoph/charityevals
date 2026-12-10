@@ -1,6 +1,6 @@
 # Audit: pauseai-global-charityevals, round 2
 Result: 3.690e-5 daly/$ = 0.0369 years of healthy life per 1,000 dollars (range 0.0028–0.258, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.666 (×0.055). Verdict: pass.
-Model-sha: 93ba10e0be3a6b6b63b4c25b618798e52d6ac5428e82e0e2a90e8679ff66f4ea
+Model-sha: 1f48afb616fdff7347d7b675c0e3b0e8828410d61c23c6418cdc58c012714c8a
 Rules: 0.8.0
 Scope: unchanged from round 1. Every programme of Stichting PauseAI in calendar 2025, the UK department included: field work (protests and public campaigns 65%, lawmaker outreach 35%) and chapter-building (35% of cost), now on an estimated €190,000 (€130,000–280,000) = $214,447. charities/pauseai-global.json `spending.programme` and its one `lines` entry (214,447) equal `cost_total` (214,446.92). PauseCon Brussels is no longer in 2025 (it sits in the first-half-2026 gap).
 Preflight: pass (preflight4, run after the last model edit): no blocking line. Lows: the four point zeros the family keeps (`ai_smaller_*`, `nuclear_smaller_*`) and generated/distributions.json stale. audit-model: "far-below" medium (traced below to rows the evidence supports: a note, no finding) and the "spread" medium (1,017× on the model's own ranges; met, the summary says the range is wide because almost every step is a judgment).
@@ -65,3 +65,5 @@ What would most improve the model:
 Re-stamped (3 Dec 2026): Round-2 lows fixed after this audit, value-preserving: BlueDot source object on fb_share_working, donor-list endpoint in the spend_eur_2025 note, fb_years_until_work wording (survey within about two years, an upper bound), Dickens note says weather shocks for the Women's March (facts/catastrophe.json, value unchanged), proposal's wait figure now about -5%. Headline unchanged at 0.0369. Mechanical: headline unchanged, against b3e254fc.
 
 Re-stamped (3 Dec 2026): Round-3 lows fixed after this audit, value-preserving: UK write-up names the route table's base, adds fb_misuse_share's high end to Biggest uncertainties and uses {{row:ai_misuse_cost_share}}; PauseAI Global gains the same fb_misuse_share row (0, 0-3%) read by its fb per-million rows; @catastrophe.grassroots_protest_evidence_adj label and explainer broadened to public pressure campaigns (value and id unchanged). Headlines unchanged. Mechanical: headline unchanged, 1 row changed, against e384fac6.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

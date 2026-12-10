@@ -1,6 +1,6 @@
 # Audit: ai-risk-forecasting-service-charityevals, round 7
 Result: 4.514e-4 daly/$ = 0.4514 years of healthy life per 1,000 dollars (range 0.000–4.101, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.2640 (×1.710). Verdict: pass.
-Model-sha: 2dc98877665fab964eccadad15b8d10446aa2027e842b4beafee6229dfd15446
+Model-sha: 89c697d3088a970100f4c86eba5856ab30d37d629d98b5a46b06ffc4e91f98b5
 Rules: 0.9.0
 Scope: a scoped verification of the fixes for round 6 (/tmp/fixnotes/ai-risk-forecasting-service-charityevals.md). The programme is unchanged since round 4: five shared years, Brussels, AI questions 85% of the budget, nuclear 5%, policy-facing biological questions 10%, plus the funders' informed-money branch.
 Preflight: pass. One low line: generated/distributions.json is out of date (run `npx tsx scripts/summaries.ts`). `npm run check` exits 0 (0.45 years/$1k).
@@ -38,3 +38,5 @@ The products check: 0.45 × 0.22 ≈ 0.10, 0.3 × 0.1 = 0.03, 0.54 × 0.55 ≈ 0
 5. The funders' own rows: `funder_gain_realised` 0.312–0.851 (now anchored), `funder_share_bearing` 0.351–0.751 (judgment, no reference class).
 
 What would most improve the model is a reference class for `funder_share_bearing`. For example, code a sample of 2025 Coefficient Giving and SFF grants by whether the choice turned on a forecastable question, as the misuse share's fact was coded.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.
