@@ -1,7 +1,7 @@
 # Audit: oversight-of-cot-monitorability-charityevals, round 9 (scoped verification)
 Result: -0.003308 years of healthy life per $1,000 (range -0.007322 to 0.001071, 61% of draws at or below zero); round 8: -0.003787 (range -0.007778 to 9.945e-4, 62%)
 Verdict: pass
-Model-sha: d1f9ab4310af7710007964b85ef18b4266357eb15ee93eb1a510e9eb88724fe8
+Model-sha: 93077626937f322710e4229451cf1e4b9decda78f7091cd4101bf7b05fff5d7c
 Rules: 0.15.2
 Scope: commit b874cf4b (false assurance / safety stamp moved out of unmodelled_benefits_adj into the shared safety_washing_share): the double count, the new best and range of unmodelled_benefits_adj against its explainer, routes, gaps and write-up, typed numbers the change touched, and any new high or medium. No source or scope re-audit.
 Previous round: round 8 (Verdict: pass).
@@ -19,3 +19,5 @@ Previous round: round 8 (Verdict: pass).
 - Placeholders in the model and write-up all name existing rows (checked by script).
 - Grep of model and write-up: no sentence says the AI cut includes Rethink's backfire chance (the remaining 'backfire step included' text is on the pandemic and nuclear rows, where it is true), and no speed-up share.
 - safety_washing_share is in the formula of the result; the item no longer appears in the catch-all list, its route points to it as modelled, and its gap entry is gone.
+
+Re-stamped (10 Dec 2026): notes only: route note's net share and the alumni size retyped to the engine (round 9's lows). Mechanical: headline unchanged, against b874cf4b.
