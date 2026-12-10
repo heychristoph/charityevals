@@ -1,7 +1,7 @@
 # Audit: metr-charityevals, round 12 (scoped verification of rule no-staff-alumni)
 Result: 0.002676 years of healthy life per 1,000 dollars (before the rule: 0.01101, per inventory/rule-changes/no-staff-alumni.md; `npx tsx scripts/audit-model.ts metr-charityevals` prints 0.002676).
 Verdict: pass
-Model-sha: 4ff4341e60a7e882a3680f341b290d64cda8f0f4db22392429af3f95507d7124
+Model-sha: 42a04c204b556e9e3855cb99bc137069d861b3d7bae8d33327d5f5e38f91c724
 Rules: 0.16.0
 Scope: the rule's row removals and formula edits and the text of commits 1aa73caf (rule) and 43cce887 (text), against the model at the last round's commit (round 11); no source or scope re-audit.
 
@@ -15,3 +15,5 @@ Checks:
 - Text: routes, gaps, story, summary and explainers say staff careers are left out and the cap is gone; no typed stale result or alumni percentage in the model; every {{row:...}} / {{range:...}} placeholder in the model and write-up names an existing row (checked by script).
 - Typed numbers the rewrite changed, re-run with /tmp/tools/ovr.ts: probability slider 0.0038 to 0.5: 0.00020 to 0.0268 (write-up "0.00020 to 0.027"); misalignment cut at its range ends: -0.022 to 0.251 (audit-model tornado, "-0.022 to 0.251"); misuse share 0.10: 0.3734 (write-up "0.373", summary "about 140 times": 0.3734 / 0.002676 = 139.5); Long-run value 0.9028 ("about 0.90"). fb_people is 0.
 - Preflight blocking (high gaps: no gaps list) is pre-existing: no gaps key at the last round or now; not touched by this change and not counted against this round (round 11 passed with it).
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.

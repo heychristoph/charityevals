@@ -1,7 +1,7 @@
 # Audit: ai-worm-monitoring-charityevals, round 9 (scoped verification of rule no-staff-alumni)
 Result: 0.01698 years of healthy life per $1,000 (before 0.02437, -30%). Matches the "after" figure in inventory/rule-changes/no-staff-alumni.md (0.02437 -> 0.01698).
 Verdict: pass
-Model-sha: 7d47f69a1f192777b08e36292429d78b246805ed7a6755c6ed8b206772b3e974
+Model-sha: 52c5faa089d20a24f4a45132e920f5229eb538e1869f430c5ae8df68262929d0
 Rules: 0.16.0
 Scope: the move from rule no-staff-alumni (commits 1aa73caf and 43cce887): the model diff since 0ef6b27d (round 8), the headline, and the model text and write-up. The talent-to-labs rule (0ef6b27d) is already verified and ignored. Lows are notes.
 Previous round: round 8.
@@ -14,3 +14,5 @@ Previous round: round 8.
 - Model diff since 0ef6b27d: Removed the 13 staff/alumni rows (fb_staff_*, alumni_cap_share, alumni_other_value, alumni_uncapped_value, alumni_cap_k); fb_deaths_averted, fb_future_dalys, future_animal_harm lose their staff terms; fb_attribution_share loses alumni_cap_k. fb_people (0), fb_work_dollars, fb_credit_share intact.
 - Headline from `npx tsx scripts/audit-model.ts ai-worm-monitoring-charityevals` equals the inventory's "after" figure.
 - Every {{row:...}} placeholder in the model and write-up names an existing row (checked mechanically); grep of model and write-up for alumni, fb_staff, cap and family-rule wording found no description of the route as counted.
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.

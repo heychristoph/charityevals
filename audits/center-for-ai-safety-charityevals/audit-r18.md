@@ -1,7 +1,7 @@
 # Audit: center-for-ai-safety-charityevals, round 18 (scoped verification of rule no-staff-alumni)
 Result: 4.695 before -> 4.566 years of healthy life per $1,000 after the rule (range 0.1701 - 49.19, 0% of draws at or below zero); the headline equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
 Verdict: pass
-Model-sha: 85679f3d225fe3b3714597119734d0953e98beeba04ac4551873f7d61eeff499
+Model-sha: c7bd9c4d6a7bf0341090bc22e106369103e2a7ad211908716a88ee5ad4c4f759
 Rules: 0.16.0
 Scope: rule no-staff-alumni (commits 1aa73caf, 43cce887) only: the model diff since the last round, the headline, and model text and write-up for any description of the staff-alumni route as counted. Lows are notes.
 Previous round: round 17 (Verdict: pass).
@@ -16,3 +16,5 @@ Previous round: round 17 (Verdict: pass).
 - Every {{row:...}} and {{range:...}} placeholder in the write-up names a row that exists in the model (checked mechanically); no fb_staff_* or alumni_* id is left in the model text or write-up.
 - Typed numbers the rewrite introduced were checked against the engine where there are any.
 - The "generated/distributions.json out of date" preflight line is the regeneration step after the rule, not a model finding.
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.

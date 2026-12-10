@@ -1,7 +1,7 @@
 # Audit: ai-uplift-for-safety-orgs-charityevals, round 11 (scoped verification of rule no-staff-alumni)
 Result: 0.2495 years of healthy life per $1,000 (before the rule: 0.2719, rules 0.15.3; range -0.1038 to 5.788, 58% of draws at or below zero); the move is the rule's.
 Verdict: pass
-Model-sha: 7da74192d3e9451fde992df7f8747ab50d8986e01b4b0ec9d780ff0e510c0577
+Model-sha: ded6a5d11fd75e9d71116e48feb6a09591f956dfa831a8613cefb82650463e63
 Rules: 0.16.0
 Scope: the model diff since the previous round's commit (`git diff 0ef6b27d..HEAD -- models/catastrophic-risk/ai-uplift-for-safety-orgs-charityevals.json writeups/ai-uplift-for-safety-orgs-charityevals.md`), rule no-staff-alumni (rules 0.16.0, commits 1aa73caf and 43cce887); inventory/rule-changes/no-staff-alumni.md. No source or scope re-audit.
 Previous round: round 10 (Verdict: pass).
@@ -16,3 +16,5 @@ Previous round: round 10 (Verdict: pass).
 - Headline from `npx tsx scripts/audit-model.ts ai-uplift-for-safety-orgs-charityevals` equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
 - Placeholders in the model and write-up all name existing rows; no formula or route row refers to a removed row.
 - Typed numbers re-checked against the engine where the rewrite retyped them (tornado, joint cut ranges, Long-run set); those not listed as findings agree.
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.

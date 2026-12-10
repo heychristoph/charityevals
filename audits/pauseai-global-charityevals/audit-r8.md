@@ -1,7 +1,7 @@
 # Audit: pauseai-global-charityevals, round 8 (scoped verification of rule no-staff-alumni)
 Result: 0.04609 years of healthy life per $1,000 (before the rule 0.0577, per inventory/rule-changes/no-staff-alumni.md; audit-model and rowvals agree with the inventory's "after").
 Verdict: pass
-Model-sha: a099488aaaa25d16c0b46075c4018b05e5706a58bdda74edbb4e1d0ce358a171
+Model-sha: 92583e4f2695de402b899c27c3b13773b1cfbaf9b4ce9334128eb5853c76896e
 Rules: 0.16.0
 Scope: the model's diff since its latest round (0ef6b27d (r7)) to HEAD (commits 1aa73caf and 43cce887), and the write-up; only the rule's removals, formula edits and text expected.
 
@@ -14,3 +14,5 @@ Scope: the model's diff since its latest round (0ef6b27d (r7)) to HEAD (commits 
 - Model diff: only the rule's removals and formula edits plus text; no other value changed; the participants' branch intact where the charity has a programme; no row left reading a removed row (engine computes). Headline equals the inventory's "after" (0.04609).
 - Every {{row:...}} / {{range:...}} placeholder in model text and write-up names an existing row; no fb_staff_* or alumni_* name remains in text.
 - No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.

@@ -1,7 +1,7 @@
 # Audit: redwood-research-charityevals, round 15 (scoped verification of rule no-staff-alumni)
 Result: -0.04257 years of healthy life per $1,000 (before the rule: -0.03372, rules 0.15.3; range -0.1035 to 0.003549, 69% of draws at or below zero); the move is the rule's.
 Verdict: pass
-Model-sha: 6760b2eddda1a7a8826dae539b95645c4eb5e0e4aca62e0f144edae56bc383a4
+Model-sha: a9f0e4f7a44a29d3aa96964f0d0abf7871f317f9307e47703b0bd782bdb02da1
 Rules: 0.16.0
 Scope: the model diff since the previous round's commit (`git diff 0ef6b27d..HEAD -- models/catastrophic-risk/redwood-research-charityevals.json writeups/redwood-research-charityevals.md`), rule no-staff-alumni (rules 0.16.0, commits 1aa73caf and 43cce887); inventory/rule-changes/no-staff-alumni.md. No source or scope re-audit.
 Previous round: round 14 (Verdict: pass).
@@ -15,3 +15,5 @@ Previous round: round 14 (Verdict: pass).
 - Headline from `npx tsx scripts/audit-model.ts redwood-research-charityevals` equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
 - Placeholders in the model and write-up all name existing rows; no formula or route row refers to a removed row.
 - Typed numbers re-checked against the engine where the rewrite retyped them (tornado, joint cut ranges, Long-run set); those not listed as findings agree.
+
+Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
