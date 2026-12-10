@@ -4,11 +4,11 @@ Wetlands International is a global nonprofit based in the Netherlands. It restor
 
 Three things shape this figure:
 
-- Nearly all of the result, about 93% at the default value of a species, is the species that the wetlands kept or restored hold. They are counted for their own sake, at a value the reader sets. A hectare of mangrove counts at about 1.2 times the species of average land: mangroves hold few species found nowhere else.
-- Carbon is about 7%. The site values a tonne of CO₂ at little in healthy years, and rewetted peat gives back part of its gain as methane.
+- Nearly all of the result, about 95% at the default value of a species, is the species that the wetlands kept or restored hold. They are counted for their own sake, at a value the reader sets. A hectare of mangrove counts at about twice the species of average land, under tropical forest's 3.5: mangroves hold few species found nowhere else.
+- Carbon is about 4%. The site values a tonne of CO₂ at little in healthy years, and rewetted peat gives back part of its gain as methane.
 - Wetlands International is one of many parties behind most of its wins. Governments carry out the protections and the EU's rules, and others run the big restoration programmes that use its methods.
 
-By branch, the mangroves it restored itself give about two fifths of the result, and others' restoration and the Mangrove Breakthrough about two fifths too. The freshwater protected areas give about a tenth, mangrove protection about 5% and the EU's peat target about 2%, and the peatland sites and villagers' incomes almost nothing.
+By branch, the mangroves it restored itself give about two fifths of the result, and others' restoration and the Mangrove Breakthrough about two fifths too. The EU's peat target and the freshwater protected areas give about 6% each, mangrove protection about 5%, and the peatland sites and villagers' incomes almost nothing.
 
 No branch is measured against a comparison, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -42,13 +42,13 @@ The cost is the three objectives' spending with overhead, averaged over 2020-202
 
 - **Hectares kept.** Protected or better-managed hectares × a yearly loss rate without the work (our judgments, anchored on loss rates at the sites where they exist, such as the Rufiji Delta's 0.5% a year) × the shared protection effect, {{row:protection_effect}} (Wolf et al. 2021). Better management of land already protected counts at the shared weight, {{row:improved_management_weight}}. A protection counts for the shared years a won policy brings forward.
 - **Hectares restored.** Restored hectares count like land kept for good, after the shared restoration lag. A restored mangrove regains {{row:mres_intactness_gained_share}} of what a conversion destroys: restored wetlands stay about a quarter short of untouched ones even a century on (Moreno-Mateos et al. 2012), and tidal mangroves recover faster than most. For the EU target, the hectares rewetted earlier are a flow of years in nature, each counted at the share of land kept for good that the shared discount rate gives.
-- **Species.** The intact hectares kept or regained × the share of all species a hectare holds (the site's species-area rule) × the richness weight: the site's mangrove figure, {{row:eco_species_richness_weight}} times average land, for mangroves (from the land vertebrates found only in mangroves, Luther & Greenberg 2009); the temperate figure for peat; a mix of the tropical-forest and temperate figures for the South American floodplains.
+- **Species.** The intact hectares kept or regained × the share of all species a hectare holds (the site's species-area rule) × the richness weight: the site's mangrove figure, {{row:eco_species_richness_weight}} times average land, for mangroves (from the land vertebrates found only in mangroves, Luther & Greenberg 2009, against mangroves' share of all land, the base of the other richness figures); the temperate figure for peat; a mix of the tropical-forest and temperate figures for the South American floodplains.
 - **Carbon.** Mangrove soil and tree carbon released on clearing (Sanderman et al. 2018), uptake while restored mangroves grow, and drained peat's emissions (Wilson et al. 2016). Rewetted and intact peat emits methane; it is netted out and valued at methane's own timing through a negative methane share, {{row:methane_share}}.
 - **Credit.** Each branch's share among those who paid for or did the work × the Global Office's share of the network's money. Wins that governments or others carry out also take the shared mobiliser's share. Every branch reads the charity's next-dollar figure, {{row:marginal_vs_past_average}}. Its Global Office is short of what it needs for 2026 and its reserves are thin, but an unrestricted gift goes mainly to newer global initiatives.
 
 ### What drives the result
 
-At the defaults, its own mangrove restoration and others' mangroves give about two fifths of the result each. The freshwater areas give about a tenth, mangrove protection about 5% and the EU target about 2%.
+At the defaults, its own mangrove restoration and others' mangroves give about two fifths of the result each. The EU target and the freshwater areas give about 6% each, mangrove protection about 5%.
 
 The biggest swings:
 
@@ -62,7 +62,7 @@ The biggest swings:
 - **Its share of others' restoration.** How much of Indonesia's and the World Bank's restoration follows its methods, and how much more of it succeeds, are our judgments.
 - **The hectares.** They are the charity's own counts, reported as progress to date, so the years they cover are a judgment.
 - **Wetlands that are not forest.** The protection effect comes from forest studies and stands in for peat, marsh and floodplain.
-- **How rich in species a mangrove hectare is.** No figure by biome could be read from the published maps. Ours counts only land vertebrates found nowhere else; the fish, crabs and birds that use mangroves could put it as high as tropical forest's, which would more than double the result.
+- **How rich in species a mangrove hectare is.** No figure by biome could be read from the published maps. Ours counts only land vertebrates found nowhere else; the fish, crabs and birds that use mangroves could put it as high as tropical forest's, which would raise the result by about 60%.
 - **The freshwater species of the floodplains.** The richness figures are for land, so the fish and other animals that need fresh water are not counted there.
 
 ### What isn't modelled
@@ -85,7 +85,13 @@ Round 1 found one high, one medium and six low issues, and the model was changed
 - **Medium: restored mangroves regained all the intactness a conversion destroys.** They now regain 80% of it (60-95%), from a meta-analysis of 621 restored wetlands (Moreno-Mateos et al. 2012), for Wetlands International's own sites and others' extra restored hectares.
 - **Lows.** The past average's cost ratio rose from 1.05 to 1.12, from the 2023-2025 spending on objectives in 2025 prices. Others' hectares that never establish were cut twice; the "share that lasts" for them is now 80% (50-95%), for losses after they establish. The restored-hectare count now runs to the end of 2025 (about 3,000 hectares over six years, with Guinea-Bissau's 2,502). The pandemic row's wording now matches the species rows. The missing freshwater species are noted and listed as a gap. Personnel costs match the accounts' note.
 
-Together these took the result from 0.018 years of healthy life per $1,000 to {{result}}, nearly all of it from the first two changes.
+Together these took the result from 0.018 years of healthy life per $1,000 to 0.0062, nearly all of it from the first two changes.
+
+Round 2, a scoped check of those changes, found one high, one medium and one low issue, all fixed:
+
+- **High: the new mangrove figure sat on a different land base.** The tropical-forest and temperate figures divide a biome's share of species by its share of all 13.0 billion hectares of ice-free land; the mangrove figure divided by natural land (7.8 billion). On the same base mangroves are 0.113% of land, and 0.23% of land vertebrates ÷ 0.113% = 2.0. The shared figure is now 2.0 (0.8-3.5). This raised the result by about half, to {{result}}. WWF's mangrove branch reads the same figure; its result rose by about 3%.
+- **Medium: the EU peat target's share was misstated as about 2%.** It is about 6% now, as large as the freshwater areas'. The 2% came from multiplying the branch's yearly outcomes by a credit that spread the one-off win over the six years a second time. The result counted it once, but the model now spreads the win in one place (the EU's hectare-years), so each branch's outcomes × its credit gives its share.
+- **Low: the source quote.** The mangrove figure now quotes Luther & Greenberg's abstract as written (69 vertebrate species endemic to mangroves). Its low end is for uncertainty in that count and for land vertebrates standing in for all taxa.
 
 ### Sources
 

@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "wetlands-international",
   "owner": "charityevals",
-  "summary": "Wetlands International restores and protects mangroves, peatlands, rivers and lakes with communities and governments, and builds coalitions such as the Mangrove Breakthrough and the Freshwater Challenge. We model the three programme lines of its Global Office (13.6 million euros in 2025) as seven branches, from its own mangrove restoration to the EU's rule to rewet drained farm peat, and get {{result}} years of healthy life per $1,000. Nearly all of it (about 93% at the default value of a species) is the species the wetlands kept or restored hold, counted for their own sake at a value the reader sets; about 7% is carbon kept out of the air, net of the methane rewetted peat emits, and the rest villagers' incomes and what intact land does for people. It rests on the charity's own counts of hectares, the protected-area literature and our judgments: whether the restored mangroves would have grown back anyway and last, and Wetlands International's share of the credit for others' restoration, are the biggest uncertainties, and no branch is measured against a comparison, so the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "Wetlands International restores and protects mangroves, peatlands, rivers and lakes with communities and governments, and builds coalitions such as the Mangrove Breakthrough and the Freshwater Challenge. We model the three programme lines of its Global Office (13.6 million euros in 2025) as seven branches, from its own mangrove restoration to the EU's rule to rewet drained farm peat, and get {{result}} years of healthy life per $1,000. Nearly all of it (about 95% at the default value of a species) is the species the wetlands kept or restored hold, counted for their own sake at a value the reader sets; about 4% is carbon kept out of the air, net of the methane rewetted peat emits, and the rest villagers' incomes and what intact land does for people. It rests on the charity's own counts of hectares, the protected-area literature and our judgments: whether the restored mangroves would have grown back anyway and last, and Wetlands International's share of the credit for others' restoration, are the biggest uncertainties, and no branch is measured against a comparison, so the result is mostly uncertainty (plausible range {{range}}).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Wetlands International",
@@ -735,7 +735,7 @@
       "label": "Species richness of mangroves relative to average land",
       "format": "multiple",
       "formula": "@nature.richness_mangrove_vs_average",
-      "explainer": "Mangroves are a biome of their own, not tropical forest: few land animals and plants live only there. The site's mangrove figure (facts: nature.richness_mangrove_vs_average, 1.2 times average land, 0.5-3.5) counts the 69 land vertebrates restricted to mangroves (Luther & Greenberg 2009) against mangroves' share of natural land, the way the tropical-forest figure is built; its top is the tropical-forest figure, for the fish, crabs and birds that use mangroves. Peat and temperate wetlands take the temperate figure, the freshwater floodplains a mix of the tropical-forest and temperate figures (rows below)."
+      "explainer": "Mangroves are a biome of their own, not tropical forest: few land animals and plants live only there. The site's mangrove figure (facts: nature.richness_mangrove_vs_average, 2.0 times average land, 0.8-3.5) counts the 69 land vertebrates endemic to mangroves (Luther & Greenberg 2009) against mangroves' share of all land, the way and on the land base the tropical-forest and temperate figures are built; its top is the tropical-forest figure, for the fish, crabs and birds that use mangroves. Peat and temperate wetlands take the temperate figure, the freshwater floodplains a mix of the tropical-forest and temperate figures (rows below)."
     },
     {
       "id": "tropical_species_per_intact_ha",
@@ -1912,11 +1912,11 @@
     {
       "id": "eu_ha_years",
       "section": "effect",
-      "label": "EU: extra hectare-years of rewetted peat if the target came earlier by the years counted (discounted)",
+      "label": "EU: extra hectare-years of rewetted peat if the target came earlier by the years counted (discounted), per year of the period",
       "format": "number",
-      "formula": "eu_rewet_ha_per_year * years_protected * pv_annuity_due(1, $discount_rate, eu_rewet_run_years) * (1 + $discount_rate) ^ -years_until_avoided",
+      "formula": "eu_rewet_ha_per_year * years_protected * pv_annuity_due(1, $discount_rate, eu_rewet_run_years) * (1 + $discount_rate) ^ -years_until_avoided / period_years",
       "unit": "ha-years",
-      "explainer": "A target brought forward by N years leaves N years' worth of rewetted hectares more in place each year until the counterfactual catches up, over the years the rewetting runs: discounted at the shared rate. A restoration brought forward is a flow, not land kept for good."
+      "explainer": "A target brought forward by N years leaves N years' worth of rewetted hectares more in place each year until the counterfactual catches up, over the years the rewetting runs: discounted at the shared rate. A restoration brought forward is a flow, not land kept for good. The win came once in 2020-2025, so a year of the period is credited a sixth of it (period_years), as the mangrove and Península Mitre hectares are spread over the period: the branch's rows below are then yearly, like the other branches'."
     },
     {
       "id": "eu_nonmethane_cut_t",
@@ -2091,10 +2091,10 @@
     {
       "id": "eu_credit",
       "section": "adjustments",
-      "label": "EU: credit applied (a one-off win spread over the period's years)",
+      "label": "EU: credit applied",
       "format": "percent",
-      "formula": "eu_total_adj * (1 + eu_unmodelled_benefits_adj) * marginal_vs_past_average / period_years",
-      "explainer": "The win came once in 2020-2025, so a year is credited a sixth of it."
+      "formula": "eu_total_adj * (1 + eu_unmodelled_benefits_adj) * marginal_vs_past_average",
+      "explainer": "The branch's adjustments together. The win is already spread over the period's six years in eu_ha_years, so this credit, like every branch's, multiplies yearly outcomes."
     },
     {
       "id": "fw_mgmt_ha",
@@ -2768,8 +2768,8 @@
       "section": "adjustments",
       "label": "For reading: EU peat target, healthy years before adjustments",
       "format": "number",
-      "formula": "eu_tco2e * tco2e_value_here / period_years + eu_intact_ha / period_years * (temperate_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + eco_uov_per_intact_ha * uov_value_here)",
-      "explainer": "The branch's outcomes before its adjustments, in healthy years: its weight in the averages below. The EU win is spread over the period's years, as its credit is."
+      "formula": "eu_tco2e * tco2e_value_here + eu_intact_ha * (temperate_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + eco_uov_per_intact_ha * uov_value_here)",
+      "explainer": "The branch's outcomes before its adjustments, in healthy years: its weight in the averages below. Yearly, like the other branches': the one-off win is spread over the period in eu_ha_years."
     },
     {
       "id": "fw_dalys_raw",
