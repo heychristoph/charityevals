@@ -619,8 +619,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event: a funded drive gathering about 413,000 valid signatures across 44 of Ohio's 88 counties, then surviving the Ballot Board's wording and court challenges. Paid drives that are funded usually qualify; Ohio's own 2010 farm-animal drive gathered enough before it was traded for a deal. 80%, from 55% to 95%. The amendment, not a statute, is modelled: Ohio's legislature can rewrite a statute, and the 2009 amendment's Livestock Care Standards Board could pre-empt one.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "cage_deal_chance",
@@ -640,8 +639,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event: in 2010 Ohio's farm groups and governor offered a deal rather than face the vote, and the Humane Society of the United States took it (its fifth such agreement, its president said; the others are not verified). Farm groups have since fought measures at the ballot (Ohio's 2009 board amendment, right-to-farm amendments) rather than settle, so 15%, from 3% to 35%.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "cage_p_pass",
@@ -662,8 +660,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event. Every farm-animal confinement measure that reached a US statewide ballot since 2002 passed, with 55% to 78% (Florida, Arizona, California twice, Massachusetts), but each was put where the sponsor expected to win and most faced little opposition money (Proposition 12's opponents spent $0.44 million). Ohio is redder, its egg industry is large and organised, and its voters backed the industry's own Livestock Care Standards Board amendment with 64% in 2009. Polls overstate support for broad bans (Switzerland's polls had 47% yes, the vote 37%) but understated Massachusetts's measure (66% in polls, 78% in the vote), and abstract support ('ban factory farming', 47% to 49%) does not carry into votes on broad bans (Denver 36%, Sonoma 15%); a narrow ban on cages and crates is the kind that has passed. Heavy industry money can turn a polling lead (California's GMO labelling measure, Proposition 37, polled 61% to 25% and lost with 48.59% in 2012), the risk behind the low end. 50%, from 25% to 70%.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "cage_p_success",
@@ -821,8 +818,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event: a funded paid drive in California nearly always qualifies (Proposition 12's gathered 665,000 signatures for 366,000 needed). 90%, from 70% to 97%.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "brl_deal_chance",
@@ -843,8 +839,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event: California lets sponsors withdraw a qualified measure for a legislative deal, but the broiler industry has no farm base in the legislature to trade with as Ohio's did. 5%, from none to 15%.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "brl_p_pass",
@@ -865,8 +860,7 @@
         "retrieved": "2026-12-10"
       },
       "explainer": "Our judgment of one event. Californians passed both cage-and-crate measures with about 63%, the second against almost no opposition money. A chicken standard is untested anywhere: it raises the price of the most-eaten meat (slower-growing breeds cost about 11% to 25% more per pound to raise), the broiler industry would spend far more against it than the egg and pork sides did, and voters' cost-of-living worries are higher than in 2018. The closest analogue is California's Proposition 37 (GMO labelling, 2012), a food measure that polled 61% to 25% in late September and lost with 48.59% against heavy industry money. Broader bans lost heavily everywhere they were tried (Switzerland 37%, Denver 36%, Sonoma 15%), while abstract polls ('ban factory farming', about 47% to 49%) overstate votes. 40%, from 15% to 65%.",
-      "domain": "share",
-      "single_event": true
+      "domain": "share"
     },
     {
       "id": "brl_p_success",
@@ -1436,7 +1430,7 @@
       "label": "Chance the charity ends up running the California broiler measure",
       "format": "percent",
       "formula": "if(ced_brl_if_picked >= ced_cage_if_picked, pick_accuracy, 1 - pick_accuracy)",
-      "explainer": "The two candidates are ranked in each draw (ties to the broiler measure, listed first): the better is picked with the chance the exploration picks right, the other otherwise."
+      "explainer": "The two candidates are ranked in each draw on their expected gain before the campaign, with the chance of qualifying and passing, never the drawn vote (ties to the broiler measure, listed first): the better is picked with the chance the exploration picks right, the other otherwise."
     },
     {
       "id": "cage_pick_weight",
@@ -1446,18 +1440,104 @@
       "formula": "if(ced_cage_if_picked > ced_brl_if_picked, pick_accuracy, 1 - pick_accuracy)"
     },
     {
+      "id": "brl_qualifies",
+      "section": "adjustments",
+      "label": "California broiler measure: the measure qualifies (drawn after the pick)",
+      "format": "percent",
+      "formula": "brl_p_qualify",
+      "explainer": "The qualification drawn as one event once the founders have picked: the pick is made before the campaign, so it ranks on the chance, not on the outcome.",
+      "single_event": true
+    },
+    {
+      "id": "brl_deal_made",
+      "section": "adjustments",
+      "label": "California broiler measure: the measure is traded for a negotiated law (drawn after the pick)",
+      "format": "percent",
+      "formula": "brl_deal_chance",
+      "explainer": "The deal drawn as one event once the founders have picked.",
+      "single_event": true
+    },
+    {
+      "id": "brl_passes",
+      "section": "adjustments",
+      "label": "California broiler measure: voters pass it (drawn after the pick)",
+      "format": "percent",
+      "formula": "brl_p_pass",
+      "explainer": "The vote drawn as one event once the founders have picked.",
+      "single_event": true
+    },
+    {
+      "id": "brl_success_draw",
+      "section": "adjustments",
+      "label": "California broiler measure: law won in the draw, against its expected chance",
+      "format": "number",
+      "formula": "brl_qualifies * (brl_deal_made * deal_value_share + (1 - brl_deal_made) * brl_passes) / brl_p_success",
+      "explainer": "Whether the campaign won a law in this draw (1 if passed, the deal's share if traded, 0 if not), over the chance the measure's figures already carry; 1 at the best guesses. The candidates are ranked on their expected gain before the campaign; this then applies the drawn outcome to the one picked."
+    },
+    {
+      "id": "cage_qualifies",
+      "section": "adjustments",
+      "label": "Ohio cage and crate measure: the amendment qualifies (drawn after the pick)",
+      "format": "percent",
+      "formula": "cage_p_qualify",
+      "explainer": "The qualification drawn as one event once the founders have picked: the pick is made before the campaign, so it ranks on the chance, not on the outcome.",
+      "single_event": true
+    },
+    {
+      "id": "cage_deal_made",
+      "section": "adjustments",
+      "label": "Ohio cage and crate measure: the measure is traded for a negotiated law (drawn after the pick)",
+      "format": "percent",
+      "formula": "cage_deal_chance",
+      "explainer": "The deal drawn as one event once the founders have picked.",
+      "single_event": true
+    },
+    {
+      "id": "cage_passes",
+      "section": "adjustments",
+      "label": "Ohio cage and crate measure: voters pass it (drawn after the pick)",
+      "format": "percent",
+      "formula": "cage_p_pass",
+      "explainer": "The vote drawn as one event once the founders have picked.",
+      "single_event": true
+    },
+    {
+      "id": "cage_success_draw",
+      "section": "adjustments",
+      "label": "Ohio cage and crate measure: law won in the draw, against its expected chance",
+      "format": "number",
+      "formula": "cage_qualifies * (cage_deal_made * deal_value_share + (1 - cage_deal_made) * cage_passes) / cage_p_success",
+      "explainer": "As for the California measure: 1 at the best guesses, the drawn outcome over the expected chance in a simulation draw."
+    },
+    {
+      "id": "brl_weight",
+      "section": "adjustments",
+      "label": "California broiler measure: its weight in the result",
+      "format": "number",
+      "formula": "brl_pick_weight * brl_success_draw",
+      "explainer": "The chance the charity runs this measure times whether it won a law in the draw."
+    },
+    {
+      "id": "cage_weight",
+      "section": "adjustments",
+      "label": "Ohio cage and crate measure: its weight in the result",
+      "format": "number",
+      "formula": "cage_pick_weight * cage_success_draw",
+      "explainer": "The chance the charity runs this measure times whether it won a law in the draw."
+    },
+    {
       "id": "animals_per_year",
       "section": "reach",
       "label": "Animals a year the picked measure covers, weighted by the chance each is picked",
       "format": "number",
-      "formula": "brl_pick_weight * brl_animals_per_year + cage_pick_weight * cage_animals_per_year"
+      "formula": "brl_weight * brl_animals_per_year + cage_weight * cage_animals_per_year"
     },
     {
       "id": "share_not_yet_compliant",
       "section": "reach",
       "label": "Share of those animals not already covered, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_share_not_yet_compliant + cage_pick_weight * cage_outcome * cage_share_not_yet_compliant) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_share_not_yet_compliant + cage_pick_weight * cage_share_not_yet_compliant)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_share_not_yet_compliant + cage_weight * cage_outcome * cage_share_not_yet_compliant) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_share_not_yet_compliant + cage_weight * cage_share_not_yet_compliant)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1465,14 +1545,14 @@
       "section": "reach",
       "label": "Animals a year a running charity's measure would move, weighted by the chance each is picked",
       "format": "number",
-      "formula": "brl_pick_weight * brl_animals_affected_per_year + cage_pick_weight * cage_animals_affected_per_year"
+      "formula": "brl_weight * brl_animals_affected_per_year + cage_weight * cage_animals_affected_per_year"
     },
     {
       "id": "sads_per_animal_year",
       "section": "effect",
       "label": "SADs averted per animal-year, the outcome-weighted average of the two measures, for reading only",
       "format": "number",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_sads_per_animal_year + cage_pick_weight * cage_outcome * cage_sads_per_animal_year) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_sads_per_animal_year + cage_pick_weight * cage_sads_per_animal_year)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_sads_per_animal_year + cage_weight * cage_outcome * cage_sads_per_animal_year) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_sads_per_animal_year + cage_weight * cage_sads_per_animal_year)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1480,7 +1560,7 @@
       "section": "effect",
       "label": "Years until the change applies, the outcome-weighted average of the two measures, for reading only",
       "format": "number",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_years_until_effect + cage_pick_weight * cage_outcome * cage_years_until_effect) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_years_until_effect + cage_pick_weight * cage_years_until_effect)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_years_until_effect + cage_weight * cage_outcome * cage_years_until_effect) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_years_until_effect + cage_weight * cage_years_until_effect)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1488,7 +1568,7 @@
       "section": "effect",
       "label": "Discount for the wait, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_wait_discount + cage_pick_weight * cage_outcome * cage_wait_discount) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_wait_discount + cage_pick_weight * cage_wait_discount)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_wait_discount + cage_weight * cage_outcome * cage_wait_discount) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_wait_discount + cage_weight * cage_wait_discount)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1496,7 +1576,7 @@
       "section": "effect",
       "label": "Discounted years the change counts, the outcome-weighted average of the two measures, for reading only",
       "format": "number",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_discounted_years + cage_pick_weight * cage_outcome * cage_discounted_years) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_discounted_years + cage_pick_weight * cage_discounted_years)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_discounted_years + cage_weight * cage_outcome * cage_discounted_years) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_discounted_years + cage_weight * cage_discounted_years)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1504,7 +1584,7 @@
       "section": "effect",
       "label": "Chance a law results, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_p_success + cage_pick_weight * cage_outcome * cage_p_success) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_p_success + cage_pick_weight * cage_p_success)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_p_success + cage_weight * cage_outcome * cage_p_success) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_p_success + cage_weight * cage_p_success)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1512,7 +1592,7 @@
       "section": "adjustments",
       "label": "Validity of the effect, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_evidence_adj + cage_pick_weight * cage_outcome * cage_evidence_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_evidence_adj + cage_pick_weight * cage_evidence_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_evidence_adj + cage_weight * cage_outcome * cage_evidence_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_evidence_adj + cage_weight * cage_evidence_adj)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1520,7 +1600,7 @@
       "section": "adjustments",
       "label": "Share not run by others, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_counterfactual_adj + cage_pick_weight * cage_outcome * cage_counterfactual_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_counterfactual_adj + cage_pick_weight * cage_counterfactual_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_counterfactual_adj + cage_weight * cage_outcome * cage_counterfactual_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_counterfactual_adj + cage_weight * cage_counterfactual_adj)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1528,7 +1608,7 @@
       "section": "adjustments",
       "label": "The charity's share of the campaign's spending, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_attribution_share_shared + cage_pick_weight * cage_outcome * cage_attribution_share_shared) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_attribution_share_shared + cage_pick_weight * cage_attribution_share_shared)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_attribution_share_shared + cage_weight * cage_outcome * cage_attribution_share_shared) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_attribution_share_shared + cage_weight * cage_attribution_share_shared)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1536,7 +1616,7 @@
       "section": "adjustments",
       "label": "The charity's credit for the law, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_attribution_share + cage_pick_weight * cage_outcome * cage_attribution_share) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_attribution_share + cage_pick_weight * cage_attribution_share)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_attribution_share + cage_weight * cage_outcome * cage_attribution_share) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_attribution_share + cage_weight * cage_attribution_share)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1544,7 +1624,7 @@
       "section": "adjustments",
       "label": "Share of animals covered that change, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_implementation_adj + cage_pick_weight * cage_outcome * cage_implementation_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_implementation_adj + cage_pick_weight * cage_implementation_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_implementation_adj + cage_weight * cage_outcome * cage_implementation_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_implementation_adj + cage_weight * cage_implementation_adj)",
       "explainer": "The outcome-weighted average of the branches, for reading only. A won law is enforced, not a pledge, so the branches judge compliance with a law rather than reading the shared rate of pledges kept (a template proposal covers laws in this family)."
     },
     {
@@ -1552,7 +1632,7 @@
       "section": "adjustments",
       "label": "All adjustments, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_total_adj + cage_pick_weight * cage_outcome * cage_total_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_total_adj + cage_pick_weight * cage_total_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_total_adj + cage_weight * cage_outcome * cage_total_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_total_adj + cage_weight * cage_total_adj)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1560,7 +1640,7 @@
       "section": "adjustments",
       "label": "Side effects, as a share of the gain, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_unmodelled_benefits_adj + cage_pick_weight * cage_outcome * cage_unmodelled_benefits_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_unmodelled_benefits_adj + cage_pick_weight * cage_unmodelled_benefits_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_unmodelled_benefits_adj + cage_weight * cage_outcome * cage_unmodelled_benefits_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_unmodelled_benefits_adj + cage_weight * cage_unmodelled_benefits_adj)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1568,7 +1648,7 @@
       "section": "adjustments",
       "label": "Adjustments on the compliance costs, the outcome-weighted average of the two measures, for reading only",
       "format": "percent",
-      "formula": "if(brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome <> 0, (brl_pick_weight * brl_outcome * brl_total_adj / brl_evidence_adj + cage_pick_weight * cage_outcome * cage_total_adj / cage_evidence_adj) / (brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome), brl_pick_weight * brl_total_adj / brl_evidence_adj + cage_pick_weight * cage_total_adj / cage_evidence_adj)",
+      "formula": "if(brl_weight * brl_outcome + cage_weight * cage_outcome <> 0, (brl_weight * brl_outcome * brl_total_adj / brl_evidence_adj + cage_weight * cage_outcome * cage_total_adj / cage_evidence_adj) / (brl_weight * brl_outcome + cage_weight * cage_outcome), brl_weight * brl_total_adj / brl_evidence_adj + cage_weight * cage_total_adj / cage_evidence_adj)",
       "explainer": "The outcome-weighted average of the branches (the two measures, each weighted by the chance it is picked), for reading only: each branch applies its own row."
     },
     {
@@ -1576,7 +1656,7 @@
       "section": "outcome",
       "label": "Expected SADs averted, after adjustments, weighted by the chance each measure is picked",
       "format": "number",
-      "formula": "brl_pick_weight * brl_outcome + cage_pick_weight * cage_outcome"
+      "formula": "brl_weight * brl_outcome + cage_weight * cage_outcome"
     },
     {
       "id": "sads_per_dollar",
@@ -1637,7 +1717,7 @@
       "section": "outcome",
       "label": "Compliance costs, weighted by the chance each measure is picked, units of value (negative)",
       "format": "number",
-      "formula": "brl_pick_weight * brl_compliance_uov + cage_pick_weight * (cage_hen_compliance_uov + cage_sow_compliance_uov)"
+      "formula": "brl_weight * brl_compliance_uov + cage_weight * (cage_hen_compliance_uov + cage_sow_compliance_uov)"
     },
     {
       "id": "cage_tco2e",
@@ -1662,7 +1742,7 @@
       "section": "outcome",
       "label": "Extra tonnes of CO2e, weighted by the chance each measure is picked (negative)",
       "format": "number",
-      "formula": "brl_pick_weight * brl_tco2e + cage_pick_weight * cage_tco2e",
+      "formula": "brl_weight * brl_tco2e + cage_weight * cage_tco2e",
       "unit": "tCO2e"
     },
     {
@@ -1705,7 +1785,7 @@
       "section": "species",
       "label": "Hens' SADs averted per dollar you give, battery cages (2024 basis)",
       "format": "small",
-      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * cage_pick_weight * cage_hen_outcome * cage_hen_battery_sads_share / outcome_total, 0)"
+      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * cage_weight * cage_hen_outcome * cage_hen_battery_sads_share / outcome_total, 0)"
     },
     {
       "id": "ced_chicken",
@@ -1719,7 +1799,7 @@
       "section": "species",
       "label": "Broiler chickens' and enriched-caged hens' SADs averted per dollar you give (2025 basis)",
       "format": "small",
-      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * (brl_pick_weight * brl_outcome + cage_pick_weight * cage_hen_outcome * (1 - cage_hen_battery_sads_share)) / outcome_total, 0)"
+      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * (brl_weight * brl_outcome + cage_weight * cage_hen_outcome * (1 - cage_hen_battery_sads_share)) / outcome_total, 0)"
     },
     {
       "id": "ced_chicken_2025",
@@ -1733,7 +1813,7 @@
       "section": "species",
       "label": "Sows' SADs averted per dollar you give",
       "format": "small",
-      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * cage_pick_weight * cage_sow_outcome / outcome_total, 0)"
+      "formula": "if(outcome_total <> 0, sads_per_donor_dollar * cage_weight * cage_sow_outcome / outcome_total, 0)"
     },
     {
       "id": "ced_pig",
