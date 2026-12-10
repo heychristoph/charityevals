@@ -169,7 +169,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   `years_discount_rate = $discount_rate` (`published` = the evaluator's rate, 0 if none); an "opportunities get worse"
   rate stays and `$discount_rate` goes on top (INV-9b catches years summed at face value). Pin in `evaluator.assumptions` only what some row reads (INV-5b).
 - **Won reforms** (corporate pledges, laws, regulations; normalization.md 2.9): the years a win counts read
-  `@reform_speedup.<kind>`, the fact of the reform's kind (pledges, animal_laws, health_laws, social_policy, climate_policy, catastrophic_policy, institutional_food; a branch of another kind reads its own), never a typed or slider value (the evaluator's years in `published`, or "date without the campaign" = expected date +
+  `@reform_speedup.<kind>` (the evaluator's years in `published`, or "date without the campaign" = expected date +
   `@reform_speedup.<kind>`); the wait until it takes effect and the years counted are discounted at `$discount_rate`;
   cage-free and broiler pledges kept read `@sad_factors.commitment_fulfilment_cage_free` / `_broiler`; coalition
   credit is `if($resource_shares, <charity's share of the campaigning groups' resources>, <evaluator's credit, kind judgment>)`.

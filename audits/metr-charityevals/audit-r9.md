@@ -1,6 +1,6 @@
 # Audit: metr-charityevals, round 9 (scoped verification of the staff-alumni animal-harm fix, commit fef8d8d)
 Result: 0.03033 years of healthy life per $1,000 before and after (range 0.001815-0.2052, 0% of draws at or below zero, as audit-model prints them); cause median 0.3017 (x0.1005). Verdict: pass.
-Model-sha: 26b966b35b0307bb74b9e7d85ab58769bdcab35e69a0b6b72b45799a8096f5f5
+Model-sha: 6a4717d7d01734bf32498bda2967eaff9007ab9e12f26add77d952dd33f10436
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years": formula correctness, result change, typed prose numbers, story total. No source or scope re-audit.
 Preflight: 1 blocking: no `gaps` list (pre-existing, identical on the parent commit and not touched by this change; earlier rounds carried it as a low). Stale generated/ line is out of scope.
@@ -23,3 +23,5 @@ None re-fetched: scoped round, no source changed.
 
 ## Drivers
 Unchanged by this fix; see the previous round.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.

@@ -1,6 +1,6 @@
 # Audit: ibbis-charityevals, round 10 (scoped verification of the staff-alumni animal-harm formula fix)
 Result: 2.719 years of healthy life per $1,000, unchanged from before the fix (HEAD~1 model gives the same at four figures). Verdict: pass.
-Model-sha: 8ba5bdbe11043759f536c2b8d49901f2acb0576aaa903d35988456c25732d632
+Model-sha: e069520272e8393f1f93cfe2ae9887c854ee6e80c3f6ede5f0688eb7fb8d1c5d
 Rules: 0.12.4
 Scope: the one change since the last passing audit (commit "Staff-alumni animal harm from unweighted future years"): fb_staff_future_animal_harm now reads the unweighted future years. No source or scope re-audit.
 Preflight: 1 blocking (gaps gaps:;), pre-existing and not from this change (no gaps list, Convention 14); other lines are lows or stale generated/ output.
@@ -14,3 +14,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | pre-existing | gaps | No gaps list. | preflight | Add a gaps list ([] or a left-out entry per omitted effect). | none |
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.

@@ -1,6 +1,6 @@
 # Audit: pauseai-global-charityevals, round 5 (scoped verification of the staff-alumni animal-harm fix, commit fef8d8d)
 Result: 0.04598 years of healthy life per $1,000 before and after (range 0.004272-0.2823, 0% of draws at or below zero, as audit-model prints them); cause median 0.3017 (x0.1524). Verdict: pass.
-Model-sha: 82aaa3001ea8cdffc411cb9c336d784438a98528fbc7431c1ed5ed3f357de81f
+Model-sha: dd27f97cbece2091ece181240fa6165ae7e26e4761379529567541b2f193030d
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years": formula correctness, result change, typed prose numbers, story total. No source or scope re-audit.
 Preflight: pass (no blocking line)
@@ -23,3 +23,5 @@ None re-fetched: scoped round, no source changed.
 
 ## Drivers
 Unchanged by this fix; see the previous round.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.

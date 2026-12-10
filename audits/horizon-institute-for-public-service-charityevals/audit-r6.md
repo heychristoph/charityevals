@@ -1,6 +1,6 @@
 # Audit: horizon-institute-for-public-service-charityevals, round 6 (scoped verification of the staff-alumni animal-harm formula fix)
 Result: 1.177 years of healthy life per $1,000, unchanged from before the fix (HEAD~1 model gives the same at four figures). Verdict: pass.
-Model-sha: 658e0056a304ad7badeb39a5e0bace4e664b404ab1a26e7c19f252735285e4a8
+Model-sha: 765ee919b8443951d6d66f43395b75efa4ce98db2a030ca7233041259a379a0e
 Rules: 0.12.4
 Scope: the one change since the last passing audit (commit "Staff-alumni animal harm from unweighted future years"): fb_staff_future_animal_harm now reads the unweighted future years. No source or scope re-audit.
 Preflight: passes, no blocking line; lows: generated/distributions.json out of date, typed 3.9% in the routes table (pre-existing).
@@ -13,3 +13,5 @@ Checks:
 
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

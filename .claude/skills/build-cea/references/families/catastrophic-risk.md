@@ -46,7 +46,7 @@ Why this shape:
   (both sizes), then a named multiple. People trained go in field-building. Credit (Convention 2):
   field work and field-building `research`, the policy branch `win`; adopters (labs, governments,
   employers) are in no denominator.
-- **Years.** A cut from a won policy counts `@reform_speedup.catastrophic_policy` years (normalization.md 2.9), the wait discounted; a cut from research, evaluation, field building or trained people counts how long it lasts, `@reform_speedup.other` until it has its own reasoned figure (it is not a won reform);
+- **Years.** `@reform_speedup.catastrophic_policy`, research/people `.other` (normalization.md 2.9), wait discounted;
   someone else doing the work now is `counterfactual_adj`.
 
 ## Shared figures (facts/catastrophe.json)
