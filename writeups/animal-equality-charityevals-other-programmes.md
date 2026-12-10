@@ -44,7 +44,7 @@ Round 1 of the model's own independent audit (audit-cea, December 2026) found 3 
 
 - **High.** The reach misread Germany's report by ten times. Footnote 9's marker had been read into the figures, giving 899 screenings and 37,109 views where the report counts 89 and 3,710. The viewers are now 10,000 (4,000 to 30,000), anchored on the right count, and the unsourced figure for 2017 is dropped. On its own this cut the result to a tenth.
 - **High.** The media work was a fixed share on top. It is now a branch of its own, with the reported 7.7 million video views and 79 million estimated press views, each credited a judged, ranged share of a full showing's effect, and its own evidence step. With it, the result is about where it was.
-- **High.** Volunteers run most screenings. Their hours, valued at the site's local wage for unpaid time, now count beside the money, which lowers the credit by about 3%.
+- **High.** Volunteers run most screenings. Their hours, valued at the site's local wage for unpaid time, now count beside the money, which lowers the credit by about 3% when each funder is credited its share (a later review put this behind that setting, off by default, as for every co-funder).
 - **Medium.** This section no longer describes the US meal ratio by comparison with other models.
 - **Lows.**
   - The story's sentence now names the education and media work that the line's whole cost pays for.
