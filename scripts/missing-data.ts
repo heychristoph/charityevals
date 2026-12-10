@@ -104,6 +104,8 @@ const BY_ID: Record<string, Rule> = {
   "ird-global-2023-zm-mcct-in-sindh": M("the children are counted, and the effect on vaccination is from a randomised trial of IRD's own mobile conditional cash transfers in Sindh."),
   "ird-global-mcct-in-high-risk-sindh-districts-2021": M("the children are counted, and the effect on vaccination is from a randomised trial of IRD's own mobile conditional cash transfers in Sindh."),
   "jhpiego-seasonal-malaria-chemoprevention-smc": M("seasonal malaria chemoprevention campaigns count the children reached, and the effect is from randomised trials of the same campaigns."),
+  // Giving Green
+  "burn-manufacturing-giving-green": P(0.5, "the charcoal saved, the money and time it saves and the stove's persistence come from a randomised trial of BURN's own Jikokoa stove (Berkouwer and Dean 2022), but the cost of an additional stove is BURN's urban-Kenya figure raised by Giving Green's guessed 50% for rural and other countries, and the household air-pollution deaths rest on self-reported health and research on other stoves."),
 };
 
 // --- GiveWell by programme (first match wins) ----------------------------------------------------------
