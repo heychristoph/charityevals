@@ -1,6 +1,6 @@
 # Audit: forecaster-auditor-charityevals, round 2
 Result: 1.042e-4 daly/$ = 0.104 years of healthy life per 1,000 dollars (range 0.000–1.103, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.336 (×0.31). Verdict: pass.
-Model-sha: 19d21d71996bad4860886721c4431f9f8c05dcb92f2546075412e19a016e8729
+Model-sha: 94fde2165940358d742bc32e4e41af85e585ce2257b17a7cf12f203224ffbe74
 Rules: 0.9.0
 Scope: unchanged from round 1. This is an idea model, so there are no accounts. It models the owner's pitch as our version: blind, pre-registered audits for buyers of forecasts in AI risk, run from London over the shared five years (cost_total $2.85M). The value has two branches, an AI-field branch (about a quarter of the modelled value) and a funders' informed-grants branch (about three quarters, up from 44% because of the re-anchored shared choice gain).
 Preflight: pass. One low line again: generated/distributions.json is out of date for this model (run `npx tsx scripts/summaries.ts`).
@@ -34,3 +34,5 @@ No new high or medium. The three changed shared facts are checked below.
 
 ## Drivers
 Top drivers (tornado): ai_catastrophe_chance (slider); @catastrophe.ai_misuse_catastrophe_cut_per_million (shared, Rethink Priorities); mobiliser_share, win_years_counted and missing_data_discount (sliders); then funder_gain_realised (judgment, 0.01–0.2 → 0.043–0.332), ai_counterfactual_adj (judgment) and @catastrophe.forecast_grant_choice_gain (judgment, 0.02–0.3 → 0.043–0.256). The funders' branch now carries about three quarters of the value, so funder_gain_realised and funder_share_bearing are the model's own key judgments. Both are anchored (the accuracy gaps in BTF-3 and ForecastBench), and both sit below the siblings' realised shares (12% for the open-source forecaster, 20% for the forecasting service), as fits an audit being one step further removed. What would most improve the model is an AI-specific estimate of how much a grant gains when a forecast question is known, in place of the animal-welfare anchor. The result is ×0.31 of the cause median, inside the band.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

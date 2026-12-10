@@ -1,7 +1,7 @@
 # Audit: open-forecasting-contributions-charityevals, round 6 (re-verification of rule ai-harms-healthy-years)
 Result: 0.1551 years of healthy life per $1,000 (range -0.01913 - 2.236, 27% of draws at or below zero); 0.1267 before the rule.
 Verdict: pass
-Model-sha: bc89cc59af3e37d2595b2565a30b42d065905c8441dc991828fb0087492d11cb
+Model-sha: a4d8b5e12e34e73f4fc80f8034fd30ac42100c4c42a02d4ff8ce851213b46f14
 Rules: 0.15.2
 Scope: the rule ai-harms-healthy-years (`git diff 61efceb0 HEAD` on the model and write-up): the speedup block, the harm and good shares in the outcome formulas, the removed speedup_harm_share, the capabilities_dollars_per_dollar category, and whether the write-up still reads true. No source or scope re-audit.
 
@@ -28,3 +28,5 @@ Scope: the rule ai-harms-healthy-years (`git diff 61efceb0 HEAD` on the model an
 ai_catastrophe_chance, ai_misuse_catastrophe_cut_per_million, mobiliser_share, win_years_counted.
 
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline 0.1551 → 0.1551 (−0.028%), 17 rows changed, against 027fa773.

@@ -57,7 +57,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
 | `unmodelled_benefits_adj` | effects not modelled, each listed as a signed share of modelled value |
 | `staff_cost_share`, `salary_gap` | staff's forgone pay, credited by share of resources (Convention 1, else `@staff_pay.share_<kind>`; the gap always `@staff_pay.gap_<kind>`) |
 | `marginal_vs_past_average` | past averages only: `@next_dollar.<charity id, - as _>` (`published` 1; normalization.md 2.10, written if missing): the easiest wins come first |
-| `years_of_impact`, `years_until_effect`, `wait_discount` | won reforms: `$win_years_counted` (years the win brought the change forward) and the wait to the commitments' deadlines, discounted |
+| `years_of_impact`, `years_until_effect`, `wait_discount` | won reforms: `@reform_speedup.<kind>` (years the win brought the change forward) and the wait to the commitments' deadlines, discounted |
 
 ## Conventions (all families)
 
@@ -76,7 +76,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
    Beneficiaries' own time is no resource. `salary_sacrifice` is only the charity's
    own staff's forgone pay.
 3. **Flows, not stocks.** Reach is per year. Multiply by persistence only what was *added* in the period
-   (new commitments, institutions, pledges): for a won reform, `$win_years_counted`. An ongoing
+   (new commitments, institutions, pledges): for a won reform, `@reform_speedup.<kind>`. An ongoing
    programme's yearly flow counts one year, against one year's cost. Count everything the wins cover,
    delivery only in `implementation_adj`; a stock becomes a flow by the recipes below. A won rule's compliance costs are a negative row in its
    branch (normalization.md 2.21), or one line in an explainer saying why none is counted.
@@ -199,7 +199,7 @@ units of value, entering only through `wellbys_from_uov`.
 ## corporate-campaign (SADs → ced, past_average)
 
 Chain: animals per year under the commitments won or pressed × share not yet compliant ×
-`pv_annuity_due(1, $discount_rate, $win_years_counted)` × the discounted wait × SADs per animal-year
+`pv_annuity_due(1, $discount_rate, @reform_speedup.<kind>)` × the discounted wait × SADs per animal-year
 (`@sad_factors.*`) × adjustments (`implementation_adj` the shared fulfilment
 rate); × `marginal_vs_past_average`; then the species step.
 
@@ -220,7 +220,7 @@ rate); × `marginal_vs_past_average`; then the species step.
 
 ## diet-change (SADs → ced, unit_cost)
 
-Chain: meals replaced per year × discounted years (`$win_years_counted` for a won menu or procurement
+Chain: meals replaced per year × discounted years (`@reform_speedup.<kind>` for a won menu or procurement
 change, 1 for a year's flow) × `@sad_factors.sads_per_meal_replaced` × `meal_mix_vs_reference` ×
 `@sad_factors.production_response` (how much less is produced per meal not bought) × adjustments;
 split by `@sad_factors.meal_sads_share_<s>`.
@@ -243,7 +243,7 @@ split by `@sad_factors.meal_sads_share_<s>`.
 Branches summed into `outcome_total`:
 
 - **Policy or research won**: units per year × value per unit-year × `p_success` × discounted
-  `$win_years_counted` × the discounted wait, × adjustments. The value per unit-year uses the shared
+  `@reform_speedup.<kind>` × the discounted wait, × adjustments. The value per unit-year uses the shared
   figures a direct model would, or reads the downstream model live (`#model-id`).
 - **Money moved or raised**: `money_moved × moved_dollar_net_value` (below).
 - **Aid or public money won or kept** is worth what that aid does: its known use's figure (a downstream

@@ -57,7 +57,7 @@ ruled out with a reason that holds, missed).
 - [ ] Success counted twice: `success_adj` *and* an evidence, implementation or `p_success` cut for "the
       charity may not get going".
 - [ ] Years mismatched: five years' budget against one year's reach, or reach after the budget ends
-      counted as a flow without `$win_years_counted`.
+      counted as a flow without `@reform_speedup.<kind>`.
 - [ ] Reach beyond the budget: more units than the variable costs and staff can serve, or a share above
       what comparable organisations reached a few years in.
 - [ ] Others' work claimed: units an existing charity already serves (or will) counted as the idea's.

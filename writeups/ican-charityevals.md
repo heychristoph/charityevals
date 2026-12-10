@@ -41,16 +41,16 @@ ICAN's income fell from CHF 3.6 million in 2023 to 2.0 million in 2024, and it r
 
 ### What drives the result
 
-Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 11. The campaign brings about two-thirds of the result and the new states parties a third. The treaty that is ICAN's main achievement doesn't constrain the states whose weapons make up the risk. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 6.7. The campaign brings about two-thirds of the result and the new states parties a third. The treaty that is ICAN's main achievement doesn't constrain the states whose weapons make up the risk. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
 
 Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from about 0.51 to 27.
-- **How much the treaty does.** From all but nothing to as much as typical work, the result moves from about 1.9 to 12.
-- **How far the campaign beats or trails a typical project.** From 0.05 to 1, the result moves from about 1.3 to 7.1.
-- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years.
+- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from about 0.32 to 17.
+- **How much the treaty does.** From all but nothing to as much as typical work, the result moves from about 1.2 to 7.6.
+- **How far the campaign beats or trails a typical project.** From 0.05 to 1, the result moves from about 0.84 to 4.5.
+- **How many years a cut counts before it would have come anyway.** The range for this kind of reform runs from 1 to 10 years.
 - **How likely and how deadly a nuclear war is.** The superforecasters put the chance at half the experts' figure. The share who die in a war the world survives runs from 15% to 85%.
 
 ### What isn't modelled

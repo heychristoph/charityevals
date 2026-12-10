@@ -1,7 +1,7 @@
 # Audit: securebio-charityevals, round 14 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 2.831 years of healthy life per $1,000 (range 0.3679 to 17.50, 0% of draws at or below zero); 2.775 at round 13, the intended +2%.
 Verdict: pass
-Model-sha: 9bc9e43c00b7676199c8ed11c78049ff963f7a37c1cdc299f76d2cc8f3c87293
+Model-sha: 20ef8b55df9313903f7c841734dee097fdda4c8d1b89e5be5e0b99b0895420df
 Rules: 0.15.2
 Scope: only round 13's high and medium findings and the changes made for them (`git show b720aea5 -- writeups/securebio-charityevals.md`, `git diff d92c63ef..HEAD` on the model and write-up), plus any new high or medium they introduced. Lows are notes.
 Previous round: round 13 (Verdict: fail).
@@ -15,3 +15,5 @@ Previous round: round 13 (Verdict: fail).
 - Every {{row:...}} and {{range:...}} placeholder in the write-up names a row that exists in the model (checked mechanically).
 - Typed numbers the fixes introduced were checked against the engine (`audit-model`, `_rowvals.tmp`) where there are any; the headline above is audit-model's.
 - Grep of the write-up for the removed speed-up share, "adds about", and "backfire included": nothing stale left except as listed above.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

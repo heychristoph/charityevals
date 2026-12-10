@@ -10,7 +10,7 @@
    wins as a positive `unmodelled_benefits_adj` share. Never one branch at other branches' rate.
 2. **A blocked rule that would have denied a status to each year's births or arrivals** (birthright
    citizenship, a registration rule): the harm is a growing stock, cohorts accumulating until the change
-   comes anyway after `$win_years_counted` years. Child-years per yearly cohort, mid-year births,
+   comes anyway after `@reform_speedup.<kind>` years. Child-years per yearly cohort, mid-year births,
    discounted: `(pv_annuity_due(1, r, N) - N * (1 + r) ^ (0 - N)) / (1 - 1 / (1 + r)) - 0.5 * pv_annuity_due(1, r, N)`
    with r = `$discount_rate`, N = `years_of_impact` (an increasing annuity less half a level one); never a
    level annuity, which undercounts a stock by about half at N = 5.

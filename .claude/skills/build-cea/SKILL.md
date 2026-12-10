@@ -113,7 +113,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
   A new assumption only for a cross-model value judgment no fact can settle; never relabel existing ones.
 - **The standard steps** are in the template; keep them intact:
   - every future benefit, and every wait before it, reads `$discount_rate`; never a typed present value;
-  - a won reform counts `$win_years_counted` years, the wait discounted; coalition credit by Convention 2;
+  - a reform counts `@reform_speedup.<kind>` (research: `other`), wait discounted; coalition credit by Convention 2;
   - `estimate_basis`: Convention 11;
   - money moved: the shared rows of src/engine/moved-money.ts word for word
     (`python3 scripts/moved-money.py <model> <set> net`), destinations live; career changes through

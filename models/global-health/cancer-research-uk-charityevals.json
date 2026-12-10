@@ -3,13 +3,13 @@
   "name": "Cancer Research UK: research, policy and information (charityevals, 2025-26)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"world":0.57,"GBR":0.43},
-  "beneficiaries_note": "Our build: research valued as a share of the world's cancer burden (57% of the result at the defaults, spread by world population), UK tobacco policy and UK cancer information and awareness (43%).",
+  "beneficiaries": {"world":0.27,"GBR":0.73},
+  "beneficiaries_note": "Our build: research valued as a share of the world's cancer burden (27% of the result at the defaults, spread by world population), UK tobacco policy and UK cancer information and awareness (73%).",
   "template": "medical-research",
   "estimate_basis": "past_average",
   "charity": "cancer-research-uk",
   "owner": "charityevals",
-  "summary": "Cancer Research UK is the world's largest charitable funder of cancer research; this model covers all its charitable spending in the year to March 2026: research (£441m: grants, its own institutes and Cancer Research Horizons) and cancer information and influencing (£33m: policy campaigns and public information). Research is valued as a share of the world's cancer burden that a year of the field's research averts sooner, credited by Cancer Research UK's share of the world's cancer research funding, industry's included (about 0.6%); policy as its share of the health gain of the UK's smokefree-generation law (Tobacco and Vapes Act 2026); information as its share of the UK burden a year of everyone's cancer awareness work averts through earlier diagnosis; the deaths inside every branch's DALYs are valued by age, so mostly old deaths count less than DALYs' years lost. The result, about {{result}} years of healthy life per $1,000, is low because research results arrive after about 15 years, are shared with a field that spends some $100bn a year, cancer mortality has fallen only slowly, and the result is counted as a past average at the next dollar's share; per dollar the policy work does about twenty times as well as the research, but it is 3% of the spending. All three branches are discounted for missing data, since none has measured outcomes for Cancer Research UK's own spending; the result is dominated by judgment (how much of the burden a year of research averts, how many years sooner, Cancer Research UK's share of the field) and is mostly uncertainty.",
+  "summary": "Cancer Research UK is the world's largest charitable funder of cancer research; this model covers all its charitable spending in the year to March 2026: research (£441m: grants, its own institutes and Cancer Research Horizons) and cancer information and influencing (£33m: policy campaigns and public information). Research is valued as a share of the world's cancer burden that a year of the field's research averts sooner, credited by Cancer Research UK's share of the world's cancer research funding, industry's included (about 0.6%); policy as its share of the health gain of the UK's smokefree-generation law (Tobacco and Vapes Act 2026); information as its share of the UK burden a year of everyone's cancer awareness work averts through earlier diagnosis; the deaths inside every branch's DALYs are valued by age, so mostly old deaths count less than DALYs' years lost. The result, about {{result}} years of healthy life per $1,000, is low because research results arrive after about 15 years, are shared with a field that spends some $100bn a year, cancer mortality has fallen only slowly, and the result is counted as a past average at the next dollar's share; per dollar the policy work does about eighty times as well as the research, but it is 3% of the spending. All three branches are discounted for missing data, since none has measured outcomes for Cancer Research UK's own spending; the result is dominated by judgment (how much of the burden a year of research averts, how many years sooner, Cancer Research UK's share of the field) and is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Cancer Research UK research, policy and information",
@@ -524,7 +524,7 @@
       "label": "Advocacy: people per year brought under the smokefree-generation law (one UK birth cohort)",
       "format": "integer",
       "formula": "@tobacco.uk_act_england_14_30 / @tobacco.uk_act_ages_14_30 * @tobacco.uk_act_uk_uplift",
-      "explainer": "The Tobacco and Vapes Act (Royal Assent April 2026) bans the sale of tobacco to anyone born on or after 1 January 2009. Each year the law is brought forward covers one more birth cohort: the impact assessment's 14 to 30 year olds in England ÷ 17 single years × its UK uplift (shared figures, facts: tobacco), about 824,000 people. So the yearly flow the win counts is one cohort, and $win_years_counted counts the years."
+      "explainer": "The Tobacco and Vapes Act (Royal Assent April 2026) bans the sale of tobacco to anyone born on or after 1 January 2009. Each year the law is brought forward covers one more birth cohort: the impact assessment's 14 to 30 year olds in England ÷ 17 single years × its UK uplift (shared figures, facts: tobacco), about 824,000 people. So the yearly flow the win counts is one cohort, and @reform_speedup.health_laws counts the years."
     },
     {
       "id": "adv_prevalence_cut",
@@ -605,9 +605,9 @@
       "section": "effect",
       "label": "Advocacy: years a won reform counts",
       "format": "number",
-      "formula": "$win_years_counted",
+      "formula": "@reform_speedup.health_laws",
       "unit": "years",
-      "explainer": "The site's one answer (docs/normalization.md 2.9)."
+      "explainer": "The site's answer for this kind of reform (docs/normalization.md 2.9)."
     },
     {
       "id": "adv_years_until_effect",
@@ -836,7 +836,7 @@
       "label": "Policy: share that wouldn't have happened anyway",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: $win_years_counted already says how much later the law would have come without the campaign (Convention 5)."
+      "explainer": "1: @reform_speedup.health_laws already says how much later the law would have come without the campaign (Convention 5)."
     },
     {
       "id": "info_counterfactual_adj",

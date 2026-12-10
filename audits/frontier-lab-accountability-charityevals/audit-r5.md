@@ -1,6 +1,6 @@
 # Audit: frontier-lab-accountability-charityevals, round 5 (scoped verification: staff-alumni family rule)
 Result: 0.9575 years of healthy life per $1,000 (range 0.000-9.349, 19% of draws at or below zero); cause median 0.2477 (x3.9). Verdict: pass.
-Model-sha: e0ac3c3e5fd6a2671e9be1df6413c6932a08ed1d3121c69ea1c11f2fa24d5717
+Model-sha: 96755600d4f71bab84cd62cd0c6cd9d9bc3fcbffbb68fd8cfe5757002b5262ae
 Rules: 0.10.1
 Scope: Staff-alumni route only; the idea's five-year budget ($4.51M). Idea model (theoretical).
 Preflight: 3 blocking, all pre-existing (INV-4 outside_costs_at_scale and hazard_harm_share; shared-fact hazard_harm_share), plus a pre-existing medium (team_size_at_scale typed in another model); new lows: prose '2.5'; generated/distributions.json out of date.
@@ -30,3 +30,5 @@ Previous round: r4 passed; no high or medium carried.
 
 ## Drivers
 Top drivers: ai_catastrophe_chance, the misuse cut per $1M, mobiliser_share, win_years_counted, missing_data_discount.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

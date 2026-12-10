@@ -1,7 +1,7 @@
 # Audit: epoch-ai-charityevals, round 10 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: -6.014e-6 daly/$ = -0.006014 years of healthy life per $1,000 (range -0.01012 - 0.001240, 59% of draws at or below zero); unchanged from round 9.
 Verdict: pass
-Model-sha: 3734dc6f0ed774d10ce4f91c873b6b908790b4fab2e92e4e4e9d8d5e3ef0986f
+Model-sha: 7f6c3a85de105f54858e890eb9f1fd61d3f72688346c193f0a2b1f7cea8f25ad
 Rules: 0.15.2
 Scope: previous round's high and medium findings and the write-up edits of b720aea5 (`git diff d92c63ef..HEAD -- models/catastrophic-risk/epoch-ai-charityevals.json writeups/epoch-ai-charityevals.md`); rule ai-cut-wording (0.15.2). No source or scope re-audit.
 Previous round: round 9 (Verdict: fail).
@@ -16,3 +16,5 @@ Previous round: round 9 (Verdict: fail).
 - Placeholders all name existing rows.
 - Low 3 (say the sign is set by the row) is done; low 4 (template explainer) was done by rule ai-cut-wording.
 - audit-model: no high finding at the previous round's level; the headline is as stated above (audit-receipt prints the Model-sha above).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

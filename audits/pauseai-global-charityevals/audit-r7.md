@@ -1,7 +1,7 @@
 # Audit: pauseai-global-charityevals, round 7 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 0.05770 years of healthy life per $1,000 (range -0.003025 to 0.4960, 6% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 71fcd00e1afcd2c21326dce47f4a2fbe45638960b71329a05a15d86dc8d0a25e
+Model-sha: 1091cfe67312dd058b087b8e89cea9fe4121ca5d19774d9dae25ba7ac288d486
 Rules: 0.15.2
 Scope: only the previous round's (round 6) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/pauseai-global-charityevals.md models/catastrophic-risk/pauseai-global-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
@@ -16,3 +16,4 @@ Scope: only the previous round's (round 6) open high and medium findings and the
 - No `0.772` and no claim that the result cannot be negative in the write-up (grep).
 - audit-model: exit 0, no high finding.
 
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

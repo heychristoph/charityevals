@@ -1,6 +1,6 @@
 # Audit: ai-adoption-benchmark-charityevals, round 5 (scoped verification of round 4)
 Result: 3.124e-6 daly/$ = 0.0031 years of healthy life per 1,000 dollars (range 0.000–0.028, 19% of draws at or below zero, as audit-model prints them). Verdict: pass (no open high or medium).
-Model-sha: f011713c1dc1266846c4c26a7485a2345c6282cbf743fb7185362fbf1786b898
+Model-sha: 1f3c7960d203fbfe568712f51c75a941cb36ff12c9fdc3f352d009a8ffb4f55e
 Rules: 0.9.0
 Scope: unchanged. Idea model (theoretical); text-only changes this round.
 Preflight: pass (one low: generated/distributions.json out of date; run `npx tsx scripts/summaries.ts`).
@@ -21,3 +21,5 @@ Previous round (audit-r4):
 
 ## Drivers
 Unchanged from round 4; the number did not move.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

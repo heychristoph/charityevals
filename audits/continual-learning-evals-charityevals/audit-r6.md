@@ -1,7 +1,7 @@
 # Audit: continual-learning-evals-charityevals, round 6
 Result: 2.949e-5 daly/$ = 0.02949 years of healthy life per 1,000 dollars (range 0.000–0.3291, 20% of draws at or below zero, as audit-model prints them). Verdict: pass.
 Verdict: pass
-Model-sha: e5ee99a91a121577e0c696932dffba7e4b9dcec7fc61d0e761733e715fc01f4a
+Model-sha: 907be365c96fc1336306c26589ed64f197f75bbdd0cfaf896faed0b6adcf00d6
 Rules: 0.10.1
 Scope: scoped verification of round 5's fixes (idea model; scope unchanged).
 Preflight: pass (no blocking line); low: stale generated/distributions.json.
@@ -16,3 +16,5 @@ AISI blog URL fetched: HTTP 200 (page content not re-read against the claim).
 
 ## Drivers
 As r5.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

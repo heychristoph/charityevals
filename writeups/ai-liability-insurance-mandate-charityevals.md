@@ -40,7 +40,7 @@ Every route was listed before the chain was chosen and sized roughly; the shares
 | Victims of everyday AI harm compensated; the requirement copied elsewhere | in a catch-all | 3% | +10% in all, no anchor |
 | Insurers' underwriting demands audits and controls | left out | 1% | credited to the audit work's own model; +1% to +5%, no anchor |
 | Harm: the mandate comes with a liability cap or safe harbour | in a catch-all | 10% | −15% (−60% to 0): Price-Anderson's cap, Stetler's federal reinsurance, Illinois SB 3444's shield |
-| Harm: moral hazard and cheaper cover | in a catch-all | 2% | −5% (−30% to 0) |
+| Harm: moral hazard and cheaper cover | in a catch-all | 2% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Harm: politicisation of AI liability | left out | 1% | about ±3%, no anchor |
 | Version: tort-law strict liability without an insurance requirement | ruled out | — | a different measure, the Rhode Island and New York bills; the requirement is what makes liability collectable and priced; the chain is the same, never counted twice |
 | Version: government reinsurance or a liability cap | ruled out | — | the cap is the harm counted above, not a version to campaign for |

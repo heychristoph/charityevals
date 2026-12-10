@@ -24,7 +24,7 @@ One model on the site's diet-change template, with two branches. Cost is the pla
 
 ### What drives the result
 
-- The site-wide sliders: the mobiliser's share, the years a won reform counts, and how much an unmeasured result counts.
+- The site-wide sliders: the mobiliser's share and how much an unmeasured result counts; and the shared years a won menu change counts ({{row:years_of_impact}}, 2 to 8, @reform_speedup.institutional_food).
 - A fish's capacity to suffer relative to a chicken's: most of a replaced meal's suffering is fish.
 - What Lever's meal estimate counts, and how many promised meals are served.
 

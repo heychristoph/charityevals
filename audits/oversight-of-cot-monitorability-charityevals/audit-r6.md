@@ -1,6 +1,6 @@
 # Audit: oversight-of-cot-monitorability-charityevals, round 6 (scoped verification)
 Result: 0.01200 (unchanged; range 0.000 - 0.1274, 21% at or below zero, pre-existing); cause median 0.3010 (x0.040, pre-existing far-below, 0.031 before the route). Verdict: pass.
-Model-sha: 11e62eeaf3fc2cad76c5df600022278b5627d6788ea4e6fe47d90b111c3e3b7c
+Model-sha: 3226501bf47a497ab7d19a51bde0a4c0fe967de7fc2ea9ad9de919bb2e05d511
 Rules: 0.10.1
 Scope: verification of the fixes to round 5's findings (the staff-alumni family rule, 9 December 2026). Not a source or scope re-audit.
 Preflight: Passes (no blocking problem); low: generated/distributions.json out of date. (Earlier round's blocker compute_per_year no longer appears.)
@@ -22,3 +22,5 @@ Finding 1 (medium) fixed: route notes now read '0.0061 of 0.0120' and '0.0120 ag
 
 ## Drivers
 Unchanged from round 5: see audit-r5.md. No open high or medium finding.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

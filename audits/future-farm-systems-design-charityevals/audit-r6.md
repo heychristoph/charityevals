@@ -1,7 +1,7 @@
 # Audit: future-farm-systems-design-charityevals, round 6 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 0.04052 ced/$ = 2.398e-4 years of healthy life per $1,000 (range 0.000 – 0.006319, 76% of draws at or below zero, as audit-model prints them: most draws are zero, as the summary says); main was 0.04346 ced/$ = 1.153e-4 (x2.08). Composition at the defaults: barn design (2026 SADs) 77% of the animals' result, welfare alarms (2025 SADs) 23%, both with the effects not modelled.
 Verdict: pass
-Model-sha: 33d1c4365b626f3cb70170fd67e172c2ec61f69d0693069944000aa3ab178c31
+Model-sha: 19a32e09af60bcb718c7dbba300149a2c31540e45f7ebd875ae760718b9cb486
 Rules: 0.11.1
 Scope: what the two rules changed in this model. `git diff 6ca6ece6..HEAD` on the model file and write-up is empty. Facts it reads that moved: `sads_per_broiler_welfare_alarms_acted_on` 0.03 -> 0.02281 (the broiler restated to v2 days on the 2025 weight, x0.76; not given the breeders' part, as the broiler-breeders rule says: "the space-only, alarm and selection facts stay on the broiler's own part"); `$chicken_vs_person` x2.23. The barn branch's `sads_per_severe_footpad_lesion_averted` is already 2026 SADs and did not move.
 Preflight: passes (no blocking line; low: generated/distributions.json out of date). audit-model: no high, no medium (one low, the spread, which the summary states).
@@ -21,3 +21,5 @@ No sourced number changed; none re-fetched.
 
 ## Drivers
 win_years_counted, mobiliser_share, daly_per_sad, missing_data_discount, engaged_vendor_share, `sads_per_severe_footpad_lesion_averted` (0.47 – 6): unchanged by the rules apart from the slider.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

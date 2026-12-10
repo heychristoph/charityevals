@@ -1,7 +1,7 @@
 # Audit: state-of-ai-risk-report-charityevals, round 6 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 3.263 years of healthy life per $1,000 (range 0.000 to 33.16, 21% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 2f7c67195d22c44a445b65c7802eeb7c18f5ba99e2c370b41f712b59ddcd5083
+Model-sha: f36ace04d4fd8522fd18712f16991250c2fbd163d0ede7bd57a6e07efe5dbffc
 Rules: 0.15.2
 Scope: only the previous round's (round 5) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/state-of-ai-risk-report-charityevals.md models/catastrophic-risk/state-of-ai-risk-report-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
@@ -15,3 +15,4 @@ Scope: only the previous round's (round 5) open high and medium findings and the
 - No `0.772` and no claim that the result cannot be negative in the write-up (grep).
 - audit-model: exit 0, no high finding.
 
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, 1 row changed, against 027fa773.

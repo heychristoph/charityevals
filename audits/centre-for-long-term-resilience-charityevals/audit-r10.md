@@ -1,7 +1,7 @@
 # Audit: centre-for-long-term-resilience-charityevals, round 10 (re-verification of rule ai-harms-healthy-years)
 Result: 0.002108 ced/$ = 2.108 years of healthy life per 1,000 dollars (range 0.3125 - 13.43 years per $1,000, 0% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
-Model-sha: f6c9bfe57923c328d84b52239c44b0913e6b9e08e42cc7fb68c5ddcca865d04d
+Model-sha: f3dc9270a478914913d4e626cb85b0a433922fbb8d237bfe066555b7b0cbf9c5
 Rules: 0.15.2
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/centre-for-long-term-resilience-charityevals.json writeups/centre-for-long-term-resilience-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 9 (not re-opened).
@@ -21,3 +21,5 @@ Previous round: round 9 (not re-opened).
 The capabilities investment a dollar of the work is worth (capabilities_dollars_per_dollar), ai_safety_effort_per_year over ai_capabilities_investment_per_year, speedup_preparation_multiplier, and the shared AI cut per million.
 
 Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

@@ -1,7 +1,7 @@
 # Audit: law-following-ai-eval-charityevals, round 5
 Result: 1.999e-6 daly/$ = 0.001999 years of healthy life per 1,000 dollars (range 0.000-0.02048, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3010 (x0.0066). Verdict: pass.
 Verdict: pass
-Model-sha: 369121c6772704dd40e83f0d370147bdd144972be015b543ba12a0684e2ce8af
+Model-sha: 2575f86b19b86744292a555b3e3d15cd5bc89713d1b7b8e0ec78039d97a8a5ff
 Rules: 0.10.1
 Scope: unchanged (idea model, theoretical; verification of round 4's fixes).
 Preflight: passes (no blocking); one medium (programme_share 0.85 shared-fact pair with other models, a family-wide pre-existing matter out of scope this round, recorded as low #2), two lows (simulation note, generated/ stale).
@@ -21,3 +21,5 @@ New problems from the fixes: none. No "FraudBench" string remains in the model o
 
 ## Drivers
 ai_catastrophe_chance, the shared extinction and catastrophe cuts, mobiliser_share, win_years_counted, ai_misuse_cost_share (all judgments or estimates; the shared cuts are estimates).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

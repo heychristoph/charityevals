@@ -1,6 +1,6 @@
 # Audit: securebio-charityevals, round 12 (scoped verification of the staff-alumni animal-harm fix, commit fef8d8d)
 Result: 2.465 years of healthy life per $1,000 before and after (range 0.3136-14.86, 0% of draws at or below zero, as audit-model prints them); cause median 0.2483 (x9.929). Verdict: pass.
-Model-sha: f5d33ca5a9cddb360095fd8bca4a63fec89edf78c8ac0f37760f6c2abf510145
+Model-sha: 0b444a1cc0897610d0fb7b2b88484c0ab81e45b8fac206517a1ec85da52f5f9b
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years": formula correctness, result change, typed prose numbers, story total. No source or scope re-audit.
 Preflight: 1 blocking: no `gaps` list (pre-existing, identical on the parent commit and not touched by this change; earlier rounds carried it as a low). Stale generated/ line is out of scope.
@@ -23,3 +23,5 @@ None re-fetched: scoped round, no source changed.
 
 ## Drivers
 Unchanged by this fix; see the previous round.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, against 61efceb0.

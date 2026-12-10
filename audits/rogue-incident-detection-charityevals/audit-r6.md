@@ -5,5 +5,7 @@ The story formula cost_total / (deaths_averted * total_adj * donor_cost_share) n
 
 Low (pre-existing): generated simulation out of date.
 Verdict: pass
-Model-sha: 0c9ad83c7f8f4d56ecb76cc2f40fce4b127ac96d494d22c974237071a6aa3469
+Model-sha: 866be4685ed9c139a3fab8800c32bcddb66297f42c34ae6f9ad2643a2e56e016
 Rules: 0.11.1
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

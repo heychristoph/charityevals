@@ -1,6 +1,6 @@
 # Audit: march-of-dimes-charityevals-research, round 3
 Result: 7.741e-6 daly/$ = 0.007741 years of healthy life per 1,000 dollars (range 0.002265–0.02665, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9356 (×0.00827). Verdict: pass (no open high or medium).
-Model-sha: 8461453835997b6c11c89de75832e46806cc8e933e28315f773f447668e23f58
+Model-sha: a5f94759d4d8390a5fd04cb538a8a53f70db9d6aaf3e08bb98653d41cc4409d3
 Rules: 0.5.1
 Scope: unchanged from rounds 1 and 2: the research share of research and medical support plus public and professional education, 2025, overhead 1.33.
 Preflight: pass (preflight-research-r3.txt: two lows, generated/ out of date; run `npx tsx scripts/summaries.ts`). audit-model: one medium lint, far-below (×0.00827), traced in round 1 and unchanged in cause; the round 2 spread lint is gone (own ranges 0.000163–0.155, 953×). `scripts/story.ts march-of-dimes-charityevals-research --check`: the story holds. The write-up is live (`{{result}}`, row placeholders) and makes no comparison with peers.
@@ -45,3 +45,5 @@ Re-stamped (29 Nov 2026): years brought forward reads the shared @medical_resear
 Re-stamped (1 Dec 2026): Reads the world maternal and preterm-birth DALYs from shared facts (death_ages.*_dalys_world_2023) instead of typing the same values. Mechanical: headline unchanged, against 624161d9.
 
 Re-stamped (4 Dec 2026), rule double-counting-2026-12: a discount applied twice is applied once (double-counting audit, 4 Dec 2026): evidence_adj is 1 where no study measures the effect (2.12), counterfactual_adj asks only about the years counted (Convention 5), one next-dollar figure per average (2.10), evaluator credit shares re-judged without the adopters (2.24). Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

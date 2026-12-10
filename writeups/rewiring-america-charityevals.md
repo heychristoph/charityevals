@@ -36,7 +36,7 @@ The total is divided by a typical year's spending in 2021-2024. Those years are 
 
 ### What drives the result
 
-The public money won for households (about two fifths of the result, net of its cost) and the tonnes (about three fifths) take the same steps, so those steps drive it: the shared missing-data step, advocacy's share of a won policy, the next-dollar figure, Rewiring America's share of the advocacy behind the rebates, how much of the rebate money is paid, the shared value of a healthy year against income, and how poor the rebate households are. The net loss of the households the subsidies tipped into switching takes about a tenth off what their own tonnes are worth.
+The public money won for households (about a third of the result, net of its cost) and the tonnes (about two thirds) take the same steps, so those steps drive it: the shared missing-data step, advocacy's share of a won policy, the next-dollar figure, Rewiring America's share of the advocacy behind the rebates, how much of the rebate money is paid, the shared value of a healthy year against income, and how poor the rebate households are. The net loss of the households the subsidies tipped into switching takes about a tenth off what their own tonnes are worth.
 
 The public money counts at Rewiring America's large share of the advocacy behind it.
 

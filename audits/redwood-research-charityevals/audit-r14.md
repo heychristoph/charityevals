@@ -1,7 +1,7 @@
 # Audit: redwood-research-charityevals, round 14 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: -0.03372 years of healthy life per $1,000 (range -0.06676 to 0.002933, 64% of draws at or below zero); unchanged by the edits since round 13 (headline equals audit-model.ts).
 Verdict: pass
-Model-sha: c8508459eb79cf8cfa5daa4f75a37abba6ceb6e9fd451739861cbe800a8005b6
+Model-sha: 5e43921c9482d0f64b8d89ccbd17f9980c9a065de872d4073ce7325f28ebdd9d
 Rules: 0.15.2
 Scope: round 13's high and medium findings and the changes made for them (`git diff <round 13 commit>..HEAD -- writeups/redwood-research-charityevals.md`, commit b720aea5), the model diff since round 13, and any new high or medium the edits introduced. No source or scope re-audit.
 Previous round: round 13 (Verdict: fail).
@@ -17,3 +17,5 @@ Previous round: round 13 (Verdict: fail).
 - Placeholders: every {{row:..}}, {{range:..}} in the write-up names a row of the model (checked mechanically).
 - Write-up: no 0.772, no claim that the result cannot be negative, no remaining backfire wording for the AI cut.
 - audit-model: exit 0, headline as in Result; audit-receipt Model-sha as above.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

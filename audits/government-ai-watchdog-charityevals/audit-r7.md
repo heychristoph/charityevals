@@ -1,6 +1,6 @@
 # Audit: government-ai-watchdog-charityevals, round 7 (scoped verification of the round 6 fixes)
 Result: 0.04542 years of healthy life per $1,000 (range 0.000-0.4202, 21% of draws at or below zero); cause median 0.3010 (x0.15). Result unchanged by the fix (cap binds). Verdict: pass.
-Model-sha: c0ed145afb99214b52ac4d19b673d5503a49c45cd7437f8d3b3331653feb906c
+Model-sha: 466f398e3c9fc628816e0a04405b8f789ad3fbaadd91b33c0d06c32c767c9051
 Rules: 0.10.1
 Scope: the previous round's open highs and mediums, the fixer notes (/tmp/fixnotes), and what the fixes could have introduced (prose and route shares against the new values, typed numbers, story, MECE with siblings, staff-alumni rule). No source or scope re-audit.
 Preflight: 1 blocking, pre-existing (INV-4 hazard_harm_share); lows: route 'Power concentration's harm' has no share (pre-existing); the INV-4 disclosure_effect_lag and shared-fact programme_share lines of r6 no longer appear. Stale generated/ lines are out of scope.
@@ -11,3 +11,5 @@ Previous round: r6 medium 1 (alumni valued at AI only, not the model's own mix):
 | 1 | low | pre-existing | hazard_harm_share, gaps | Not introduced by the alumni change or the fixes: INV-4 hazard_harm_share. | preflight | Read @forecasting_org.forecast_hazard_share (the model's own figure in `published` if it differs), or add a checked waiver. | none |
 | 2 | low | structure | fb_evidence_adj, fb_counterfactual_adj | Still ranged and applied to the alumni value (the family rule applies only missing data and mobiliser share); no effect at the defaults. | r6 finding 2 | Pin both to 1 for the alumni (a separate alumni factor), or keep the explainers' reasoning. | none at defaults; -10% to -16% in the low corner |
 | 3 | low | structure | route share | 'Power concentration's harm short of mass deaths' has no share. | preflight | Give the share from its quick estimate. | none |
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

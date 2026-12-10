@@ -2,7 +2,7 @@
 
 Result: 0.009850 ced/$ = 0.00005828 years of healthy life per $1,000 (range 0.00001043 - 0.0002984, 0% of draws at or below zero). Composition: tonnes 51%, animals 39% (dairy cows' share the largest), health 7%, species on freed land 4%. Before the rules 0.00006299 (-7.5%).
 Verdict: pass
-Model-sha: 23a30ba34d3bed419468fc6634cf7e9fe57382fad2a1b107f7f7a4108442d6dc
+Model-sha: 8994ca895386a1130ee979f70644f9483a9b61441e971b6034c0ad8babad254f
 Rules: 0.11.1
 Scope: only what rules sads-v2 and broiler-breeders changed for this model: no row, value or text changed since main.
 Preflight: one blocking line, pre-existing on main (no gaps list; model file unchanged); no new blocking line.
@@ -26,4 +26,7 @@ Checks:
 ## Drivers
 Top drivers: `missing_data_discount`, `species_existence_value`, `mobiliser_share`, `mlk_drinks_per_store_day`, `win_years_counted`. Preflight carries one pre-existing blocking line (high, `gaps` missing): not in the rules' scope. Mechanical `far-below` medium (0.0293x the median) is pre-existing (0.032x on main).
 
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
 Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.00006299 → 0.0001812 (+1.9e+2%), 31 rows changed, against c7a2733c.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main (#130-#132) into the reform-speedup branch: both sides' changes combined. Mechanical: headline unchanged, against 6ef3a9a8.

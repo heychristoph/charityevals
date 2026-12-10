@@ -67,7 +67,7 @@ The result rests on many small chances multiplied together. Most draws of the si
 ### What isn't modelled
 
 - **Other species and other asks.** The same makers' pig and layer systems, an EU or national validation of precision-farming systems, others' use of the map and scorecard and what the field learns are a catch-all share; dairy and fish systems (other makers) and averting precision farming's other harms are left out.
-- **Lock-in beyond the standard years.** The idea's case is that designs set now last for decades. The model counts the site's standard years a won change counts; the slider's high end (twenty years) is the idea's case.
+- **Lock-in beyond the standard years.** The idea's case is that designs set now last for decades. The model counts the site's figure for a won pledge ({{row:years_of_impact}} years, 2 to 12); the idea's case that designs last for decades lies above even its high end.
 - **Failures of the systems themselves.** Alarms that also catch ventilation or power failures are in the catch-all share (about +1%), since climate controllers already alarm on them.
 - **Costs to farmers and prices.** Acting on alarms takes stockpeople's time and some litter and vet costs, and a drier house costs capital, partly repaid in feed conversion and carcasses not condemned; a small fall in the cost of chicken would raise production slightly (about -1%, in the catch-all share).
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.

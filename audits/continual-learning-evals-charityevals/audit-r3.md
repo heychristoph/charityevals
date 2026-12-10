@@ -1,7 +1,7 @@
 # Audit: continual-learning-evals-charityevals, round 3
 
 Result: 4.137e-5 daly/$ = 0.04137 years of healthy life per 1,000 dollars (range 0.000–0.4648, 20% of draws at or below zero, as audit-model prints them: the page's). Verdict: pass.
-Model-sha: a0e150b7952f8fb8193059c524aef42f94903d074a51e030fff6cbb4c53afda3
+Model-sha: 413101caac33df45e118dcb05a081c6b808e71237c7c8bbcdd15e4a17903403b
 Rules: 0.9.0
 Scope: unchanged. This is an idea model (`theoretical`) of the owner's pitch: a small US team re-runs safety evaluations on systems that change after release. This round is a scoped verification of round 2's two mediums and of the changes made for them (builder's notes: /tmp/fixnotes/continual-learning-evals-charityevals.md). The changes touch a top-5 driver (`ai_misuse_cost_share` 0.1 → 0.08). The result matches the builder's notes: 0.0501 → 0.0414.
 Preflight: pass. One low: generated/distributions.json is again reported out of date (re-run `npx tsx scripts/summaries.ts` after the last edit; concurrent shared-fact edits may be the cause). audit-model raises one low: the spread is 2,313× on the model's own ranges, and the summary says so. The INV-14 waiver for this model is gone from src/engine/normalization-waivers.json, and the checks still pass.
@@ -33,3 +33,5 @@ No new high or medium.
 5. `eval_uptake_adj` (judgment, 0.25–2.5): 0.011–0.11. There is still no counted reference class for it, a low carried over from round 1.
 
 What would most improve the model: anchor `eval_uptake_adj` on how often outside evaluations have entered companies' frameworks, and refresh the misuse-only ratios to the current result.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

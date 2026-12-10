@@ -1,6 +1,6 @@
 # Audit: union-of-concerned-scientists-charityevals, round 3 (scoped verification)
 Result: 4.645 years of healthy life per $1,000 (was 4.734, -1.87%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: 4a1891bd4e412579449af93cc59581b9331fbad73a2c98eb5ba26dd0c84dc02e
+Model-sha: de83fefad6a6723a3459a57e20fe06ac8ce4f60a8e838cde949e74144b32bbf7
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, animals-never-bred and never-started-prose only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -26,3 +26,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

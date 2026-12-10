@@ -1,6 +1,6 @@
 # Audit: consultants-for-impact-charityevals, round 4
 Result: 0.05296 uov/$ = 1.037 years of healthy life per 1,000 dollars (range 0.1385–5.686, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.6664 (×1.556). Verdict: pass.
-Model-sha: 6d17c4126718e001e734d3f74e208fd27b655ebd00a9699b2b269cd9d407f104
+Model-sha: 6157050966691e638c234f93d7855d92b01a2f7ae2cf4d397daa20d982852876
 Rules: 0.8.0
 Scope: unchanged from rounds 1 to 3. One chain for the whole project to the 57 transitions of 2025, set against 2024's spending (in 2025 prices) and 2025's, blended by the advice lag. No programme is missing.
 Preflight: pass. The only line is a low: generated/distributions.json is stale, which is expected. The round-3 `peer-mention` medium is gone.
@@ -22,3 +22,5 @@ None. No number changed this round, and no new source was cited.
 The drivers are unchanged from round 3: `mobiliser_share` (0.144–5.05), `missing_data_discount` (0.175–2.49), `career_forgone_pay` (0.26–2.33), the shared career defaults (0.35–2.07 and 0.44–1.89), and `@next_dollar.consultants_for_impact` (0.52–2.07). The best improvement is still a published split of the transitions by cause, or the counterfactual survey.
 
 The sanity check, as the page shows it: 1.04 years per $1,000, range 0.14–5.7, never at or below zero. Nothing would look odd to a donor, and no high or medium finding is open.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 1.038 → 1.029 (−0.88%), 10 rows changed, against the tree before the rule.

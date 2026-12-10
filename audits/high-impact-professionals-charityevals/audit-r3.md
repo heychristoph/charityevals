@@ -1,6 +1,6 @@
 # Audit: high-impact-professionals-charityevals, round 3
 Result: 0.1387 uov/$ = 2.716 years of healthy life per 1,000 dollars (range 0.644–11.9, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.324 (×8.37). Verdict: pass.
-Model-sha: b53034fc03cd066f94c94752f2a29c3c0cfb1311e13ddc8bc1566b62bbe01a07
+Model-sha: f0f57195824e0cf3c23b03c1b192ecbf59fdc2dda7a09b7f6494d288e22b205d
 Rules: 0.9.1
 Scope: unchanged since round 1. One chain covers the Impact Accelerator Program, Career Impact Track, Talent Directory and Pledge Club. Cost is 2025 spending, our estimate of $150,000 ($120,000–200,000). Reach is 53 transitions and 18 10% Pledges plus 50 Trial Pledges.
 Preflight: pass (/tmp/cea/preflight-r3.txt: one low, generated/distributions.json stale).
@@ -40,3 +40,5 @@ No new high or medium.
 5. `@meta.career_counterfactual_share_default` (shared judgment, 1.22–4.96).
 
 The most useful improvement: none is needed to pass. Low 1 is optional (under 1%).
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 2.715 → 2.724 (+0.32%), 10 rows changed, against the tree before the rule.

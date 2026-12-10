@@ -3,8 +3,8 @@
   "name": "Compassion in World Farming: fish, octopus, diet, UN and finance campaigns (charityevals)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"world":0.64,"ESP":0.14,"GBR":0.1,"GRC":0.07,"TUR":0.04,"ITA":0.01},
-  "beneficiaries_note": "Our build, by share of the result at the defaults: broilers at the large food companies the finance-sector benchmark moved (about 60%, spread by world population: the companies sell worldwide) and the END.IT and UN work's meals (about 3%); octopuses spared Spain's first farm (about 11%); sea bass and sea bream at Mediterranean producers (Greece, Turkey, Spain, Italy) and England's and the EU's fish laws (about 16%); UK meals replaced (about 10%). A judgment.",
+  "beneficiaries": {"world":0.65,"ESP":0.12,"GBR":0.15,"GRC":0.04,"TUR":0.03,"ITA":0.01},
+  "beneficiaries_note": "Our build, by share of the result at the defaults: broilers at the large food companies the finance-sector benchmark moved (about 59%, spread by world population: the companies sell worldwide) and the END.IT and UN work's meals (about 6%); octopuses spared Spain's first farm (about 10%); sea bass and sea bream at Mediterranean producers (Greece, Turkey, Spain, Italy) and England's and the EU's fish laws (about 9%); UK meals replaced (about 15%). A judgment.",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "compassion-in-world-farming",
@@ -58,7 +58,7 @@
     {
       "id": "effect",
       "title": "Effect per unit",
-      "explainer": "The shared SADs per fish stunned, per farmed octopus, per meal replaced and per broiler; each law's chance; the shared years a won change counts and each wait, discounted."
+      "explainer": "The shared SADs per fish stunned, per farmed octopus, per meal replaced and per broiler; each law's chance; the years a won pledge, law or policy counts (each branch's own kind of reform) and each wait, discounted."
     },
     {
       "id": "adjustments",
@@ -190,8 +190,8 @@
       "section": "effect",
       "label": "Years a won change counts before it would have come anyway",
       "format": "number",
-      "formula": "$win_years_counted",
-      "explainer": "The site's one answer to how many years a won pledge, law or rule counts before it would have come anyway (Your values → How impact is counted; docs/normalization.md 2.9). Every branch reads it: the diet branches too, since what they credit is a won change in companies' protein ratios or in governments' policy, which lasts, not a year's flow of meals.",
+      "formula": "@reform_speedup.animal_laws",
+      "explainer": "The site's answer for a won animal-welfare law or rule (the fish-stunning laws and the octopus ban) to how many years it comes earlier than it would have (docs/normalization.md 2.9). The branches that credit a company pledge (the corporate fish policies and the finance benchmark), companies' protein targets or health and social policy read the years of their own kind of reform (the rows below): what the diet branches credit is a won change in companies' protein ratios or in governments' policy, which lasts, not a year's flow of meals.",
       "unit": "years"
     },
     {
@@ -200,7 +200,61 @@
       "label": "Discounted years counted, from when a change applies",
       "format": "number",
       "formula": "pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "explainer": "For the animal-law branches; each branch discounts its own wait on top.",
+      "unit": "years"
+    },
+    {
+      "id": "years_pledges",
+      "section": "effect",
+      "label": "Years a won company pledge comes earlier than it would have",
+      "format": "number",
+      "formula": "@reform_speedup.pledges",
+      "explainer": "The site's figure for a won corporate animal-welfare pledge (docs/normalization.md 2.9): read by the corporate fish policies and the finance benchmark's broilers and hens.",
+      "unit": "years"
+    },
+    {
+      "id": "discounted_years_pledges",
+      "section": "effect",
+      "label": "Discounted years counted for a won pledge, from when it applies",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_pledges)",
       "explainer": "Each branch discounts its own wait on top.",
+      "unit": "years"
+    },
+    {
+      "id": "years_diet_companies",
+      "section": "effect",
+      "label": "Years a won company menu or protein-ratio change comes earlier than it would have",
+      "format": "number",
+      "formula": "@reform_speedup.institutional_food",
+      "explainer": "The site's figure for a won menu, sales-mix or procurement change (docs/normalization.md 2.9): read by the UK diet work with companies.",
+      "unit": "years"
+    },
+    {
+      "id": "discounted_years_diet_companies",
+      "section": "effect",
+      "label": "Discounted years counted for a won company diet change, from when it takes effect",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_diet_companies)",
+      "explainer": "The diet branch discounts its own wait on top.",
+      "unit": "years"
+    },
+    {
+      "id": "years_un",
+      "section": "effect",
+      "label": "Years a won health or social policy comes earlier than it would have",
+      "format": "number",
+      "formula": "@reform_speedup.social_policy",
+      "explainer": "The site's figure for a won health or social policy (docs/normalization.md 2.9): read by the END.IT and UN work.",
+      "unit": "years"
+    },
+    {
+      "id": "discounted_years_un",
+      "section": "effect",
+      "label": "Discounted years counted for a won policy, from when it takes effect",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_un)",
+      "explainer": "The END.IT and UN branch discounts its own wait on top.",
       "unit": "years"
     },
     {
@@ -339,8 +393,8 @@
       "section": "effect",
       "label": "Corporate fish: SADs averted before adjustments",
       "format": "number",
-      "formula": "(fc_bass_fish * fc_bass_producers_share * fc_bass_share_changed + fc_salmon_fish * fc_salmon_share_changed) * fish_sads_stunned * discounted_years * fc_wait_discount",
-      "explainer": "The fish whose slaughter the five new policies change, times the shared SADs per fish stunned, for the shared years a won pledge counts, discounted from when it applies.",
+      "formula": "(fc_bass_fish * fc_bass_producers_share * fc_bass_share_changed + fc_salmon_fish * fc_salmon_share_changed) * fish_sads_stunned * discounted_years_pledges * fc_wait_discount",
+      "explainer": "The fish whose slaughter the five new policies change, times the shared SADs per fish stunned, for the years a won pledge counts (years_pledges, @reform_speedup.pledges), discounted from when it applies.",
       "unit": "SADs"
     },
     {
@@ -363,7 +417,7 @@
       "label": "Corporate fish: what wouldn't have happened anyway",
       "format": "percent",
       "formula": "1",
-      "explainer": "A pledge that would have come anyway later is the shared years counted (Convention 5)."
+      "explainer": "A pledge that would have come anyway later is the years a won pledge counts (years_pledges; Convention 5)."
     },
     {
       "id": "fc_attribution_share_shared",
@@ -527,7 +581,7 @@
       "label": "England fish law: what wouldn't have happened anyway",
       "format": "percent",
       "formula": "1",
-      "explainer": "A law that would have come anyway later is the shared years counted (Convention 5)."
+      "explainer": "A law that would have come anyway later is the years a won law counts (years_of_impact; Convention 5)."
     },
     {
       "id": "fu_attribution_share_shared",
@@ -687,7 +741,7 @@
       "label": "EU fish law: what wouldn't have happened anyway",
       "format": "percent",
       "formula": "1",
-      "explainer": "A law that would have come anyway later is the shared years counted (Convention 5)."
+      "explainer": "A law that would have come anyway later is the years a won law counts (years_of_impact; Convention 5)."
     },
     {
       "id": "fe_campaign_share",
@@ -860,7 +914,7 @@
       "label": "Octopus: SADs averted before adjustments",
       "format": "number",
       "formula": "oc_octopuses * oc_sads * oc_p_law * discounted_years * oc_wait_discount",
-      "explainer": "The octopuses never farmed, times the suffering of a farmed octopus, at the chance farming is stopped, for the shared years a won change counts.",
+      "explainer": "The octopuses never farmed, times the suffering of a farmed octopus, at the chance farming is stopped, for the years a won law counts (years_of_impact).",
       "unit": "SADs"
     },
     {
@@ -1014,7 +1068,7 @@
         "high": 0.0003
       },
       "kind": "judgment",
-      "explainer": "Our judgment: goal CG2's work in the year (£0.70m) was the Spotlight's meat-reduction pillar for 20 UK companies and the Protein Shift standard for banks. What it moves is companies' protein-ratio targets and sales mix, which last once set: the share is the lasting shift the year's work adds, counted for the shared years a won change counts once it takes effect. Companies set such targets slowly and shoppers' meat eating changes little in a year. Five meals in 100,000, from 5 in a million to 3 in 10,000. No study measures it. (The EU Rethinking Food work with companies is paid from a Food Business fund and sits with that model's cost.)"
+      "explainer": "Our judgment: goal CG2's work in the year (£0.70m) was the Spotlight's meat-reduction pillar for 20 UK companies and the Protein Shift standard for banks. What it moves is companies' protein-ratio targets and sales mix, which last once set: the share is the lasting shift the year's work adds, counted for the years a won company change counts (years_diet_companies, @reform_speedup.institutional_food) once it takes effect. Companies set such targets slowly and shoppers' meat eating changes little in a year. Five meals in 100,000, from 5 in a million to 3 in 10,000. No study measures it. (The EU Rethinking Food work with companies is paid from a Food Business fund and sits with that model's cost.)"
     },
     {
       "id": "dt_meals_replaced",
@@ -1083,8 +1137,8 @@
       "section": "effect",
       "label": "Reducing animal products: SADs averted before adjustments",
       "format": "number",
-      "formula": "dt_meals_replaced * dt_sads_per_meal * dt_production_response * discounted_years * dt_wait_discount",
-      "explainer": "The meals replaced a year, for the shared years a won change counts, discounted from when it takes effect (the diet-change chain's rule for a won menu, sales-mix or procurement change).",
+      "formula": "dt_meals_replaced * dt_sads_per_meal * dt_production_response * discounted_years_diet_companies * dt_wait_discount",
+      "explainer": "The meals replaced a year, for the years a won company change counts (years_diet_companies), discounted from when it takes effect (the diet-change chain's rule for a won menu, sales-mix or procurement change).",
       "unit": "SADs"
     },
     {
@@ -1203,7 +1257,7 @@
         "quote": "Our advocacy contributed to two UN General Assembly Resolutions being adopted in December, both of which reinforced the importance of One Health and the need to operate within planetary boundaries.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Our judgment, a stand-in: the year's END.IT campaign (£0.92m restricted; a petition of a million signatures handed to the UN, media with 1.9 billion potential views) and the UN and FAO work (a seat on the UN Food Systems Advisory Board, One Health language in two General Assembly resolutions, an FAO technical advisory group on livestock emissions) aim at governments moving away from factory farming. What they can move is policy, which lasts once adopted: the share is the lasting shift the year's work adds, counted for the shared years a won change counts once it takes effect. No study measures what such advocacy changes. One meal in 10 million, from one in 100 million to one in a million: at the best guess, 300,000 meals a year."
+      "explainer": "Our judgment, a stand-in: the year's END.IT campaign (£0.92m restricted; a petition of a million signatures handed to the UN, media with 1.9 billion potential views) and the UN and FAO work (a seat on the UN Food Systems Advisory Board, One Health language in two General Assembly resolutions, an FAO technical advisory group on livestock emissions) aim at governments moving away from factory farming. What they can move is policy, which lasts once adopted: the share is the lasting shift the year's work adds, counted for the years a won policy counts (years_un, @reform_speedup.social_policy) once it takes effect. No study measures what such advocacy changes. One meal in 10 million, from one in 100 million to one in a million: at the best guess, 300,000 meals a year."
     },
     {
       "id": "en_meals_replaced",
@@ -1241,8 +1295,8 @@
       "section": "effect",
       "label": "END.IT and UN work: SADs averted before adjustments",
       "format": "number",
-      "formula": "en_meals_replaced * @sad_factors.sads_per_meal_replaced * dt_production_response * discounted_years * en_wait_discount",
-      "explainer": "The meals replaced a year at the shared SADs per meal (the reference meal: a world meal's mix is no closer to the UK's) and the shared production response, for the shared years a won change counts, discounted from when it takes effect.",
+      "formula": "en_meals_replaced * @sad_factors.sads_per_meal_replaced * dt_production_response * discounted_years_un * en_wait_discount",
+      "explainer": "The meals replaced a year at the shared SADs per meal (the reference meal: a world meal's mix is no closer to the UK's) and the shared production response, for the years a won policy counts (years_un), discounted from when it takes effect.",
       "unit": "SADs"
     },
     {
@@ -1486,7 +1540,7 @@
       "section": "effect",
       "label": "Finance sector: broilers' SADs averted before adjustments",
       "format": "number",
-      "formula": "bb_chickens * bb_sads * discounted_years",
+      "formula": "bb_chickens * bb_sads * discounted_years_pledges",
       "unit": "SADs"
     },
     {
@@ -1494,7 +1548,7 @@
       "section": "effect",
       "label": "Finance sector: hens' SADs averted before adjustments, from battery cages (2024 SADs)",
       "format": "number",
-      "formula": "bb_hens * bb_hen_sads * discounted_years",
+      "formula": "bb_hens * bb_hen_sads * discounted_years_pledges",
       "unit": "SADs"
     },
     {
@@ -1502,7 +1556,7 @@
       "section": "effect",
       "label": "Finance sector: hens' SADs averted before adjustments, from enriched cages (2025 SADs)",
       "format": "number",
-      "formula": "bb_hens * bb_hen_sads_enr * discounted_years",
+      "formula": "bb_hens * bb_hen_sads_enr * discounted_years_pledges",
       "unit": "SADs"
     },
     {
@@ -1511,7 +1565,7 @@
       "label": "Finance sector: SADs averted before adjustments",
       "format": "number",
       "formula": "bb_raw_broilers + bb_raw_hens + bb_raw_hens_enr",
-      "explainer": "The broilers and hens newly under better conditions (broilers and enriched-cage hens in 2025 SADs, battery-cage hens in 2024 SADs; the mix is used only to split the branch's outcome between the two SAD years below), for the shared years a won change counts (company practice persists); already in place, so no wait.",
+      "explainer": "The broilers and hens newly under better conditions (broilers and enriched-cage hens in 2025 SADs, battery-cage hens in 2024 SADs; the mix is used only to split the branch's outcome between the two SAD years below), for the years a won pledge counts (years_pledges; company practice persists); already in place, so no wait.",
       "unit": "SADs"
     },
     {
@@ -1601,7 +1655,7 @@
       "section": "outcome",
       "label": "Finance sector: compliance costs of the hens and broilers, units of value (negative)",
       "format": "number",
-      "formula": "(-(bb_raw_hens * bb_total_adj / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio + bb_raw_hens_enr * bb_total_adj / @sad_factors.sads_per_hen_year_enriched_to_aviary) / bb_evidence_adj * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple) + (-bb_chickens * discounted_years * bb_total_adj / bb_evidence_adj * (@compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple)",
+      "formula": "(-(bb_raw_hens * bb_total_adj / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio + bb_raw_hens_enr * bb_total_adj / @sad_factors.sads_per_hen_year_enriched_to_aviary) / bb_evidence_adj * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple) + (-bb_chickens * discounted_years_pledges * bb_total_adj / bb_evidence_adj * (@compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple)",
       "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay), the hens' part plus the broilers' part in one row so that the branch's credit (bb_attribution_share, through bb_total_adj) reaches the cost once. Hens: the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens). Broilers: the birds credited, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; the birds under the lower stocking density are the space-only part, @compliance_costs.broiler_space_only_cost_share of it). Valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The branch has no side effects of its own; the five companies' payers are valued at the UK stand-in."
     },
     {
@@ -1609,7 +1663,7 @@
       "section": "outcome",
       "label": "Diet branches: meals not produced, after every adjustment",
       "format": "number",
-      "formula": "dt_meals_replaced * dt_production_response * discounted_years * dt_wait_discount * dt_total_adj + en_meals_replaced * dt_production_response * discounted_years * en_wait_discount * en_total_adj",
+      "formula": "dt_meals_replaced * dt_production_response * discounted_years_diet_companies * dt_wait_discount * dt_total_adj + en_meals_replaced * dt_production_response * discounted_years_un * en_wait_discount * en_total_adj",
       "explainer": "The two diet branches' meals replaced, through the production response, for the years counted after each branch's wait, and each branch's adjustments, as on the animals' side.",
       "unit": "meals"
     },
@@ -2290,7 +2344,7 @@
         "ced_pig"
       ],
       "overlap": "UK meals only; the END.IT branch counts the world's meals at a far smaller share, which may include a few of the same: small.",
-      "note": "The lasting shift in meals the year's work adds is a stand-in judgment, counted for the shared years a won change counts after a wait of about 2 years."
+      "note": "The lasting shift in meals the year's work adds is a stand-in judgment, counted for the years a won company change counts (years_diet_companies) after a wait of about 2 years."
     },
     {
       "route": "END.IT and UN and FAO advocacy",
@@ -2308,7 +2362,7 @@
         "ced_pig"
       ],
       "overlap": "The world's meals at a share of one in ten million; the UK branch's meals are a far larger share of the UK's, counted there.",
-      "note": "A stand-in judgment of the lasting shift in meals, counted for the shared years a won change counts after a wait of about 5 years; no study measures what such advocacy changes."
+      "note": "A stand-in judgment of the lasting shift in meals, counted for the years a won policy counts (years_un) after a wait of about 5 years; no study measures what such advocacy changes."
     },
     {
       "route": "Business Benchmark on Farm Animal Welfare and finance-sector work",

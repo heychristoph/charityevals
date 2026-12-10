@@ -1,6 +1,6 @@
 # Audit: misleadingness-evaluations-charityevals, round 6 (scoped verification)
 Result: 0.01899 (was 0.01461, +30%; matches the notes); range 0.000 - 0.1611, 18% at or below zero; cause median 0.3010 (x0.063: pre-existing far-below, 0.049 before the route). Verdict: pass.
-Model-sha: a84e36945a1f50eccfb9484803f057866830a327c6ee0c9e40e0e84ebeb872b7
+Model-sha: afccc82eca43f58a3518a5d2140f95a734f9430ae87779266501e309cd7c64d6
 Rules: 0.10.1
 Scope: the staff-alumni family rule only (9 December 2026: counterfactual career uplift only, valued at the model's own mix, capped at @catastrophe.alumni_cap_share; facts/catastrophe.json staff_* and alumni_cap_share; template proposal 2026-12-03 'Status: adopted'). Not a source or scope re-audit. Idea model (the new charity's first five years). 4.9 people = programme spending / $250k (@catastrophe.cost_per_work_year) / 2.5 x the running scale 0.70; valued at the model's own AI mix; alumni_value = min(fb_staff_value_uncapped, cap x max(0, outcome_without_alumni)), applied once; outcome_total = outcome_without_alumni + alumni_value. Uncapped is +87% of the result without the route, so the cap (30%) binds and the result is x1.300 exactly.
 Preflight: 3 blocking, all pre-existing: INV-4 and shared-fact on catastrophe_relevant_share (0.75, copy of @forecasting_org.forecast_catastrophe_share) and shared-fact compute_per_year (id of @ai_work_benchmark.compute_per_year). No line from this change. Pre-existing lines are out of scope and listed as lows.
@@ -25,3 +25,5 @@ Checks done: rows and formulas read and compared with the family's rows (identic
 ai_catastrophe_chance, mobiliser_share, win_years_counted, missing_data_discount, the AI cut per $1M. The alumni route is 23% of the new result and the cap (not the uplift share or the wait) sets it: cap 10% to 50% gives 0.01607 to 0.02191.
 
 Notes for the owner: in every model where the cap binds the result rises by exactly the cap share of the rest (x1.30 at the default), so the headline moves with the alumni_cap_share judgment (10% to 50%), not with the uplift share, years per person or wait.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

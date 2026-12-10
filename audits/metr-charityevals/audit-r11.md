@@ -1,7 +1,7 @@
 # Audit: metr-charityevals, round 11 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 0.01101 years of healthy life per $1,000 (range -2.426 - 1.408, 36% of draws at or below zero)
 Verdict: pass
-Model-sha: 5f9caab967f25362ae21a897ff10435867e63762b7edb4321a36c886d7da8581
+Model-sha: c893eeddb55a5be7699c09c7894afefc1fe5515872d70408b51b9af13eb6587e
 Rules: 0.15.2
 Scope: previous round 10's high and medium findings and the edits made for them (`git diff d92c63ef..HEAD -- models/**/metr-charityevals.json writeups/metr-charityevals.md`, commit b720aea5 and rule ai-cut-wording 18fb0781), plus any new high or medium they introduced. No source or scope re-audit.
 
@@ -17,3 +17,5 @@ Scope: previous round 10's high and medium findings and the edits made for them 
 - Sensitivity figures are round 10's engine values, taken as given since no number in the model changed.
 - Every {{row:...}} / {{range:...}} placeholder in the write-up names a row that exists in the model (checked by script).
 - audit-model (`npx tsx scripts/audit-model.ts metr-charityevals`): exit 0, no high; audit-receipt Model-sha above (changed only by the explainer text).
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

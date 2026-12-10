@@ -1,7 +1,7 @@
 # Audit: ai-first-lmic-regulatory-readiness-charityevals, round 7
 Result: 0.5130 years of healthy life per 1,000 dollars (unchanged). Verdict: pass.
 Verdict: pass
-Model-sha: 0cedc0c225fc437ee52dac5ea5c4fab8a4eac889ab7a8a62ad296ef846949fab
+Model-sha: 0a8b736926ccfc7b8f9fb9264f84e81c8cbc3fbcc9843f28c90b7e5aa6777af7
 Rules: 0.11.1
 Scope: unchanged. Scoped verification of the story-figure follow-up (/tmp/fixnotes/story-fix.md, "Follow-up"): the story figure is now multiplied by `success_adj`. No row, input or result changed.
 Preflight: pass. Low: generated/distributions.json out of date (pre-existing).
@@ -18,3 +18,5 @@ None needed: no number or source changed.
 
 ## Drivers
 Unchanged from the previous round.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

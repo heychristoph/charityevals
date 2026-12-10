@@ -14,7 +14,7 @@ existing pledges (`acc_` branch) beside new pledges (`new_`).
     the deadlines, a judgment).
   - `acc_counterfactual_adj`: the share of those switches that wouldn't have come *yet* without the
     pressure (anchored on pressed against unpressed pledges in the tracker). Each counts
-    `$win_years_counted` years, so never "would it ever have come" (Convention 5).
+    `@reform_speedup.pledges` years, so never "would it ever have come" (Convention 5).
   - `acc_years_until_effect`: the lag from pressure to switch (0–2 years), not the time to every deadline.
   - New pledges of the year (`new_`) take `1 − share later pressed × acc_counterfactual_adj`, since
     later pressure is credited to later years' accountability.

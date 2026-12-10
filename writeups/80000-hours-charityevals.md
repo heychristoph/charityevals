@@ -42,7 +42,7 @@ The value of a dollar of work depends on the cause. A donation now buys today's 
 ### What drives the result
 
 - **The missing-data discount** (a slider): at full credit the result more than triples.
-- **The AI sliders**: how likely an AI catastrophe is, and how many years a win counts, move the AI models and so this one.
+- **The AI models it reads**: how likely an AI catastrophe is, and the years a won AI policy counts (@reform_speedup.catastrophic_policy), move the AI destinations and so this one.
 - **Pay given up, years stayed and the share caused**: each moves the result threefold to sixfold across its range.
 - **The next dollar**: 15% to 75% moves it fivefold.
 - **The split by cause**: a career in biosecurity or global health counts far more than one in AI safety. About two fifths of the result comes from global health careers, two fifths from AI and a fifth from biosecurity and nuclear.

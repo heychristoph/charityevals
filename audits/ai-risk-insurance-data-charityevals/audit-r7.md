@@ -1,7 +1,7 @@
 # Audit: ai-risk-insurance-data-charityevals, round 7 (scoped verification of round 6)
 Result: 2.542e-6 daly/$ = 0.002542 years of healthy life per 1,000 dollars (range 0.000-0.03221, 20% of draws at or below zero, as audit-model prints them: the page's); cause median not re-read this round (unchanged result). Verdict: pass.
 Verdict: pass
-Model-sha: 02ba1b4c3b98078b8dfa71c548aececa48c9958156958e08f0733f42cc4e9464
+Model-sha: 4259296e11d5e4592ce6cdeaf123fbe640f73968a7c6683fd9b0001ca6bf70c0
 Rules: 0.10.1
 Scope: unchanged from round 6 (idea model, theoretical); only round 6's open highs.
 Preflight: pass (no blocking line); lows: route "industry or NIST shared incident database" has no share, generated/ stale (out of scope).
@@ -16,3 +16,5 @@ None re-fetched; round 6's sources stand.
 
 ## Drivers
 Unchanged: ai_catastrophe_chance (shared), the shared misuse cut, mobiliser_share, uptake_adj (judgment), win_years_counted.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

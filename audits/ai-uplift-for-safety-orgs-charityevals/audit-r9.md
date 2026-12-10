@@ -1,7 +1,7 @@
 # Audit: ai-uplift-for-safety-orgs-charityevals, round 9 (scoped verification of round 8's fixes)
 Result: 2.106e-4 daly/$ = 0.2106 years of healthy life per 1,000 dollars (range 0.000-3.768, 54% of draws at or below zero, as audit-model prints them); cause median 0.3010 (x0.700). Verdict: pass.
 Verdict: pass
-Model-sha: b78e5effed646cb57198b992fc997ef0c5ade57b415f1437ce7a1f6837217b63
+Model-sha: f028e770a723bd9b82b747c898c503413b7322be3f2d1b866a3f440fd0f16584
 Rules: 0.10.1
 Scope: as round 8 (idea model, automated coach, five years); only round 8's highs and mediums and what the fixes touched.
 Preflight: pass (lows: fb_share_working swing past zero, stored simulation and usage out of date, all expected).
@@ -21,3 +21,5 @@ Checks. The explainers of the new row and of fb_staff_work_dollars use {{row:}} 
 
 ## Drivers
 Unchanged: fb_share_working, ai_catastrophe_chance, the shared misuse cut, mobiliser_share, win_years_counted; all judgments or shared figures. No open cost finding.
+
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main into the reform-speedup branch: the model reads @reform_speedup for its kind instead of the removed win_years_counted slider. Mechanical: headline unchanged, 1 row changed, against 61efceb0.

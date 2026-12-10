@@ -1,7 +1,7 @@
 # Audit: mats-charityevals, round 13 (scoped verification of the write-up fixes for rule ai-harms-healthy-years)
 Result: 3.688 years of healthy life per $1,000 (range 0.1790 - 33.92, 0% of draws at or below zero), unchanged
 Verdict: pass
-Model-sha: 03bb7b4ea3058c8452be3338db092a83f0ee4d8858f720cbd735b14a24a9ad57
+Model-sha: 5c589a1d24a9ecd500e31752bbb0d8892a6b6f342210c3a4aae639bd66224ff1
 Rules: 0.15.2
 Scope: only the previous round's (round 12) open high and medium findings and the changes made for them (`git diff d92c63ef..HEAD -- writeups/mats-charityevals.md models/catastrophic-risk/mats-charityevals.json`, builder commit b720aea5), plus any new high or medium they introduced. Lows are not re-opened.
 
@@ -16,3 +16,4 @@ Scope: only the previous round's (round 12) open high and medium findings and th
 - No `0.772` and no claim that the result cannot be negative in the write-up (grep).
 - audit-model: exit 0, no high finding.
 
+Re-stamped (10 Dec 2026), rule reform-speedup: Merge of main's rule ai-harms-healthy-years into the reform-speedup branch: both changes combined. Mechanical: headline unchanged, against 027fa773.

@@ -178,21 +178,6 @@
       "note": "Added in the route audit (2026-12-03), the diet-change family's standard side effect. About 41,800 meals × (0.6 × 0.15 kg × 1e-5 DALYs a kg of land meat, less fish's omega-3 loss) = about 0.032 DALYs, discounted for the lag: about 0.12 chicken-equivalent days per dollar, 22% of the result at the defaults. China's meat is mostly pork, so the shared figure is if anything low."
     },
     {
-      "route": "The same meals: species that can live on the land the meat would have used",
-      "actor": "the same eaters; the farmland no longer needed",
-      "outcome": "species kept from extinction, for their own sake",
-      "sign": "good",
-      "share": 0.07,
-      "decision": "modelled",
-      "rows": [
-        "freed_land_ha",
-        "existence_dalys_total",
-        "ced_from_existence"
-      ],
-      "overlap": "The same credited meals as the other outcomes, a different final outcome: the habitat-driven loss of species only (what the meat's emissions do to species is in the tonnes), on the share of the freed land that returns to nature (docs/normalization.md 2.28).",
-      "note": "Added on 8 December 2026 with the site's rule that counts species for their own sake: about 79% of the result at the default of 'Value of one species kept from extinction', nothing if the reader sets it to 0. The other routes' shares are the earlier quick estimates, made before this route was counted."
-    },
-    {
       "route": "Food choices changed outside recipe, cooking and diet messages",
       "actor": "users and businesses using the assistants as shopping agents and menu planners",
       "outcome": "animal-product meals replaced",
@@ -248,7 +233,7 @@
       "outcome": "animal suffering in the long run",
       "sign": "good",
       "decision": "left-out",
-      "note": "Unsized, because how much one developer's training today carries into later systems has no anchor, and the part after the years a won change counts is the site's shared years question ($win_years_counted, common to every won change). The source's main reason; it would raise the result."
+      "note": "Unsized, because how much one developer's training today carries into later systems has no anchor, and the part after the years a won change counts is the site's shared years question (@reform_speedup.other, common to every won change). The source's main reason; it would raise the result."
     },
     {
       "route": "AI agents trained for care book fewer animal attractions (the TAC benchmark's own setting)",
@@ -323,6 +308,21 @@
       "sign": "good",
       "decision": "ruled-out",
       "note": "Not this idea's: the gallery item is about animals."
+    },
+    {
+      "route": "The same meals: species that can live on the land the meat would have used",
+      "actor": "the same eaters; the farmland no longer needed",
+      "outcome": "species kept from extinction, for their own sake",
+      "sign": "good",
+      "share": 0.07,
+      "decision": "modelled",
+      "rows": [
+        "freed_land_ha",
+        "existence_dalys_total",
+        "ced_from_existence"
+      ],
+      "overlap": "The same credited meals as the other outcomes, a different final outcome: the habitat-driven loss of species only (what the meat's emissions do to species is in the tonnes), on the share of the freed land that returns to nature (docs/normalization.md 2.28).",
+      "note": "Added on 8 December 2026 with the site's rule that counts species for their own sake: about 79% of the result at the default of 'Value of one species kept from extinction', nothing if the reader sets it to 0. The other routes' shares are the earlier quick estimates, made before this route was counted."
     }
   ],
   "sections": [
@@ -740,7 +740,7 @@
       "label": "Animal-product meals replaced a year once the changes run",
       "format": "integer",
       "unit": "meals / year",
-      "explainer": "Cooking messages answered by the changed models × the share answered differently in a way that bears on eating animals × meals replaced per changed answer. A flow per year while the changed models are in use, counted the years-counted slider's span from their adoption (discounted_years).",
+      "explainer": "Cooking messages answered by the changed models × the share answered differently in a way that bears on eating animals × meals replaced per changed answer. A flow per year while the changed models are in use, counted the years-counted question's span from their adoption (discounted_years).",
       "formula": "messages_to_changed_models_per_year * share_answers_changed * meals_replaced_per_changed_answer"
     },
     {
@@ -908,8 +908,8 @@
       "section": "effect",
       "label": "Years a developer's change counts",
       "format": "number",
-      "formula": "$win_years_counted",
-      "explainer": "The site's one answer to how many years a won change counts before it would have come anyway (docs/normalization.md 2.9). A developer that adds animal welfare to its training and model cards keeps it in later models unless it drops it (implementation_adj); without the charity, the field's work would bring the same developers to it only later."
+      "formula": "@reform_speedup.other",
+      "explainer": "The site's answer for this kind of reform to how many years a won change counts before it would have come anyway (docs/normalization.md 2.9). A developer that adds animal welfare to its training and model cards keeps it in later models unless it drops it (implementation_adj); without the charity, the field's work would bring the same developers to it only later."
     },
     {
       "id": "years_until_effect",
@@ -974,7 +974,7 @@
         "quote": "this is an incredibly underdeveloped field with very little funding deployed and only one small direct work org.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment (I8): the groups named in the source already work on this, mostly with US frontier labs and in English. Compassion in Machine Learning (CaML) publishes animal-friendly training data and the CompassionBench leaderboard; Sentient Futures and CaML maintain the ANIMA benchmark (ex-AnimalHarmBench 2.0, on the UK AI Security Institute's Inspect evaluations) and Sentient Futures says it advises frontier labs; Mycelium builds a multi-turn benchmark of how models reason about animals; NYU's Center for Mind, Ethics, and Policy runs a Welfare Alignment Project; Anima International got nonhuman welfare into the EU AI Code of Practice. Their open datasets and leaderboards can reach the same open-weight and Chinese developers in the years counted without the charity. 80% of the changed traffic would not have changed, from 50% (one of them starts working with Chinese developers) to 95%. The field reaching them later anyway is the years-counted slider's."
+      "explainer": "Our judgment (I8): the groups named in the source already work on this, mostly with US frontier labs and in English. Compassion in Machine Learning (CaML) publishes animal-friendly training data and the CompassionBench leaderboard; Sentient Futures and CaML maintain the ANIMA benchmark (ex-AnimalHarmBench 2.0, on the UK AI Security Institute's Inspect evaluations) and Sentient Futures says it advises frontier labs; Mycelium builds a multi-turn benchmark of how models reason about animals; NYU's Center for Mind, Ethics, and Policy runs a Welfare Alignment Project; Anima International got nonhuman welfare into the EU AI Code of Practice. Their open datasets and leaderboards can reach the same open-weight and Chinese developers in the years counted without the charity. 80% of the changed traffic would not have changed, from 50% (one of them starts working with Chinese developers) to 95%. The field reaching them later anyway is the years-counted question's."
     },
     {
       "id": "attribution_share_shared",

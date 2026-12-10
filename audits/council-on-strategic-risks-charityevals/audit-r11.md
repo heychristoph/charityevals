@@ -1,6 +1,6 @@
 # Audit: council-on-strategic-risks-charityevals, round 11 (scoped verification)
 Result: 9.117 years of healthy life per $1,000 (was 9.609 on origin/main, -5.1%). Combined range not re-run (scoped round). Verdict: pass.
-Model-sha: 095c88fbb0e7d4ad7e30a3a72f3892b28ede93f8f2fee9be6abd63abd5f0d507
+Model-sha: 75262ca37db98e37facfcaf332765be1fdfd946274cf713948f939fa862f3ddb
 Rules: 0.3.13
 Scope: rules never-started-weight, lives-added, never-started-prose and never-started-branches only (inventory/rule-changes/). No source or scope re-audit.
 Preflight: passes
@@ -23,3 +23,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

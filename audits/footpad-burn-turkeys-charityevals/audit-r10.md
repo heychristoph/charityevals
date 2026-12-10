@@ -1,7 +1,7 @@
 # Audit: footpad-burn-turkeys-charityevals, round 10 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 1.003 ced/$ = 0.005934 years of healthy life per 1,000 dollars (range 0.000 to 0.1639, 78% of draws at or below zero, as audit-model prints them; round 9: 0.002699, after sads-v2 0.006131); cause median 0.001494 (x3.97). Composition: turkeys' footpad gain 109% of the result (footpad 91%, drier-litter catch-all 18%), broilers' slowed pledges -9%.
 Verdict: pass
-Model-sha: e8d75e9f7d682a1aa926d626ab8bc2bb78ac90a433dcc87912798a2cbae429f3
+Model-sha: a41d7808100b503d6c4b2bc887615fb876f2691487a8b7f91b158cd4404d9385
 Rules: 0.11.1
 Scope: rules sads-v2 (0.002699 to 0.006131, +1.3e+2%) and broiler-breeders (0.006131 to 0.005934, -3.2%). `git diff 6ca6ece6..HEAD` on the model and write-up is empty.
 Preflight: passes (no blocking line); low: simulation out of date.
@@ -24,3 +24,5 @@ Checks:
 
 ## Drivers
 Unchanged from round 9: how much a severe footpad lesion hurts, whether any company pledges (commitment chance), bcc_years_slowed, bcc_overlap_share, the shared broiler pledge-kept rate. The round passes.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.

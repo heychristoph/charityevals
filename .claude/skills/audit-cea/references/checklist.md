@@ -44,7 +44,7 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Deaths: does every value of a death read `$life_value_multiplier`?
 - [ ] Funging and leverage (global health): would a government or the Global Fund have paid?
 - [ ] Production response (diet change): `@sad_factors.production_response` applied.
-- [ ] Won reforms: `$win_years_counted`, the wait until effect discounted, pledges kept from the shared rate.
+- [ ] Won reforms: `@reform_speedup.<kind>` (research: `other`), wait until effect discounted, pledges at the shared rate.
 - [ ] Past averages: the charity's `@next_dollar.<charity>` on the path, and only for `past_average`.
 - [ ] Scope: every programme, by funding weight; the latest year. Thin branches × `$missing_data_discount`.
 - [ ] Several units: each outcome in its own unit, entering only through the template's bridge rows.

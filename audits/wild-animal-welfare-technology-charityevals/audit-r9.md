@@ -1,7 +1,7 @@
 # Audit: wild-animal-welfare-technology-charityevals, round 9 (scoped verification of rules sads-v2 and broiler-breeders)
 Result: 0.0001187 years of healthy life per $1,000 after both rules (range 1.431e-5 – 7.405e-4; 0% of draws at zero or below), before 0.0001134 (+4.7%: +4.2% sads-v2, +0.43% broiler-breeders). All of it money informed, valued at the animal-welfare portfolio read live. Verdict: pass.
 Verdict: pass
-Model-sha: 71f5ac69ae2d1f81b9518035f489cd18c18a9c5b63369a615ebbb3d8a3b583c7
+Model-sha: dcc1aca0eac3a6d4b55328e27593f11d8601c2c7bb62155514061edeb56beed2
 Rules: 0.11.1
 Scope: Only the shared-fact changes of rules sads-v2 and broiler-breeders as they reach this model (it reads #cause:animal-welfare, #givewell and #givedirectly; no SADs row of its own), plus its text. The model file and writeup are unchanged since 6ca6ece6 (git diff empty). No re-audit of earlier rounds.
 
@@ -24,3 +24,5 @@ Checks
 
 ## Drivers
 Not re-assessed. How much of the field's small budget the roadmap reaches and how much of it changes.
+
+Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 0.0000503 → 0.00005007 (−0.47%), 11 rows changed, against the tree before the rule.
