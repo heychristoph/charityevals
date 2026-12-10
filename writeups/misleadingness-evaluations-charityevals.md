@@ -40,7 +40,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Model misleadingness in everyday use (medicine, law, coding help) | in a catch-all | under 1% | +10%, already in the benefits share |
 | A company training against the evaluation until its models mislead in subtler ways | in a catch-all | under 1% | -3%, already in the benefits share |
 | Harm: a good score is used to justify handing safety research to AIs sooner | in a catch-all | under 1% | -2%, no anchor |
-| Harm: more reliable models on hard-to-check work speed capabilities | in a catch-all | under 1% | -5%, in the harm share |
+| Harm: more reliable models on hard-to-check work speed capabilities | modelled | under 1% | counted in healthy years (speedup_dalys), {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar |
 | Harm: published tasks and cases teach models or bad actors | in a catch-all | 0 | -0.5%, in the hazard share |
 | Version: everyday tasks only | ruled out | — | about a third lower per dollar |
 | Version: the collection of real-world cases alone | ruled out | — | about 40% lower per dollar |
@@ -57,7 +57,7 @@ What gets measured is the easy part. A cheap check catches a model that edits th
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one costs the shared first-year budget of an incubated charity, {{row:budget_year_1}}, for a pilot. A full-size later year costs the shared fixed costs plus the research staff at the shared yearly cost of such work, the expert reviews at {{row:expert_hourly_cost}} an hour (METR pays its expert baseliners $50 to $100 an hour plus bonuses) and the model access. Years two to five grow into that size at the shared rate. That is about {{row:cost_total}} in all.
 - **Reach**: the family's reach for field work is the money spent on it. A running new charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average, so the work counts at that share: {{row:ai_work_dollars}}.
-- **Effect**: each dollar of the work is valued as a typical small AI safety project's cut in the risk of an AI catastrophe (Rethink Priorities' cross-cause model, its chance of backfiring included), on the shared forecasts of the risk (the Existential Risk Persuasion Tournament, the AI slider). All of it is work against AI that doesn't do what its makers intend, not against misuse. Deaths are valued like every death on the site, and the future lost in an extinction counts only where lives that never start count.
+- **Effect**: each dollar of the work is valued as a typical small AI safety project's cut in the risk of an AI catastrophe (Rethink Priorities' cross-cause model, without its backfire step: the model counts its own harms in healthy years), on the shared forecasts of the risk (the Existential Risk Persuasion Tournament, the AI slider). All of it is work against AI that doesn't do what its makers intend, not against misuse. Deaths are valued like every death on the site, and the future lost in an extinction counts only where lives that never start count.
 - **Years**: each cut counts for the site's standard years a change counts, from about {{row:ai_years_until_effect}} years after the gift. The average dollar is spent about {{row:spend_mean_wait}} years after the gift, and an evaluation reaches the companies' training and the models' use some {{row:eval_effect_lag}} years later. Both waits are discounted.
 - **Adjustments**:
   - the share of the work that bears on catastrophic risk ({{row:catastrophe_relevant_share}}) times its uptake by the companies against a typical project ({{row:eval_uptake_adj}});
@@ -96,7 +96,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Everyday harms**: models misleading users about medicine, law, coding or research outside AI safety. These are in the side-effect share for benefits, with **safety researchers outside the companies** calibrating how far to trust AI-produced work (about +33%) and **governments** using the method and ratings (about +5%).
 - **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+87% of the result without the route at the best guess) is left out, which lowers the result.
 - **Funders** moving money between safety agendas: about +2%, left out.
-- **Harms**: a company training against the evaluation, AI research sped up a little, a good score used to hand safety research to AIs sooner, and what the cases show. These are in the side-effect and harm shares.
+- **Harms**: a company training against the evaluation, AI research sped up a little, a good score used to hand safety research to AIs sooner, and what the cases show. The speed-up is counted in healthy years (speedup_dalys); the rest are in the side-effect and harm shares.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 
 ### How this model was checked

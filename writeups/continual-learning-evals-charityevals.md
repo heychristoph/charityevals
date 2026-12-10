@@ -41,7 +41,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Re-evaluation written into rules | left out | 2% | no measure proposed; about +5% |
 | Everyday regressions caught (sycophancy, memory leaking between users) | in a catch-all | 2% | about +5%, in the benefits share |
 | False assurance from a short window without drift | in a catch-all | 1% | about −3%, netted in the benefits share |
-| Speed-up: tools that make learning after release look safe | in a catch-all | 1% | in the speed-up share |
+| Speed-up: tools that make learning after release look safe | in a catch-all | 1% | modelled: {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Attack recipes: which learning data wears safeguards away fastest | in a catch-all | 1% | in the hazard share |
 | Other evaluators reuse the published suites and triggers | in a catch-all | 1% | about +4% beyond uptake, in the benefits share |
 | Information value: the field learns where drift is large and where small | in a catch-all | 1% | about +3%, in the benefits share |
@@ -51,7 +51,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: a methods-only research group | ruled out | — | about half the uptake; the academic framework exists, and the pitch asks for measurement |
 | Version: a safeguard-drift monitor for hosted systems, misuse tests only | ruled out here, modelled as an alternative idea | — | about seven times this model's result on the shared figures; modelled as its own idea, [the safeguard-drift monitor](/safeguard-drift-monitor), and an alternative to this one: one or the other would be founded, never both |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | below the modelled version: open-weight safeguards can be removed on purpose for cents, so screening catches only accidental removal |
-| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it |
 
 **The version modelled.** Measurement of systems that change after release in every way they change now, and in their weights when that ships. Waiting for weight-level learning alone would leave most of the five years with nothing to measure.
 
@@ -65,7 +65,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years, the site's shared span for ideas. The budget is built from the plan, not from the shared figures for a two-founder charity: the founder and an engineer at fair pay ({{row:salary_fair}} a person-year, from the median pay of research scientists plus employer costs; founders' own time counts at that value), administration, and compute. Year one is {{row:budget_year_1}}. At full size the people ({{row:human_staff_fte}}), the agents ({{row:agent_work_years}} work-years at {{row:agent_cost_per_agent_year}}), GPU-hours ({{row:gpu_hours_per_year}} at {{row:gpu_price}}), queries to closed systems ({{row:queries_per_year}}) and a graded sample of what the agents find ({{row:labelling_per_year}}) come to about {{row:later_year_budget}} a year in years two to five, after the shared growth into full size: about {{row:cost_total}} in all (the earlier plan, two founders and 3.5 research staff at the shared cost of a catastrophic-risk work-year plus $200,000 for compute, was $5.1 million). Automation is not free: the agents, their review ({{row:review_share}} of the hand-work time) and the graded sample are costs, and the range of the automated share, {{low:agent_share}} to {{high:agent_share}}, includes a mostly manual harness.
 - **Reach**: the family's reach for field work is the money spent on it. A running new charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average: {{row:ai_work_dollars}}.
-- **Effect**: each dollar is valued as a typical small AI safety project's cut in the risk of an AI catastrophe (Rethink Priorities' cross-cause model, its chance of backfiring included, on the shared forecasts). {{row:ai_misuse_cost_share}} of the work re-checks safeguards against misuse and dangerous capabilities on systems the companies host, the family's misuse examples, and takes the misuse cut. That share is counted from the work plan: the half role on closed systems and the open-weight runs that set their triggers, about two thirds of those tests on misuse. The rest takes the misalignment cut, including refusal drift on open-weight models, which adds nothing an attacker can't do on purpose.
+- **Effect**: each dollar is valued as a typical small AI safety project's cut in the risk of an AI catastrophe (Rethink Priorities' cross-cause model, without its backfire step: the model counts its own harms in healthy years, on the shared forecasts). {{row:ai_misuse_cost_share}} of the work re-checks safeguards against misuse and dangerous capabilities on systems the companies host, the family's misuse examples, and takes the misuse cut. That share is counted from the work plan: the half role on closed systems and the open-weight runs that set their triggers, about two thirds of those tests on misuse. The rest takes the misalignment cut, including refusal drift on open-weight models, which adds nothing an attacker can't do on purpose.
 - **Years**: each cut counts for the site's standard years, starting about {{row:ai_years_until_effect}} years after the gift: the average wait until a dollar is spent, about {{row:spend_mean_wait}} years, plus about {{row:eval_effect_lag}} years from a finding to a change. Both waits are discounted.
 - **Adjustments**:
   - the share of the work that bears on catastrophes, {{row:catastrophe_relevant_share}};
@@ -103,7 +103,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 About one draw in five of the simulation is zero: the new charity closes.
 
-The staff alumni route adds about 30% to the result; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
+The staff alumni route is capped; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -118,7 +118,7 @@ The staff alumni route adds about 30% to the result; the cap binds at the defaul
 
 - **Re-evaluation written into rules** (about +5%): no measure is proposed.
 - **Everyday regressions, others reusing the suites, information value, false assurance and companies training to the suites**: in the side-effect share.
-- **Harms**: speed-up and attack recipes, in the harm shares.
+- **Harms**: attack recipes, in the harm share; the speed-up is a modelled chain in healthy years.
 - **The misuse-only safeguard-drift monitor**: an alternative idea, modelled on its own page; not added here (about seven times this result).
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site.
 - **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.

@@ -47,7 +47,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | AI companies and evaluators use the tasks to measure risky automation of AI research | ruled out | 0 | the same change as the first route |
 | AI-safety funders time their grants by the index | ruled out | 0 | the same change as the first route |
 | Other uses: workers, firms, training providers, journalists, a precedent for consented research data | in a catch-all | under 1% | +8% of the modelled value |
-| Harm: a public map of the work left to automate speeds up AI companies and investment | in a catch-all | under 1% | −12% |
+| Harm: a public map of the work left to automate speeds up AI companies and investment | in a catch-all | under 1% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Harm: participants' and third parties' privacy | in a catch-all | under 0.1% | −1% |
 | Harm: tasks reveal organisations' internal tools to attackers | in a catch-all | under 0.1% | −1.5% |
 | Version: license an existing work-tracking product's records | ruled out | — | users consented to a product, a narrow sample, and a related-party conflict for the owner's company |
@@ -107,7 +107,7 @@ Decision-makers who know how fast AI is taking over real work, rather than bench
 - The index's use after the five years counted: left out, by the shared rule for ideas.
 - Legislators and the public moved by a measured labour-market signal to back rules on AI, or a jobs race (about +10% of the AI branch, either way): left out, no anchor.
 - How a measure of AI's ability on real work changes decisions about the risk: a stand-in, the typical project's cut per dollar times a judged share and uptake, for the whole AI branch.
-- The harms (speed-up, privacy, information for attackers): judged shares of the value, not modelled chains.
+- The harms (privacy, information for attackers): judged shares of the value, not modelled chains; the speed-up is a modelled chain (capabilities_dollars_per_dollar to speedup_dalys).
 
 ### How this model was checked
 

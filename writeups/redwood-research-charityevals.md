@@ -13,7 +13,9 @@ Redwood spent $2.9 million in 2024, according to its Form 990 (its statements ar
 
 AI carries a yearly chance of catastrophe, spread evenly to 2100. By default there is a 5% chance by 2100 that AI ends humanity's future; this is a slider. The forecasting tournament's experts expect three AI catastrophes the world survives for every one that ends it. A catastrophe the world survives is taken to kill a quarter of people.
 
-Redwood's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
+Redwood's spending cuts that yearly risk by the share a typical AI project does per dollar. That share comes from Rethink Priorities' cross-cause model, without its backfire step. Rethink has one typical project for work against misuse and one for work against AI that doesn't do what its makers intend. The cut counts for the years such progress would otherwise have taken to come (5 by default), and each year is discounted.
+
+Redwood's own harm is counted separately: techniques that make models more useful and quicker to deploy are worth {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of Redwood's work ({{range:capabilities_dollars_per_dollar}}), which brings transformative AI earlier and costs the world's safety work a share of a year. At the best guess this outweighs the good, so the result is below zero; it is positive only if the push is under about 1.7 dollars per dollar (a little over half the best guess).
 
 The deaths averted are valued like every death on the site, across the world's age groups. A catastrophe that ends humanity's future also takes the lives of everyone not yet born. Those future lives count only where you count lives that never start (0% by default).
 
@@ -45,10 +47,10 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.0024 to 0.32.
-- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.0032 to 0.32.
-- **Whether any of the work counts as misuse work.** If the paper on hidden capabilities counted as misuse work (about 15% of the research), the result would be 0.49.
-- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.91.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from -0.0026 to -0.34.
+- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from -0.068 to 0.27 (the cut also sets the harm of speeding AI up).
+- **Whether any of the work counts as misuse work.** If the paper on hidden capabilities counted as misuse work (about 15% of the research), the result would be 0.57.
+- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.88.
 
 ### What isn't modelled
 

@@ -17,7 +17,7 @@ Only the inputs below differ; everything else (staff, fixed costs, automation, t
 | Share no one else would publish (counterfactual) | {{row:ai_misalignment_counterfactual_adj}} ({{range:ai_misalignment_counterfactual_adj}}) | 20% | research-engineering tasks and the tracking of AI R&D automation are now covered by METR, GovAI, DAYJOB, Frontier Work and AutoLab, which leaves the consented real-work provenance |
 | Panel | {{row:participants_per_year}} AI researchers a year at {{row:participant_hourly_pay}} an hour (the shared median software developer wage over 2,080 hours; employers' agreement needed) | 800 at $50 | scarcer, better-paid people, and their employers must consent |
 | Expert grading | {{row:manual_hours_per_task}} by-hand hours a task at {{row:grader_hourly_rate}} an hour | 6 at $70 | graders are experienced AI researchers |
-| Speed-up harm | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years (down to −45%) | −12% (down to −35%) | a map of the research work left to automate is closer to a target list for labs automating AI research |
+| Speed-up harm | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years ({{range:capabilities_dollars_per_dollar}}) | 2 (0.2 to 30), counted in healthy years | a map of the research work left to automate is closer to a target list for labs automating AI research |
 | Information-hazard harm | {{row:hazard_harm_share}} (down to −10%) | −1.5% (down to −5%) | recordings may show labs' internal tools and practices |
 
 The owner's planning assumptions here are the weighting itself and the automation share; the counterfactual and the harms are our judgments, and the harms are larger than in the all-occupations version, so the weighting's gain is smaller than the earlier quick estimate of +60% to +100% suggested if only the weights changed. The ranking between the two is not robust: their ranges overlap almost entirely.
@@ -122,7 +122,7 @@ Decision-makers who know how fast AI is taking over real work, rather than bench
 - The index's use after the five years counted: left out, by the shared rule for ideas.
 - Legislators and the public moved by a measured labour-market signal to back rules on AI, or a jobs race (about +10% of the AI branch, either way): left out, no anchor.
 - How a measure of AI's ability on real work changes decisions about the risk: a stand-in, the typical project's cut per dollar times a judged share and uptake, for the whole AI branch.
-- The harms (speed-up, privacy, information for attackers): judged shares of the value, not modelled chains.
+- The harms (privacy, information for attackers): judged shares of the value, not modelled chains.
 
 ### How this model was checked
 

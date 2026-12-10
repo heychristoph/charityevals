@@ -55,7 +55,7 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 | AI companies' policy teams decide releases and safeguards | modelled | 8% | inside the same uptake judgment |
 | AI security institutes choose what to test | modelled | 5% | inside the uptake judgment |
 | Journalists and other organisations cite the numbers | modelled | 2% | inside the uptake judgment |
-| AI safety funders allocate grants using the forecasts and audits (explicit audience) | modelled | 59% | a different actor and change; one branch for all three products |
+| AI safety funders allocate grants using the forecasts and audits (explicit audience) | modelled | 60% | a different actor and change; one branch for all three products |
 | Free API users the briefings do not reach use the open forecaster | modelled | 4% | the open-source branch, own uptake judgment |
 | Reproducibility and auditability | modelled | 2% | inside the open branch's open-source value |
 | Open code others fork | in a catch-all | 1% | Metaculus already publishes a bot template |
@@ -113,7 +113,7 @@ The staff alumni route adds about 30% to the result (now {{result}} years of hea
 
 ### Biggest uncertainties
 
-- **Whether funders act on forecasts and audits.** The branch is about 59% of the result and rests on three unsourced judgments. Read rarely and little resolved, it falls to about a third of its value; read routinely, it triples. Without it the result is about 0.15 years per $1,000.
+- **Whether funders act on forecasts and audits.** The branch is about 60% of the result and rests on three unsourced judgments. Read rarely and little resolved, it falls to about a third of its value; read routinely, it triples. Without it the result is about 0.18 years per $1,000.
 - **Whether anyone acts on a forecast or an audit.** Forecasting's record in decisions is weak (a 2026 critique puts philanthropic funding for forecasting "near $100M" with little shown change in decisions; the UK's and US's internal forecasting markets closed); no study measures the effect on AI decisions, and no buyer has committed to audits.
 - **What AIRO, Autocast and the free alternatives will do anyway.** AIRO already publishes policy-conditional forecasts free; if it adds specific measures and company decisions, little of the service is left; AIRO's code is public (MIT licence) but no API was found (9 December 2026). Metaculus' Autocast, FutureSearch and Mantic give decision-makers an on-demand AI forecast now; how much of the service's value that covers ({{row:autocast_cover}}) is our judgment, with no backtest of Autocast to go on.
 - **Whether AI forecasts of rare catastrophes are any good.** AIRO's own paper says its evidence does "not establish that frontier models are as accurate as the best human forecasters on the specific question of catastrophic risks from AI"; the spot-checks, the outside evaluation and the track record are this organisation's answer.

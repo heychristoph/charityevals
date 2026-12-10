@@ -50,7 +50,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | False assurance from a clean audit that missed a narrow loyalty | in a catch-all | under 1% | about −4%, netted in the benefits share |
 | Findings about adversary states' models feeding US-China race dynamics | in a catch-all | under 1% | about −3%, netted in the benefits share |
 | What published methods teach an attacker | in a catch-all | under 1% | −6%, in the hazard share |
-| Speed-up from model access | in a catch-all | 0 | 0, down to −2% |
+| Speed-up: audit tooling and model access feed capabilities work | its own row, in healthy years | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar |
 | Acting before AI automates training (timing) | ruled out | — | the same change as the company routes |
 | Version: audit companies' pipelines instead | ruled out | — | the separate investigations idea, an alternative to this one, not additive, and not the owner's pitch |
 | Version: closed frontier models only | ruled out | — | about a third lower per dollar: a company whose leaders planted a loyalty would refuse access |
@@ -113,7 +113,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **A power grab valued as misuse**: by the owner's rule for this list it counts as misalignment; counting it as misuse would raise the result many times over.
 - **Audits written into procurement or law**: no measure is proposed; about +5% by a quick estimate.
 - **Everyday benefits, information value, method transfer, false assurance and race dynamics**: in the side-effect share.
-- **Harms**: what published methods teach an attacker, and speed-up, in the harm shares.
+- **Harms**: what published methods teach an attacker (hazard share) and the capabilities push (its own row, in healthy years).
 - **Overlap with the secret-loyalties investigations idea**: an alternative, not additive; neither runs, so nothing is taken out.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 - **Contract fees from institutes**: they would pay part of the cost; not netted, as public money with other uses, so leaving them in lowers the result.

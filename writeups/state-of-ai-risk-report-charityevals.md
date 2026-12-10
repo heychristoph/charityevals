@@ -24,7 +24,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Funders retarget biosecurity and AI-security grants | left out | 3% | +5%, no anchor |
 | Everyday harms the reviews help against (AI in fraud, phishing, ordinary ransomware) and better public understanding | in a catch-all | 7% | +10%, already in the benefits share |
 | A named measure built on the reviews (a DNA-synthesis screening rule, a CAISI testing mandate) | left out | 0 | about nothing by the family's calibration; no measure named |
-| Harm: reviews read as an advertisement for capabilities | in a catch-all | 2% | -2%, in the harm share |
+| Harm: reviews read as an advertisement for capabilities | its own row, in healthy years | 2% | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work |
 | Harm: an up-to-date synthesis of uplift evidence | in a catch-all | 2% | -4%, in the hazard share |
 | Version: add loss of control, power concentration and disempowerment reviews | ruled out | — | about 30% lower per dollar |
 
