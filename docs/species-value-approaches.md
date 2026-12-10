@@ -367,7 +367,7 @@ Clusters, about a thousand times apart each:
 - **Slider to 10 million** (now 1 million), so one healthy year per year of evolution (6.4 million) can be set.
 - **The adding-up test changes frame**: from world income to humanity's own value. All species × 20,000 =
   1.7e11 healthy years, about 40% of humanity's extinction loss at the site's defaults.
-- Effect: conservation models × 4 to × 17 (Rainforest Foundation US #353 → #291 of 499); the diet models × 2 to 4.
+- Effect at 20,000: conservation models × 6 to × 17 (Rainforest Foundation US #353 → #291 of 499); the diet models about × 5.
 
 Sources (as read by the searches):
 - Woinarski, Garnett & Zander 2024 (Conservation Biology), https://doi.org/10.1111/cobi.14230: "respondents
