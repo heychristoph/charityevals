@@ -139,11 +139,6 @@
       "note": "In unmodelled_benefits_adj (about +3%); raises the result."
     },
     {
-      "what": "False assurance: a clean dashboard read as 'safe' although every system tested has universal jailbreaks",
-      "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj as a negative share (about -4%); lowers the result."
-    },
-    {
       "what": "Goodhart: providers train to the published test sets, so the tests stop detecting drift",
       "handling": "catch-all",
       "note": "In unmodelled_benefits_adj as a negative share (about -2%); lowers the result."
@@ -265,11 +260,11 @@
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
       "share": 0.015,
-      "decision": "catch-all",
+      "decision": "modelled",
       "rows": [
-        "unmodelled_benefits_adj"
+        "safety_washing_share"
       ],
-      "note": "About -4% (down to -10%), netted in unmodelled_benefits_adj."
+      "note": "In safety_washing_share (the shared safety-washing share for evaluations and audits), not the catch-all, so it is counted once."
     },
     {
       "route": "Goodhart: providers train to the published test sets, so the tests stop detecting drift",
@@ -2444,12 +2439,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.12,
-        "best": 0.01,
+        "low": -0.05,
+        "best": 0.05,
         "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) other evaluators reuse the published suites and the finding of which updates break safeguards (the UK AI Security Institute's Inspect, METR, Apollo), the part not already in uptake, about +4%; information value: the field learns how often and where hosted safeguards drift, about +3%; (-) false assurance: a clean dashboard may be read as 'the system is safe' when universal jailbreaks exist in every system tested (UK AI Security Institute, Frontier AI Trends Report), about -4%, down to -10%; providers train to the published test sets (Goodhart), so the tests stop detecting drift, about -2%, down to -5%. Everyday regressions caught are small here (the tests are refusals and proxies, not quality): about +0%. Net +1%, our judgment, -12% to +20%.",
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) other evaluators reuse the published suites and the finding of which updates break safeguards (the UK AI Security Institute's Inspect, METR, Apollo), the part not already in uptake, about +4%; information value: the field learns how often and where hosted safeguards drift, about +3%; providers train to the published test sets (Goodhart), so the tests stop detecting drift, about -2%, down to -5%. Everyday regressions caught are small here (the tests are refusals and proxies, not quality): about +0%. Net +5%, our judgment, -5% to +20%. False assurance (a clean dashboard read as 'the system is safe') is counted in safety_washing_share, not here.",
       "side_effect": "added"
     },
     {

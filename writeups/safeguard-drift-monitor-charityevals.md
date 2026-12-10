@@ -48,7 +48,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: the owner's continual-learning idea | ruled out here, an alternative modelled on its own page | — | about a seventh of this result; not added |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | safeguards of open models can be removed on purpose for cents (Qi et al., 2023) |
 | Version: only testing providers' per-fine-tune gates | ruled out | — | a part of this work; alone a smaller reach |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 2.0 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +692% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 2.0 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +663% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** Daily outside testing of hosted systems' misuse safeguards, with test fine-tunes. Memory and per-user drift are not tested: an attacker can shape his own memory on purpose, so drift there adds nothing to misuse, the same reason the sibling idea counts it at the misalignment cut.
 
@@ -97,7 +97,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - it does not rest on uptake or the counterfactual: both ideas take the same uptake and counterfactual ({{row:eval_uptake_adj}} and {{row:ai_misuse_counterfactual_adj}}), so they cancel (an earlier quick estimate that gave "still twice at low uptake" assumed lower uptake for the monitor, for which there is no evidence);
 - the monitor's own judgments pull it down: a catastrophe-relevant share of 0.5 against 0.65, a larger harm from publishing which updates break safeguards (-4% against -2.5%), a larger false-assurance harm, offset by a shorter wait (one year against two);
 - it depends on the shared misuse cut, about 450 times the misalignment cut for survivable catastrophes, a Rethink Priorities placeholder. At the low end of that fact the monitor scores about three and a half times the sibling.
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +692% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +663% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 So "about seven times" stands as a result of the shared figures and the work split, not of this idea's merits, and the owner's wider idea would catch up only if the part it spends on misuse were larger.
 
 ### Biggest uncertainties
@@ -116,7 +116,7 @@ So "about seven times" stands as a result of the shared figures and the work spl
 - **The share of misuse risk that runs through hosted safeguards**: no separate cut (see above); lowers the result.
 - **Memory, dispositions and learning in the weights**: the owner's wider idea covers them; not added (an alternative).
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site.
-- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+692% of the result without the route at the best guess) is left out, which lowers the result.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+663% of the result without the route at the best guess) is left out, which lowers the result.
 
 ### How this model was checked
 

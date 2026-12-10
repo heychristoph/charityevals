@@ -40,7 +40,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | AI security institutes add post-release re-testing | modelled | under 1% | inside the same uptake judgment |
 | Re-evaluation written into rules | left out | 2% | no measure proposed; about +5% |
 | Everyday regressions caught (sycophancy, memory leaking between users) | in a catch-all | 2% | about +5%, in the benefits share |
-| False assurance from a short window without drift | in a catch-all | 1% | about −3%, netted in the benefits share |
+| False assurance from a short window without drift | own row | 1% | {{row:safety_washing_share}}, the shared safety-washing share |
 | Speed-up: tools that make learning after release look safe | in a catch-all | 1% | modelled: {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years |
 | Attack recipes: which learning data wears safeguards away fastest | in a catch-all | 1% | in the hazard share |
 | Other evaluators reuse the published suites and triggers | in a catch-all | 1% | about +4% beyond uptake, in the benefits share |
@@ -74,7 +74,7 @@ Every route by which the charity could do good or harm, listed before the chain 
   - the share no one else would do, {{row:ai_misuse_counterfactual_adj}} for the misuse part and {{row:ai_misalignment_counterfactual_adj}} for the rest, {{row:ai_counterfactual_adj}} weighted by value; and the charity's share of the credit, {{row:ai_attribution_share_shared}};
   - the mobiliser's share for the companies that re-evaluate or roll back; the site's missing-data discount.
 - **Success**: the charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale; the success step is {{row:success_adj}}.
-- **Side effects**: a net {{row:unmodelled_benefits_adj}} for everyday regressions caught, others reusing the suites and what the field learns, less false assurance and companies training to the suites; {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years for tools that make learning after release look safe, so it ships sooner; {{row:hazard_harm_share}} for attack recipes.
+- **Side effects**: a net {{row:unmodelled_benefits_adj}} for everyday regressions caught, others reusing the suites and what the field learns, less companies training to the suites (false assurance is in its own share, {{row:safety_washing_share}}); {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years for tools that make learning after release look safe, so it ships sooner; {{row:hazard_harm_share}} for attack recipes.
 
 **Whose figures these are.** The owner's planning assumptions and the evidenced ones, so a reader can tell them apart:
 
@@ -117,7 +117,7 @@ The staff alumni route is capped; the cap binds at the defaults, so its size is 
 ### What isn't modelled
 
 - **Re-evaluation written into rules** (about +5%): no measure is proposed.
-- **Everyday regressions, others reusing the suites, information value, false assurance and companies training to the suites**: in the side-effect share.
+- **Everyday regressions, others reusing the suites, information value and companies training to the suites**: in the side-effect share; false assurance has its own share ({{row:safety_washing_share}}).
 - **Harms**: attack recipes, in the harm share; the speed-up is a modelled chain in healthy years.
 - **The misuse-only safeguard-drift monitor**: an alternative idea, modelled on its own page; not added here (about seven times this result).
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site.

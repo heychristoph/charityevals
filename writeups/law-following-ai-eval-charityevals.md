@@ -48,7 +48,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Liberty harm avoided short of a counted catastrophe (surveillance, captured institutions, entrenched rule) | left out | not sized | the site's shared figure leaves this part of a power grab's harm out of every model; no anchor |
 | Public and media: headline violation rates raise support for rules on agents | left out | under 1% | about ±2%; the same change as the policymaker route when it moves policy |
 | Harm: law is not ethics (agents obeying unjust law, or loophole-seeking) | in a catch-all | about 2% | −3% |
-| Harm: a good score used as a safety stamp | in a catch-all | about 2% | −3% |
+| Harm: a good score used as a safety stamp | modelled | about 2% | {{row:safety_washing_share}}, the shared safety-washing share |
 | Harm: more refusals of lawful requests (including lawful orders of legitimate governments) | in a catch-all | about 1.5% | −2%; the benchmark measures it |
 | Harm: training to the test | in a catch-all | about 1.5% | −2% |
 | Harm: law-abiding agents are easier to deploy; legal environments used for capabilities | counted in healthy years (speedup_dalys) | not a share of value | {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar |
@@ -115,7 +115,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - The harm to liberty of surveillance and captured institutions short of a counted catastrophe: the owner's scope makes it the benchmark's main subject, but the site's shared figure leaves it out of every model that reads it, so leaving it out lowers the result.
 - Information value either way, and other versions (weapons and cyber crimes included; government certification only; confidential pre-deployment testing, sized above at about even).
 - The founders' and funders' alternatives (never subtracted on this site).
-- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, safety stamp, over-refusal, training to the test, scenarios as a guide) are in the catch-all shares above; easier deployment is counted in healthy years, as the capabilities investment the work is worth ({{row:capabilities_dollars_per_dollar}} per dollar).
+- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, over-refusal, training to the test, scenarios as a guide) are in the catch-all shares above; the safety stamp is its own share ({{row:safety_washing_share}}); easier deployment is counted in healthy years, as the capabilities investment the work is worth ({{row:capabilities_dollars_per_dollar}} per dollar).
 
 ### How this model was checked
 

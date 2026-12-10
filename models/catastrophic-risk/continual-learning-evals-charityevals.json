@@ -111,11 +111,6 @@
       "note": "In unmodelled_benefits_adj (about +5%); raises the result."
     },
     {
-      "what": "False assurance: no drift found over a short window, leaned on for a longer one",
-      "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj as a negative share (about -3%); lowers the result."
-    },
-    {
       "what": "Speed-up: tools that make learning after release look safe, so companies ship it sooner",
       "handling": "catch-all",
       "note": "In capabilities_dollars_per_dollar: the capabilities investment a dollar of the work is worth, {{row:capabilities_dollars_per_dollar}} ({{range:capabilities_dollars_per_dollar}}), counted in healthy years in speedup_dalys and able to exceed the good. Lowers the result."
@@ -219,11 +214,11 @@
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
       "share": 0.009,
-      "decision": "catch-all",
+      "decision": "modelled",
       "rows": [
-        "unmodelled_benefits_adj"
+        "safety_washing_share"
       ],
-      "note": "About -3%."
+      "note": "In safety_washing_share (the shared safety-washing share for evaluations and audits), not the catch-all, so it is counted once."
     },
     {
       "route": "Speed-up: tools that make learning after release look safe, so companies ship it sooner",
@@ -2437,12 +2432,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.1,
-        "best": 0.08,
+        "low": -0.03,
+        "best": 0.11,
         "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) everyday regressions caught (sycophancy, memory leaking between users, a system getting worse at its tasks), customers of fine-tuning services warned, about +5%; other evaluators reuse the published re-evaluation suites and triggers (the UK AI Security Institute's Inspect, METR, Apollo), the part not already in uptake, about +4%; information value: the field learns where drift is large and where it is small, and moves its effort, about +3%; together about +12%, 0 to +30%. (-) false assurance: 'no drift found' over a short window may be leaned on for a longer one, about -3%, down to -8%; companies train to the published re-evaluation suites, so the suites stop detecting drift (Goodhart), about -1%, down to -3%. Net +8%, our judgment, -10% to +25%. Re-evaluation written into rules is left out, sized in routes.",
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) everyday regressions caught (sycophancy, memory leaking between users, a system getting worse at its tasks), customers of fine-tuning services warned, about +5%; other evaluators reuse the published re-evaluation suites and triggers (the UK AI Security Institute's Inspect, METR, Apollo), the part not already in uptake, about +4%; information value: the field learns where drift is large and where it is small, and moves its effort, about +3%; together about +12%, 0 to +30%. companies train to the published re-evaluation suites, so the suites stop detecting drift (Goodhart), about -1%, down to -3%. Net +11%, our judgment, -3% to +25%. False assurance ('no drift found' leaned on for longer than the window) is counted in safety_washing_share, not here. Re-evaluation written into rules is left out, sized in routes.",
       "side_effect": "added"
     },
     {

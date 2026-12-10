@@ -59,13 +59,13 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Other researchers reuse the open suite (METR, academics) | modelled | under 1% | inside the uptake judgment |
 | Monitors that guard tool-using deployments against cyber misuse are kept working | modelled | 29% | 1% of the work at the misuse cut carries about half the value |
 | Everyday benefits: reward hacking and sloppy work caught in ordinary coding and agent use, and better-informed regulators | in a catch-all | under 1% | about +8%, in the benefits share |
-| False reassurance: a 'monitorable' verdict that a developer uses to justify a deployment it should not make | in a catch-all | under 1% | about −3%, netted in the benefits share |
+| False reassurance: a 'monitorable' verdict that a developer uses to justify a deployment it should not make | own row | under 1% | {{row:safety_washing_share}}, the shared safety-washing share |
 | The public suite becoming a training target: chains of thought legible to its monitors but unfaithful to what the model does | in a catch-all | under 1% | −5%, its own harm share |
 | Speed-up: findings that make monitorable deployments cheaper and so sooner | its own row, in healthy years | {{row:capabilities_dollars_per_dollar}} $ of capabilities investment per $ | not a share of value |
 | What published stress tests and monitorability research teach models and others about evading monitors | in a catch-all | under 1% | −1.5%, in the hazard share |
 | Early warning that monitorability is lost triggers coordination (a warning shot) | ruled out | — | the same change as the company and regulator routes |
 | Version: the source's training-research arm (training studies, neuralese model organisms) | ruled out | — | no gain per dollar, at a larger budget |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 5.5 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +279% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 5.5 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +270% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** A measurement and review team, the source's first strand: a public suite run on each new model and reviews of the companies' claims. The source's training-research arm (training studies, model organisms of reasoning in hidden vectors) would be valued alike per dollar at a larger budget for compute and a team that trains models, so it is left to another organisation.
 
@@ -90,7 +90,7 @@ An outside team that measures each model on the same public suite and reviews ea
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**:
 - **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about {{row:fb_staff_years_per_person}} years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
-  - a net {{row:unmodelled_benefits_adj}} for good outside catastrophes (reward hacking caught in everyday use, better-informed regulators), less false reassurance from a "monitorable" verdict;
+  - a net {{row:unmodelled_benefits_adj}} for good outside catastrophes (reward hacking caught in everyday use, better-informed regulators); false reassurance from a "monitorable" verdict is in its own share ({{row:safety_washing_share}});
   - {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years for findings that make monitorable deployments a little cheaper;
   - {{row:safety_washing_share}} for lending credibility to unsafe releases (safety-washing), the shared figure for evaluation work;
   - {{row:hazard_harm_share}} for what published stress tests teach about evading monitors;
@@ -104,7 +104,7 @@ An outside team that measures each model on the same public suite and reviews ea
 - the small share of the work aimed at misuse ({{row:ai_misuse_cost_share}}, from {{low:ai_misuse_cost_share}} to {{high:ai_misuse_cost_share}}), which the result is very sensitive to;
 - the share of the work no one else would do, and the charity's share of the credit;
 - the share of the work that bears on catastrophes rather than everyday reward hacking.
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +279% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +270% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -121,11 +121,11 @@ About one draw in five of the simulation is zero: the new charity closes.
 ### What isn't modelled
 
 - **The page's training-research arm**: studies of how changes to training affect monitorability, and model organisms of neuralese. These need a team that trains large models and far more compute. They are left out of the programme and the budget, and would need their own model.
-- **Everyday benefits and false reassurance**: reward hacking caught in ordinary use, better-informed regulators, and a "monitorable" verdict used to justify a deployment it should not. These are in the side-effect share.
+- **Everyday benefits and false reassurance**: reward hacking caught in ordinary use, better-informed regulators, in the side-effect share; a "monitorable" verdict used to justify a deployment it should not is in its own share ({{row:safety_washing_share}}).
 - **Harms**: what published stress tests and writing about monitoring teach models and others, and the suite becoming a training target that rewards legible but unfaithful reasoning. These are in the harm shares.
 - **Overlap with frontier lab accountability**: counted here only, as above.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
-- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+279% of the result without the route at the best guess) is left out, which lowers the result.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+270% of the result without the route at the best guess) is left out, which lowers the result.
 
 ### How this model was checked
 
