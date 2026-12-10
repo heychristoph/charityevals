@@ -1471,7 +1471,7 @@
       "section": "adjustments",
       "label": "California broiler measure: law won in the draw, against its expected chance",
       "format": "number",
-      "formula": "brl_qualifies * (brl_deal_made * deal_value_share + (1 - brl_deal_made) * brl_passes) / brl_p_success",
+      "formula": "if(brl_p_success > 0, brl_qualifies * (brl_deal_made * deal_value_share + (1 - brl_deal_made) * brl_passes) / brl_p_success, 1)",
       "explainer": "Whether the campaign won a law in this draw (1 if passed, the deal's share if traded, 0 if not), over the chance the measure's figures already carry; 1 at the best guesses. The candidates are ranked on their expected gain before the campaign; this then applies the drawn outcome to the one picked."
     },
     {
@@ -1506,7 +1506,7 @@
       "section": "adjustments",
       "label": "Ohio cage and crate measure: law won in the draw, against its expected chance",
       "format": "number",
-      "formula": "cage_qualifies * (cage_deal_made * deal_value_share + (1 - cage_deal_made) * cage_passes) / cage_p_success",
+      "formula": "if(cage_p_success > 0, cage_qualifies * (cage_deal_made * deal_value_share + (1 - cage_deal_made) * cage_passes) / cage_p_success, 1)",
       "explainer": "As for the California measure: 1 at the best guesses, the drawn outcome over the expected chance in a simulation draw."
     },
     {
