@@ -24,7 +24,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Stopping a minor incident being read as a disaster avoids overreaction | ruled out | 0 | the same change as the main routes |
 | Insurers and courts use the findings on liability | left out | 1% | +2%, no anchor |
 | Smaller AI incidents (intrusions, malicious packages, data taken) and the harm the findings help prevent | in a catch-all | 4% | +7%, in the benefits share |
-| Harm: dramatic reports advertise capabilities; a minor verdict read as all-clear | in a catch-all | 1% | -2%, in the harm share |
+| Harm: dramatic reports advertise capabilities; a minor verdict read as all-clear | in a catch-all | 1% | counted in healthy years with the capabilities push ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work) |
 | Harm: exploit chains in reports teach attackers | in a catch-all | 2% | -3%, in the hazard share |
 | Harm: labs share less with a public referee (chilling disclosure) | in a catch-all | 2% | -3%, no anchor |
 | Version: detection and investigation in one team (the page allows it) | ruled out | — | the sibling idea's work: a second branch, no gain per dollar |

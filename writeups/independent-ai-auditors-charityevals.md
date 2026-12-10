@@ -24,7 +24,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Capacity removes the EU Code's escape clause, so more external evaluations happen at all | ruled out | 0 | the same change as the main route, already in the counterfactual |
 | Fees from developers fund part of the budget | ruled out | 0 | fee payers are co-funders: cost and credit scale together |
 | Harms smaller than a catastrophe the audits also guard against | in a catch-all | 2% | +3%, in the benefits share |
-| False assurance | in a catch-all | 2% | -4%, in the harm share |
+| False assurance | in a catch-all | 2% | {{row:safety_washing_share}} |
 | Harm: a breach of unreleased models and weapons-uplift results | in a catch-all | under 1% | -1%, in the hazard share |
 | Version: an accounting-firm-partnered compliance auditor focused on Illinois | ruled out | — | about 30% lower per dollar |
 

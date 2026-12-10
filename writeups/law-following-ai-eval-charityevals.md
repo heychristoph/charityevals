@@ -115,7 +115,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - The harm to liberty of surveillance and captured institutions short of a counted catastrophe: the owner's scope makes it the benchmark's main subject, but the site's shared figure leaves it out of every model that reads it, so leaving it out lowers the result.
 - Information value either way, and other versions (weapons and cyber crimes included; government certification only; confidential pre-deployment testing, sized above at about even).
 - The founders' and funders' alternatives (never subtracted on this site).
-- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, safety stamp, over-refusal, training to the test, easier deployment, scenarios as a guide) are in the catch-all shares above.
+- Ordinary harm avoided, legal duties set from the measurements, and the harms listed (unjust law, safety stamp, over-refusal, training to the test, scenarios as a guide) are in the catch-all shares above; easier deployment is counted in healthy years, as the capabilities investment the work is worth ({{row:capabilities_dollars_per_dollar}} per dollar).
 
 ### How this model was checked
 

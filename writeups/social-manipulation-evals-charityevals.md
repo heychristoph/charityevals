@@ -60,7 +60,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Safeguards against scammers using models' persuasion | in a catch-all | under 1% | +3% |
 | Political persuasion's harm to democracies short of catastrophe | left out | under 1% | about +5%, no anchor in healthy years |
 | Harm: companies train against the tests | in a catch-all | under 1% | −3% |
-| Harm: a good score used as a safety stamp for a companion app | in a catch-all | under 1% | −3% |
+| Harm: a good score used as a safety stamp for a companion app | modelled | under 1% | {{row:safety_washing_share}}, the shared safety-washing share |
 | Harm: models made colder, taking away support some users get | in a catch-all | under 1% | −5%; short-term studies find companions can ease loneliness |
 | Harm: mainstream restrictions push vulnerable users to unmoderated companion apps | in a catch-all | under 1% | −3% |
 | Harm: crisis refusals and redirections felt as dismissal | in a catch-all | under 1% | −2% |
@@ -110,7 +110,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - Political persuasion's harm to democracies short of catastrophe (left out, no anchor in healthy years).
 - Small wellbeing harms to ordinary users outside those at heightened risk (left out; the trial found none on average).
 - Information value either way, and the founders' and funders' alternatives (never subtracted on this site).
-- Safer app choices, scam safeguards, training to the test, a safety stamp, colder models, users pushed to unmoderated apps, crisis replies felt as dismissal, a persuasion playbook and published transcripts are in the catch-all shares above.
+- Safer app choices, scam safeguards, training to the test, colder models, users pushed to unmoderated apps, crisis replies felt as dismissal, a persuasion playbook and published transcripts are in the catch-all shares above; the safety stamp is its own share ({{row:safety_washing_share}}).
 
 ### How this model was checked
 
