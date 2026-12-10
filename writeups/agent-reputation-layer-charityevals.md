@@ -90,7 +90,7 @@ The chain runs like this. A public, verified record lets payment networks, marke
   - *Its share of the credit* among those who report incidents, issue the IDs and write the standards ({{row:ai_attribution_share_shared}}), times the site's mobiliser share for the platforms, networks and developers who act on the record.
   - *The site's missing-data discount.*
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes leaves a record no one maintains.
-  - *Side effects.* Other good, net of surveillance, exclusion and safety-washing, of {{row:unmodelled_benefits_adj}} (about +17% good and −6% harm gross). Harm from false trust, gaming and use for power concentration of {{row:hazard_harm_share}}, and from faster agent deployment of {{row:speedup_harm_share}}.
+  - *Side effects.* Other good, net of surveillance, exclusion and safety-washing, of {{row:unmodelled_benefits_adj}} (about +17% good and −6% harm gross). Harm from false trust, gaming and use for power concentration of {{row:hazard_harm_share}}, and from faster agent deployment of {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years.
 
 ### What drives the result
 
@@ -114,7 +114,7 @@ The chain runs like this. A public, verified record lets payment networks, marke
 - **Staff alumni beyond the cap.** Counted by the family rule at a cap of {{row:alumni_cap_share}} of the result without them; the uncapped value is several hundred times larger, so the cap sets the size and counting beyond it would raise the result.
 - **Errors of the automated pipeline** that neither the control sample nor disputes find: lowers the result, no anchor.
 - **Other good and harm in a net catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value: everyday fraud and scams made costlier, the record as early-warning evidence, standards fields, less surveillance, exclusion and safety-washing harms.
-- **Harms in the hazard and speed-up shares**: false trust, gaming and power concentration ({{row:hazard_harm_share}}), and faster agent deployment ({{row:speedup_harm_share}}).
+- **Harms in the hazard and speed-up shares**: false trust, gaming and power concentration ({{row:hazard_harm_share}}), and faster agent deployment ({{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar of the work, counted in healthy years).
 - **Another version**: adding verification and operator linkage to the existing registries, without a new organisation: modelled as its own idea, a grant-funded project at an existing registry, an ALTERNATIVE to this one (one or the other would be founded, never both; results are not additive).
 - **Left out:** insurers pricing on track records and regulators requiring incident reports tied to IDs (about +2% each, no anchor), the information value of learning whether such a record can resist gaming (about ±2%), and competing with standards groups and incident databases for staff (under 1%).
 - **Smaller AI disasters**, killing fewer than a tenth of people: no published forecast, so not counted.
