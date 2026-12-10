@@ -1,7 +1,7 @@
 # Audit: ai-uplift-for-safety-orgs-charityevals, round 11 (scoped verification of rule no-staff-alumni)
 Result: 0.2495 years of healthy life per $1,000 (before the rule: 0.2719, rules 0.15.3; range -0.1038 to 5.788, 58% of draws at or below zero); the move is the rule's.
 Verdict: pass
-Model-sha: ded6a5d11fd75e9d71116e48feb6a09591f956dfa831a8613cefb82650463e63
+Model-sha: eacc899a0dd76901fd861578256c3c412acb808d2eeedc503c062a9a05188e12
 Rules: 0.16.0
 Scope: the model diff since the previous round's commit (`git diff 0ef6b27d..HEAD -- models/catastrophic-risk/ai-uplift-for-safety-orgs-charityevals.json writeups/ai-uplift-for-safety-orgs-charityevals.md`), rule no-staff-alumni (rules 0.16.0, commits 1aa73caf and 43cce887); inventory/rule-changes/no-staff-alumni.md. No source or scope re-audit.
 Previous round: round 10 (Verdict: pass).
@@ -18,3 +18,5 @@ Previous round: round 10 (Verdict: pass).
 - Typed numbers re-checked against the engine where the rewrite retyped them (tornado, joint cut ranges, Long-run set); those not listed as findings agree.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, 1 row changed, against 335485b3.

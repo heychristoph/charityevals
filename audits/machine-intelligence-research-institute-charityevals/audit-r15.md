@@ -1,7 +1,7 @@
 # Audit: machine-intelligence-research-institute-charityevals, round 15 (scoped verification)
 Result: 0.02858 years of healthy life per 1,000 dollars, equal to round 14's (`npx tsx scripts/audit-model.ts machine-intelligence-research-institute-charityevals` prints it).
 Verdict: pass
-Model-sha: c771376d29ff097e51138097bc13da551496e3e0357e3c9671566576736ebce6
+Model-sha: 1ee60864b1d64484b51fcc50c04cdd8de51a943cce82a52f5b4b28d1795e5004
 Rules: 0.16.0
 Scope: round 14's high (preflight shared-fact on capabilities_dollars_per_dollar) and the builder's waiver (commit 5a55bccc); headline; preflight; any new high or medium.
 
@@ -12,3 +12,5 @@ Scope: round 14's high (preflight shared-fact on capabilities_dollars_per_dollar
 Checks:
 - Headline 0.02858 equals round 14's; the commit did not touch this model's file.
 - Preflight: passes; one non-blocking medium pair with securebio-charityevals on the same row (a different organisation's own judgment, same 0.3 and a different explainer), left to the builder.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, against 335485b3.

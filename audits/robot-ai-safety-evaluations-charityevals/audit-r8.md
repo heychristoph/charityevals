@@ -1,7 +1,7 @@
 # Audit: robot-ai-safety-evaluations-charityevals, round 8 (scoped verification)
 Result: 0.00464 years of healthy life per 1,000 dollars, equal to the inventory's after (0.01686 before the rule).
 Verdict: pass (0 high, 0 medium)
-Model-sha: 4780c277d736f0f265952d18077ed21c41b37b8b9552c55fad11f11ad7f496be
+Model-sha: c43e5fbbe241d35561894416912202611471cbfe6d2bceafe066ad39334b2908
 Rules: 0.16.0
 Scope: round 7's findings and the fixes of commit 335485b3 (leftover route wording) on models/ and writeups/; headline against inventory/rule-changes/no-staff-alumni.md; preflight; a last scan for staff alumni still counted or capped.
 
@@ -13,3 +13,5 @@ Checks:
 - Preflight: passes.
 - Headline 0.00464 equals the inventory's after; text only.
 - Scan: staff careers only described as not counted; no cap text left.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, 1 row changed, against 335485b3.

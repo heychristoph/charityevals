@@ -1,7 +1,7 @@
 # Audit: darkweb-ai-misuse-briefings-charityevals, round 6 (scoped verification)
 Result: 0.04066 years of healthy life per 1,000 dollars, equal to the inventory's after (0.05508 before the rule).
 Verdict: pass (0 high, 0 medium)
-Model-sha: 2adac0c0a7e4a834a4ef9634aa93acdbcb6ea8d310762e7aadb87f05be39f37b
+Model-sha: 066655a84185de972de8f559ec3346bf2845e2e7883e0816920a0c47c77753d3
 Rules: 0.16.0
 Scope: round 5's findings and the fixes of commit 335485b3 (leftover route wording) on models/ and writeups/; headline against inventory/rule-changes/no-staff-alumni.md; preflight; a last scan for staff alumni still counted or capped.
 
@@ -14,3 +14,5 @@ Checks:
 - Preflight: passes (low lines only).
 - Headline 0.04066 equals the inventory's after; text and metadata only.
 - Scan: no staff alumni counted or capped.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, 1 row changed, against 335485b3.

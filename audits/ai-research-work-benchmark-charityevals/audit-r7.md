@@ -1,7 +1,7 @@
 # Audit: ai-research-work-benchmark-charityevals, round 7 (scoped verification of rule no-staff-alumni)
 Result: -0.103 years of healthy life per $1,000 (before the rule -0.1011, per inventory/rule-changes/no-staff-alumni.md; audit-model and rowvals agree with the inventory's "after").
 Verdict: pass
-Model-sha: 78f3c3bd5f3c06b2dfa2f9f42ff26afb04d70c17f48711383fdd85f2443d14f9
+Model-sha: 645edbdc135858475c92f4d0d4b33cb8a0462245813a925ae1bce29746db7115
 Rules: 0.16.0
 Scope: the model's diff since its latest round (0ef6b27d (r6)) to HEAD (commits 1aa73caf and 43cce887), and the write-up; only the rule's removals, formula edits and text expected.
 
@@ -16,3 +16,5 @@ Scope: the model's diff since its latest round (0ef6b27d (r6)) to HEAD (commits 
 - No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, 1 row changed, against 335485b3.

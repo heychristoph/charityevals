@@ -17,4 +17,4 @@ Previous round: round 10.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
 
-(Renumbered from round 11 when merging main's rule reform-speedup, whose round 11 came first.)
+(Renumbered from round 11 when merging main's rule reform-speedup, whose rounds 11-11 came first.)

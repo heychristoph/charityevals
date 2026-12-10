@@ -1,7 +1,7 @@
 # Audit: frontier-lab-accountability-charityevals, round 11 (scoped verification)
 Result: 0.9184 years of healthy life per $1,000 (down from round 10's 0.926, as the builder reported; `npx tsx scripts/audit-model.ts frontier-lab-accountability-charityevals` prints it).
 Verdict: pass (0 high, 0 medium)
-Model-sha: 4f38edeb3f88f02a350e2fba47c36f1c20dd55aa4e5ddbc1c1681d004f921181
+Model-sha: 2326645f9dccee9396db1eac9fa22b686f1069b1e3dcda90360aa3a5cc222d1f
 Rules: 0.16.0
 Scope: round 10's medium (capabilities_dollars_per_dollar typed 0.3) and the builder's fix (commit 462bb197); headline; stale typed figures; preflight; any new high or medium.
 Previous round: round 10 (Verdict: fail).
@@ -15,3 +15,5 @@ Previous round: round 10 (Verdict: fail).
 - Headline 0.9184 matches the audit-model output.
 - No stale typed figure: no old headline (0.926 or its rounding) appears in the model text or writeups/frontier-lab-accountability-charityevals.md; the write-up reads the row by {{row:capabilities_dollars_per_dollar}}; no typed 0.3 or 0.02 to 5 tied to this row remains.
 - Preflight: passes (no blocking line). Remaining: lows (a stale MIRI pair waiver, generated files to refresh with scripts/summaries.ts, a simulation note on the new fact); the non-blocking medium team_size_at_scale pair with ai-first-faster-grant-review-charityevals is unchanged from round 10 (a different idea's own team) and not caused by this change.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, 1 row changed, against 462bb197.

@@ -19,4 +19,4 @@ Previous round: round 16 (Verdict: pass).
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
 
-(Renumbered from round 17 when merging main's rule reform-speedup, whose round 17 came first.)
+(Renumbered from round 17 when merging main's rule reform-speedup, whose rounds 17-18 came first.)

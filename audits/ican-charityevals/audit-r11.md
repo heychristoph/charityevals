@@ -17,4 +17,4 @@ Scope: the model's diff since its latest round (027fa773 (r9)) to HEAD (commits 
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
 
-(Renumbered from round 10 when merging main's rule reform-speedup, whose round 10 came first.)
+(Renumbered from round 10 when merging main's rule reform-speedup, whose rounds 10-10 came first.)

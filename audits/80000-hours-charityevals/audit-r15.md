@@ -1,19 +1,19 @@
-# Audit: 80000-hours-charityevals, round 15 (scoped verification of rule talent-to-labs)
-Result: 0.2644 years of healthy life per 1,000 dollars (as audit-model prints it). Verdict: fail.
-Model-sha: Model-sha: d9d2c49c682ab6ed4979af3af3cd873a674a65f31430c0b7fd83aa09579ab282
+# Audit: 80000-hours-charityevals, round 15 (scoped verification)
+Result: 0.2644 years of healthy life per 1,000 dollars (as audit-model prints it). Verdict: pass.
+Model-sha: 14deb6baf0be52a9d0ddf111b37d46eda0de03df4911edc15d552cf7378952d6
 Rules: 0.15.3
-Scope: Scoped verification of rule talent-to-labs (rules 0.15.3, commit 0ef6b27d, docs/normalization.md 2.19), which moved the headline 0.2418 → 0.2644. Checked: the move is the rule's and nothing else changed; the new rows and shared facts; the write-up paragraph; leftover backfire text.
-Previous round (r11): pass.
+Scope: Scoped verification of round 12's medium and low and the builder's fix (commit 5d8d9dd6): the summary against the model, rule talent-to-labs (docs/normalization.md 2.19, last sentences of "AI harms in healthy years"), the new placeholder, and that nothing else changed.
+Previous round (r12): fail.
 
 | # | Severity | Row | Finding | Fix |
 |---|---|---|---|---|
-| 1 | medium | summary | The model summary still says the careers are "net of a backfire share for roles that speed up AI". That share no longer exists; the harm is now careers_capabilities_value, in healthy years. | Replace with "less the capabilities work of the people it moves into AI laboratories' capabilities roles, counted in healthy years". |
-| 2 | low | careers_capabilities_share | 5% (1% to 15%) has no reference class, only "publishes no split". | Add a reference such as the share of its job board listings at laboratories that are not safety roles. |
+| 1 | resolved | summary | r12 medium (careers "net of a backfire share") is resolved: the summary now says "less the capabilities work of those it moves into it ({{row:careers_capabilities_share}} of the changes, counted in healthy years)". | none |
+| 2 | resolved | careers_capabilities_share | r12 low: the explainer now gives a reference class (MATS: 1.4% of surveyed alumni on capabilities; a general careers service sits above that). | none |
 
 Checks:
-1. The move is the rule's: the model diff removes careers_backfire_share, adds careers_capabilities_share and careers_capabilities_value, and edits careers_value (backfire term out, + careers_capabilities_value in) and its explainer; the story block differs only in formatting. Nothing else changed.
-2. careers_capabilities_value: 182 changes × 5% × 0.4 caused × 0.3 hire gap × 4.63 discounted years × $1M = $5.1M of capabilities investment; × 3e9/725e9 × multiplier 3 = about $63k of safety work lost, × #cause:ai × mobiliser_share 0.3 × wait discount × missing-data discount = -395 against careers_value 64,125 (0.6%). Same unit and dollar value as career_change_value (pay × years × career_employer_value, both with career_counterfactual_share and mobiliser_share, the wait and the missing-data discount). Sign negative. Matches MATS's speedup_safety_dollars_lost chain.
-3. Shared facts: capabilities_dollars_per_work_year $1M ($0.4M to $5M), sourced to Levels.fyi pay (a laboratory pays at most what it expects the work to add, so pay is a floor-ish proxy: plausible); capabilities_hire_counterfactual_share 30% (10% to 60%), judgment, reasoned (deep applicant pools). Both acceptable as best guesses.
-4. Write-up paragraph "Talent to AI laboratories" reads true against the rows. The audit-history sentence on line 63 mentions the backfire as a past finding only (fine).
+1. The summary reads true: careers_value = changes × career_change_value × wait discount × missing-data adjustment × (1 + side benefits) + careers_capabilities_value, a negative term -(changes × careers_capabilities_share × caused share × hire gap × years × $/work-year × safety effort / capabilities investment × multiplier × #cause:ai × mobiliser × wait × missing-data), in healthy years. It matches 2.19 (talent to laboratories, in place of careers_backfire_share). Wording is a little loose ("moves into it") but not false.
+2. The placeholder {{row:careers_capabilities_share}} names an existing row (value 5%); {{row:career_forgone_pay}} and {{row:marginal_vs_past_average}} also exist. No "backfire" text remains in the model (no careers_backfire reference).
+3. Nothing else changed: the commit's model diff is two lines (summary and that row's explainer). Result is still 0.2644 as in r12; no value, range, formula or kind changed.
+4. No new high or medium: the added reference is a text-only change, and the MATS 1.4% figure is cited as a floor, not used as the value.
 
-(Renumbered from round 12 when merging main's rule reform-speedup, whose round 12 came first.)
+(Renumbered from round 13 when merging main's rule reform-speedup, whose rounds 12-13 came first.)

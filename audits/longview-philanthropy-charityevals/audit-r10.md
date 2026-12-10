@@ -14,4 +14,4 @@ Checks:
 - Headline: `npx tsx scripts/audit-model.ts longview-philanthropy-charityevals` gives 0.386, the inventory's "after" figure.
 - Text: model text and write-up no longer describe the staff-alumni route as counted; no cap or alumni percentage typed in the model; placeholders all name existing rows.
 
-(Renumbered from round 9 when merging main's rule reform-speedup, whose round 9 came first.)
+(Renumbered from round 9 when merging main's rule reform-speedup, whose rounds 9-9 came first.)

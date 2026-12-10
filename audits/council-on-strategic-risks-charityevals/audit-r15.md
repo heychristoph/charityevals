@@ -1,7 +1,7 @@
 # Audit: council-on-strategic-risks-charityevals, round 15 (scoped verification of rule no-staff-alumni)
 Result: 7.925 years of healthy life per $1,000 (before the rule 8.849, per inventory/rule-changes/no-staff-alumni.md; audit-model and rowvals agree with the inventory's "after").
 Verdict: pass
-Model-sha: 370e18141ff09a12d970b878801a41d8518e3565b6de9964a7e0f8b1e63d4919
+Model-sha: 3984582ec788ca4cf04a184ee9427fea1b10ae58b83c7b912c0dde17e66d2db0
 Rules: 0.16.0
 Scope: the model's diff since its latest round (027fa773 (r14)) to HEAD (commits 1aa73caf and 43cce887), and the write-up; only the rule's removals, formula edits and text expected.
 
@@ -16,3 +16,5 @@ Scope: the model's diff since its latest round (027fa773 (r14)) to HEAD (commits
 - No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, against 335485b3.

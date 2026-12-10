@@ -1,7 +1,7 @@
 # Audit: center-for-ai-safety-charityevals, round 18 (scoped verification of rule no-staff-alumni)
 Result: 4.695 before -> 4.566 years of healthy life per $1,000 after the rule (range 0.1701 - 49.19, 0% of draws at or below zero); the headline equals the "after" figure in inventory/rule-changes/no-staff-alumni.md.
 Verdict: pass
-Model-sha: c7bd9c4d6a7bf0341090bc22e106369103e2a7ad211908716a88ee5ad4c4f759
+Model-sha: 98cae6abec5b5aed021537ef520f446091c492a8d39ec8da946f979903004d68
 Rules: 0.16.0
 Scope: rule no-staff-alumni (commits 1aa73caf, 43cce887) only: the model diff since the last round, the headline, and model text and write-up for any description of the staff-alumni route as counted. Lows are notes.
 Previous round: round 17 (Verdict: pass).
@@ -18,3 +18,5 @@ Previous round: round 17 (Verdict: pass).
 - The "generated/distributions.json out of date" preflight line is the regeneration step after the rule, not a model finding.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, against 335485b3.

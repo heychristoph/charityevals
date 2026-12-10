@@ -17,4 +17,4 @@ Previous round: round 16 (Verdict: pass).
 - Typed numbers the rewrite introduced were checked against the engine where there are any.
 - The "generated/distributions.json out of date" preflight line is the regeneration step after the rule, not a model finding.
 
-(Renumbered from round 17 when merging main's rule reform-speedup, whose round 17 came first.)
+(Renumbered from round 17 when merging main's rule reform-speedup, whose rounds 17-18 came first.)

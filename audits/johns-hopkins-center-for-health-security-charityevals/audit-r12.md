@@ -1,7 +1,7 @@
 # Audit: johns-hopkins-center-for-health-security-charityevals, round 12 (scoped verification of rule no-staff-alumni)
 Result: 2.511 years of healthy life per $1,000 (before the rule: 3.18, rules 0.15.3; range 0.2314 to 18.52, 0% of draws at or below zero); the move is the rule's.
 Verdict: pass
-Model-sha: a452614b2f324008e9ab550d7253e3369b27a69b7fab7ea993944a57793ee5cc
+Model-sha: 1ccc0d4da416c38557a264cabe54f3321b58507a6488f8460572cf1f6e332cd4
 Rules: 0.16.0
 Scope: the model diff since the previous round's commit (`git diff 61efceb0..HEAD -- models/catastrophic-risk/johns-hopkins-center-for-health-security-charityevals.json writeups/johns-hopkins-center-for-health-security-charityevals.md`), rule no-staff-alumni (rules 0.16.0, commits 1aa73caf and 43cce887); inventory/rule-changes/no-staff-alumni.md. No source or scope re-audit.
 Previous round: round 11 (Verdict: pass).
@@ -17,3 +17,5 @@ Previous round: round 11 (Verdict: pass).
 - Typed numbers re-checked against the engine where the rewrite retyped them (tornado, joint cut ranges, Long-run set); those not listed as findings agree.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, against 335485b3.

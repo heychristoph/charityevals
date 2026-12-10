@@ -1,7 +1,7 @@
 # Audit: blueprint-biosecurity-charityevals, round 9 (scoped verification of rule no-staff-alumni)
 Result: 1.385 years of healthy life per $1,000 (before the rule 1.8, per inventory/rule-changes/no-staff-alumni.md; audit-model and rowvals agree with the inventory's "after").
 Verdict: pass
-Model-sha: 5032213939021ecc1d41679e1e3cd17c8ca3a0a0639ea0e38ae73b98de3544be
+Model-sha: 602a14df590840521f0e2c85df9e8d4b03a8754c8c14a44b1cd3289f3fd163c3
 Rules: 0.16.0
 Scope: the model's diff since its latest round (027fa773 (r8)) to HEAD (commits 1aa73caf and 43cce887), and the write-up; only the rule's removals, formula edits and text expected.
 
@@ -16,3 +16,5 @@ Scope: the model's diff since its latest round (027fa773 (r8)) to HEAD (commits 
 - No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
 
 Re-stamped (10 Dec 2026): text and metadata only: leftover staff-alumni wording, route shares, gap names and lists (other reviewers' findings on sibling models). Mechanical: headline unchanged, against 43cce887.
+
+Re-stamped (10 Dec 2026): Merge of main's rules reform-speedup and species value into this branch's talent-to-labs and no-staff-alumni (rules 0.17.0): both changes combined. Mechanical: headline unchanged, against 335485b3.

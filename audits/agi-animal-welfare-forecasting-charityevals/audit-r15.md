@@ -15,4 +15,4 @@ Scope: the model's diff since its latest round (9fde95c3 (r13)) to HEAD (commits
 - Every {{row:...}} / {{range:...}} placeholder in model text and write-up names an existing row; no fb_staff_* or alumni_* name remains in text.
 - No description of the staff-alumni route as counted, no cap, no stale alumni percentage in model text or write-up.
 
-(Renumbered from round 14 when merging main's rule reform-speedup, whose round 14 came first.)
+(Renumbered from round 14 when merging main's rule reform-speedup, whose rounds 14-14 came first.)
