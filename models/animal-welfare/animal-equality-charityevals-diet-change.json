@@ -1,0 +1,1241 @@
+{
+  "id": "animal-equality-charityevals-diet-change",
+  "name": "Animal Equality: diet change, Love Veg (charityevals)",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": {"world":0.5,"USA":0.15,"MEX":0.15,"BRA":0.1,"IND":0.04,"ESP":0.02,"ITA":0.02,"GBR":0.01,"DEU":0.01},
+  "beneficiaries_note": "Our build: by share of the result at the defaults, a judgment: about half is the greenhouse gases and land of the meals not produced, whose good falls worldwide (spread by population); the animals spared and the eaters' health are where Love Veg's readers are, about a third in the US and half in Mexico and Brazil.",
+  "template": "diet-change",
+  "estimate_basis": "unit_cost",
+  "charity": "animal-equality",
+  "owner": "charityevals",
+  "summary": "Animal Equality's Love Veg gives away a plant-based cookbook and recipes on its websites in its eight countries; in 2025 the cookbook was downloaded {{row:kit_downloads}} times and the sites had more than a million visits. We model this work at its 2025 cost across the whole network, about {{row:cost_total}} with fundraising, against the meals its readers stop eating: the pooled effect of randomised persuasion trials for each cookbook reader, lasting about {{row:kit_years_lasting}} years, and a small fraction of a meal for each other visit, each at the site's suffering per replaced meal, less what readers would have changed anyway. The result is {{result}} years of healthy life per $1,000. The biggest uncertainties are how long a reader's change lasts, how much of it other free guides would have brought, and whether the trials' small effect holds for a cookbook; nothing is measured, so the result is discounted for missing data.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Animal Equality, diet change (2025)",
+    "url": "https://charityevals.org/animal-equality/animal-equality-charityevals-diet-change",
+    "published": "2026-12-10",
+    "retrieved": "2026-12-10"
+  },
+  "resources": [
+    {
+      "title": "Animal Equality, audited financial statements 2025 (US)",
+      "url": "https://animalequality.org/app/uploads/2026/08/Animal-Equality-2025-Financial-statements.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, Form 990 for 2025",
+      "url": "https://projects.propublica.org/nonprofits/organizations/472420444",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, 2025 Annual Impact Report",
+      "url": "https://animalequality.org/2025-annual-impact-report/",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Germany, Wirkungsbericht 2025",
+      "url": "https://animalequality.de/app/uploads/2026/07/Wirkungsbericht-AnimalEquality-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Italia, Bilancio Sociale 2024",
+      "url": "https://animalequality.it/app/uploads/2025/06/Bilancio_Sociale_2024_Animal_Equality.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Fundación Igualdad Animal, Memoria social 2024",
+      "url": "https://igualdadanimal.org/app/uploads/2025/09/fundacion-igualdad-animal-memoria-social-2024.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Green, Smith and Mathur (2025), Meaningfully reducing consumption of meat and animal products is an unsolved problem: a meta-analysis, Appetite",
+      "url": "https://doi.org/10.1016/j.appet.2025.108233",
+      "type": "study"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 to Animal Equality's Love Veg sends plant-based cookbooks and recipes to people who ask for them, sparing fish, chickens and pigs **{1000 * (ced_fish + ced_chicken + ced_pig)} days of a hen's suffering**.",
+    "questions": {
+      "kit_years_lasting": "How long does a cookbook reader's change in diet last?",
+      "kit_sd_meals_per_week": "How many animal-product meals a week is one standard deviation among Love Veg's readers?",
+      "web_meals_per_visit": "How many animal-product meals does a visit to a Love Veg recipe page replace?",
+      "kit_counterfactual_adj": "What share of the change wouldn't have come anyway from other free guides?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Animal Equality's Love Veg"
+      },
+      {
+        "op": "× {ced_fish + ced_chicken + ced_pig}",
+        "text": "days of animals' suffering spared per dollar, counted in hens' days, after what would have happened anyway and the missing-data step"
+      },
+      {
+        "total": "1000 * (ced_fish + ced_chicken + ced_pig)",
+        "text": "days of suffering spared, counted in hens' days"
+      },
+      {
+        "op": "+ {1000 * (ced_from_tco2e + ced_from_daly + ced_from_existence)}",
+        "text": "plus the emissions avoided, the eaters' health and the land spared, in the same days"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of suffering spared, with side effects, counted in hens' days"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Newsletter, workshops and food policy",
+      "handling": "catch-all",
+      "share": 0.1,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj ({{row:unmodelled_benefits_adj}}): no count of meals; would raise the result."
+    },
+    {
+      "what": "Swapping beef for chicken or eggs",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "In the low end of unmodelled_benefits_adj; would lower the result."
+    },
+    {
+      "what": "US figures for emissions, health and land",
+      "handling": "stand-in",
+      "share": 0.03,
+      "of": "result",
+      "note": "Love Veg's readers are mostly outside the US; Brazil's and Mexico's beef emits more, India's readers replace little meat. Small either way."
+    },
+    {
+      "what": "Network accounts",
+      "handling": "partial",
+      "share": 0.1,
+      "of": "spending",
+      "note": "Spain's and Italy's 2025 accounts aren't out (2024's are scaled), and Mexico's, Brazil's and India's own spending is a judgment; the cost could be a tenth higher or lower."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Cookbook readers eat fewer animal products",
+      "actor": "People who download the Love Veg cookbook",
+      "outcome": "Animal-product meals replaced",
+      "sign": "good",
+      "share": 0.8,
+      "decision": "modelled",
+      "rows": [
+        "kit_downloads",
+        "kit_raw",
+        "kit_outcome",
+        "outcome_total"
+      ],
+      "overlap": "Website visits less the downloads are the other branch, so no reader is counted twice; newsletter subscribers are left in the catch-all.",
+      "note": "238,000 downloads at the persuasion trials' pooled effect."
+    },
+    {
+      "route": "Recipe-site visitors cook plant-based meals",
+      "actor": "Visitors to the Love Veg sites",
+      "outcome": "Animal-product meals replaced",
+      "sign": "good",
+      "share": 0.15,
+      "decision": "modelled",
+      "rows": [
+        "web_visits",
+        "web_raw",
+        "web_outcome",
+        "outcome_total"
+      ],
+      "overlap": "Only visits beyond the downloads.",
+      "note": "A judged fraction of a meal per visit."
+    },
+    {
+      "route": "Newsletter, workshops and food policy",
+      "actor": "Subscribers, workshop guests in Mexico; Mexican and Spanish governments",
+      "outcome": "Animal-product meals replaced",
+      "sign": "good",
+      "share": 0.1,
+      "decision": "catch-all",
+      "note": "307,000 subscribers, 52 workshops, Mexico's dietary guidelines and Colima's food law: in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Swapping beef for chicken or eggs",
+      "actor": "Readers",
+      "outcome": "More animals per kilogram eaten",
+      "sign": "harm",
+      "share": 0.05,
+      "decision": "catch-all",
+      "note": "Some readers cut red meat first; in the low end of unmodelled_benefits_adj."
+    },
+    {
+      "route": "Climate, health and land",
+      "actor": "Readers, farmers",
+      "outcome": "Emissions avoided, eaters' health, land spared",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "tco2e_total",
+        "dalys_total",
+        "existence_dalys_total"
+      ],
+      "note": "The shared bridges with US figures as stand-ins."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "Love Veg's share of the whole Animal Equality network's 2025 programme spending (the US organisation's audited accounts, the four European organisations' reports, a judgment for Mexico, Brazil and India), with its share of management and fundraising."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "The year's cookbook downloads and website visits."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "The meals a reader replaces, from the trials of persuasion, how long the change lasts, and the shared suffering per replaced meal."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "us_total_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): total expenses, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_total_expenses_2025",
+      "explainer": "The US organisation's audited total for 2025 (shared fact), including its grants to the national organisations abroad."
+    },
+    {
+      "id": "us_program_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): programme services, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_program_expenses_2025",
+      "explainer": "Audited programme services, including the grants abroad."
+    },
+    {
+      "id": "us_grants_europe",
+      "section": "cost",
+      "label": "Animal Equality (US): money sent to the European organisations, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_grants_europe_2025",
+      "explainer": "Schedule F of the 2025 return. The UK, German, Italian and Spanish organisations count it again in their own spending, so it comes off once. The grants to Mexico, Brazil and India stay: no accounts of theirs are added, only their judged own-funded spending."
+    },
+    {
+      "id": "uk_expenditure",
+      "section": "cost",
+      "label": "Animal Equality UK: total expenditure, year to July 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.uk_expenditure_gbp_2025 * @fx.usd_per_gbp_2025",
+      "explainer": "The UK charity's spending (£588,637) at the shared 2025 rate; its year ends in July 2025, close enough to the calendar year for the rate."
+    },
+    {
+      "id": "de_total",
+      "section": "cost",
+      "label": "Animal Equality Germany: total expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_total_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€887,978 at the shared 2025 rate."
+    },
+    {
+      "id": "de_program",
+      "section": "cost",
+      "label": "Animal Equality Germany: programme expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_program_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€696,655 at the shared 2025 rate."
+    },
+    {
+      "id": "es_it_scale",
+      "section": "cost",
+      "label": "Spain's and Italy's 2025 spending relative to 2024's (no 2025 accounts yet)",
+      "format": "multiple",
+      "formula": "@animal_equality.es_it_2025_vs_2024",
+      "explainer": "The shared judgment (facts/animal_equality.json) that carries their 2024 accounts to 2025 (Convention 11: a year without published accounts is a ranged judgment anchored on the nearest one)."
+    },
+    {
+      "id": "es_total",
+      "section": "cost",
+      "label": "Fundación Igualdad Animal (Spain): costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.es_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €638,770 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_total",
+      "section": "cost",
+      "label": "Animal Equality Italia: costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €1,129,924 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_program",
+      "section": "cost",
+      "label": "Animal Equality Italia: programme costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_program_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €990,797 of general-interest activities, scaled to 2025."
+    },
+    {
+      "id": "latam_india_own",
+      "section": "cost",
+      "label": "Mexico, Brazil and India: spending beyond the US grants, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.latam_india_own_usd_2025",
+      "explainer": "The shared judgment: no accounts found for these three organisations; counted as programme spending."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_total_expenses - us_grants_europe + uk_expenditure + de_total + es_total + it_total + latam_india_own",
+      "explainer": "The US organisation's audited total plus the four European organisations' and the judged own spending in Mexico, Brazil and India, less the US money sent to Europe (counted in both). Spain's and Italy's are 2024 accounts carried to 2025."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_program_expenses - us_grants_europe + uk_expenditure * @animal_equality.uk_program_share_2025 + de_program + es_total * @animal_equality.es_program_share + it_program + latam_india_own",
+      "explainer": "Each organisation's own programme spending: the US's audited programme services, the UK's 75% (its chart), Germany's and Italy's from their accounts, Spain's 'more than 80%', Mexico, Brazil and India in full; less the US money sent to Europe."
+    },
+    {
+      "id": "line_share",
+      "section": "cost",
+      "label": "Share of the network's programmes on diet change (Love Veg)",
+      "format": "percent",
+      "formula": "@animal_equality.diet_share",
+      "explainer": "The shared judgment (facts/animal_equality.json), read by every charityevals model of Animal Equality so the lines add up: Love Veg and food-policy work with its share of media, {{row:line_share}} (8% to 22%)."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending modelled: diet change (Love Veg), 2025",
+      "format": "usd",
+      "formula": "program_expenses * line_share",
+      "explainer": "The network's programme spending times this line's share (Convention 1: no organisation in the network splits its programmes this way)."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads the network's management and fundraising over its programmes in proportion to their cost."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled work, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "kit_downloads",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Love Veg cookbook downloads, 2025",
+      "format": "integer",
+      "value": 238000,
+      "kind": "observed",
+      "unit": "downloads",
+      "source": {
+        "title": "Animal Equality, 2025 Annual Impact Report",
+        "url": "https://animalequality.org/2025-annual-impact-report/",
+        "quote": "238,000+ LOVE VEG COOKBOOK DOWNLOADS",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Animal Equality's count of downloads of its free plant-based cookbook in 2025, across its countries; each a person who asked for it (some download twice): the year's readers."
+    },
+    {
+      "id": "web_visits_total",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Visits to the Love Veg websites, 2025",
+      "format": "integer",
+      "value": 1000000,
+      "kind": "observed",
+      "unit": "visits",
+      "source": {
+        "title": "Animal Equality, 2025 Annual Impact Report",
+        "url": "https://animalequality.org/2025-annual-impact-report/",
+        "quote": "1+ MILLION VISITS TO THE LOVE VEG WEBSITE",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Animal Equality's count of visits to its Love Veg recipe sites in 2025, all countries."
+    },
+    {
+      "id": "web_visits",
+      "section": "reach",
+      "label": "Love Veg website visits beyond the cookbook downloads",
+      "format": "integer",
+      "formula": "max(web_visits_total - kit_downloads, 0)",
+      "explainer": "Visits less the downloads, which the cookbook branch counts, so no reader is counted twice.",
+      "unit": "visits"
+    },
+    {
+      "id": "kit_effect_smd",
+      "section": "effect",
+      "label": "Cookbook: effect of a persuasion intervention on eating animal products, in standard deviations",
+      "format": "number",
+      "formula": "@ai_food_answers.smd_map_reduction",
+      "explainer": "The shared figure (Green, Smith and Mathur 2025's meta-analysis of 112 randomised interventions, 0.07 SD, 0.02 to 0.12): a cookbook asked for and read at home is an intervention of this kind."
+    },
+    {
+      "id": "kit_sd_meals_per_week",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Cookbook: standard deviation of the animal-product meals people eat a week",
+      "format": "number",
+      "value": {
+        "low": 2.5,
+        "best": 4.5,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "meals / week",
+      "explainer": "Our judgment, to turn standard deviations into meals: Love Veg's readers are in the US, Mexico, Brazil, Spain, Italy, the UK, Germany and India; most eat meat, fish, eggs or dairy at most of their 21 meals a week and the count varies between people by several meals, less in India, where many readers are vegetarian. 4.5 meals a week, from 2.5 to 8."
+    },
+    {
+      "id": "kit_meals_per_person_year",
+      "section": "effect",
+      "label": "Cookbook: animal-product meals replaced per reader a year while the change lasts",
+      "format": "number",
+      "formula": "kit_effect_smd * kit_sd_meals_per_week * 52",
+      "explainer": "The effect in standard deviations times the meals in one standard deviation, over a year.",
+      "unit": "meals / year"
+    },
+    {
+      "id": "kit_years_lasting",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Cookbook: years the change lasts",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.75,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "source": {
+        "title": "Faunalytics 2014, Study of current and former vegetarians and vegans (summary)",
+        "url": "https://faunalytics.org/a-summary-of-faunalytics-study-of-current-and-former-vegetarians-and-vegans/",
+        "page": "key findings",
+        "quote": "About a third (34%) of lapsed vegetarians/vegans maintained the diet for three months or less . Slightly more than half (53%) adhered to the diet for less than one year.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Our judgment: the trials follow people for days to months; of people who go vegetarian or vegan, a third stop within three months and over half within a year (Faunalytics 2014), and a smaller change fades too. A cookbook stays on hand, but most downloads are opened once. Nine months, from three months to 3 years."
+    },
+    {
+      "id": "kit_discounted_years",
+      "section": "effect",
+      "label": "Cookbook: discounted years the change lasts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, kit_years_lasting)",
+      "unit": "years"
+    },
+    {
+      "id": "kit_meals",
+      "section": "effect",
+      "label": "Cookbook: animal-product meals replaced a year, before adjustments",
+      "format": "number",
+      "formula": "kit_downloads * kit_meals_per_person_year",
+      "unit": "meals / year"
+    },
+    {
+      "id": "web_meals_per_visit",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Website: animal-product meals replaced per visit",
+      "format": "number",
+      "value": {
+        "low": 0.003,
+        "best": 0.02,
+        "high": 0.08
+      },
+      "kind": "judgment",
+      "unit": "meals / visit",
+      "explainer": "Our judgment, built from the trials in three steps. A trial participant who reads a whole message eats about 0.3 fewer animal-product meals a week (0.07 SD × 4.5 meals) over follow-ups of about a month: some 1.3 meals. A recipe-page visit is a shorter dose aimed at one meal, about a fifth of that; and about a tenth of visits are by distinct people who eat animal products and could change (most are repeat visits, by people already vegan or vegetarian, or from searches for one recipe). 1.3 × 0.2 × 0.1 = 0.026, about a fiftieth of a meal per visit, from 0.003 (no effect beyond the one meal cooked) to 0.08."
+    },
+    {
+      "id": "web_meals",
+      "section": "effect",
+      "label": "Website: animal-product meals replaced, before adjustments",
+      "format": "number",
+      "formula": "web_visits * web_meals_per_visit",
+      "unit": "meals / year"
+    },
+    {
+      "id": "us_meal_mix",
+      "domain": "positive",
+      "section": "effect",
+      "label": "A US meal against the reference meal",
+      "format": "multiple",
+      "value": {
+        "low": 0.75,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "The site's figure for US meals (docs/normalization.md, standard steps for diet change: 'US meals 1.5 (0.75-3)'), the ratio of Animal Charity Evaluators' 2025 US and Brazil meal tabs, a labelled judgment the site types into each diet model that has US eaters."
+    },
+    {
+      "id": "us_reader_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of Love Veg's readers in the US",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.33,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the US return counts 85,000 users of the US Love Veg site in 2025 (Form 990 Part III 4b), against more than a million visits across all the sites, but the US site's users download and return more than the Latin American sites' visitors; about a third, from 0.15 to a half."
+    },
+    {
+      "id": "meal_mix_vs_reference",
+      "section": "effect",
+      "label": "Suffering in a replaced Love Veg meal, relative to the reference meal",
+      "format": "multiple",
+      "formula": "us_reader_share * us_meal_mix + (1 - us_reader_share)",
+      "explainer": "The US readers at the site's US ratio, the rest at 1, the rule for other countries (docs/normalization.md 2.9): Mexico's and Brazil's readers, about half, eat meals of the reference meal's region, and Europe's are near it. India's readers, whose replaced meals are mostly egg and dairy (sads_per_egg_meal_replaced, sads_per_dairy_meal_replaced), are under 5% of the readers and are left at 1; at the egg and dairy figures they would lower this by under 3%.",
+      "published": 1
+    },
+    {
+      "id": "sads_per_meal",
+      "section": "effect",
+      "label": "SADs averted per mixed animal-product meal replaced",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_meal_replaced * meal_mix_vs_reference",
+      "explainer": "The site's one figure for a replaced meal times the readers' meal mix.",
+      "unit": "SADs / meal"
+    },
+    {
+      "id": "production_response",
+      "section": "effect",
+      "label": "Fall in production per meal not eaten",
+      "format": "percent",
+      "formula": "@sad_factors.production_response",
+      "explainer": "Fewer meals bought lowers production by less than one for one, because prices fall and others buy more (Norwood and Lusk 2011)."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a cookbook reader's change lasts",
+      "format": "number",
+      "formula": "kit_years_lasting",
+      "explainer": "The cookbook's change lasts the years above; a website visit's meals are counted once, in its meals per visit.",
+      "unit": "years"
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years a cookbook reader's change lasts",
+      "format": "number",
+      "formula": "kit_discounted_years",
+      "explainer": "Discounted at the shared rate ($discount_rate).",
+      "unit": "years"
+    },
+    {
+      "id": "meals_replaced_per_year",
+      "section": "reach",
+      "label": "Animal-product meals replaced a year, before adjustments (all branches)",
+      "format": "number",
+      "formula": "kit_meals + web_meals",
+      "unit": "meals / year"
+    },
+    {
+      "id": "kit_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Cookbook: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.55,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the trials are mostly short, many self-reported, often students in one session; a cookbook is read at home by someone who asked for it, but no trial tests a cookbook and many of the trials measured intentions a few weeks on. 0.55, from 0.3 to 0.85. That no trial tests Love Veg itself is the missing-data step, not this one."
+    },
+    {
+      "id": "web_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Website: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.45,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the meals per visit are built from the trials by two judged steps, weaker than the cookbook's. 0.45, from 0.2 to 0.8."
+    },
+    {
+      "id": "kit_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Cookbook: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the trial effect is already net of its control group; but people who download a vegan cookbook are already looking, and could have used other free guides (Veganuary, other groups' cookbooks, recipe sites). 65%, from 40% to 90%."
+    },
+    {
+      "id": "web_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Website: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.55,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: most visitors arrive from searches for a plant-based recipe and would have found another. 55%, from 30% to 85%."
+    },
+    {
+      "id": "kit_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Cookbook: Animal Equality's share of the credit",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Its own cookbook, written and sent by Animal Equality; the readers who would have found another guide are in the counterfactual step above, so no share is taken twice."
+    },
+    {
+      "id": "web_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Website: Animal Equality's share of the credit",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Its own websites, as for the cookbook."
+    },
+    {
+      "id": "kit_attribution_share",
+      "section": "adjustments",
+      "label": "Cookbook: share of credit used",
+      "format": "percent",
+      "formula": "kit_attribution_share_shared",
+      "explainer": "Animal Equality's own outreach: no one else commits resources because of it, so no mobiliser's share.",
+      "credit": "delivery"
+    },
+    {
+      "id": "web_attribution_share",
+      "section": "adjustments",
+      "label": "Website: share of credit used",
+      "format": "percent",
+      "formula": "web_attribution_share_shared",
+      "explainer": "As for the cookbook.",
+      "credit": "delivery"
+    },
+    {
+      "id": "kit_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Cookbook: share of downloads that are read",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a download is a file kept on a phone or computer, many never opened, some downloaded twice. 60%, from 35% to 85%."
+    },
+    {
+      "id": "web_implementation_adj",
+      "section": "adjustments",
+      "label": "Website: share of visits that count",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the meals per visit already count only the visits that could change a meal."
+    },
+    {
+      "id": "kit_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (cookbook)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): nobody measured what Love Veg's readers changed."
+    },
+    {
+      "id": "kit_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (cookbook)",
+      "format": "multiple",
+      "formula": "kit_evidence_adj * kit_counterfactual_adj * kit_attribution_share * kit_implementation_adj * kit_missing_data_adj"
+    },
+    {
+      "id": "web_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (website)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): nobody measured what Love Veg's readers changed."
+    },
+    {
+      "id": "web_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (website)",
+      "format": "multiple",
+      "formula": "web_evidence_adj * web_counterfactual_adj * web_attribution_share * web_implementation_adj * web_missing_data_adj"
+    },
+    {
+      "id": "kit_raw",
+      "section": "outcome",
+      "label": "Cookbook: SADs at stake before adjustments",
+      "format": "number",
+      "formula": "kit_meals * kit_discounted_years * sads_per_meal * production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "web_raw",
+      "section": "outcome",
+      "label": "Website: SADs at stake before adjustments",
+      "format": "number",
+      "formula": "web_meals * sads_per_meal * production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "raw_total",
+      "section": "outcome",
+      "label": "SADs at stake before adjustments, both branches",
+      "format": "number",
+      "formula": "kit_raw + web_raw",
+      "unit": "SADs"
+    },
+    {
+      "id": "kit_outcome",
+      "section": "outcome",
+      "label": "Cookbook: SADs averted",
+      "format": "number",
+      "formula": "kit_raw * kit_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "web_outcome",
+      "section": "outcome",
+      "label": "Website: SADs averted",
+      "format": "number",
+      "formula": "web_raw * web_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment, weighted average of the branches (for reading only)",
+      "format": "multiple",
+      "formula": "(kit_raw * kit_evidence_adj + web_raw * web_evidence_adj) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_counterfactual_adj + web_raw * web_counterfactual_adj) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Animal Equality's share of the credit, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_attribution_share_shared + web_raw * web_attribution_share_shared) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_attribution_share + web_raw * web_attribution_share) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own.",
+      "credit": "delivery"
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share delivered, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_implementation_adj + web_raw * web_implementation_adj) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_missing_data_adj + web_raw * web_missing_data_adj) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined, weighted average of the branches (for reading only)",
+      "format": "multiple",
+      "formula": "(kit_outcome + web_outcome) / raw_total",
+      "explainer": "The average of the branches weighted by their SADs at stake, for reading only: each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.1,
+        "best": 0.15,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, signed shares of the modelled result. Good not modelled: Love Veg's 307,000 newsletter subscribers beyond the downloads, its 52 cooking workshops in Mexico (800 people), and the food-policy work, Mexico's dietary guidelines and Colima's 2026 sustainable-food law favouring legumes in state procurement, plant-based school menus in Spain; none has a count of meals. Harm not modelled: some readers swap beef for chicken or eggs, more animals per kilogram (the low end). 15%, from -10% to 50%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "SADs averted",
+      "format": "number",
+      "formula": "(kit_outcome + web_outcome) * (1 + unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "SADs averted per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "SADs / $"
+    },
+    {
+      "id": "kg_per_tonne",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Kilograms per tonne",
+      "format": "number",
+      "value": 1000,
+      "kind": "observed",
+      "source": {
+        "title": "NIST, SI units: mass",
+        "url": "https://www.nist.gov/pml/owm/si-units-mass",
+        "quote": "1 tonne (metric ton) = 1000 kilograms",
+        "retrieved": "2026-11-15"
+      }
+    },
+    {
+      "id": "us_kg_co2e_per_kg_meat",
+      "section": "effect",
+      "label": "Climate: greenhouse gases per kg of US meat replaced, net",
+      "format": "number",
+      "formula": "@diet_effects.us_kg_co2e_per_kg_meat",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared US figure (facts/diet_effects.json), a stand-in for Love Veg's readers in all its countries: Brazil's and Mexico's beef emits more (tropical land use), India's readers replace little meat."
+    },
+    {
+      "id": "other_meal_kg_co2e",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per meal with only eggs, dairy or fish, net",
+      "format": "number",
+      "formula": "fish_share_other_meals * seafood_per_meal_kg * @diet_effects.seafood_net_kg_co2e_per_kg + (1 - fish_share_other_meals) * (egg_share_nonfish_meals * @diet_effects.egg_kg_co2e_per_meal + (1 - egg_share_nonfish_meals) * @diet_effects.dairy_kg_co2e_per_meal)",
+      "explainer": "The shared figures: fish meals at the shared fish per meal and net emissions per kg, the egg and dairy meals at their shared figures per meal.",
+      "unit": "kg CO2e / meal"
+    },
+    {
+      "id": "egg_share_nonfish_meals",
+      "domain": "share",
+      "section": "effect",
+      "label": "Climate: share of the egg-or-dairy meals replaced that are egg meals",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: breakfasts with eggs and dishes with cheese or milk are both common in Love Veg's countries. Half, from 30% to 70%."
+    },
+    {
+      "id": "land_meat_meal_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health: share of the replaced animal-product meals that contain land meat",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.55,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: in the US, Mexico and Brazil most meals with animal products contain meat or poultry; in India most contain only eggs or dairy. 55%, from 35% to 75%."
+    },
+    {
+      "id": "fish_share_other_meals",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health: share of the meals without land meat that contain fish",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the other replaced meals are mostly egg and dairy dishes, some fish. 25%, from 10% to 45%."
+    },
+    {
+      "id": "kg_co2e_per_meal",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per animal-product meal replaced, net of the plant-based meal",
+      "format": "number",
+      "formula": "land_meat_meal_share * meat_per_meal_kg * us_kg_co2e_per_kg_meat + (1 - land_meat_meal_share) * other_meal_kg_co2e",
+      "explainer": "Meat meals at the shared figure per kg times the shared meat per meal, the other meals at their own judgment.",
+      "unit": "kg CO2e / meal"
+    },
+    {
+      "id": "meat_per_meal_kg",
+      "section": "effect",
+      "label": "Health: meat per meal, carcass weight",
+      "format": "number",
+      "formula": "@diet_effects.meat_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "health_dalys_per_kg_meat",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of land meat not eaten",
+      "format": "number",
+      "formula": "@diet_effects.health_dalys_per_kg_meat",
+      "explainer": "The shared judgment (facts/diet_effects.json): red and processed meat's burden in GBD 2021 against poultry's none and the weak evidence for unprocessed red meat. A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "seafood_per_meal_kg",
+      "section": "effect",
+      "label": "Health: fish per fish meal, live weight",
+      "format": "number",
+      "formula": "@diet_effects.seafood_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "seafood_health_dalys_per_kg",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of fish not eaten (a loss: omega-3)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_health_dalys_per_kg",
+      "explainer": "The shared figure (facts/diet_effects.json). A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "meals_credited",
+      "section": "outcome",
+      "label": "Animal-product meals replaced, credited",
+      "format": "number",
+      "formula": "(kit_meals * kit_discounted_years * kit_total_adj + web_meals * web_total_adj) * production_response * (1 + unmodelled_benefits_adj)",
+      "explainer": "The meals behind the SADs averted, with the same steps.",
+      "unit": "meals"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Climate, side effect: tonnes of CO2e avoided",
+      "format": "number",
+      "formula": "meals_credited * kg_co2e_per_meal / kg_per_tonne",
+      "explainer": "Fewer animal-product meals produced, net of the plant food (docs/normalization.md 2.16).",
+      "unit": "tCO2e"
+    },
+    {
+      "id": "dalys_total",
+      "section": "outcome",
+      "label": "Health, side effect: eaters' healthy years gained",
+      "format": "number",
+      "formula": "meals_credited / production_response * (land_meat_meal_share * meat_per_meal_kg * health_dalys_per_kg_meat + (1 - land_meat_meal_share) * fish_share_other_meals * seafood_per_meal_kg * seafood_health_dalys_per_kg)",
+      "explainer": "The readers eat the meals they replaced (no production response here: the eater's own meal changes).",
+      "unit": "DALYs"
+    },
+    {
+      "id": "ruminant_share",
+      "section": "outcome",
+      "label": "Meat: beef and lamb's share of the meat not eaten, by weight",
+      "format": "percent",
+      "formula": "@diet_effects.us_ruminant_share_of_meat",
+      "explainer": "The share of US meat that is beef, buffalo, sheep or goat (facts: diet_effects.us_ruminant_share_of_meat), the stand-in mix behind the emissions per kilogram, so the species term follows it."
+    },
+    {
+      "id": "habitat_species_per_kg_meat",
+      "section": "outcome",
+      "label": "Species: species-equivalents the land behind a kg of meat costs, net of the plant food",
+      "format": "small",
+      "formula": "@nature.life_extinctions_per_kg_grain * (ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)",
+      "unit": "species / kg",
+      "side_effect": "added",
+      "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): beef and lamb at about 340 times grain's cost and poultry and pork at about 14 times, in this model's meat mix (ruminant_share), less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species. LIFE counts the extinctions averted while the land stays out of use, so one year's kilogram is that share of land spared for good: × r ÷ (1 + r) at the shared discount rate, about 1/26 at 4%, as a hectare kept in the conservation models counts for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
+    },
+    {
+      "id": "freed_land_ha_per_kg_meat",
+      "section": "outcome",
+      "label": "Land: farmland a kg of meat frees for a year, net of the plant food",
+      "format": "small",
+      "formula": "ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
+      "unit": "ha year / kg",
+      "explainer": "The land this model's meat mix uses (ruminant_share): beef and lamb about 0.033 hectares a kilogram, most of it pasture, poultry and pork 0.0015, less the land of a kilogram of legumes eaten instead (Poore & Nemecek 2018; facts: nature.land_ha_per_kg_*)."
+    },
+    {
+      "id": "freed_land_ha",
+      "section": "outcome",
+      "label": "Land: farmland freed for a year",
+      "format": "number",
+      "formula": "meals_credited * land_meat_meal_share * meat_per_meal_kg * freed_land_ha_per_kg_meat",
+      "unit": "ha year"
+    },
+    {
+      "id": "freed_land_to_nature_share",
+      "section": "outcome",
+      "label": "Land: share of the freed land that returns to nature",
+      "format": "percent",
+      "formula": "min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)",
+      "explainer": "Half of it (facts: nature.freed_land_to_nature_share, our judgment: the rest stays in other use), and never more than what cheaper food leaves (1 − nature.freed_land_to_cheaper_food_share, a slot at 0: no food-price effect is modelled). Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "habitat_species_per_freed_ha",
+      "section": "outcome",
+      "label": "Species: species-equivalents a freed hectare holds",
+      "format": "small",
+      "formula": "habitat_species_per_kg_meat / freed_land_ha_per_kg_meat",
+      "unit": "species / ha year"
+    },
+    {
+      "id": "restoration_discount",
+      "section": "outcome",
+      "label": "Species: the wait before freed land holds its species, discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -@nature.restoration_lag_years",
+      "explainer": "Land that returns to nature takes years to hold its species again (facts: nature.restoration_lag_years, 20 years, a judgment): the species are counted after that wait, discounted at the shared rate. Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "existence_dalys_total",
+      "section": "outcome",
+      "label": "Species: species kept on the freed land that returns to nature, at your value of a species (healthy years)",
+      "format": "number",
+      "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the wait before it holds them × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of programme cost (grants excluded)",
+      "format": "percent",
+      "formula": "@animal_equality.us_program_staff_pay_2025 / (@animal_equality.us_program_expenses_2025 - @animal_equality.us_grants_2025)",
+      "explainer": "The US organisation's own figure (Convention 1): programme salaries, payroll taxes and benefits over programme services less the grants abroad, {{row:staff_cost_share}}. The European organisations spend more of their budgets on staff (Spain's staff costs are 63% of its costs, Italy's 48%), so this is cautious for the network."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for advocacy staff."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "SADs averted per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share",
+      "unit": "SADs averted / $"
+    },
+    {
+      "id": "sads_fish",
+      "section": "species",
+      "label": "SADs averted per dollar you give: fish",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_fish"
+    },
+    {
+      "id": "ced_fish",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: fish",
+      "format": "small",
+      "formula": "sads_fish / @aim_sads.fish_2024 * if($rp_species_weights, @welfare_ranges.fish_vs_chicken, @aim_sads.fish_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight taken out and Rethink Priorities' put in."
+    },
+    {
+      "id": "sads_chicken",
+      "section": "species",
+      "label": "SADs averted per dollar you give: chickens",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_chicken"
+    },
+    {
+      "id": "ced_chicken",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: chickens",
+      "format": "small",
+      "formula": "sads_chicken / @aim_sads.chicken_2024 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2024 / @aim_sads.chicken_2024)"
+    },
+    {
+      "id": "sads_pig",
+      "section": "species",
+      "label": "SADs averted per dollar you give: pigs",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * @sad_factors.meal_sads_share_pig"
+    },
+    {
+      "id": "ced_pig",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: pigs",
+      "format": "small",
+      "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)"
+    },
+    {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Climate: methane's share of the tonnes",
+      "format": "percent",
+      "formula": "@diet_effects.methane_share",
+      "explainer": "The shared figure (facts/diet_effects.json), read by the tonnes' bridge."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Climate: air pollution deaths from farm ammonia, per the site's tonne",
+      "format": "number",
+      "formula": "@diet_effects.air_pollution_weight",
+      "explainer": "The shared figure (facts/diet_effects.json, anchored on US food production's air pollution, Domingo and colleagues 2021), read by the tonnes' bridge."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Other deaths per tonne",
+      "format": "small",
+      "formula": "0"
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Tonnes avoided per dollar you give",
+      "format": "small",
+      "formula": "tco2e_total / cost_total * donor_cost_share",
+      "unit": "tCO2e / $"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Climate: tonnes avoided, in chicken-equivalent pain days per dollar you give",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The shared climate bridge (docs/normalization.md 2.16): the tonnes valued by the heat deaths and air pollution they cause, in this model's unit."
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "species",
+      "label": "Health: eaters' healthy years per dollar you give",
+      "format": "number",
+      "formula": "dalys_total / cost_total * donor_cost_share * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "Eaters' health gains come years after the diet change (@diet.meat_health_lag_years), discounted at the shared rate, as in every model that counts them."
+    },
+    {
+      "id": "ced_from_daly",
+      "section": "species",
+      "label": "Health: eaters' healthy years, in this model's unit",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "existence_dalys_bridged",
+      "section": "species",
+      "label": "Species: healthy years per dollar you give",
+      "format": "number",
+      "formula": "existence_dalys_total / cost_total * donor_cost_share"
+    },
+    {
+      "id": "ced_from_existence",
+      "section": "species",
+      "label": "Species: the land spared, in this model's unit",
+      "format": "number",
+      "formula": "existence_dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence"
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "sad"
+    },
+    "species": [
+      "fish",
+      "chicken",
+      "pig"
+    ]
+  }
+}

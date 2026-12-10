@@ -1,0 +1,1129 @@
+{
+  "id": "animal-equality-charityevals-policy",
+  "name": "Animal Equality: laws and public policy (charityevals)",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": {"ITA":0.905,"GBR":0.075,"MEX":0.01,"BRA":0.005,"ESP":0.005},
+  "beneficiaries_note": "Our build: by each branch's absolute share of the net result at the defaults (gain less cost, sign ignored), the rule for a result below zero: Italy's chick ban, whose egg buyers bear the in-ovo sexing cost and decide the sign (about nine tenths), England's caged hens under the ban net of the ban's cost, and a little for the laws not modelled in Mexico, Brazil and Spain.",
+  "template": "policy-research-meta",
+  "estimate_basis": "past_average",
+  "charity": "animal-equality",
+  "owner": "charityevals",
+  "summary": "Animal Equality works for laws that protect farmed animals in its eight countries, using its investigations as evidence; in 2025 Italy approved the guidelines for its ban on killing male chicks, a law the Italian team campaigned for since 2020, and England committed to end cages for laying hens. We model this work at its 2025 cost across the whole network, about {{row:cost_total}} with fundraising, against the two laws: its share of the year's credit for England's ban (the shared pool with the other groups) and for Italy's chick ban (a judgment), each at the law's chance and the years it counts, less what the laws cost farmers and shoppers. The result is {{result}} years of healthy life per $1,000, below zero: at the site's default values Italy's chick ban costs egg buyers more (a couple of euros per male chick for in-ovo sexing) than it spares the chicks, whose suffering at an industrial hatchery lasts minutes, while England's ban does more good than it costs but Animal Equality's part of it is small. The biggest uncertainties are Animal Equality's share of Italy's law, how much a male chick suffers at an industrial hatchery against what in-ovo sexing costs, and the laws not modelled in Mexico and Brazil; no branch is measured, so all are discounted for missing data, and the year counts at the charity's next-dollar figure.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Animal Equality, laws and public policy (2025)",
+    "url": "https://charityevals.org/animal-equality/animal-equality-charityevals-policy",
+    "published": "2026-12-10",
+    "retrieved": "2026-12-10"
+  },
+  "resources": [
+    {
+      "title": "Animal Equality, audited financial statements 2025 (US)",
+      "url": "https://animalequality.org/app/uploads/2026/08/Animal-Equality-2025-Financial-statements.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, Form 990 for 2025",
+      "url": "https://projects.propublica.org/nonprofits/organizations/472420444",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality, 2025 Annual Impact Report",
+      "url": "https://animalequality.org/2025-annual-impact-report/",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Germany, Wirkungsbericht 2025",
+      "url": "https://animalequality.de/app/uploads/2026/07/Wirkungsbericht-AnimalEquality-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Animal Equality Italia, Bilancio Sociale 2024",
+      "url": "https://animalequality.it/app/uploads/2025/06/Bilancio_Sociale_2024_Animal_Equality.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Fundación Igualdad Animal, Memoria social 2024",
+      "url": "https://igualdadanimal.org/app/uploads/2025/09/fundacion-igualdad-animal-memoria-social-2024.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Il Fatto Alimentare, Italy's in-ovo sexing guidelines approved (2025)",
+      "url": "https://ilfattoalimentare.it/pulcini-maschi-finalmente-approvate-le-linee-guida-per-il-sessaggio-in-ovo.html",
+      "type": "other"
+    },
+    {
+      "title": "Animal Equality, Victories",
+      "url": "https://animalequality.org/victories/",
+      "type": "charity"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 to Animal Equality's legal and legislative work helps end cages for England's hens and the killing of Italy's male chicks, sparing **{1000 * (ced_chicken + ced_chicken_2026)} days of a hen's suffering** before what the laws cost farmers and shoppers.",
+    "questions": {
+      "ukban_ae_share_of_year": "What part of all the groups' 2025/26 campaigning for England's hen cage ban was Animal Equality's?",
+      "ovo_campaign_share": "What share of the campaign for Italy's ban on killing male chicks is Animal Equality's?",
+      "ovo_year_share": "What share of that campaign did 2025's work earn?",
+      "unmodelled_benefits_adj": "How much do the year's other laws and rulings (Mexico, Brazil, Spain, the UK planning challenges) add?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Animal Equality's work on laws and public policy"
+      },
+      {
+        "op": "× {ced_chicken + ced_chicken_2026}",
+        "text": "days of hens' and chicks' suffering spared per dollar, counted in hens' days, after the laws' chances and Animal Equality's share"
+      },
+      {
+        "total": "1000 * (ced_chicken + ced_chicken_2026)",
+        "text": "days of suffering spared, counted in hens' days"
+      },
+      {
+        "op": "− {-1000 * (ced_from_uov + ced_from_tco2e)}",
+        "text": "less what the laws cost farmers and shoppers (cage-free eggs, in-ovo sexing) and the cage-free hens' extra emissions, in the same days"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of suffering spared, net, counted in hens' days"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Mexico's and Brazil's animal protection laws",
+      "handling": "catch-all",
+      "share": 0.08,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj ({{row:unmodelled_benefits_adj}}): no count of farmed animals covered and no date they would apply; would raise the result if the national bill passes."
+    },
+    {
+      "what": "Other European rules and the UK planning challenges",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj: small, uncounted; would raise the result slightly."
+    },
+    {
+      "what": "England's other welfare reforms (farrowing crates, fish slaughter, CO2 stunning)",
+      "handling": "left-out",
+      "share": 0.05,
+      "of": "result",
+      "note": "Animal Equality's part is small and the credit belongs mostly to the groups that led those campaigns; counting it would raise the result slightly."
+    },
+    {
+      "what": "Italy's public fund for a transition away from cages",
+      "handling": "catch-all",
+      "share": 0.01,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj: €500,000 for 2026 and €1 million a year from 2027, no implementing decree yet; small against the modelled gain once the public money is netted and the credit shared; would raise the result slightly."
+    },
+    {
+      "what": "Backlash against the laws",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "In the low end of unmodelled_benefits_adj; would lower the result."
+    },
+    {
+      "what": "Network accounts",
+      "handling": "partial",
+      "share": 0.1,
+      "of": "spending",
+      "note": "Spain's and Italy's 2025 accounts aren't out (2024's are scaled), and Mexico's, Brazil's and India's own spending is a judgment; the cost could be a tenth higher or lower."
+    }
+  ],
+  "routes": [
+    {
+      "route": "England's ban on cages for laying hens",
+      "actor": "Defra, Parliament; England's egg farmers",
+      "outcome": "Hens out of enriched cages",
+      "sign": "good",
+      "share": 0.5,
+      "decision": "modelled",
+      "rows": [
+        "ukban_raw",
+        "ukban_outcome",
+        "outcome_total"
+      ],
+      "note": "The shared England ban facts, with Animal Equality's part of the groups' year from the shared credit pool, so the groups' credits add to at most the whole."
+    },
+    {
+      "route": "Italy's ban on killing male chicks (the 2023 decree under Law 127 of 2022, guidelines June 2025)",
+      "actor": "Italy's agriculture and health ministries; hatcheries",
+      "outcome": "Male chicks not hatched and killed",
+      "sign": "good",
+      "share": 0.4,
+      "decision": "modelled",
+      "rows": [
+        "ovo_raw",
+        "ovo_outcome",
+        "outcome_total"
+      ],
+      "note": "About 32 million chicks a year at an industrial hatchery's small suffering per chick; no other model of ours credits this law."
+    },
+    {
+      "route": "Farmers and shoppers pay for the laws",
+      "actor": "Egg farmers, hatcheries and shoppers in England and Italy",
+      "outcome": "Money spent on dearer eggs",
+      "sign": "harm",
+      "share": 0.3,
+      "decision": "modelled",
+      "rows": [
+        "ukban_compliance_uov",
+        "ovo_compliance_uov",
+        "compliance_uov"
+      ],
+      "note": "The shared extra cost of a cage-free hen-year and of in-ovo sexing per male, valued as money lost by the payers (docs/normalization.md 2.21)."
+    },
+    {
+      "route": "Cage-free hens eat more feed",
+      "actor": "Egg producers",
+      "outcome": "Extra greenhouse gases",
+      "sign": "harm",
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "tco2e_total"
+      ],
+      "note": "The shared extra emissions per cage-free hen-year."
+    },
+    {
+      "route": "Mexico's and Brazil's animal protection laws",
+      "actor": "Mexico's Congress and states, Brazil's environment ministry",
+      "outcome": "Laws not yet applied to farmed animals",
+      "sign": "good",
+      "share": 0.08,
+      "decision": "catch-all",
+      "note": "Mexico's 2024 constitutional reform, a national bill pending in 2026, the Colima food law; Brazil's environmental-policy inclusion. No count of animals or date: in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Other European rules and the UK planning challenges",
+      "actor": "Spanish and Italian governments, English planning authorities",
+      "outcome": "Horses, ducks and pigs spared; fewer new intensive farms",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "catch-all",
+      "note": "Horse transport and slaughter, foie gras, the UK legal team's challenges to new intensive farms: in unmodelled_benefits_adj."
+    },
+    {
+      "route": "England's other welfare reforms (farrowing crates, fish slaughter, CO2 stunning)",
+      "actor": "Defra",
+      "outcome": "Sows, fish and pigs spared",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "left-out",
+      "note": "In the December 2025 Animal Welfare Strategy; Animal Equality's part is small and the credit belongs mostly to the groups that led those campaigns: left out."
+    },
+    {
+      "route": "Italy's public fund for a transition away from cages",
+      "actor": "Italy's agriculture ministry; farmers who convert",
+      "outcome": "Animals out of cages, paid by taxpayers",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "catch-all",
+      "note": "Animal Equality's report credits its cage work with it. The 2026 budget law (art. 1, para. 875) gives the fund €500,000 for 2026 and €1 million a year from 2027, with no implementing decree yet: some tens of thousands of animals a year at most, less the public money (docs/normalization.md 2.23), shared among the End the Cage Age coalition's 22 groups (https://www.humaneworld.org/it/news/animale-attivisti-benvenuto-cage-free-fondo, 7 January 2026). Under a hundredth of the modelled gain: in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Defending US state cage laws against federal override",
+      "actor": "US Congress",
+      "outcome": "Hens and sows kept out of cages and crates",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "ruled-out",
+      "note": "Animal Equality's 2025 return reports no lobbying, so its share of the defence is about nil."
+    },
+    {
+      "route": "Backlash against the laws",
+      "actor": "Farmers' groups, governments",
+      "outcome": "Rollback or delay of other reforms",
+      "sign": "harm",
+      "share": 0.02,
+      "decision": "catch-all",
+      "note": "Delays (the EU's withdrawn cage proposal) and opposition hardened by campaigns: in the low end of unmodelled_benefits_adj."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "The legal and legislative work's share of the whole Animal Equality network's 2025 programme spending (the US organisation's audited accounts, the four European organisations' reports, a judgment for Mexico, Brazil and India), with its share of management and fundraising."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "The animals the laws it worked on in 2025 would cover: England's caged hens, Italy's male layer chicks."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "The shared suffering-adjusted days per hen-year out of a cage and per male chick sexed in the egg, each law's chance, the years a won law counts and the wait until it applies."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "us_total_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): total expenses, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_total_expenses_2025",
+      "explainer": "The US organisation's audited total for 2025 (shared fact), including its grants to the national organisations abroad."
+    },
+    {
+      "id": "us_program_expenses",
+      "section": "cost",
+      "label": "Animal Equality (US): programme services, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_program_expenses_2025",
+      "explainer": "Audited programme services, including the grants abroad."
+    },
+    {
+      "id": "us_grants_europe",
+      "section": "cost",
+      "label": "Animal Equality (US): money sent to the European organisations, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.us_grants_europe_2025",
+      "explainer": "Schedule F of the 2025 return. The UK, German, Italian and Spanish organisations count it again in their own spending, so it comes off once. The grants to Mexico, Brazil and India stay: no accounts of theirs are added, only their judged own-funded spending."
+    },
+    {
+      "id": "uk_expenditure",
+      "section": "cost",
+      "label": "Animal Equality UK: total expenditure, year to July 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.uk_expenditure_gbp_2025 * @fx.usd_per_gbp_2025",
+      "explainer": "The UK charity's spending (£588,637) at the shared 2025 rate; its year ends in July 2025, close enough to the calendar year for the rate."
+    },
+    {
+      "id": "de_total",
+      "section": "cost",
+      "label": "Animal Equality Germany: total expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_total_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€887,978 at the shared 2025 rate."
+    },
+    {
+      "id": "de_program",
+      "section": "cost",
+      "label": "Animal Equality Germany: programme expenses, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.de_program_eur_2025 * @fx.usd_per_eur_2025",
+      "explainer": "€696,655 at the shared 2025 rate."
+    },
+    {
+      "id": "es_it_scale",
+      "section": "cost",
+      "label": "Spain's and Italy's 2025 spending relative to 2024's (no 2025 accounts yet)",
+      "format": "multiple",
+      "formula": "@animal_equality.es_it_2025_vs_2024",
+      "explainer": "The shared judgment (facts/animal_equality.json) that carries their 2024 accounts to 2025 (Convention 11: a year without published accounts is a ranged judgment anchored on the nearest one)."
+    },
+    {
+      "id": "es_total",
+      "section": "cost",
+      "label": "Fundación Igualdad Animal (Spain): costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.es_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €638,770 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_total",
+      "section": "cost",
+      "label": "Animal Equality Italia: costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_total_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €1,129,924 at the 2025 rate, scaled to 2025."
+    },
+    {
+      "id": "it_program",
+      "section": "cost",
+      "label": "Animal Equality Italia: programme costs, 2025, in dollars",
+      "format": "usd",
+      "formula": "@animal_equality.it_program_eur_2024 * @fx.usd_per_eur_2025 * es_it_scale",
+      "explainer": "2024's €990,797 of general-interest activities, scaled to 2025."
+    },
+    {
+      "id": "latam_india_own",
+      "section": "cost",
+      "label": "Mexico, Brazil and India: spending beyond the US grants, 2025",
+      "format": "usd",
+      "formula": "@animal_equality.latam_india_own_usd_2025",
+      "explainer": "The shared judgment: no accounts found for these three organisations; counted as programme spending."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_total_expenses - us_grants_europe + uk_expenditure + de_total + es_total + it_total + latam_india_own",
+      "explainer": "The US organisation's audited total plus the four European organisations' and the judged own spending in Mexico, Brazil and India, less the US money sent to Europe (counted in both). Spain's and Italy's are 2024 accounts carried to 2025."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses of the Animal Equality network, 2025",
+      "format": "usd",
+      "formula": "us_program_expenses - us_grants_europe + uk_expenditure * @animal_equality.uk_program_share_2025 + de_program + es_total * @animal_equality.es_program_share + it_program + latam_india_own",
+      "explainer": "Each organisation's own programme spending: the US's audited programme services, the UK's 75% (its chart), Germany's and Italy's from their accounts, Spain's 'more than 80%', Mexico, Brazil and India in full; less the US money sent to Europe."
+    },
+    {
+      "id": "line_share",
+      "section": "cost",
+      "label": "Share of the network's programmes on laws and public policy",
+      "format": "percent",
+      "formula": "@animal_equality.policy_share",
+      "explainer": "The shared judgment (facts/animal_equality.json), read by every charityevals model of Animal Equality so the lines add up: legal and legislative work with its share of investigations and media, {{row:line_share}} (18% to 36%)."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending modelled: laws and public policy, 2025",
+      "format": "usd",
+      "formula": "program_expenses * line_share",
+      "explainer": "The network's programme spending times this line's share (Convention 1: no organisation in the network splits its programmes this way)."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads the network's management and fundraising over its programmes in proportion to their cost."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled work, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won law counts before it would have come anyway",
+      "format": "number",
+      "formula": "@reform_speedup.animal_laws",
+      "explainer": "The site's years for an animal welfare law (facts/reform_speedup.json; docs/normalization.md 2.9).",
+      "unit": "years"
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "explainer": "The years counted, discounted at the shared rate.",
+      "unit": "years"
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the farmers' and hatcheries' compliance."
+    },
+    {
+      "id": "payer_consumption",
+      "section": "outcome",
+      "label": "UK consumption per person, survey scale",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "UK household consumption per person on the survey scale: those who bear the compliance costs (farmers' owners and shoppers) are measured against it, times the shared payer multiple."
+    },
+    {
+      "id": "eu_payer_consumption",
+      "section": "outcome",
+      "label": "EU consumption per person, survey scale",
+      "format": "usd",
+      "formula": "payer_consumption * @public_funds.eu_consumption_vs_uk_2024",
+      "explainer": "The shared ratio of EU to UK consumption per person, on the UK's survey scale: Italy's shoppers pay for in-ovo sexing."
+    },
+    {
+      "id": "hen_sads_enriched",
+      "section": "effect",
+      "label": "SADs averted per hen-year out of an enriched cage",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_hen_year_enriched_to_aviary",
+      "explainer": "The shared figure (2025 SADs) for a hen moved from an enriched (colony) cage, the only cage allowed in the UK and EU, to a cage-free system.",
+      "unit": "SADs / hen-year"
+    },
+    {
+      "id": "uk_hens",
+      "section": "reach",
+      "label": "Laying hens in the UK, 2025",
+      "format": "integer",
+      "formula": "@united_kingdom.laying_hens_2025",
+      "explainer": "The shared figure: the egg industry's estimate of the UK flock.",
+      "unit": "hens"
+    },
+    {
+      "id": "uk_cage_free_2025",
+      "section": "reach",
+      "label": "Share of UK hens cage-free, 2025",
+      "format": "percent",
+      "formula": "@united_kingdom.hens_cage_free_share_2025",
+      "explainer": "The shared figure, from Defra's egg packing data via Our World in Data."
+    },
+    {
+      "id": "uk_caged_hens",
+      "section": "reach",
+      "label": "Hens in cages in the UK, 2025",
+      "format": "integer",
+      "formula": "uk_hens * (1 - uk_cage_free_2025)",
+      "unit": "hens"
+    },
+    {
+      "id": "ukban_share_still_caged",
+      "section": "reach",
+      "label": "England hen cages: share still caged at the phase-out without a ban",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_share_still_caged",
+      "explainer": "The shared judgment (facts/farm_animal_laws.json), the same in every model crediting this ban."
+    },
+    {
+      "id": "ukban_share_covered",
+      "section": "reach",
+      "label": "England hen cages: share of the UK's caged hens the ban covers",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_share_covered",
+      "explainer": "The shared judgment: England's ban covers most UK hens; Scotland and Wales tend to follow."
+    },
+    {
+      "id": "ukban_p_law",
+      "section": "effect",
+      "label": "England hen cages: chance the ban becomes law",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_p_law",
+      "explainer": "The shared judgment, {{row:ukban_p_law}}: the government's Animal Welfare Strategy (December 2025) committed to move away from colony cages and consulted on a ban with a six-year phase-out in January-March 2026; the egg industry opposes the timeline. One event, drawn as happening or not.",
+      "single_event": true
+    },
+    {
+      "id": "ukban_years_until_effect",
+      "section": "effect",
+      "label": "England hen cages: years to the middle of the phase-out",
+      "format": "number",
+      "formula": "@farm_animal_laws.england_cage_ban_years_until_effect",
+      "explainer": "The shared judgment, about 7 years.",
+      "unit": "years"
+    },
+    {
+      "id": "ukban_wait_discount",
+      "section": "effect",
+      "label": "England hen cages: the wait, discounted",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -ukban_years_until_effect",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "ukban_raw",
+      "section": "effect",
+      "label": "England hen cages: SADs averted before adjustments",
+      "format": "number",
+      "formula": "uk_caged_hens * ukban_share_still_caged * ukban_share_covered * hen_sads_enriched * ukban_p_law * discounted_years * ukban_wait_discount",
+      "unit": "SADs"
+    },
+    {
+      "id": "ukban_evidence_adj",
+      "section": "adjustments",
+      "label": "England hen cages: validity of the caged share and the gain per hen",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_evidence_adj",
+      "explainer": "The shared judgment: the caged share comes from egg sales, not hen counts, and some cages may be replaced by poor barns."
+    },
+    {
+      "id": "ukban_counterfactual_adj",
+      "section": "adjustments",
+      "label": "England hen cages: what wouldn't have come anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "A ban that would have come anyway later is the shared years counted (Convention 5), so nothing more is taken off here."
+    },
+    {
+      "id": "ukban_year_share_all_groups",
+      "section": "adjustments",
+      "label": "England hen cages: share of the credit one year of all the groups' campaigning earns",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_year_share_all_groups",
+      "explainer": "The shared judgment (facts/farm_animal_laws.json), read by every model crediting a group's year on this ban so the credits add up: about ten groups over some five years up to Defra's consultation, so a year of all their work is about a fifth, from a tenth to a third."
+    },
+    {
+      "id": "ukban_ae_share_of_year",
+      "section": "adjustments",
+      "label": "England hen cages: Animal Equality's part of all the groups' 2025/26 campaigning",
+      "format": "percent",
+      "formula": "@coalition_credit.england_cage_ban_animal_equality",
+      "explainer": "The shared split of the year's credit among the groups (facts/coalition_credit.json, the england_cage_ban pool, where the other groups take theirs), so every model crediting a group's year on this ban adds up to at most the whole year. Animal Equality UK is a small team that did not lead the cage campaign; its UK farm investigations and legal work fed the case: {{row:ukban_ae_share_of_year}}."
+    },
+    {
+      "id": "ukban_attribution_share_shared",
+      "section": "adjustments",
+      "label": "England hen cages: Animal Equality's share of the credit for the ban, for 2025's work",
+      "format": "percent",
+      "formula": "ukban_year_share_all_groups * ukban_ae_share_of_year",
+      "explainer": "One year of all the groups' work times Animal Equality's part of it."
+    },
+    {
+      "id": "ukban_attribution_share",
+      "section": "adjustments",
+      "label": "England hen cages: share of credit used",
+      "format": "percent",
+      "formula": "ukban_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among the groups times the mobiliser's share (Convention 2).",
+      "credit": "win"
+    },
+    {
+      "id": "ukban_implementation_adj",
+      "section": "adjustments",
+      "label": "England hen cages: share of covered hens that leave cages",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_implementation_adj",
+      "explainer": "The shared judgment: laws are enforced, though phase-outs can slip (the EU's 2012 battery-cage ban)."
+    },
+    {
+      "id": "ukban_missing_data_adj",
+      "section": "adjustments",
+      "label": "England hen cages: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): nobody measured what Animal Equality's part changed."
+    },
+    {
+      "id": "ukban_total_adj",
+      "section": "adjustments",
+      "label": "England hen cages: all adjustments combined",
+      "format": "multiple",
+      "formula": "ukban_evidence_adj * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj"
+    },
+    {
+      "id": "ukban_se_leakage_share",
+      "section": "adjustments",
+      "label": "England hen cages, side effect: production that moves to imports",
+      "format": "percent",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "explainer": "The shared egg-market leakage (docs/normalization.md 2.21): dearer English eggs lose some sales to imported caged eggs.",
+      "side_effect": "added"
+    },
+    {
+      "id": "ukban_se_substitution_share",
+      "section": "adjustments",
+      "label": "England hen cages, side effect: shoppers who move from eggs to chicken",
+      "format": "percent",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared substitution from dearer eggs to chicken meat (docs/normalization.md 2.21).",
+      "side_effect": "added"
+    },
+    {
+      "id": "ukban_side_effects",
+      "section": "adjustments",
+      "label": "England hen cages: egg-market side effects, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "ukban_se_leakage_share + ukban_se_substitution_share",
+      "explainer": "Both shared side effects, applied to the hens' gain and the ban's cost, as the corporate model applies them to its hen branches (the extra feed, itself a side effect, is not scaled again)."
+    },
+    {
+      "id": "ukban_outcome",
+      "section": "outcome",
+      "label": "England hen cages: SADs averted",
+      "format": "number",
+      "formula": "ukban_raw * ukban_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "ukban_compliance_uov",
+      "section": "outcome",
+      "label": "England hen cages: compliance cost, in units of value (negative)",
+      "format": "small",
+      "formula": "-uk_caged_hens * ukban_share_still_caged * ukban_share_covered * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * ukban_p_law * discounted_years * ukban_wait_discount * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj * (1 + ukban_side_effects)",
+      "explainer": "The ban's compliance cost (docs/normalization.md 2.21): the shared extra cost of a cage-free hen-year, in 2024 dollars, valued as money lost by the UK farmers and shoppers who pay, over the same chance, years, credit and egg-market side effects as the hens' gain but not the evidence adjustment.",
+      "unit": "uov"
+    },
+    {
+      "id": "ovo_chicks",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Male layer chicks killed at hatch in Italy each year before the ban",
+      "format": "integer",
+      "value": {
+        "low": 28000000,
+        "best": 32000000,
+        "high": 35000000
+      },
+      "kind": "estimate",
+      "unit": "chicks / year",
+      "source": {
+        "title": "Il Fatto Alimentare, Pulcini maschi: finalmente approvate le linee guida per il sessaggio in ovo",
+        "url": "https://ilfattoalimentare.it/pulcini-maschi-finalmente-approvate-le-linee-guida-per-il-sessaggio-in-ovo.html",
+        "quote": "30 milioni di pulcini maschi delle galline ovaiole sono uccisi ogni anno per triturazione",
+        "note": "Animal Equality's 2025 Annual Impact Report (https://animalequality.org/2025-annual-impact-report/) says the guidelines are 'sparing 34 million chicks every year'. The ban is in Legislative Decree 205 of 7 December 2023 (D.Lgs. 205/2023, art. 3), adopted under Law 127 of 4 August 2022 (art. 18): no killing of male layer chicks from 31 December 2026; the implementing guidelines on in-ovo sexing were approved in June 2025.",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Italy's male layer chicks killed by maceration each year, the animals the ban spares: the press puts it at 30 million and Animal Equality at 34 million; Italy's layer replacement (about 40 million hens) fits either. 32 million, from 28 to 35 million."
+    },
+    {
+      "id": "ovo_sads_per_chick",
+      "section": "effect",
+      "label": "SADs averted per male chick sexed out in the egg instead of hatched and killed",
+      "format": "small",
+      "formula": "@sad_factors.sads_per_male_chick_cull_averted_industrial_2026",
+      "explainer": "The shared figure for an industrial hatchery (maceration or gas; 2026 SADs), much smaller than the South Asian one: the handling and a quick death.",
+      "unit": "SADs / chick"
+    },
+    {
+      "id": "ovo_p_law",
+      "domain": "share",
+      "section": "effect",
+      "label": "Italy male chicks: chance the ban takes effect from the end of 2026 or soon after",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the ban is law (Legislative Decree 205 of 2023, art. 3, under Law 127 of 2022; fines of €5,000 to €50,000) and its guidelines were approved in June 2025, but the hatcheries need machines installed and the deadline can be pushed back, as Germany's and France's were reworked. 80%, from 50% to 95%. One event, drawn as happening or not.",
+      "single_event": true
+    },
+    {
+      "id": "ovo_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Italy male chicks: years from 2025's work until the ban applies",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "The ban applies from 31 December 2026, about a year and a half after the June 2025 guidelines; up to three years if postponed."
+    },
+    {
+      "id": "ovo_wait_discount",
+      "section": "effect",
+      "label": "Italy male chicks: the wait, discounted",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -ovo_years_until_effect",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "ovo_raw",
+      "section": "effect",
+      "label": "Italy male chicks: SADs averted before adjustments",
+      "format": "number",
+      "formula": "ovo_chicks * ovo_sads_per_chick * ovo_p_law * discounted_years * ovo_wait_discount",
+      "unit": "SADs"
+    },
+    {
+      "id": "ovo_evidence_adj",
+      "section": "adjustments",
+      "label": "Italy male chicks: validity",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: the chick count and the suffering per chick are a reported figure and a shared judgment above; the missing-data step covers the rest."
+    },
+    {
+      "id": "ovo_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Italy male chicks: what wouldn't have come anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "A ban that would have come anyway later (an EU-wide rule; Italy's egg producers' association has backed in-ovo sexing since 2020) is the shared years counted (Convention 5). Under D.Lgs. 205/2023 rearing the males is not a general alternative (art. 3, 6), so the ban means sexing in the egg, by day 14 at the latest (art. 4)."
+    },
+    {
+      "id": "ovo_campaign_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Italy male chicks: Animal Equality's share among the groups behind the law and its guidelines",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Animal Equality Italia ran the campaign that put the ban into the 2022 law (an amendment it pushed from 2020) and pressed for the 2025 guidelines; other Italian groups (LAV, Essere Animali, CIWF Italia) campaigned too, and the egg producers' association backed in-ovo sexing. 60%, from 35% to 80%. No other model of ours credits this law."
+    },
+    {
+      "id": "ovo_year_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Italy male chicks: share of the whole campaign (2020 to 2026) that 2025's work earns",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: some six years of campaigning; 2025 brought the guidelines without which the ban could not apply, so a little more than an even year. A fifth, from a tenth to a third."
+    },
+    {
+      "id": "ovo_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Italy male chicks: Animal Equality's share of the credit for 2025's work",
+      "format": "percent",
+      "formula": "ovo_campaign_share * ovo_year_share",
+      "explainer": "Its share among the groups times 2025's share of the campaign."
+    },
+    {
+      "id": "ovo_attribution_share",
+      "section": "adjustments",
+      "label": "Italy male chicks: share of credit used",
+      "format": "percent",
+      "formula": "ovo_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among the groups times the mobiliser's share (Convention 2).",
+      "credit": "win"
+    },
+    {
+      "id": "ovo_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Italy male chicks: share of hatcheries that comply once the ban applies",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a few large hatcheries supply Italy's layers and the rule is enforced like other welfare laws; some may rear the males instead or import sexed chicks. 85%, from 60% to 100%."
+    },
+    {
+      "id": "ovo_missing_data_adj",
+      "section": "adjustments",
+      "label": "Italy male chicks: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "ovo_total_adj",
+      "section": "adjustments",
+      "label": "Italy male chicks: all adjustments combined",
+      "format": "multiple",
+      "formula": "ovo_evidence_adj * ovo_counterfactual_adj * ovo_attribution_share * ovo_implementation_adj * ovo_missing_data_adj"
+    },
+    {
+      "id": "ovo_outcome",
+      "section": "outcome",
+      "label": "Italy male chicks: SADs averted",
+      "format": "number",
+      "formula": "ovo_raw * ovo_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "ovo_compliance_uov",
+      "section": "outcome",
+      "label": "Italy male chicks: cost of in-ovo sexing, units of value (negative)",
+      "format": "small",
+      "formula": "-ovo_chicks * @compliance_costs.in_ovo_sexing_cost_per_male_eur * @fx.usd_per_eur_2024 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * ovo_p_law * discounted_years * ovo_wait_discount * ovo_counterfactual_adj * ovo_attribution_share * ovo_implementation_adj * ovo_missing_data_adj",
+      "explainer": "The ban's compliance cost (docs/normalization.md 2.21): the shared extra cost of in-ovo sexing per male chick, in 2024 euros, at the 2024 exchange rate into 2024 dollars, valued as money lost by the Italian shoppers who pay for dearer eggs, over the same chance, years and credit as the chicks' gain but not the evidence adjustment.",
+      "unit": "uov"
+    },
+    {
+      "id": "downstream_value",
+      "section": "effect",
+      "label": "SADs at stake before adjustments, both laws",
+      "format": "number",
+      "formula": "ukban_raw + ovo_raw",
+      "explainer": "Each law's animals times the suffering per animal, its chance, the years counted and the wait.",
+      "unit": "SADs"
+    },
+    {
+      "id": "p_success",
+      "section": "effect",
+      "label": "Chance the laws apply, weighted by the SADs at stake (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_p_law + ovo_raw * ovo_p_law) / downstream_value",
+      "explainer": "Each branch applies its own."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment, weighted average of the branches (for reading only)",
+      "format": "multiple",
+      "formula": "(ukban_raw * ukban_evidence_adj + ovo_raw * ovo_evidence_adj) / downstream_value"
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_counterfactual_adj + ovo_raw * ovo_counterfactual_adj) / downstream_value"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Animal Equality's share among the groups, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_attribution_share_shared + ovo_raw * ovo_attribution_share_shared) / downstream_value"
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_attribution_share + ovo_raw * ovo_attribution_share) / downstream_value",
+      "credit": "win"
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share delivered once a law applies, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_implementation_adj + ovo_raw * ovo_implementation_adj) / downstream_value"
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(ukban_raw * ukban_missing_data_adj + ovo_raw * ovo_missing_data_adj) / downstream_value"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined, weighted average of the branches (for reading only)",
+      "format": "multiple",
+      "formula": "(ukban_outcome + ovo_outcome) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches' adjustments, for reading only: each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled: the other laws and rulings of the year",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of the year's other legal and policy work, as a share of the two laws modelled: Mexico's 2024 constitutional reform on animal protection and the national animal welfare bill it pressed in 2025-26, Brazil's inclusion of animal welfare in an environmental policy, Italian and Spanish rules on horses and foie gras, and the UK legal team's planning challenges to new intensive farms. None has a count of animals or a date it applies, and some may never take effect; a few may harden opponents (the low end). Also here: Italy's cage-free transition fund, which Animal Equality's report credits to its cage work ('Italy committed public funding for a transition away from cages, starting in 2026'): the 2026 budget law (art. 1, para. 875) gives it €500,000 for 2026 and €1 million a year from 2027 for all caged farmed animals, with no implementing decree yet setting who gets it or for which species. At a cage-free conversion cost of tens of euros per hen place it would move some tens of thousands of animals a year, against 40 million caged in Italy; netting the public money (2.23) and sharing the credit among the End the Cage Age coalition's 22 groups leaves under a hundredth of the modelled gain, so it is a catch-all, not a branch. 15%, from -5% to 40%."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "SADs averted",
+      "format": "number",
+      "formula": "(ukban_outcome * (1 + ukban_side_effects) + ovo_outcome) * (1 + unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "SADs averted per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "SADs / $"
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "The laws' compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "ukban_compliance_uov * (1 + unmodelled_benefits_adj) + ovo_compliance_uov",
+      "explainer": "Both laws' costs. Only the England ban's cost is scaled by the effects not modelled: the other laws (Mexico's, Brazil's, horses, foie gras) cost their payers too, at about a cage ban's ratio of cost to gain; the in-ovo cost is not scaled, since its ratio describes none of them.",
+      "unit": "uov"
+    },
+    {
+      "id": "cf_hen_years",
+      "section": "outcome",
+      "label": "Hen-years out of cages credited (for the extra feed)",
+      "format": "number",
+      "formula": "ukban_outcome / hen_sads_enriched * (1 + unmodelled_benefits_adj)"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Extra tonnes of CO2e from the hens credited (negative)",
+      "format": "number",
+      "formula": "-cf_hen_years * @climate.cage_free_extra_tco2e_per_hen_year",
+      "explainer": "A side effect (docs/normalization.md 2.16): cage-free hens eat more feed per egg (the shared figure). In-ovo sexing saves the feed and energy of hatching the males, too small to count.",
+      "unit": "tCO2e",
+      "side_effect": "added"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of programme cost (grants excluded)",
+      "format": "percent",
+      "formula": "@animal_equality.us_program_staff_pay_2025 / (@animal_equality.us_program_expenses_2025 - @animal_equality.us_grants_2025)",
+      "explainer": "The US organisation's own figure (Convention 1): programme salaries, payroll taxes and benefits over programme services less the grants abroad, {{row:staff_cost_share}}. The European organisations spend more of their budgets on staff (Spain's staff costs are 63% of its costs, Italy's 48%), so this is cautious for the network."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for advocacy staff."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much Animal Equality's next dollar does compared with its average so far",
+      "format": "percent",
+      "formula": "@next_dollar.animal_equality",
+      "explainer": "Animal Equality's own figure (facts/next_dollar.json, docs/normalization.md 2.10: room × use × run = 0.75 × 0.65 × 1.0): this model is a past average, the year's spending over what it won, and the next dollar goes to harder ground.",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "SADs averted per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "SADs averted / $"
+    },
+    {
+      "id": "sads_chicken",
+      "section": "species",
+      "label": "SADs averted per dollar you give: hens out of enriched cages (2025 SADs)",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * ukban_outcome * (1 + ukban_side_effects) / (ukban_outcome * (1 + ukban_side_effects) + ovo_outcome)"
+    },
+    {
+      "id": "ced_chicken",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: hens out of enriched cages (2025 SADs)",
+      "format": "small",
+      "formula": "sads_chicken / @aim_sads.chicken_2025 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2025 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2025 SADs, the version of the shared figure) taken out and Rethink Priorities' (relative to a chicken) put in."
+    },
+    {
+      "id": "sads_chicken_2026",
+      "section": "species",
+      "label": "SADs averted per dollar you give: male chicks not hatched and killed (2026 SADs)",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * ovo_outcome / (ukban_outcome * (1 + ukban_side_effects) + ovo_outcome)"
+    },
+    {
+      "id": "ced_chicken_2026",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: male chicks not hatched and killed (2026 SADs)",
+      "format": "small",
+      "formula": "sads_chicken_2026 / @aim_sads.chicken_2026 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2026 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2026 SADs, the version of the shared figure) taken out and Rethink Priorities' (relative to a chicken) put in."
+    },
+    {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "The laws' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "uov / $"
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Share of the extra emissions that are methane",
+      "format": "percent",
+      "formula": "@climate.egg_supply_chain_methane_share"
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Air-pollution deaths per tonne, as a share of the default",
+      "format": "percent",
+      "formula": "@climate.us_animal_farming_air_pollution_weight"
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Other deaths per tonne",
+      "format": "small",
+      "formula": "0"
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Extra tonnes per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "tCO2e / $"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Extra emissions, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The shared climate bridge (docs/normalization.md 2.16): the extra tonnes valued by the heat deaths and air pollution they cause, in this model's unit."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_chicken + ced_chicken_2026 + ced_from_uov + ced_from_tco2e"
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "sad"
+    },
+    "species": [
+      "chicken"
+    ]
+  }
+}

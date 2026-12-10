@@ -12,7 +12,7 @@ const walk = (d: string): string[] => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") ? [p] : [];
 });
 
-const POOLS = ["brazil_school_meals", "us_institutional_meals", "tesco_shrimp_stunning", "us_cage_free_pledges"];
+const POOLS = ["brazil_school_meals", "us_institutional_meals", "tesco_shrimp_stunning", "us_cage_free_pledges", "england_cage_ban"];
 // The group each model's rows must read: model id -> pool -> the group's key. An import with no share row of its
 // own reads it in our view only (`published` 1 keeps the evaluator's view as published).
 const READERS: Record<string, Record<string, string>> = {
@@ -28,6 +28,10 @@ const READERS: Record<string, Record<string, string>> = {
   "the-humane-league": { us_cage_free_pledges: "the_humane_league" },
   "the-humane-league-charityevals-corporate-campaigns": { us_cage_free_pledges: "the_humane_league" },
   "the-humane-league-charityevals-other-programmes": { us_cage_free_pledges: "the_humane_league" },
+  "the-humane-league-charityevals-owa-grants": { england_cage_ban: "the_humane_league" },
+  "compassion-in-world-farming-charityevals-policy": { england_cage_ban: "compassion_in_world_farming" },
+  "animal-equality-charityevals": { us_cage_free_pledges: "animal_equality" },
+  "animal-equality-charityevals-policy": { england_cage_ban: "animal_equality" },
 };
 
 const facts = read(join(root, "facts/coalition_credit.json")).rows as { id: string; value: { low: number; best: number; high: number } }[];
