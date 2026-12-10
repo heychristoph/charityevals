@@ -2,7 +2,7 @@
 
 Result: 0.3576 ced/$ = 0.002116 years of healthy life per $1,000 (range 0 - 0.01704, 18% of draws at or below zero, as audit-model prints them), unchanged by the fix. Composition at the defaults, recomputed from the rows (ced_* over ced_per_donor_dollar 0.35760): tonnes 50.7%, health 17.8%, animals 21.7% (fish 6.7%, chickens 11.2%, pigs 3.8%), species on freed land 9.8%.
 Verdict: pass
-Model-sha: ac0b9fe6f90d9a31d35f954e7a3cd41ba399e96adec00bf36958ddb1ad53e36d
+Model-sha: e587ca4431f0efbd57c4e3a0da221d87e2a15a3ef1705b6ea2b35f4f62e9d4b7
 Rules: 0.11.1
 Scope: the findings of round 11 and the text-only changes made for them (`git diff 38123601..df130819` on the model and write-up: summary, two explainers, the species-split gap note, the four route shares and notes, the write-up route table and species-split bullet); each typed share and composition word recomputed from the rows.
 Preflight: `npx tsx scripts/preflight.ts ai-diet-coach-charityevals`: passes; the only line is low 'simulation out of date' (restamped at the build), which main shows too. audit-model: result as in round 11, one low finding (spread), pre-existing.
@@ -27,3 +27,5 @@ No new high or medium from the fix: no row value or formula changed (sha differs
 
 ## Drivers
 As in round 11: `species_existence_value`, `missing_data_discount`, `tail_years`, `evidence_adj`, `rel_reduction_3m`. Nothing numeric changed.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.002116 → 0.01298 (+5.1e+2%), 5 rows changed, against 9fde95c3.

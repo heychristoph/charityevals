@@ -1,7 +1,7 @@
 # Audit: allfed-charityevals, round 11 (scoped verification: staff-alumni animal harm from unweighted future years)
 Result: 9.232 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 0.4609-81.67 as audit-model prints it). Verdict: pass.
 Verdict: pass (0 high, 0 medium)
-Model-sha: d1c5e366e8bdc960386191c7dfcedf52f977caac133ec1ebe79e5c4038312bf1
+Model-sha: 13d8cb0ffafc1b752f6eb39fd4ea0265627b13d02247d59a0b6887cde0a37c1c
 Rules: 0.12.4
 Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
 Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
@@ -15,3 +15,5 @@ Checks:
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | 1 | low | presentation | generated | Stale simulation. | preflight | Run npx tsx scripts/summaries.ts. | none |
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.

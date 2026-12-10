@@ -2,7 +2,7 @@
 
 Result: 0.01018 ced/$ = 6.025e-5 years of healthy life per 1,000 dollars (range 0 - 0.001034, 74% of draws at or below zero). Unchanged by the fix (text and route shares only).
 Verdict: pass
-Model-sha: 7cff7c76ab8bd9984613cd12fb4ea87d021a7d7d852b09de96703af2908c70a8
+Model-sha: 7f1b3695f2b784fe31041d3972e07741912cec7d6fce25050b89d2c5b9f6f465
 Rules: 0.11.1
 Scope: the fix of df130819 (summary, the write-up composition sentence, route shares and notes, gaps notes, the explainers of `sads_per_meal` and `meal_mix_vs_reference`); every typed number and share recomputed from the engine rows (`ced_*`, `ced_from_tco2e` 0.004061, `ced_from_daly` 0.002270, `ced_from_existence` 0.000742, total 0.010182). Preflight: passes (no blocking line, as on main).
 Previous round: round 8. Finding 1 (medium, composition): resolved. Computed shares: tonnes 39.9%, animals 30.5%, eaters' health 22.3%, species 7.3%; the summary and write-up now say "about two fifths, about three tenths, about a fifth, about a fourteenth", which match, and the closing "weight of an animal matters most" is gone. Finding 2 (medium, the animals route note and share): resolved; note "0.090 SADs ... about 0.003 ... 30%" and `share` 0.30 match (0.00310 of 0.01018). Other shares restated to match: tonnes 0.40, health 0.22, species 0.07 (notes agree). Findings 3 and 4 (low): resolved; the hen-year note says 7.8 SADs (about 38 ced) against about 18 ced (the emissions' ced fall with the slider; 2.5 kg about 9 ced), "a small gain".
@@ -20,3 +20,5 @@ Previous round: round 8. Finding 1 (medium, composition): resolved. Computed sha
 
 ## Drivers
 Unchanged: `share_reached`, `answer_vs_intervention`, `mobiliser_share`, `win_years_counted`, the species' value.
+
+Re-stamped (10 Dec 2026), rule ecosystem-earth-systems: Species value default 400 → 20,000 healthy years (owner, 10 Dec 2026; rules 0.16.0): summary and write-up composition recomputed; no row or value of the model changed. Mechanical: headline 0.00006025 → 0.0002894 (+3.8e+2%), 5 rows changed, against 9fde95c3.
