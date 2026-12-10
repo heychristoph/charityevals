@@ -90,6 +90,8 @@ const BY_ID: Record<string, Rule> = {
   "evidence-action-deworm-the-world-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
   "sightsavers-deworming-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
   "unlimit-health-deworming-sogive-2022": M("the treatments are counted, and the effect is from randomised trials of school-based deworming."),
+  // Giving Green
+  "tradewater-giving-green": T("the gas destroyed is weighed for each verified destruction event, but whether and how fast it would have leaked is the offset protocol's default rate (25% a year for stockpiles), not measured, and the cost per tonne is the sale price, not Tradewater's costs."),
   // GiveWell exceptions to the rules below
   "alima-primary-healthcare-malnutrition": T("primary health care and malnutrition treatment: the deaths either averts rest on judgment and case series, not on trials against no treatment."),
   "iodine-global-network-givewell": T("a model of salt iodization generally: the cost per person, coverage and the organisation's chance of making a difference are GiveWell's judgments, with no count of the people whose salt or iodine status IGN's support changed."),
