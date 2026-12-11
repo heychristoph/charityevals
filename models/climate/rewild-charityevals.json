@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "rewild",
   "owner": "charityevals",
-  "summary": "Re:wild funds and works with local partners, Indigenous peoples and governments to protect land and threatened species: it buys land (Guafo Island in Chile in 2025), helps Indigenous territories and protected areas win legal recognition, supports the management of protected areas and Indigenous lands, and funds recovery work for about 260 threatened species. We model all of its programme spending ($74.8 million in the year to June 2025, with $7.5 million of land bought), set against the recognitions, purchases and species work of 2024 and 2025, in five branches; it comes to about {{result}} years of healthy life per $1,000. Nearly all of it is species kept from extinction, counted for their own sake at a value the reader sets: about three quarters through the forest the recognitions, management support and purchases keep (species per hectare), a quarter through the threatened species its recovery programmes work on, each counted by the change in its chance of extinction, for good. Every branch takes the missing-data discount, since Re:wild measures neither forest loss avoided nor extinction risk changed; the biggest uncertainties are how much a year of species support and of management support does, and the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "Re:wild funds and works with local partners, Indigenous peoples and governments to protect land and threatened species: it buys land (Guafo Island in Chile in 2025), helps Indigenous territories and protected areas win legal recognition, supports the management of protected areas and Indigenous lands, and funds recovery work for about 260 threatened species. We model all of its programme spending ($74.8 million in the year to June 2025, with $7.5 million of land bought), set against the recognitions, purchases and species work of 2024 and 2025, in five branches; it comes to about {{result}} years of healthy life per $1,000. Nearly all of it is species kept from extinction, counted for their own sake at a value the reader sets: about four fifths through the forest the recognitions, management support and purchases keep (species per hectare), a fifth through the threatened species its recovery programmes work on, each counted by the change in its chance of extinction, lasting in full only where a threat is removed for good. Every branch takes the missing-data discount, since Re:wild measures neither forest loss avoided nor extinction risk changed; the biggest uncertainties are how much a year of species support and of management support does, and the result is mostly uncertainty (plausible range {{range}}).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Re:wild",
@@ -211,7 +211,7 @@
         "retrieved": "2026-12-11",
         "note": "With the 2024 impact report, the two calendar years whose designations, recognitions and purchases are counted."
       },
-      "explainer": "Designations, recognitions and purchases are lumpy, so two years of them (the 2024 and 2025 impact reports, and the Form 990 for the year to June 2025) are set against two years of spending and divided by two. The species and management branches are yearly flows of ongoing work and use the latest year's counts, not divided.",
+      "explainer": "Designations, recognitions and purchases are lumpy, so two years of them (the 2024 and 2025 impact reports, and the Form 990 for the year to June 2025) are set against two years of spending and divided by two. The species branch is a yearly flow of ongoing work and uses the mean of the two years' portfolios; management support spreads the average year's money over the area reported in 2025.",
       "unit": "years"
     },
     {
@@ -293,7 +293,7 @@
         "quote": "HAITI: SECURED LEASING RIGHTS FOR 210 HECTARES OF PRIMARY FOREST IN THE BOIS PANGNOL CORRIDOR.",
         "retrieved": "2026-12-11"
       },
-      "explainer": "Some of the last primary forest of Haiti's Massif de la Hotte, home to many of the island's Critically Endangered frogs; counted by its hectares, not by named species, so no species counts twice.",
+      "explainer": "Some of the last primary forest of Haiti's Massif de la Hotte, home to many of the island's Critically Endangered frogs; counted by its hectares, not by named species. Re:wild's 2025 report gives its 17 portfolio amphibians by count only, so whether Haitian frogs are among them is not known; if they are, their species on these 210 hectares count on both paths, under 0.1% of the result.",
       "unit": "ha",
       "drawn_with": "acqt_para_ha"
     },
@@ -522,7 +522,7 @@
         "high": 8000000
       },
       "kind": "judgment",
-      "explainer": "One path per species and place (docs/normalization.md 2.28): the protected areas where the species branch's named and portfolio species are the main work (Ujung Kulon for the Javan rhino, Mindoro's tamaraw range, lemur forests in Madagascar, Vietnam's Annamite parks, Caribbean islets) are taken out of the hectares here. Our judgment 2 million hectares (0.5-8 million), from a few hundred sites of a few thousand to a hundred thousand hectares each.",
+      "explainer": "One path per species and place (docs/normalization.md 2.28): the protected areas where the species branch's named and portfolio species are the main work (Ujung Kulon for the Javan rhino, Mindoro's tamaraw range, lemur forests in Madagascar, Vietnam's Annamite parks, Caribbean islets) are taken out of the hectares counted here, with their share of the management money (the intensity is computed over all managed land). Our judgment 2 million hectares (0.5-8 million), from a few hundred sites of a few thousand to a hundred thousand hectares each. They are taken at the average cost a hectare; small threatened sites cost more, so their true share of the money is somewhat larger (at 8 million hectares the result is about 3% lower).",
       "unit": "ha"
     },
     {
@@ -531,7 +531,7 @@
       "label": "Managed land counted by its hectares",
       "format": "integer",
       "formula": "mgt_ha_reported * mgt_land_share - mgt_species_sites_ha",
-      "explainer": "About {{row:mgt_ha}} hectares.",
+      "explainer": "About {{row:mgt_ha}} hectares: the managed land, less the species branch's sites.",
       "unit": "ha"
     },
     {
@@ -552,7 +552,7 @@
       "id": "mgt_cost_per_ha_year",
       "domain": "positive",
       "section": "reach",
-      "label": "Cost a year of effective management of a hectare of protected land in the tropics",
+      "label": "Cost a year of taking a hectare of protected land in the tropics from under-funded to effectively managed",
       "format": "usd",
       "value": {
         "low": 1.5,
@@ -560,15 +560,23 @@
         "high": 15
       },
       "kind": "judgment",
-      "explainer": "What it costs to manage a protected area well enough to get the protection effect of the shared figure below. Reference class: protected-area budgets in developing countries run at about one to a few dollars a hectare a year and are judged under-funded by about as much again (James, Green & Paine 1999; Bruner, Gullison & Balmford 2004, BioScience); large remote areas cost less a hectare, small threatened ones far more. Our judgment $5 (1.5-15)."
+      "explainer": "What it costs a year to take a hectare from an under-funded protected area to an effectively managed one: the step the shared improved-management weight (@climate.improved_management_weight) measures, so the gap between actual and needed budgets, not a whole budget. James, Green & Paine (1999) put developing countries' protected-area budgets at 30% of need; in 2025 dollars the shortfall a hectare is about $1.85 in South America, $4.4 in Africa, $5.1 in Central America, $6.3 in South-East Asia, $40 in the Caribbean and $7.2 across developing countries (1996 figures ×2.05 for US prices). Bruner, Gullison & Balmford (2004) put the shortfall for all existing areas somewhat lower. Re:wild's managed land is mostly large Amazonian Indigenous lands and protected areas, at the low end, with Central American, African, Asian and island sites well above it. Our judgment $5 (1.5-15).",
+      "source": {
+        "title": "James, Green & Paine 1999, A Global Review of Protected Area Budgets and Staff, WCMC Biodiversity Series No. 10 (World Conservation Monitoring Centre)",
+        "url": "https://library.dbca.wa.gov.au/FullTextFiles/061850.pdf",
+        "page": "Executive summary; section 4.3 and Table 3 (budgets, shortfall and projected cost in 1996 US$ per km²)",
+        "quote": "This corresponds to an additional $353 per km² in expenditure, bringing mean developing country protected area budgets up to $526 km². This implies that protected area budgets are only 30% adequate, given their mean protected area budget of $157 km²",
+        "retrieved": "2026-12-11",
+        "note": "Table 3, actual budget / shortfall / projected cost in 1996 US$ per km²: South America 100 / 90 / 190; Mexico 52 / 234 / 286; Africa 114 / 215 / 329; South-East Asia 433 / 309 / 742; Central America 559 / 250 / 809; Caribbean 1,043 / 1,949 / 2,992; all developing countries 157 / 353 / 510. In 2025 dollars (US CPI-U 1996 annual average 156.9, BLS, to 2025, @cpi.usa_2025 chained: ×2.05) the shortfall a hectare is South America $1.85, Africa $4.41, Central America $5.13, South-East Asia $6.34, the Caribbean $40, all developing countries $7.24. Bruner, Gullison & Balmford 2004 (BioScience 54:1119, https://doi.org/10.1641/0006-3568(2004)054[1119:FCASOM]2.0.CO;2) find later studies 'converge on a funding shortfall of $1 billion to $1.7 billion per year to manage all existing areas' in developing countries, against James et al.'s $1.9 billion for the regions with data ($2.7 billion with WCMC's estimates for East Asia and the former USSR)."
+      }
     },
     {
       "id": "mgt_intensity",
       "section": "reach",
       "label": "Re:wild's spending as a share of what full improved management of the hectares would cost",
       "format": "percent",
-      "formula": "(program_expenses + land_purchased_2025) * average_spend_vs_year * mgt_spend_share / mgt_ha / mgt_cost_per_ha_year",
-      "explainer": "Re:wild's management money spread over the area it reports, over the cost of managing it well: about {{row:mgt_intensity}} of full improved management. Turns a very large area thinly supported into the hectares fully managed that the same money buys."
+      "formula": "(program_expenses + land_purchased_2025) * average_spend_vs_year * mgt_spend_share / (mgt_ha_reported * mgt_land_share) / mgt_cost_per_ha_year",
+      "explainer": "Re:wild's management money spread over all the land it reports supporting, species sites included, over the cost of managing it well: about {{row:mgt_intensity}} of full improved management. Turns a very large area thinly supported into the hectares fully managed that the same money buys; only the hectares outside the species sites (mgt_ha) are then counted, so the species sites' share of the money is not counted twice."
     },
     {
       "id": "hectares_protected",
@@ -585,7 +593,7 @@
       "label": "Livelihoods: people whose income changes",
       "format": "integer",
       "formula": "0",
-      "explainer": "0: Re:wild reports the people in the territories it funds (56,405 reached by the Fondo Territorial Mesoamericano in 2025) but no income change; tenure security and fire brigades may raise incomes, and a protected area can restrict use. In the branches' effects not modelled."
+      "explainer": "0: Re:wild reports the people in the territories it funds (56,405 reached by the Fondo Territorial Mesoamericano in 2025) but no income change; the pay of rangers, fire brigades and territorial funds to their households is in the managed land's effects not modelled (mgt_unmodelled_benefits_adj), and a protected area can restrict use (each branch's effects not modelled)."
     },
     {
       "id": "health_people",
@@ -786,7 +794,7 @@
         "high": 0.006
       },
       "kind": "judgment",
-      "explainer": "Untitled Amazonian community land in Peru lost about 0.25% a year before titling (Blackman et al. 2017's Peruvian communities; the titled controls of a trial in Loreto lost about as much); the Chaco's dry forests lose forest faster to soy and cattle, Colombia's and Ecuador's Amazon territories less. Our judgment 0.3% a year (0.1-0.6%). The Instituto del Bien Común's projection for Medio Putumayo Algodón (about 46,000 hectares of clearing avoided in 20 years, 0.8% a year of its area) is above the range."
+      "explainer": "Untitled Amazonian community land in Peru lost about 0.25% a year before titling (Blackman et al. 2017's Peruvian communities; the titled controls of a trial in Loreto lost about as much); the Chaco's dry forests lose forest faster to soy and cattle, Colombia's and Ecuador's Amazon territories less. Our judgment 0.3% a year (0.1-0.6%). A high-end anchor for a single area: the proponents' projection for Medio Putumayo Algodón, 'podría evitar la deforestación de aproximadamente 45.966 hectáreas de bosque primario en los próximos 20 años' on 283,595 hectares (Actualidad Ambiental, 6 June 2025), about 0.8% a year, above the range as a proponent's projection for one area beside the base rates for Indigenous territories."
     },
     {
       "id": "des_at_risk_ha_per_year",
@@ -1208,7 +1216,7 @@
       "label": "Chance a Critically Endangered species goes extinct within 100 years",
       "format": "percent",
       "formula": "@nature.extinction_chance_100y_cr",
-      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor)."
+      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor) where the threat is removed for good, and in part where the work must go on (sp_ongoing_horizon_factor)."
     },
     {
       "id": "sp_chance_en",
@@ -1232,7 +1240,7 @@
       "label": "A threat removed for good: change in a species' eventual extinction chance over its change within 100 years",
       "format": "multiple",
       "formula": "@nature.extinction_change_lasting_vs_100y",
-      "explainer": "The shared factor (facts: nature.extinction_change_lasting_vs_100y; docs/normalization.md 2.28): the chances above stop at 100 years, but an island kept free goes on lowering its species' risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by {{row:sp_horizon_factor}} (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable). Fixed: shared fact only; don't edit."
+      "explainer": "The shared factor (facts: nature.extinction_change_lasting_vs_100y; docs/normalization.md 2.28): the chances above stop at 100 years, but a threat removed for good (an island population kept free of its predators) goes on lowering its species' risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies a lasting 100-year change by {{row:sp_horizon_factor}} (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable). Here it applies in full only to the two named species given a secure population (sp_named_lasting_raw); work whose threat stays (poaching, fishing, the portfolio's recovery programmes) gets it only for the share of its cut that outlasts its funding (sp_lasting_share). Fixed: shared fact only; don't edit."
     },
     {
       "id": "sp_rhino_risk_removed",
@@ -1309,7 +1317,7 @@
         "high": 0.02
       },
       "kind": "judgment",
-      "explainer": "Invasive green iguanas, which outbreed and hybridise with it, are its main threat. A population reintroduced to Anguilla's Prickly Pear Cays, free of green iguanas, has grown more than ten-fold to over 300; Re:wild funds the work and the regional exchange on reintroduction and invasive species. A secure island population is a lasting cut in its risk; Re:wild's year is one year of a longer programme. Our judgment 0.5% (0.1-2%).",
+      "explainer": "Invasive green iguanas, which outbreed and hybridise with it, are its main threat. A population reintroduced to Anguilla's Prickly Pear Cays, free of green iguanas, has grown more than ten-fold to over 300; Re:wild funds the work and the regional exchange on reintroduction and invasive species. A secure island population is a lasting cut in its risk; Re:wild's year is one year of a longer programme. Our judgment 0.5% (0.1-2%). Counted as a lasting removal (sp_named_lasting_raw).",
       "source": {
         "title": "Re:wild, Impact Report 2025",
         "url": "https://www.rewild.org/uploads/Rewild-Impact-Report-2025.pdf",
@@ -1351,7 +1359,7 @@
         "high": 0.04
       },
       "kind": "judgment",
-      "explainer": "A snake of the Anguilla Bank, threatened by mongooses, cats and habitat loss. In the year to June 2025 Re:wild and partners moved over a dozen to Fountain National Park, a 'mainland island' kept free of invasive predators: a second, secure population is a lasting cut in its risk. Our judgment 1% (0.2-4%).",
+      "explainer": "A snake of the Anguilla Bank, threatened by mongooses, cats and habitat loss. In the year to June 2025 Re:wild and partners moved over a dozen to Fountain National Park, a 'mainland island' kept free of invasive predators: a second, secure population is a lasting cut in its risk. Our judgment 1% (0.2-4%). Counted as a lasting removal (sp_named_lasting_raw).",
       "source": {
         "title": "Re:wild, Form 990 for the year ended June 30, 2025 (public disclosure copy)",
         "url": "https://www.rewild.org/uploads/2026/04/Rewild-Form-990-2025.06.30-PUBLIC-DISCLOSURE.pdf",
@@ -1384,10 +1392,19 @@
     {
       "id": "sp_named_raw",
       "section": "effect",
-      "label": "Named species: species-equivalents a year within 100 years (before adjustments)",
+      "label": "Named species whose threat stays: species-equivalents a year within 100 years (before adjustments)",
       "format": "small",
-      "formula": "sp_chance_cr * (sp_rhino_risk_removed + sp_tamaraw_risk_removed + sp_gorilla_risk_removed + sp_iguana_risk_removed + sp_turtle_risk_removed) + sp_chance_en * (sp_racer_risk_removed + sp_shark_risk_removed)",
-      "explainer": "Each named species' Red List category's chance of extinction within 100 years × the share the year's work removes, summed: about {{row:sp_named_raw}}.",
+      "formula": "sp_chance_cr * (sp_rhino_risk_removed + sp_tamaraw_risk_removed + sp_gorilla_risk_removed + sp_turtle_risk_removed) + sp_chance_en * sp_shark_risk_removed",
+      "explainer": "The Javan rhino, tamaraw, Grauer's gorilla, Bourret's box turtle and leopard shark, whose threats (poaching, the pet trade, fishing) stay and need the work to go on: each one's Red List category's chance of extinction within 100 years × the share the year's work removes, summed: about {{row:sp_named_raw}}. A breeding colony is counted here, as it needs keeping; the share of such cuts that lasts is sp_lasting_share.",
+      "unit": "species"
+    },
+    {
+      "id": "sp_named_lasting_raw",
+      "section": "effect",
+      "label": "Named species given a secure population for good: species-equivalents a year within 100 years (before adjustments)",
+      "format": "small",
+      "formula": "sp_chance_cr * sp_iguana_risk_removed + sp_chance_en * sp_racer_risk_removed",
+      "explainer": "The Lesser Antillean iguana's population on the Prickly Pear Cays, free of green iguanas, and the Anguilla Bank racer's second population in a park kept free of invasive predators: threats removed for good (docs/normalization.md 2.28's direct-species bullet), so the lasting factor applies in full. About {{row:sp_named_lasting_raw}}.",
       "unit": "species"
     },
     {
@@ -1429,7 +1446,7 @@
       "id": "sp_port_species",
       "domain": "positive",
       "section": "reach",
-      "label": "Species Re:wild and partners actively conserve (2025)",
+      "label": "Species Re:wild and partners actively conserve (2025 report)",
       "format": "integer",
       "value": 261,
       "kind": "observed",
@@ -1442,6 +1459,35 @@
         "note": "101 directly engaged, 160 supported through partners and funds (primates, lemurs, turtles and tortoises, amphibians, sharks and rays, freshwater fish and others: 94 mammals, 37 birds, 30 reptiles, 25 freshwater fish, 19 tortoises and turtles, 17 amphibians, 17 invertebrates, 10 sharks and rays, 8 plants)."
       },
       "explainer": "The species of the Species Recovery strategy, which the Wildlife programme ($28.7 million in the year to June 2025) mostly pays for: 101 with Re:wild's staff directly engaged and 160 supported through partners and hosted funds (the Primate Action Fund, Turtle Conservation Fund, Lemur Conservation Action Fund, Shark Conservation Fund, Species Reintroduction Fund and the Fonseca fund's grants)."
+    },
+    {
+      "id": "sp_port_species_2024",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Species Re:wild and partners actively conserve (2024 report)",
+      "format": "integer",
+      "value": 232,
+      "kind": "observed",
+      "source": {
+        "title": "Re:wild, Impact Report 2024",
+        "url": "https://www.rewild.org/uploads/2025/10/Rewild-Impact-Report-2024.pdf",
+        "page": "p. 14 (Wildlife We Conserve)",
+        "quote": "Re:wild and partners are actively conserving over 200 species 232 Species Active",
+        "retrieved": "2026-12-11",
+        "note": "The chart gives 276 in all: 95 directly engaged, 137 supporting conservation, 44 legacy; 232 active (95 + 137)."
+      },
+      "explainer": "The active species of 2024: 95 directly engaged and 137 supported, against 101 and 160 in 2025.",
+      "unit": "species",
+      "drawn_with": "sp_port_species"
+    },
+    {
+      "id": "sp_port_species_mean",
+      "section": "reach",
+      "label": "Portfolio species, mean of 2024 and 2025",
+      "format": "number",
+      "formula": "(sp_port_species + sp_port_species_2024) / sp_window_years",
+      "explainer": "The species work is a yearly flow set against average spending over the two fiscal years (Convention 11), so it uses the mean of the two years' portfolios: about {{row:sp_port_species_mean}}. The 2025 report's threatened shares are applied to it.",
+      "unit": "species"
     },
     {
       "id": "sp_port_threatened_share",
@@ -1498,7 +1544,7 @@
       "section": "reach",
       "label": "Portfolio species counted as a group: Critically Endangered",
       "format": "number",
-      "formula": "sp_port_species * sp_port_highly_share * sp_port_cr_share - sp_named_n_cr",
+      "formula": "sp_port_species_mean * sp_port_highly_share * sp_port_cr_share - sp_named_n_cr",
       "explainer": "Less the named species. About {{row:sp_port_n_cr}}."
     },
     {
@@ -1506,7 +1552,7 @@
       "section": "reach",
       "label": "Portfolio species counted as a group: Endangered",
       "format": "number",
-      "formula": "sp_port_species * sp_port_highly_share * (1 - sp_port_cr_share) - sp_named_n_en",
+      "formula": "sp_port_species_mean * sp_port_highly_share * (1 - sp_port_cr_share) - sp_named_n_en",
       "explainer": "Less the named species. About {{row:sp_port_n_en}}."
     },
     {
@@ -1514,7 +1560,7 @@
       "section": "reach",
       "label": "Portfolio species counted as a group: Vulnerable",
       "format": "number",
-      "formula": "sp_port_species * (sp_port_threatened_share - sp_port_highly_share)",
+      "formula": "sp_port_species_mean * (sp_port_threatened_share - sp_port_highly_share)",
       "explainer": "About {{row:sp_port_n_vu}}. Near Threatened, Least Concern and Data Deficient species are left out (effects not modelled)."
     },
     {
@@ -1523,7 +1569,7 @@
       "label": "Portfolio: share of a species' 100-year extinction chance a sustained recovery programme removes",
       "format": "percent",
       "formula": "@nature.recovery_programme_cut",
-      "explainer": "The shared judgment (facts: nature.recovery_programme_cut): {{row:sp_programme_cut}} of a threatened species' chance of extinction, for the whole of a programme by everyone behind it. Anchor: Bolam et al. (2021, Conservation Letters) estimate that conservation action prevented 21-32 bird and 7-16 mammal extinctions in 1993-2020, and that extinction rates would have been 2.9-4.2 times higher without it: for the species that got sustained action, roughly two thirds of their risk removed. Re:wild's portfolio species get less than those flagship programmes on average, and plants, fish and invertebrates have thinner programmes. Re:wild's part of the programme is the species branch's attribution share."
+      "explainer": "The shared judgment (facts: nature.recovery_programme_cut): {{row:sp_programme_cut}} of a threatened species' shared 100-year chance of extinction, which already holds the average conservation attention species in its category get, removed by a sustained programme beyond that average, for the whole programme by everyone behind it. Anchor: Bolam et al. (2021, Conservation Letters) find conservation prevented 21-32 bird and 7-16 mammal extinctions since 1993, and extinction rates would have been 2.9-4.2 times greater without conservation action: about two thirds to three quarters of the no-action extinctions prevented. That is all action against none, so on the shared (average-attention) base it is an upper bound. Re:wild's portfolio species get less than those flagship programmes on average, and plants, fish and invertebrates have thinner programmes. Re:wild's part of the programme is the species branch's attribution share."
     },
     {
       "id": "sp_programme_years",
@@ -1531,7 +1577,7 @@
       "label": "Portfolio: years of support such a programme takes",
       "format": "number",
       "formula": "@nature.recovery_programme_years",
-      "explainer": "The shared judgment (facts: nature.recovery_programme_years): the years of sustained work the cut above needs, so that a year's support counts its share. Anchors: Bolam et al.'s window is 27 years; Red List recoveries typically follow two to four decades of work.",
+      "explainer": "The shared judgment (facts: nature.recovery_programme_years): the years of sustained work the cut above needs, so that a year's support counts its share. Anchors: Bolam et al.'s window is 27 years; the birds Butchart et al. (2006) count as saved include programmes begun in the 1970s and 1980s still needed in 2005.",
       "unit": "years"
     },
     {
@@ -1544,12 +1590,42 @@
       "unit": "species"
     },
     {
+      "id": "sp_lasting_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Ongoing species work: share of its cut that outlasts its funding",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Bolam et al. 2021, How many bird and mammal extinctions has recent conservation action prevented? Conservation Letters 14:e12762 (gold open access, CC BY)",
+        "url": "https://doi.org/10.1111/conl.12762",
+        "page": "Abstract",
+        "quote": "We found that conservation prevented 21–32 bird and 7–16 mammal extinctions since 1993, and 9–18 bird and 2–7 mammal extinctions since 2010. Many remain highly threatened, and may still become extinct in the near future.",
+        "retrieved": "2026-12-11",
+        "note": "Also Butchart, Stattersfield & Collar 2006 (Oryx 40:266, https://doi.org/10.1017/S0030605306000950, p. 275) on the 16 bird species whose extinction programmes prevented in 1994-2004: 'Many of the other species still have very small populations and are reliant on continued conservation efforts to sustain or increase their current population'; the Bali starling 'maintains a population in the wild solely through the continued release of captive-bred birds'."
+      },
+      "explainer": "Recovery programmes for species whose threats stay (poaching, the trade, fishing, disease) cut the chance of extinction while they run; only part of the cut lasts once the money stops: a second secure population, a breeding colony kept, a downlisting held, a habit of protection the partners keep up. The rest needs the work to go on, which later funders pay for and the model doesn't count. The species saved by conservation 'remain highly threatened, and may still become extinct' (Bolam et al. 2021), and most of the birds saved in 1994-2004 still relied on continued work (Butchart et al. 2006). Our judgment 30% (10-60%): ongoing work's 100-year change counts × (1 + this share × (the lasting factor − 1))."
+    },
+    {
+      "id": "sp_ongoing_horizon_factor",
+      "section": "effect",
+      "label": "Ongoing species work: factor for the part of its change that lasts",
+      "format": "multiple",
+      "formula": "1 + sp_lasting_share * (sp_horizon_factor - 1)",
+      "explainer": "The 100-year change counts once, and the share that outlasts the funding gets the rest of the lasting factor: about {{row:sp_ongoing_horizon_factor}}, against {{row:sp_horizon_factor}} for a threat removed for good."
+    },
+    {
       "id": "sp_species_raw",
       "section": "effect",
-      "label": "Direct-species path: species-equivalents a year for good (before adjustments)",
+      "label": "Direct-species path: species-equivalents a year (before adjustments)",
       "format": "small",
-      "formula": "(sp_named_raw + sp_port_raw) * sp_horizon_factor * (1 + $discount_rate) ^ -years_until_avoided",
-      "explainer": "The named species and the portfolio, made lasting by the shared factor and discounted for the wait: about {{row:sp_species_raw}} before Re:wild's share and the other adjustments.",
+      "formula": "(sp_named_lasting_raw * sp_horizon_factor + (sp_named_raw + sp_port_raw) * sp_ongoing_horizon_factor) * (1 + $discount_rate) ^ -years_until_avoided",
+      "explainer": "The two named species given a secure population, made lasting by the shared factor, plus the other named species and the portfolio, whose threats stay, with only the share of their cut that outlasts the funding made lasting; discounted for the wait: about {{row:sp_species_raw}} before Re:wild's share and the other adjustments.",
       "unit": "species"
     },
     {
@@ -1567,7 +1643,7 @@
       "label": "Species: species-extinction-equivalents kept a year (after adjustments)",
       "format": "small",
       "formula": "eco_intact_ha_kept * eco_species_per_intact_ha + sp_species_kept",
-      "explainer": "Species-extinction-equivalents kept a year: the habitat path (intact hectares kept × species per hectare) plus the direct-species path (sp_species_kept): named threatened species and the rest of the portfolio, each counted as the change the work makes in its chance of extinction, for good. One path per species and place: the species branch's sites are taken out of the managed hectares (mgt_species_sites_ha), and Haiti's and Guafo's species are counted by their hectares, not by name. About {{row:species_kept}}."
+      "explainer": "Species-extinction-equivalents kept a year: the habitat path (intact hectares kept × species per hectare) plus the direct-species path (sp_species_kept): named threatened species and the rest of the portfolio, each counted as the change the work makes in its chance of extinction, lasting in full where a threat is removed for good and in part where the work must go on. One path per species and place: the species branch's sites and their share of the management money are taken out of the managed hectares (mgt_species_sites_ha), and Haiti's and Guafo's species are counted by their hectares, not by name. About {{row:species_kept}}."
     },
     {
       "id": "existence_dalys",
@@ -2000,11 +2076,11 @@
       "format": "percent",
       "value": {
         "low": -0.2,
-        "best": 0.05,
+        "best": 0.08,
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Rangers' and fire brigades' work also cuts poaching and smoke, and community funds build local organisations; leakage lowers it. Our judgment +5% (−20% to +30%).",
+      "explainer": "Rangers' and fire brigades' work also cuts poaching and smoke, and community funds build local organisations; the pay of rangers, brigades and territorial funds (the 990 counts $11.5 million, 21% of the portfolio, to Indigenous and local communities) reaches poor households as income above what they'd otherwise earn (about +3 points); leakage lowers it. Our judgment +8% (−20% to +30%).",
       "side_effect": "added"
     },
     {
@@ -2045,7 +2121,7 @@
       "label": "Species: counterfactual",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: the share removed is counted against no programme at all (Bolam et al.'s counterfactual is no action), and others who would fund the same species without Re:wild are in the attribution share and the leverage row."
+      "explainer": "1: the shared chance of extinction already holds the average attention others give a species in its category (facts: nature.extinction_chance_100y_*), and the programme's cut (sp_programme_cut) is defined beyond it, so no further counterfactual cut is taken here. Others who would fund the same species without Re:wild are in the attribution share and the leverage row."
     },
     {
       "id": "sp_implementation_adj",
@@ -2499,7 +2575,7 @@
       "label": "How much the next dollar does compared with the average dollar so far",
       "format": "percent",
       "formula": "@next_dollar.rewild",
-      "explainer": "Re:wild's own figure (facts: next_dollar, docs/normalization.md 2.10): room × use × run = {{row:marginal_vs_past_average}}. The model's dollar is two years' spending over two years' recognitions, purchases and species work; the next dollar goes to the same kind of portfolio, but 2024-2025 held unusually large recognitions of Indigenous territories and Guafo's purchase. 1 in `published`: what the past average itself says.",
+      "explainer": "Re:wild's own figure (facts: next_dollar, docs/normalization.md 2.10): room × use × run = {{row:marginal_vs_past_average}}. The model's dollar is two years' spending over two years' recognitions, purchases and species work. 2024-2025 held unusually large recognitions of Indigenous territories and Guafo's purchase, about a third of the result, which the next dollar is taken to buy at half the rate; management support, species work and the other purchases are yearly flows it buys again in the same way (use 0.85). 1 in `published`: what the past average itself says.",
       "published": 1
     },
     {
@@ -2577,6 +2653,13 @@
       "note": "Where the money buys a designation the site counts, Re:wild's part is in that branch's credit with the mobiliser's share; money moved into others' programmes is not counted as moved money (no destination model). Raises the result."
     },
     {
+      "what": "Rangers', fire brigades' and territorial funds' pay reaches their households",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "The 990 counts $11.5 million (21% of the portfolio) to Indigenous and local communities, much of it as pay; the income above what households would otherwise earn is about +3 points of the managed land's effects not modelled (mgt_unmodelled_benefits_adj, +8%). Raises the result."
+    },
+    {
       "what": "Guardians' training, fellowships, youth careers and carbon-market safeguards; advocacy, films and media (Earth Alliance, Lonely Whale)",
       "handling": "catch-all",
       "share": 0.2,
@@ -2631,7 +2714,7 @@
         "species_kept"
       ],
       "note": "About two fifths of the result: the species, carbon, ecosystems and pandemic risk of the forest the management money keeps, at the shared effect of better management.",
-      "overlap": "Different land from the recognitions and purchases (land under management already protected or held), and the species branch's sites are taken out of its hectares."
+      "overlap": "Different land from the recognitions and purchases (land under management already protected or held), and the species branch's sites, with their share of the management money, are taken out of its hectares."
     },
     {
       "route": "Indigenous territories and protected areas win legal recognition with Re:wild's help, and less of their forest is cleared",
@@ -2682,14 +2765,16 @@
       "decision": "modelled",
       "rows": [
         "sp_named_raw",
+        "sp_named_lasting_raw",
         "sp_port_raw",
+        "sp_lasting_share",
         "sp_species_raw",
         "sp_credit",
         "sp_species_kept",
         "species_kept"
       ],
-      "note": "About a quarter of the result, almost all of it the portfolio counted by Red List category at a year's share of a sustained programme's cut; the seven named species (Javan rhino, tamaraw, Grauer's gorilla, Lesser Antillean iguana, Bourret's box turtle, Anguilla Bank racer, leopard shark) are about 2% of it.",
-      "overlap": "Counted by the direct-species path only: these species' sites are taken out of the managed hectares, and land bought is counted by hectares, not by named species."
+      "note": "About a fifth of the result, almost all of it the portfolio counted by Red List category at a year's share of a sustained programme's cut, lasting only in the share that outlasts the funding; the seven named species (Javan rhino, tamaraw, Grauer's gorilla, Lesser Antillean iguana, Bourret's box turtle, Anguilla Bank racer, leopard shark) are a small part of it, the iguana's and racer's secure populations counted as lasting.",
+      "overlap": "Counted by the direct-species path only: these species' sites and their share of the management money are taken out of the managed hectares, and land bought is counted by hectares, not by named species."
     },
     {
       "route": "Forest kept stores carbon",
@@ -2721,6 +2806,15 @@
       "share": 0.05,
       "decision": "catch-all",
       "note": "Counted in part through the recognitions' mobiliser's share; see gaps."
+    },
+    {
+      "route": "Rangers', fire brigades' and territorial funds' pay reaches their households",
+      "actor": "rangers, brigade members and Indigenous and community organisations Re:wild funds",
+      "outcome": "income for poor households",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "catch-all",
+      "note": "The 990 counts $11.5 million (21% of the portfolio) to Indigenous and local communities; the pay above what households would otherwise earn is in the managed land's effects not modelled (+3 points of its +8%)."
     },
     {
       "route": "Guardians' training, fellowships, youth careers and carbon-market safeguards; advocacy, films and media",
