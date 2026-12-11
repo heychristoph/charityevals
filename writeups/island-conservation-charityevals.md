@@ -51,11 +51,11 @@ Together, within 100 years: about {{row:flo_species}} species-equivalents on Flo
 
 **Adjustments.**
 
-- **What would have happened anyway:** {{row:counterfactual_adj}} of the eradications would never have happened without Island Conservation. The park and the governments wanted them, but few groups can plan and run them. Over centuries someone might have done the rest; for those, only the years they came sooner count, about {{row:sp_years_brought_forward}} years, worth a small part of a lasting change.
+- **What would have happened anyway:** {{row:counterfactual_adj}} of the eradications would never have happened without Island Conservation. The park and the governments wanted them. Island Conservation leads about a fifth of the rodent eradications on comparable islands outside New Zealand and Australia, by the global eradications database, so others could have done many of the islets. Very few groups have run an operation the size of Floreana's on an inhabited island. Over centuries someone might have done the rest; for those, only the years they came sooner count, about {{row:sp_years_brought_forward}} years, worth a small part of a lasting change.
 - **Credit:** {{row:attribution_share_shared}}, Island Conservation's share among the park, governments, co-executing foundations and funders.
 - **Leverage and funging:** {{row:leverage_funging_adj}}, as part of its money is government grants and fees that might have reached eradications through others.
 - **Missing data:** the site's discount, as the change in each species' risk is a judgment.
-- **The next dollar:** {{row:marginal_vs_past_average}}. The model divides five years of spending by everything those years achieved, and Floreana gives nearly all of it. The next projects (Sonsorol, Niulakita, Savana, Alto Velo, the Humboldt Current islands) are islets more like the Pacific ones, with fewer threatened species. Money is fairly tight: 2025 spending was above revenue, with a few months of spending in free reserves.
+- **The next dollar:** {{row:marginal_vs_past_average}}. The model divides five years of spending by everything those years achieved, and Floreana gives nearly all of it. So the projects of 2026 to 2028 are counted the same way, species by species at the shared chances, against what they cost. They are Alto Velo in the Dominican Republic, Savana in the US Virgin Islands, a seven-year German-funded project on 58 islands and islets in Palau, Samoa, Tonga and Wallis and Futuna, Sonsorol and Niulakita in the Pacific, and two penguin islets in Chile. Most of them are islets like the Pacific ones of 2021 to 2025, whose wildlife is mostly seabirds that are not threatened. Alto Velo is the exception: its two Critically Endangered lizards live nowhere else, and they give nearly all of the pipeline's count. Per dollar, the pipeline keeps a little over half as many species as the 2021-2025 average. Without Alto Velo it would be under a tenth. Money is fairly tight: 2025 spending was above revenue, with a few months of spending in free reserves.
 
 The model page's story shows the share of a threatened species each $1,000 keeps after all of these.
 
@@ -81,7 +81,7 @@ At the default value of a species, the species are essentially all of the result
 - **Floreana's outcome.** Rodents survived the 2023 baiting in one area, and cats were still being removed in 2025. If the island is reinvaded, most of the result goes.
 - **The unassessed invertebrates.** They are about a quarter of Floreana's count. No island checklist was read to say how many live only on Floreana, so the split is a judgment.
 - **How long the protection counts.** The shared chances of extinction stop at 100 years; the factor that makes them lasting is a judgment, from 1.2 to 4, and moves the result in proportion.
-- **The next dollar.** It rests on the accounts and on the next projects being smaller than Floreana; their feasibility studies, with the species at stake on each, would settle it.
+- **The next dollar.** It rests on the accounts and on a species count of the next projects, nearly all of it one islet's two lizards, whose taxonomy is disputed. Only one project's budget is public, so the others are costed at the average 2021-2025 islet.
 - **Credit.** No project budgets were found to split the credit among the partners.
 
 The result fits what others have found. Island eradications have benefited 236 native species, 107 of them highly threatened, across 251 eradications (Jones et al. 2016). The 107 islands where eradication would most help highly threatened vertebrates hold 151 populations of 80 Critically Endangered and Endangered species (Holmes et al. 2019), Floreana among them; at the shared chances, a typical one of those islands would count well under a tenth of a species-equivalent, and Floreana nearly one.
@@ -107,7 +107,13 @@ An independent audit (round 1, 11 December 2026) found two high, three medium an
 - The doubling of the shared chances of extinction is stated as measured for birds only, with a published cross-check.
 - Smaller changes: a land-snail study as the snails' reference class; Floreana's plants counted once per species at today's Red List categories; the mockingbird's later return discounted; the other species to be returned listed among the things not modelled.
 
-A scoped second round, checking these changes, is pending.
+A scoped second round (11 December 2026) confirmed these fixes and found one medium and three low findings, all addressed:
+
+- The next-dollar figure's "use" part was a judgment between two premises that gave very different values. It is now built from the 2026-2028 projects' threatened species per dollar against 2021-2025's, which puts it a little higher than before.
+- A species' lasting chance of extinction (the 100-year chance times the factor that makes it lasting) could pass 1 at the ends of the ranges. It is now capped at 1. This changes the range, not the central result.
+- The share of eradications no one else would have done is now set against a reference class: who led the rodent eradications on comparable islands since 2000, from the global eradications database.
+
+A third round, checking these changes, is pending.
 
 ### Sources
 
@@ -128,3 +134,8 @@ A scoped second round, checking these changes, is pending.
 - [Fondation Segré, eradication of remnant rodents on Floreana](https://www.fondationsegre.org/eradication-of-remnant-rodents-on-floreana-island-implementation-of-the-rapid-response-plan/)
 - [GBIF, IUCN Red List checklist](https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3)
 - [Database of Island Invasive Species Eradications](http://diise.islandconservation.org/)
+- [IKI, Restoring Pacific Islands for Nature and People: project description (Annex 2)](https://www.islandconservation.org/wp-content/uploads/2025/11/Annex-2-Project_Description.pdf)
+- [Island Conservation, Restoring Alto Velo Island](https://www.islandconservation.org/restoring-alto-velo-island-reviving-a-critical-island-ocean-connection/)
+- [Island Conservation, Restoring Savana Island](https://www.islandconservation.org/restoring-savana-island-a-haven-for-the-endangered-virgin-islands-tree-boa/)
+- [Island Conservation, Niulakita prepares for ecosystem restoration (2026)](https://www.islandconservation.org/protecting-niulakitas-future-tuvaluan-island-prepares-for-holistic-ecosystem-restoration/)
+- [Island Times, Palau leads restoration of Sonsorol's islands](https://islandtimes.org/palau-leads-restoration-to-revive-sonsorols-islands-and-enable-communities-to-return/)

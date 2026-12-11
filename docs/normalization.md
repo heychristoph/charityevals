@@ -2160,7 +2160,8 @@ biodiversity mainly for itself (round 2, 8 December 2026), so the default is not
   possibly extinct species, CR 0.30) × the share of that chance the work removes × the chance the work holds.
   The habitat path counts species lost with no time limit, so a threat removed for good is multiplied by
   `@nature.extinction_change_lasting_vs_100y` (2, 1.2 to 4, a judgment on Mooers et al. 2008's 500-year over
-  100-year chances), in a fixed row `sp_horizon_factor`; the model's own success and counterfactual rows are then
+  100-year chances), in a fixed row `sp_horizon_factor`; the lasting chance is capped at 1, min(1, p₁₀₀ × the factor), by
+  capping each `sp_chance_*` row at 1 ÷ the factor (audit of 11 December 2026, round 2); the model's own success and counterfactual rows are then
   judged over the same lasting horizon, and others' later work counts only the years it came sooner. One path
   per species: land whose species are counted directly has `hectares_protected` 0. First used by Island
   Conservation (template proposal 2026-12-11-conservation-direct-species-path).

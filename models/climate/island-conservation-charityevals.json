@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "island-conservation",
   "owner": "charityevals",
-  "summary": "Island Conservation removes invasive rats, mice and cats from islands so that threatened native species recover: from 2021 to 2025 it led or was technical lead on twelve eradications, Floreana in the Galápagos (17,125 hectares, dozens of threatened species, 2023) and eleven Pacific atolls and islets. We model all of its programme spending ($10.4 million in 2025, set against its 2021-2025 average) by counting the threatened species directly: for each species the work helps, its chance of extinction within 100 years by its Red List category (a shared figure) × the share of that chance the eradication removes × the chance the island stays free, made lasting by a shared factor so that a species kept counts as in the site's habitat path, at Island Conservation's share of the credit. No hectares are counted, so no species counts twice. The model is a past average: the next dollar goes to smaller islets than Floreana, so it is counted at Island Conservation's own next-dollar figure. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, nearly all of it Floreana's species, and it moves one for one with that value. The biggest uncertainties are how much of each species' extinction chance the eradication removes (a judgment anchored on McCreless et al. 2016), whether Floreana stays free of rodents after remnants were found, what share of the eradications no one else would have done, and Island Conservation's share of credit among the many partners; the model takes the missing-data discount, since no extinction outcome is measured. The rats' and mice's suffering from the poison is counted as a small harm.",
+  "summary": "Island Conservation removes invasive rats, mice and cats from islands so that threatened native species recover: from 2021 to 2025 it led or was technical lead on twelve eradications, Floreana in the Galápagos (17,125 hectares, dozens of threatened species, 2023) and eleven Pacific atolls and islets. We model all of its programme spending ($10.4 million in 2025, set against its 2021-2025 average) by counting the threatened species directly: for each species the work helps, its chance of extinction within 100 years by its Red List category (a shared figure) × the share of that chance the eradication removes × the chance the island stays free, made lasting by a shared factor so that a species kept counts as in the site's habitat path, at Island Conservation's share of the credit. No hectares are counted, so no species counts twice. The model is a past average: the next dollar goes to islets, most with fewer threatened species than Floreana, so it is counted at Island Conservation's own next-dollar figure, built from the threatened species of the 2026-2028 projects. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, nearly all of it Floreana's species, and it moves one for one with that value. The biggest uncertainties are how much of each species' extinction chance the eradication removes (a judgment anchored on McCreless et al. 2016), whether Floreana stays free of rodents after remnants were found, what share of the eradications no one else would have done, and Island Conservation's share of credit among the many partners; the model takes the missing-data discount, since no extinction outcome is measured. The rats' and mice's suffering from the poison is counted as a small harm.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Island Conservation",
@@ -631,24 +631,24 @@
       "section": "effect",
       "label": "Chance a Critically Endangered species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_cr",
-      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor)."
+      "formula": "min(@nature.extinction_chance_100y_cr, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor). Capped at 1 ÷ the lasting factor, so that the lasting chance (this × sp_horizon_factor) never passes 1: a species' eventual extinction chance can't exceed certainty (audit round 2, finding 2; docs/normalization.md 2.28). The cap binds only where a high chance meets a high factor, never at the defaults."
     },
     {
       "id": "sp_chance_en",
       "section": "effect",
       "label": "Chance an Endangered species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_en",
-      "explainer": "The shared figure (facts: nature.extinction_chance_100y_en)."
+      "formula": "min(@nature.extinction_chance_100y_en, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure (facts: nature.extinction_chance_100y_en), capped like the Critically Endangered chance so that × sp_horizon_factor it never passes 1."
     },
     {
       "id": "sp_chance_vu",
       "section": "effect",
       "label": "Chance a Vulnerable species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_vu",
-      "explainer": "The shared figure (facts: nature.extinction_chance_100y_vu)."
+      "formula": "min(@nature.extinction_chance_100y_vu, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure (facts: nature.extinction_chance_100y_vu), capped like the Critically Endangered chance so that × sp_horizon_factor it never passes 1."
     },
     {
       "id": "sp_horizon_factor",
@@ -656,7 +656,7 @@
       "label": "A threat removed for good: change in a species' eventual extinction chance over its change within 100 years",
       "format": "multiple",
       "formula": "@nature.extinction_change_lasting_vs_100y",
-      "explainer": "The shared factor (facts: nature.extinction_change_lasting_vs_100y; docs/normalization.md 2.28): the chances above stop at 100 years, but an island kept free goes on lowering its species' risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by {{row:sp_horizon_factor}} (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable). Fixed: shared fact only; don't edit."
+      "explainer": "The shared factor (facts: nature.extinction_change_lasting_vs_100y; docs/normalization.md 2.28): the chances above stop at 100 years, but an island kept free goes on lowering its species' risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by {{row:sp_horizon_factor}} (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable). The chances above are capped at 1 ÷ this factor, so the lasting chance is min(1, 100-year chance × factor). Fixed: shared fact only; don't edit."
     },
     {
       "id": "flo_petrel_risk_removed",
@@ -1338,7 +1338,15 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The share of the eradications that no one else would have carried out at all, over the long horizon the species are counted for: the Galápagos park and the Pacific governments wanted them, and other technical groups (New Zealand's Department of Conservation, BirdLife's Pacific partners, consultancies) lead some Pacific eradications; few groups plan and run large operations, and Floreana's took over a decade of Island Conservation's planning. Over centuries someone might well have done some of them, so this is lower than the share that wouldn't have happened in the next decade or two. Our judgment: 50% (25% to 80%). The rest would have been done later by others: the years they came sooner count in the effect section (sp_years_brought_forward, sp_later_credit), not here."
+      "explainer": "The share of the eradications that no one else would have carried out at all, over the long horizon the species are counted for. Reference class: of the 263 rodent eradications of 2000-2025 on islands of 1 to 20,000 hectares outside New Zealand and Australia in the Database of Island Invasive Species Eradications (its public map service, read 11 December 2026), the leading organisation is recorded for 185; Island Conservation led 36 (19%) and others 149 (81%): consultancies (Eco Oceania 25, Pacific Expeditions 6), conservation groups (Fauna & Flora International 12, Mexico's GECI 11, BirdLife's Pacific partners 9, the Seychelles' Island Conservation Society 13) and agencies (New Zealand's Department of Conservation 10 outside its own islands, US and French territorial services). So for a Pacific islet several groups could have done the work, and over centuries one of them well might: on its own the reference class points below 50% for the islets. Floreana, nine tenths of the result, is the other end: of the 14 rodent eradications recorded on islands over 1,000 hectares outside New Zealand and Australia, the only one on an island with more than 100 residents was a trial, and Floreana's took over a decade of Island Conservation's planning with the park; few groups plan and run such operations, so a larger share of it would not have happened. Our judgment: 50% (25% to 80%), weighted to Floreana. The rest would have been done later by others: the years they came sooner count in the effect section (sp_years_brought_forward, sp_later_credit), not here.",
+      "source": {
+        "title": "Database of Island Invasive Species Eradications (DIISE), public map service (layer View_DIISEMain_Oceans_New)",
+        "url": "https://diise.islandconservation.org/",
+        "page": "Home page; the map's feature service (layer View_DIISEMain_Oceans_New): records with Invasive_Type Rodent, eradication start 2000-2025, Corrected_Area_KM2 0.01-200, outside New Zealand and Australia, one operation per island and start year, by Contact_Organization",
+        "quote": "The Database of Island Invasive Species Eradications (DIISE) attempts to compile all historical and current invasive vertebrate eradication projects on islands.",
+        "retrieved": "2026-12-11",
+        "note": "Counted from the feature service behind the DIISE map (services5.arcgis.com/THnbz1rUGYwf6jIJ/.../View_DIISEMain_Oceans_New/FeatureServer/0), 2,164 records read 11 December 2026: 263 operations, organisation blank or unknown for 78, Island Conservation 36, others 149 (Island Conservation Society, the Seychelles group, counted as other). Islands of 10 km² and more outside New Zealand and Australia: 14 operations, Island Conservation 2, the only one on an island with more than 100 residents a trial. The database records one contact organisation, so partners' shares are not seen; a reference class for who can lead, not a measure of what would have happened."
+      }
     },
     {
       "id": "attribution_share_shared",
@@ -1581,7 +1589,7 @@
       "format": "percent",
       "formula": "@next_dollar.island_conservation",
       "published": 1,
-      "explainer": "Island Conservation's own figure (facts: next_dollar, docs/normalization.md 2.10): room 0.8 × use 0.5 × run 1.0 = {{row:marginal_vs_past_average}} (15% to 75%). The model's dollar is 2021-2025 spending over those years' twelve eradications, Floreana's among them; the next projects are smaller islets with fewer threatened species. 1 in `published`: what the past average itself says."
+      "explainer": "Island Conservation's own figure (facts: next_dollar, docs/normalization.md 2.10): room 0.8 × use 0.55 × run 1.0 = {{row:marginal_vs_past_average}} (13% to 95%). Use counts the threatened species of the 2026-2028 pipeline (Alto Velo, Savana, the IKI project's 58 Pacific islands and islets, Sonsorol, Niulakita, Huevos and Cachagua) at the shared chances, per dollar, against the 2021-2025 window's: 0.0057 against 0.0100 species-equivalents per $1M of programme spending. Nearly all the pipeline's are Alto Velo's two Critically Endangered lizards; the rest are islets like the window's eleven. 1 in `published`: what the past average itself says."
     },
     {
       "id": "dalys_per_donor_dollar",

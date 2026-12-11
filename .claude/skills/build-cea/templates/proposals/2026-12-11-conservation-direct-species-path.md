@@ -13,10 +13,12 @@
 1. Three fixed rows in the effect section, after `eco_species_per_intact_ha` (shared facts only, don't edit):
 
    ```
-   sp_chance_cr  = @nature.extinction_chance_100y_cr   "Chance a Critically Endangered species goes extinct within 100 years"
-   sp_chance_en  = @nature.extinction_chance_100y_en
-   sp_chance_vu  = @nature.extinction_chance_100y_vu
+   sp_chance_cr  = min(@nature.extinction_chance_100y_cr, 1 / @nature.extinction_change_lasting_vs_100y)   "Chance a Critically Endangered species goes extinct within 100 years"
+   sp_chance_en  = min(@nature.extinction_chance_100y_en, 1 / @nature.extinction_change_lasting_vs_100y)
+   sp_chance_vu  = min(@nature.extinction_chance_100y_vu, 1 / @nature.extinction_change_lasting_vs_100y)
    ```
+
+   The cap keeps the lasting chance, min(1, p₁₀₀ × H), at or below 1 (audit of island-conservation-charityevals, round 2, finding 2): without it a CR chance's high end (0.999) × a factor of 2 counts two species per species. It never binds at the defaults. (The saturating 1 − (1 − p₁₀₀)^H, which also gives Mooers et al.'s CR ratio of 1.0, was the alternative; it lowers the best guess about 8%, so it is left to the owner.)
    (`sp_chance_nt` too where a build counts Near Threatened species.)
 
    And one fixed row for the horizon (audit of island-conservation-charityevals, round 1, finding 1):
@@ -58,6 +60,7 @@
 - Allow `species_kept` to read `sp_species_kept`; require `sp_chance_*` to read `@nature.extinction_chance_100y_*` and `sp_horizon_factor` the lasting factor where present. In the conservation `reads`:
 
   ```ts
+  // each sp_chance_* also reads @nature.extinction_change_lasting_vs_100y for its cap
   { row: "sp_chance_cr", ref: "@nature.extinction_chance_100y_", why: "a Red List category's chance of extinction is the site's one figure" },
   { row: "sp_chance_en", ref: "@nature.extinction_chance_100y_", why: "a Red List category's chance of extinction is the site's one figure" },
   { row: "sp_chance_vu", ref: "@nature.extinction_chance_100y_", why: "a Red List category's chance of extinction is the site's one figure" },
