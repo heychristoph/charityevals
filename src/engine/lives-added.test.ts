@@ -149,21 +149,29 @@ describe("the lives a result adds", () => {
     expect(at({ never_started_weight: 1, pain_free_time_good: 1 }, "evaluator")).toBeCloseTo(2 * sads, 9);
   });
 
-  it("count every species of the person-year in the animals a person eats, scaled by the group's own meat", () => {
-    // By hand from the facts (rule cattle-transport-fixes): fish, chickens, pigs and cattle, sheep and goats, each
+  it("count every species of the person-year in the animals a person eats, scaled by the group's own meat and, for dairy cows, milk", () => {
+    // By hand from the facts (rules cattle-transport-fixes, cattle-lows and cattle-lows-fixes): fish, chickens, pigs and cattle, sheep and goats, each
     // share at its 2024 weight taken out and its welfare range put in, scaled by the group's supply over the world's.
     const quiet = { ...av, never_started_weight: 0 };
     const species = [
       ["fish", "fish", "fish"],
       ["chicken", "poultry", "chicken"],
       ["pig", "pig", "pig"],
-      ["cattle", "bovine", "cattle"],
+      ["cattle", "beef", "cattle"],
     ] as const;
     const shares = species.reduce((s, [sp]) => s + fact(`sad_factors.meal_sads_share_${sp}`), 0);
     expect(shares).toBeCloseTo(1, 3);
+    // Ruminants in three parts (rules cattle-lows and cattle-lows-fixes): dairy cows by milk, sheep and goats by their
+    // meat, beef animals by beef and buffalo meat.
+    const D = fact("sad_factors.meal_cattle_dairy_part"), S = fact("sad_factors.meal_cattle_sheep_part");
+    const over = (k: string, g: string) => fact(`lives.${k}_supply_${g}`) / fact(`lives.${k}_supply_world`);
+    const ruminants = (g: string) => D * over("dairy", g) + S * over("sheep_goat", g) + (1 - D - S) * over("beef", g);
+    expect(D).toBeCloseTo(0.51, 2);
+    expect(S).toBeCloseTo(0.264, 3);
+    expect(Math.abs(ruminants("low_income") - over("beef", "low_income"))).toBeGreaterThan(0.05);
     for (const g of ["low_income", "lower_middle_income", "upper_middle_income", "high_income", "world"]) {
       const ced = species.reduce((s, [sp, supply, wr]) => {
-        const ratio = g === "world" ? 1 : fact(`lives.${supply}_supply_${g}`) / fact(`lives.${supply}_supply_world`);
+        const ratio = g === "world" ? 1 : sp === "cattle" ? ruminants(g) : fact(`lives.${supply}_supply_${g}`) / fact(`lives.${supply}_supply_world`);
         return s + (fact(`sad_factors.meal_sads_share_${sp}`) * ratio) / fact(`aim_sads.${sp}_2024`) * fact(`welfare_ranges.${wr}_vs_chicken`);
       }, 0);
       const byHand = av.chicken_vs_person * av.daly_per_sad * fact("sad_factors.production_response") * fact("lives.sads_per_person_year") * ced;
@@ -172,7 +180,7 @@ describe("the lives a result adds", () => {
       expect(l.errors, g).toEqual([]);
       expect(compute(l, l.models.get(probe.id)!, quiet).out, g).toBeCloseTo(byHand, 9);
       // The cattle term is in it: without it the figure would be lower by the cattle share's part.
-      const cattle = fact("sad_factors.meal_sads_share_cattle") * (g === "world" ? 1 : fact(`lives.bovine_supply_${g}`) / fact("lives.bovine_supply_world")) / fact("aim_sads.cattle_2024") * fact("welfare_ranges.cattle_vs_chicken");
+      const cattle = fact("sad_factors.meal_sads_share_cattle") * (g === "world" ? 1 : ruminants(g)) / fact("aim_sads.cattle_2024") * fact("welfare_ranges.cattle_vs_chicken");
       expect(cattle / ced, g).toBeGreaterThan(0.01);
     }
   });
