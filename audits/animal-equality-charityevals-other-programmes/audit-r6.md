@@ -1,5 +1,5 @@
 # Audit: animal-equality-charityevals-other-programmes, round 6
-Model-sha: 22b7a824082bd97abe6e6953941cf731fcac1c946ac66aa9b0883935daa9b1ff
+Model-sha: 49fa0ad642019bc66fa31e563829ee8b2159c1e2c8ef94dc74311203ea143c37
 Rules: 0.16.1
 Verdict: pass (no open high or medium)
 Result: 0.2435 ced/$ = 0.001441 years of healthy life per $1,000 (range 4.938e-5 - 0.01539, 0% of draws at or below zero).
@@ -19,3 +19,5 @@ Checked and fine:
 - No new high or medium.
 
 Re-stamped (10 Dec 2026), rule cattle-transport: Rule cattle-transport (and its fixes) applied onto main after this model merged: the cattle species term. Mechanical: headline 0.001441 → 0.001437 (−0.26%), 21 rows changed, against 5f749f17.
+
+Re-stamped (11 Dec 2026), rule climate-side-effect: Greenhouse gases in a model whose cause isn't climate are a side effect: tonnes tagged in the 18 models that lacked it, and the tonnes' conversion reads its own non-death weight as 1 there, so the side-effects setting applies once (owner decision 2026-12-11). Mechanical: headline unchanged, 1 row changed, against the tree before the rule.

@@ -2,7 +2,7 @@
 
 Result: 0.002133 daly/$ = 2.133 years of healthy life per 1,000 dollars (range 0.1021–18.60, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3770 (×5.66). Joint low–high of the model's own ranges (shared figures at their best): 0.005652–73.16. Verdict: pass (0 high, 0 medium open; 1 new low, 1 carried low).
 Model-sha: 09385a771856dded3fcebb728fd3113f8e562b4f413862baf48e2f3d807b1b2a
-Rules: 0.19.0
+Rules: 0.19.1
 Scope: a scoped verification of one change made after round 2 passed (audit-cea "Rounds", round 3): `years_of_impact` now reads `@reform_speedup.other`, and a new `pol_years_of_impact` reads `@reform_speedup.catastrophic_policy` for the two won laws (docs/normalization.md 2.9). Round 2's lows were not re-opened. The programmes and year modelled are unchanged from round 2.
 Preflight: pass (0 blocking). One low, `generated/distributions.json` "out of date" (the result moved 2.130 to 2.133); this audit did not regenerate it.
 Previous round: round 2 left no high or medium open (its lows N1, N2 are the builder's and were not re-checked).

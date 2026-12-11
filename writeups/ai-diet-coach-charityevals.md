@@ -68,7 +68,7 @@ A participant eats fewer meals with meat, fish, eggs or dairy during the challen
 - **Years**: four yearly cohorts, the first signing up about {{row:years_until_effect}} years after the money is given, each discounted at the shared rate; each participant's meals after the three-month follow-up are discounted again over the years the change lasts ({{row:tail_discount}}), so the wait moves with how long it lasts.
 - **Adjustments**: trust in the trial for this programme ({{row:evidence_adj}}: self-report, one trial larger than the meta-analytic average, a Dutch and Flemish sample carried to Brazil); the share no other programme would have brought ({{row:counterfactual_adj}}); the charity's own service, so no mobiliser's share (for the partner branch, its own counterfactual, {{row:partner_counterfactual_adj}}, and half the credit with the partner, {{row:partner_attribution_share_shared}}); the **AI quality row**, {{row:ai_coach_vs_trial_app}}: the AI coach's effect against the trial's app; the success step; and the missing-data discount.
 - **Success**: the new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects enter through the site's bridges.
+- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects, both side effects, enter through the site's bridges.
 
 ### What drives the result
 

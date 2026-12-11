@@ -428,7 +428,8 @@ a statistical life scaled by income, no weighting of poorer people's losses), re
 the heat deaths' value; the site values deaths alike everywhere and income by its log, so the ratio in its own units
 could differ either way (poor countries bear more of both the output loss and the deaths). A side effect (2.16): the conversion reads it as
 `1 + $side_effect_weight × ratio` on the heat part, the one place it enters (every tonne and every tco2e bridge copy
-alike); air-pollution deaths are not multiplied. Before 15 November 2026, 0; until 9 December 2026, 0.6 (the level
+alike), except where the tonnes are themselves a side effect (2.16: a model whose cause isn't climate), whose
+bridge reads it as `1 + ratio`, so the weight applies once; air-pollution deaths are not multiplied. Before 15 November 2026, 0; until 9 December 2026, 0.6 (the level
 loss alone). Healthy years per $1,000 at the defaults, 0.6 → 2.05: a tonne with no smoke ×1.9 (SilverLining 0.064 →
 0.11, Woodland Trust 0.0014 → 0.0026; Carbon180 ×3.6, its net of costs and tonnes), with smoke ×1.15–1.75 (Clean Air
 Task Force 0.0025 → 0.0039, EDF's climate 0.00071 → 0.0011, Earthjustice 0.00083 → 0.0013, Sierra Club Foundation
@@ -1490,7 +1491,16 @@ resistance, herd immunity...), never their grantee-level adjustments (delivery r
 `$resource_shares`); spillovers to non-recipients, neighbours, household members and older children;
 our builds' unmodelled-benefit shares. Failure, no effect and backfire stay in the main chain.
 
-**Effect.** At 100% nothing moves. At 0%, 185 of 365 models move, median ×0.73.
+**Greenhouse gases outside climate** (owner decision 2026-12-11, rule climate-side-effect): tonnes a model
+whose cause isn't climate (diet change, cage-free, aid, housing) counts through its own tco2e bridge are a side
+effect: a tagged row on the tonnes' path (the tonnes themselves where a model tagged them before, or
+`climate_side_effect` = 1 on `tco2e_bridged`), and every `$side_effect_weight` the bridge reads reads 1 there
+(src/engine/model.ts), so the whole climate part counts at the setting once. Where a tagged spillover share sits
+upstream, its climate is weighted twice, as its health and habitat are. A climate programme read as the climate
+average (`#cause:climate`) counts as climate models do. At 100% nothing moves; at 0% the 18 models tagged by the
+rule ×0.04–0.69 (median ×0.27); a test checks every such bridge is 0 at 0%.
+
+**Effect** (November 2026). At 100% nothing moves. At 0%, 185 of 365 models move, median ×0.73.
 
 ### 2.17 Programmes from the accounts; every way of having impact in the model (November 2026)
 
