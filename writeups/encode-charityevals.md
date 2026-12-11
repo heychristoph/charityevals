@@ -15,7 +15,7 @@ Sneha Revanur founded Encode, then Encode Justice, in 2020 as a youth movement. 
 
 ### How the impact happens
 
-AI carries a yearly chance of catastrophe, taken from the shared forecasts. A law in force removes a share of it; other advocacy is valued as a typical project's cut per dollar, from Rethink Priorities' cross-cause model. Each cut counts for the years such progress would otherwise have taken to come ({{row:years_of_impact}} by default), with each year discounted. Deaths count across the world's age groups, like every death on the site. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
+AI carries a yearly chance of catastrophe, taken from the shared forecasts. A law in force removes a share of it; other advocacy is valued as a typical project's cut per dollar, from Rethink Priorities' cross-cause model. Each cut counts for the years such progress would otherwise have taken to come, with each year discounted: {{row:pol_years_of_impact}} for a law in force and {{row:years_of_impact}} for other advocacy and organising, the site's figures for each kind. Deaths count across the world's age groups, like every death on the site. A catastrophe that ends humanity's future also takes the lives of everyone not yet born, counted only where you count lives that never start (0% by default).
 
 Every way the work could do good or harm, and what the model does with it:
 
@@ -81,7 +81,9 @@ The result is the two laws' cut in the risk, times Encode's share of them, times
 
 ### How this model was checked
 
-The model was built from the catastrophic-risk template from Encode's own pages, the laws' records, funders' grant lists and press accounts; there are no accounts to build from. An independent audit (round 1) found 2 high, 2 medium and 8 low findings. We changed these: the share no one else would have done now counts only a group outside the coalition taking Encode's place, since co-campaigners and "it would have come later" are counted elsewhere; SB 53's cut now rests on a numbered reference class (mine-safety disclosure) and is lower; the spending's floor comes from Encode's 2025 federal lobbying reports; backlash has its own row; the capabilities push reads the shared figure for AI policy work; the public compute consortium is listed; and sources were added. Together the changes lowered the result by about a third: the lower cut outweighs the higher share no one else would have done. Round 2: pending.
+The model was built from the catastrophic-risk template from Encode's own pages, the laws' records, funders' grant lists and press accounts; there are no accounts to build from. An independent audit (round 1) found 2 high, 2 medium and 8 low findings. We changed these: the share no one else would have done now counts only a group outside the coalition taking Encode's place, since co-campaigners and "it would have come later" are counted elsewhere; SB 53's cut now rests on a numbered reference class (mine-safety disclosure) and is lower; the spending's floor comes from Encode's 2025 federal lobbying reports; backlash has its own row; the capabilities push reads the shared figure for AI policy work; the public compute consortium is listed; and sources were added. Together the changes lowered the result by about a third: the lower cut outweighs the higher share no one else would have done. Round 2 found every high and medium resolved and passed. Round 3 checked the split of the years a cut counts (below) and passed.
+
+After the audit, a code review found the advocacy and organising branch counting the years for a won law; it now counts the years for other work, which moves the result by about 0.1%.
 
 ### Sources
 

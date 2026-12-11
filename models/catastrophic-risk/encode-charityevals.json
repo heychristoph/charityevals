@@ -548,11 +548,20 @@
     {
       "id": "years_of_impact",
       "section": "effect",
-      "label": "Years a cut in the risk counts before it would have come anyway",
+      "label": "Years a cut in the risk from research, field work or education counts before it would have come anyway",
       "format": "number",
-      "formula": "@reform_speedup.catastrophic_policy",
+      "formula": "@reform_speedup.other",
       "unit": "years",
-      "explainer": "The site's answer for this kind of reform (@reform_speedup.catastrophic_policy, docs/normalization.md 2.9): work or a won policy brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it."
+      "explainer": "The site's years for work that is not a won policy (@reform_speedup.other, docs/normalization.md 2.9): research, advocacy that has not yet won, field work and education bring a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it. A won law counts @reform_speedup.catastrophic_policy instead (pol_years_of_impact)."
+    },
+    {
+      "id": "pol_years_of_impact",
+      "section": "effect",
+      "label": "Policy win: years a won law counts before it would have come anyway",
+      "format": "number",
+      "unit": "years",
+      "explainer": "The site's years for a won AI, biosecurity or other catastrophic-risk policy (docs/normalization.md 2.9, facts: reform_speedup.catastrophic_policy): SB 53 and the RAISE Act count these years from when they take effect.",
+      "formula": "@reform_speedup.catastrophic_policy"
     },
     {
       "id": "ai_extinction_per_year",
@@ -1156,7 +1165,7 @@
       "section": "effect",
       "label": "Policy win: discounted years the cut counts",
       "format": "number",
-      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -pol_years_until_effect",
+      "formula": "pv_annuity_due(1, $discount_rate, pol_years_of_impact) * (1 + $discount_rate) ^ -pol_years_until_effect",
       "unit": "years"
     },
     {
