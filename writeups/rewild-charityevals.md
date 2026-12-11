@@ -95,7 +95,9 @@ Preflight passes. An independent audit (round 1) found no high-severity problems
 - The share of a species' chance a programme removes is now defined on the base it multiplies (the shared chance, which already includes average conservation attention), with Bolam et al.'s figure as an upper bound.
 - The next dollar's discount for lumpy wins was applied to the whole result; it now applies only to the recognitions and Guafo, about a third of it.
 
-Of eight low findings, seven were fixed (sources quoted verbatim, the cost of managing a hectare sourced, a route for rangers' pay, the species count averaged over both years, Medio Putumayo's own projection cited, and the proposal extended). Whether Haiti's frogs are in the species portfolio could not be checked (Re:wild's report counts its amphibians but doesn't name them); the overlap would be under 0.1% of the result. Round 2 is pending.
+Of eight low findings, seven were fixed (sources quoted verbatim, the cost of managing a hectare sourced, a route for rangers' pay, the species count averaged over both years, Medio Putumayo's own projection cited, and the proposal extended). Whether Haiti's frogs are in the species portfolio could not be checked (Re:wild's report counts its amphibians but doesn't name them); the overlap would be under 0.1% of the result.
+
+Round 2 (11 December 2026) found every medium resolved and no new high or medium, so the audit passed in round 2. Of its three low findings, two were fixed (this section, and the summary's species count, now about 250 species, four fifths of them threatened). One is left open, as fixing it means changing a formula: the two-year mean of the species portfolio divides by the number of years of wins, which equals 2 only because both windows happen to be two years; it should divide by 2 or name the two reports in a row of its own. It doesn't change the result today.
 
 ### Sources
 
