@@ -303,11 +303,13 @@ dairy herd, culled cows included), valued at the feedlot figure without the dam,
 (USDA NASS against FAOSTAT's world slaughter), and journeys per animal (EU TRACES via EFSA's transport opinions, live-export
 counts). Cattle's welfare range is our judgment, `@welfare_ranges.cattle_vs_chicken` 1.48 (0.014–3.1): the pig's times
 AIM's chance cattle are sentient over a pig's (0.955), the pig's high end kept. The replaced meal has four shares, each
-stored to four figures: fish 0.5732, chickens 0.3574, pigs and other non-ruminant mammals 0.0397, and cattle, sheep and
-goats 0.0296 (`meal_sads_share_cattle`, stored at AIM's 2024 cattle weight, `@aim_sads.cattle_2024` 0.586), 0.0870 SADs a
-meal (`lives.sads_per_person_year` 95.2); every model that counted cattle as pigs has `sads_cattle` and `ced_cattle`, and
-the lives-added rows (`animal_dalys_per_person_year_*`, 2.25) read the cattle share too, scaled by the group's beef,
-buffalo, sheep and goat meat over the world's (`lives.bovine_supply_*`, FAOSTAT): a person-year of the world's average
+stored to four figures: fish 0.5740, chickens 0.3579, pigs and other non-ruminant mammals 0.0398, and cattle, sheep and
+goats 0.0283 (`meal_sads_share_cattle`, stored at AIM's 2024 cattle weight, `@aim_sads.cattle_2024` 0.586), 0.0868 SADs a
+meal (`lives.sads_per_person_year` 95.1; beef animals are FAOSTAT's cattle slaughtered less the culled dairy cows, which
+are the dairy part, rule cattle-lows); every model that counted cattle as pigs has `sads_cattle` and `ced_cattle`, and
+the lives-added rows (`animal_dalys_per_person_year_*`, 2.25) read the cattle share too, in three parts over the world's: dairy cows (`sad_factors.meal_cattle_dairy_part`)
+by the group's milk (`lives.dairy_supply_*`), sheep and goats (`meal_cattle_sheep_part`) by their meat
+(`lives.sheep_goat_supply_*`) and beef animals by beef and buffalo meat (`lives.beef_supply_*`, all FAOSTAT): a person-year of the world's average
 diet is 133 chicken days (141 before the rule). The dairy serving is the cow's life, her 3.5 calves sold and their
 journeys over 4.5 lactations of 2,750 kg, 0.0041 at the cattle weight (0.00071–0.010: the cow's figures and the yield,
 2,000 to 9,000 kg, drawn separately; it was 852.9 days at the pig weight, 0.0109).
@@ -1966,9 +1968,9 @@ fertility (0.67 low-income, 0.93 lower-middle, 1 above). Children ahead: all bef
 survivor's remaining years: a straight line from life expectancy at birth to that at 60 (WHO), to nothing at
 95. So where parents forgo a birth for each child saved, a child saved adds almost no one.
 
-Animals (`$animal_dalys_per_person_year_<g>`): ACE's 2,820 suffering-adjusted days for a year of the world's
-average diet (the sheet the meal models' species shares come from), scaled to the group's fish, poultry and pig
-meat (FAO), × the production response, through the species step (2.4). Their suffering always counts. Their
+Animals (`$animal_dalys_per_person_year_<g>`): a person-year of the world's average diet, about 95 suffering-adjusted
+days (`lives.sads_per_person_year`, 2.4), each species' share scaled to the group's fish, poultry, pig, beef and
+buffalo, sheep and goat meat and, for dairy cows, milk (FAO), × the production response, through the species step (2.4). Their suffering always counts. Their
 good counts as `$never_started_weight × $pain_free_time_good ×` pain-free days (days alive less the days of
 disabling pain the SADs stand for; a broiler 42 to 47 days, a hen 72 to 80 weeks, a pig 22 to 24 weeks; farmed
 fish none counted: no lifespan we could source), a day at 1/365 of a healthy year × the species' weight.
