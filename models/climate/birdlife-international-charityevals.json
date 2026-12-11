@@ -121,9 +121,9 @@
       "note": "In the forests' and protected areas' effects not modelled, as in the site's other forest models. A harm, lowering the result (its share given as a size)."
     },
     {
-      "what": "Carbon of temperate land, restored EU habitats and flyway wetlands",
+      "what": "Carbon of temperate land, restored EU habitats other than rewetted peat, and flyway wetlands",
       "handling": "left-out",
-      "note": "Only tropical forest carbon is counted; temperate Key Biodiversity Areas, the EU's restored land and the casework sites' wetlands and coasts store some too. Small; raises the result."
+      "note": "Only tropical forest carbon and the EU law's rewetted farm peat (eu_tco2e) are counted; temperate Key Biodiversity Areas, the EU's other restored land and the casework sites' wetlands and coasts store some too. Small; raises the result."
     }
   ],
   "routes": [
@@ -222,30 +222,31 @@
       "actor": "The EU institutions and member states",
       "outcome": "intact land restored",
       "sign": "good",
-      "share": 0.58,
+      "share": 0.68,
       "decision": "modelled",
       "rows": [
         "eu_restore_ha_per_year",
         "eu_restore_ha_per_year_late",
         "eu_ha_years",
-        "eu_intact_ha"
+        "eu_intact_ha",
+        "eu_tco2e"
       ],
       "note": "BirdLife Europe co-led the coalition for the law (adopted 2024) and its Partners campaigned; the BirdLife network's row of the one shared split of the credit for the law (@coalition_credit) \u00d7 the Global Team's share within the network \u00d7 the mobiliser's share. Restoration to 2030 at the law's 2030 rate, then to the land in need by 2050. Over half of the result.",
-      "overlap": "European land, none of it in the other branches. The credit for the law is one split among all the groups that campaigned for it (@coalition_credit), so the credit counted for it never exceeds the whole."
+      "overlap": "European land, none of it in the other branches. The credit for the law is one split among all the groups that campaigned for it (@coalition_credit), so the credit counted for it never exceeds the whole; the rewetted peat's tonnes are counted from the same shared per-hectare figures as Wetlands International's EU branch, each at its own share of that split."
     },
     {
       "route": "Landowners, farmers and taxpayers pay for the EU law's restoration measures",
       "actor": "Member states, landowners, farmers, the EU budget",
       "outcome": "money lost by those who pay",
       "sign": "harm",
-      "share": 0.032,
+      "share": 0.048,
       "decision": "modelled",
       "rows": [
-        "eu_law_ha_years_to_2050",
+        "eu_rewet_share_of_measures",
         "eu_cost_usd_per_ha_year",
         "eu_compliance_uov"
       ],
-      "note": "A won rule's compliance cost (normalization.md 2.21): the impact assessment's cost of the restoration to 2050 (about \u20ac154 billion), spread over the law's added measures, through the same years, credit and delivered share as the restoration. About \u22123% of the result; at a species value of zero it outweighs the branch's other benefits.",
+      "note": "A won rule's compliance cost (normalization.md 2.21): the shared cost of a hectare-year of the law's measures from the Commission's impact assessment (about \u20ac260 a year, \u20ac840 for rewetted farm peat), on the hectare-years the law brings forward, through the same years, credit and delivered share as the restoration. At a species value of zero the model's result turns into a small net harm, mostly from this cost.",
       "overlap": "Only the share of the restoration this model credits."
     },
     {
@@ -1819,11 +1820,11 @@
       "format": "percent",
       "value": {
         "low": 0.03,
-        "best": 0.1,
+        "best": 0.14,
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Anchored on the site's GLOBIO 4 classes (@ecosystem): moving farmland from intensive use (72.5% of intactness lost) to extensive or minimal use (66.8% lost) gains about 6 points, 8% of what a conversion destroys; re-establishing habitat on extensive or degraded land half way back to natural gains about 33 points, 46%. Most measures improve the condition of grassland, forest, wetland and farmland that stays in use; a smaller part re-establishes habitat (rewetting, reconnected floodplains, new woodland). With 10-20% of measures re-establishing habitat: 0.85 \u00d7 8% + 0.15 \u00d7 46% \u2248 14%, and less where measures only stop further decline. Our judgment: 10% (3-30%): the low end all improvement at the smaller gain, the high end a third re-establishment."
+      "explainer": "Anchored on the site's GLOBIO 4 classes (@ecosystem): moving farmland from intensive use (72.5% of intactness lost) to extensive or minimal use (66.8% lost) gains about 6 points, 8% of what a conversion destroys; re-establishing habitat on extensive or degraded land half way back to natural gains about 33 points, 46%. Most measures improve the condition of grassland, forest, wetland and farmland that stays in use; a smaller part re-establishes habitat (rewetting, reconnected floodplains, new woodland). With 10-20% of measures re-establishing habitat: 0.85 \u00d7 8% + 0.15 \u00d7 46% \u2248 14%. Measures that only stop a decline still gain against a counterfactual that keeps declining, so they are not counted lower. Our judgment: the anchor's 14% (3-30%): the low end all improvement at the smaller gain, the high end a third re-establishment."
     },
     {
       "id": "eu_intact_ha",
@@ -1834,20 +1835,45 @@
       "explainer": "Restored hectare-years \u00d7 the intactness gained, after the shared restoration lag; a hectare-year is r/(1 + r) of a hectare kept for good, the unit the per-hectare species and services are in."
     },
     {
-      "id": "eu_law_ha_years_to_2050",
+      "id": "eu_tco2e",
       "section": "effect",
-      "label": "EU restoration law: hectare-years of the law's added measures, 2024-2050 (undiscounted)",
+      "label": "EU restoration law: net CO\u2082e of the rewetted farm peat (before adjustments)",
       "format": "number",
-      "formula": "eu_restore_ha_per_year * eu_rate_years * (0.5 * eu_rate_years + eu_run_years - eu_rate_years) + 0.5 * eu_restore_ha_per_year_late * (eu_run_years - eu_rate_years) * (eu_run_years - eu_rate_years)",
-      "explainer": "The stock of measures the law adds, summed over the years to 2050: rising to the 2030 stock over six years, then held and rising at the later rate for twenty. The hectare-years the impact assessment's cost pays for."
+      "unit": "t CO\u2082e",
+      "formula": "eu_ha_years * eu_rewet_share_of_measures * (@nature.peat_rewet_nonmethane_cut_t - @nature.peat_rewet_methane_added_t)",
+      "explainer": "The law's rewetted share of the hectare-years it brings forward \u00d7 the shared per-hectare cut in CO\u2082, nitrous oxide and dissolved carbon, less the methane rewetted peat adds (@nature, Wilson et al. 2016: 25 and 6 t CO\u2082e a year), with the methane counted at its own value through methane_share. The carbon of the law's other measures is left out (gaps)."
+    },
+    {
+      "id": "eu_peat_rewet_share_2050",
+      "domain": "share",
+      "section": "reach",
+      "label": "EU restoration law: share of drained farm peat to be rewetted by 2050",
+      "format": "percent",
+      "value": 0.16666666666666666,
+      "kind": "observed",
+      "source": {
+        "title": "European Parliament Legislative Observatory, summary of Regulation (EU) 2024/1991 on nature restoration",
+        "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1787312",
+        "quote": "restore at least 30% of drained peatlands by 2030 (of which at least a quarter must be rewetted), 40% by 2040 and 50% by 2050 (of which at least a third must be rewetted)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "The law's peat target: restoration measures on 50% of drained agricultural peat by 2050, of which at least a third rewetted: a sixth rewetted."
+    },
+    {
+      "id": "eu_rewet_share_of_measures",
+      "section": "effect",
+      "label": "EU restoration law: share of the law's added measures that rewet drained farm peat",
+      "format": "percent",
+      "formula": "min(1, @nature.eu_drained_ag_peat_ha * eu_peat_rewet_share_2050 / (eu_area_ha * max(eu_need_share_2050, eu_measures_share_2030) * eu_new_share))",
+      "explainer": "The law's peat target asks for a sixth of the EU's 4.3 million hectares of drained farm peat to be rewetted by 2050 (@nature.eu_drained_ag_peat_ha, the shared figure); no earlier rule required it, so all of it is among the measures the law adds, here the land in need \u00d7 the share the law adds (about 63 million hectares at the defaults): about 1%. Applied to the hectare-years of every year alike, though rewetting starts with the national plans."
     },
     {
       "id": "eu_cost_usd_per_ha_year",
       "section": "effect",
       "label": "EU restoration law: cost of a hectare-year of the law's measures (2024 dollars)",
       "format": "usd",
-      "formula": "@compliance_costs.eu_nature_restoration_law_cost_eur_total * @cpi.deu_2024 / @cpi.deu_2022 * @fx.usd_per_eur_2024 / eu_law_ha_years_to_2050",
-      "explainer": "The impact assessment's cost of the restoration to 2050 (about \u20ac154 billion, 2022 euros; @compliance_costs), moved to 2024 prices by Germany's consumer prices (the EU's largest economy, as the site has no euro-area index) and to dollars at 2024's rate, over the hectare-years of measures the law adds. The assessment's cost is of what the targets add over its baseline, so it is spread over the law's added measures, not over all land under measures (which would make a hectare-year cost the new share as much, 30%)."
+      "formula": "((1 - eu_rewet_share_of_measures) * @compliance_costs.eu_nature_restoration_law_cost_eur_per_ha_year + eu_rewet_share_of_measures * @compliance_costs.eu_nature_restoration_law_peat_rewetting_cost_eur_per_ha_year) * @cpi.deu_2024 / @cpi.deu_2020 * @fx.usd_per_eur_2024",
+      "explainer": "The shared costs of a hectare-year of the law's measures (@compliance_costs, from the Commission's impact assessment, SWD(2022) 167): about \u20ac260 a year for a hectare of restoration measures (its \u20ac153.6 billion, a present value at 4% of the costs of 2022-2070, over the hectare-years of Annex I habitat in need it pays for) and about \u20ac840 for a hectare of rewetted farm peat (income forgone, maintenance and works), weighted by the rewetted share; in 2020 euros, moved to 2024 prices by Germany's consumer prices (the site has no euro-area index) and to dollars at 2024's rate. A gross cost of the measures, applied to the hectare-years of measures the law adds."
     },
     {
       "id": "eu_payer_consumption",
@@ -1864,7 +1890,7 @@
       "format": "number",
       "unit": "uov",
       "formula": "-eu_ha_years * eu_cost_usd_per_ha_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * eu_counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_missing_data_adj",
-      "explainer": "A won rule's compliance cost (docs/normalization.md 2.21): the hectare-years of measures the law brings forward a year of the work \u00d7 the cost of a hectare-year, valued as money lost by those who bear it (landowners, farmers and taxpayers: the shared payer multiple times EU consumption per person), on the log scale; over the same years and wait as the restoration, with the branch's counterfactual, credit, delivered share and missing-data step, not its evidence adjustment (which is about the benefits) or its effects not modelled. Much of the cost is public money (the EU budget's biodiversity spending and national budgets), valued here at the same payer multiple. The assessment's benefits (about \u20ac1,860 billion) are not added: the model counts the restored land's species and services itself."
+      "explainer": "A won rule's compliance cost (docs/normalization.md 2.21): the hectare-years of measures the law brings forward a year of the work \u00d7 the shared cost of a hectare-year (eu_cost_usd_per_ha_year), valued as money lost by those who bear it (landowners, farmers and taxpayers: the shared payer multiple times EU consumption per person), on the log scale; over the same years and wait as the restoration, with the branch's counterfactual, credit, delivered share and missing-data step, not its evidence adjustment (which is about the benefits) or its effects not modelled. Much of the cost is public money (the EU budget's biodiversity spending and national budgets), valued here at the same payer multiple. The assessment's benefits (about \u20ac1,860 billion) are not added: the model counts the restored land's species and services itself."
     },
     {
       "id": "catastrophe_deaths",
@@ -2973,7 +2999,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Carbon stored by restored land and the law's marine targets, for; farmland taken out of production moving farming elsewhere, against. Our judgment: +5% (\u221210% to +30%).",
+      "explainer": "Carbon stored by the restored land other than rewetted peat (counted in eu_tco2e) and the law's marine targets, for; farmland taken out of production moving farming elsewhere, against. Our judgment: +5% (\u221210% to +30%).",
       "side_effect": "added"
     },
     {
@@ -3115,7 +3141,7 @@
       "section": "adjustments",
       "label": "EU restoration law: healthy years before credit (for the averages only)",
       "format": "number",
-      "formula": "eu_intact_ha * (temperate_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + eco_uov_per_intact_ha * uov_value_here)",
+      "formula": "eu_tco2e * tco2e_value_here + eu_intact_ha * (temperate_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + eco_uov_per_intact_ha * uov_value_here)",
       "explainer": ""
     },
     {
@@ -3233,8 +3259,14 @@
       "section": "bridges",
       "label": "Share of these tonnes that are methane",
       "format": "percent",
-      "formula": "0",
-      "explainer": "The share of the tonnes (CO\u2082e) that is methane (wetland or rice methane, livestock), which the bridge values by methane's own timing and ozone (docs/normalization.md 2.5); 0 for land carbon."
+      "explainer": "The share of the tonnes (CO\u2082e) that is methane, which the bridge values by methane's own timing and ozone (docs/normalization.md 2.5): 0 for the forests' land carbon; the methane rewetted EU farm peat adds (eu_tco2e) enters as a negative share of the net tonnes. A weighted judgment, as the bridge's own inputs can't be computed from the branches: the rewetted peat adds 6 t CO\u2082e of methane a hectare-year against 19 net (@nature, Wilson et al. 2016), a methane share of about \u221232% of its own tonnes, and at the defaults the EU branch is about three fifths of the credited tonnes: \u221220% (\u221232% if the EU tonnes dominate, \u22125% if the forests' do).",
+      "domain": "signed",
+      "value": {
+        "low": -0.32,
+        "best": -0.2,
+        "high": -0.05
+      },
+      "kind": "judgment"
     },
     {
       "id": "health_people",
@@ -3301,7 +3333,7 @@
       "section": "bridges",
       "label": "CO\u2082 kept, credited (tonnes)",
       "format": "number",
-      "formula": "for_tco2e * for_credit + pa_tco2e * pa_credit + kba_tco2e * kba_credit",
+      "formula": "for_tco2e * for_credit + pa_tco2e * pa_credit + kba_tco2e * kba_credit + eu_tco2e * eu_credit",
       "explainer": "Each land branch's tonnes \u00d7 its credit.",
       "unit": "t CO\u2082e"
     },

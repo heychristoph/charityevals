@@ -62,11 +62,11 @@ The [model](/birdlife-international) follows the site's conservation template. I
 
 **Credit.** Each branch takes the Global Team's share of the credit among the others who paid for or did the same work: the national Partners, governments, other conservation groups and funders. Where governments or fleets act because of the work, such as declaring a protected area, adopting a law or changing fishing gear, the branch takes the site's mobiliser's share as well.
 
-**The EU's Nature Restoration Law.** The law requires restoration measures on at least a fifth of the EU's land by 2030, and on all ecosystems that need them by 2050. Not all land needs them: the model takes {{row:eu_need_share_2050}} of the EU's land as under measures by 2050, so restoration grows at the 2030 target's pace to 2030 and more slowly after. Much of that land would be managed anyway, so the model counts only the share of the measures the law adds, {{row:eu_new_share}}. Its voluntary forerunner, a 2020 target to restore 15% of degraded ecosystems, was missed. Each restored hectare gains {{row:eu_intactness_gained_share}} of the intactness a conversion to farmland would destroy. That is anchored on the site's land-use classes: most measures improve land that stays in use, and a smaller part re-establishes habitat. A restored hectare holds its species only after the site's restoration lag. The law counts the years it brought restoration forward, as any won policy does on the site.
+**The EU's Nature Restoration Law.** The law requires restoration measures on at least a fifth of the EU's land by 2030, and on all ecosystems that need them by 2050. Not all land needs them: the model takes {{row:eu_need_share_2050}} of the EU's land as under measures by 2050, so restoration grows at the 2030 target's pace to 2030 and more slowly after. Much of that land would be managed anyway, so the model counts only the share of the measures the law adds, {{row:eu_new_share}}. Its voluntary forerunner, a 2020 target to restore 15% of degraded ecosystems, was missed. Each restored hectare gains {{row:eu_intactness_gained_share}} of the intactness a conversion to farmland would destroy. That is anchored on the site's land-use classes: most measures improve land that stays in use, and a smaller part re-establishes habitat. Measures that only stop a decline still gain against a counterfactual that would have kept declining. About {{row:eu_rewet_share_of_measures}} of the measures the law adds rewet drained farm peat, under its peat target. The model counts that peat's cut in emissions, net of the methane rewetted peat gives off, from the site's shared per-hectare figures (Wilson et al. 2016). A restored hectare holds its species only after the site's restoration lag. The law counts the years it brought restoration forward, as any won policy does on the site.
 
 Member states will fall short. The model counts {{row:eu_implementation_adj}} of the targets as delivered. The BirdLife network's share of the credit for the law is {{row:eu_birdlife_share}}. That is its row in the one split of the credit that every model of a group behind the law reads, so together they never credit more than the whole law. The rest goes to the other groups of the coalition, scientists, companies and the Commission itself. The Global Team's share within the network is {{row:eu_gt_share}}, since national Partners lobbied in the capitals.
 
-The law's restoration has a cost. The Commission's impact assessment puts it at about €154 billion to 2050, paid by landowners, farmers and taxpayers. The model spreads that cost over the hectare-years of measures the law adds, about {{row:eu_cost_usd_per_ha_year}} a hectare a year. It counts the cost for the restoration it credits, through the same years, credit and delivered share, as money lost by those who pay. At the default value of a species the cost is small beside the species. At a value of zero it outweighs the restored land's other benefits.
+The law's restoration has a cost, paid by landowners, farmers and taxpayers. The Commission's impact assessment gives the cost of restoring and maintaining the habitats in need, as a present value to 2070. The site turns that into a cost per hectare of measures a year, a figure every model that credits the law reads, with a higher figure for rewetted farm peat. Here it comes to about {{row:eu_cost_usd_per_ha_year}} a hectare a year. The model counts it on the hectare-years of measures the law adds, for the restoration it credits, through the same years, credit and delivered share, as money lost by those who pay. At the default value of a species the cost is small beside the species. At a value of zero, the model's result turns into a small net harm, mostly from this cost.
 
 **Flagship forests.** The model counts about {{row:for_ha}} hectares:
 
@@ -144,7 +144,7 @@ A cross-check:
 - The Partners' capacity, about 4% of spending. It counts only through the activities it strengthens. Left out.
 - The bird Red List's other uses, companies' screening through IBAT, and native plants and invertebrates on the cleared islets, in effects not modelled.
 - Clearing moved next to protected land, in effects not modelled, against.
-- The carbon of temperate land, of restored EU habitats and of the casework sites' wetlands. Left out; small.
+- The carbon of temperate land, of restored EU habitats other than rewetted peat, and of the casework sites' wetlands. Left out; small.
 
 ### How this model was checked
 
@@ -158,7 +158,17 @@ The model passed the site's mechanical checks (preflight) on 11 December 2026. A
 - Two thin branches were added, for energy siting and flyway-site casework.
 - Smaller fixes: New Zealand's seabird rule counts by the years a won rule counts, the Key Biodiversity Areas' trend uses the UN's latest series, a forest area was corrected to its source, and several explainers were rewritten.
 
-Together these lowered the result by about a fifth. Most of the drop is the 2050 limit on the land in need. The verification round is pending.
+Together these lowered the result. Most of the drop is the 2050 limit on the land in need.
+
+A verification round (round 2, 11 December 2026) found 1 high, 1 medium and 4 low findings. All were fixed:
+
+- The law's compliance cost is now a shared cost per hectare of measures a year, from the Commission's impact assessment itself, which every model that credits the law reads.
+- The assessment's cost turned out to be a present value to 2070, in 2020 prices, for the habitats of the Habitats Directive in need. The cost per hectare now follows from that, and it is higher than before.
+- The intactness a restored EU hectare gains is now its anchor's figure. Measures that only stop a decline are no longer counted lower.
+- The carbon of the farm peat the law rewets is counted.
+- This section and the cost paragraph were updated.
+
+Together these raised the result, mostly through the intactness a restored hectare gains.
 
 ### Sources
 
@@ -176,6 +186,8 @@ Together these lowered the result by about a fifth. Most of the drop is the 2050
 - [Ogada et al. (2016), Conservation Letters](https://doi.org/10.1111/conl.12182)
 - [The Jakarta Post on Harapan (2018)](https://www.thejakartapost.com/news/2018/09/14/company-struggles-defend-forest-after-donor-cuts-funding.html)
 - [UN Statistics Division, SDG Global Database, indicator 15.1.2 (series ER_PTD_TERR)](https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=ER_PTD_TERR&areaCode=1&pageSize=100)
+- [European Commission, Impact assessment accompanying the proposal for a regulation on nature restoration, SWD(2022) 167](https://www.parlament.gv.at/dokument/XXVII/EU/106001/imfname_11162431.pdf)
 - [Trinomics for the European Commission, Impact assessment for EU nature restoration targets](https://trinomics.eu/project/impact-assesssment-to-support-the-development-of-legally-binding-eu-nature-restoration-targets/)
+- [Wilson et al. (2016), Greenhouse gas emission factors associated with rewetting of organic soils, Mires and Peat](https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf)
 - [BirdLife International, Online tool prevents bird collisions in flyways across the world (2024)](https://www.birdlife.org/news/2024/09/17/online-tool-prevents-bird-collisions-in-flyways-across-the-world)
 - [Ministry for Primary Industries (New Zealand), New fishing rules to strengthen seabird protections](https://www.mpi.govt.nz/news/media-releases/new-fishing-rules-to-strengthen-seabird-protections)

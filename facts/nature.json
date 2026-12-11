@@ -598,6 +598,69 @@
         "note": "The direct-species path counts the change in a species' chance of extinction within 100 years (nature.extinction_chance_100y_*); the habitat path counts species lost 'sooner or later' (nature.species_share_lost_per_ha), with no time limit. A threat removed for good (an island kept free of rats) goes on lowering the risk after year 100, so the 100-year change undercounts a lasting one. Mooers et al.'s 500-year over 100-year chances: NT 2.0, VU 3.9, EN 1.5, CR 1.0; CR and EN level off only because criterion E's chances are already near 1, while the empirical 100-year chances the site uses (CR 0.15-0.30) are far from 1, and Bates et al.'s empirical curves are still rising at 100 years ('We capped the model output at 100 years, the maximum timescale used by Red List Criterion E'; their Fig. 2). Best guess 2: Mooers et al.'s NT ratio, between their EN and VU ratios, for species whose 100-year chance is well below 1. Low 1.2: most of the risk falls in the first century, or later threats (climate change, new invaders) come to dominate those the work removed. High 4: Mooers et al.'s VU ratio, a hazard that stays near constant for 500 years. Beyond 500 years nothing is counted. Whether the protection itself lasts (reinvasion, other groups' later work) is the model's own success and counterfactual rows, judged over the same horizon."
       },
       "explainer": "How much more a lasting protection does for a species than its change in extinction chance within 100 years shows. The shared chances of extinction by Red List category stop at 100 years; a threat removed for good keeps lowering the risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by this factor, and species from the two paths count alike. Our judgment: 2 (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable)."
+    },
+    {
+      "id": "eu_drained_ag_peat_ha",
+      "domain": "positive",
+      "label": "EU: drained peatland in agricultural use (hectares)",
+      "unit": "ha",
+      "format": "integer",
+      "value": {
+        "low": 3500000,
+        "best": 4300000,
+        "high": 5500000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "van Giersbergen et al. (2025), Identifying hotspots of greenhouse gas emissions from drained peatlands in the European Union, Nature Communications 16, 10825",
+        "url": "https://www.nature.com/articles/s41467-025-65841-6",
+        "page": "Results, Land use distribution",
+        "quote": "Around 75% of all Croplands (1302 kha) on peatland are located in Germany (391 kha), the United Kingdom (198 kha), Lithuania (158 kha), Poland (153 kha), Finland (138 kha), Hungary (135 kha) and the Netherlands (127 kha ... The largest areas of Grasslands on peatland can be found in Germany (954 kha), the United Kingdom (720 kha), Poland (558 kha), Ireland (432 kha), Iceland (283 kha) and the Netherlands (254 kha), together covering 75%",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "van Giersbergen et al. (2025): 1,302 thousand hectares of cropland on peat in the EU and its neighbours (198 thousand in the UK), and grassland on peat of which Germany 954, the UK 720, Poland 558, Ireland 432, Iceland 283 and the Netherlands 254 thousand make up three quarters. Without the UK, Iceland and Norway: about 1.1 million hectares of cropland and 3.2 million of grassland in the EU. 4.3 million (3.5-5.5). Read by every model that credits the Nature Restoration Law's peat target."
+    },
+    {
+      "id": "peat_rewet_nonmethane_cut_t",
+      "domain": "positive",
+      "label": "Rewetted temperate farm peat: CO₂, nitrous oxide and dissolved carbon a hectare stops emitting, a year",
+      "unit": "t CO₂e / ha / year",
+      "format": "number",
+      "value": {
+        "low": 12,
+        "best": 25,
+        "high": 33
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Wilson et al. (2016), Greenhouse gas emission factors associated with rewetting of organic soils, Mires and Peat 17:04",
+        "url": "https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf",
+        "page": "Table 5 (temperate)",
+        "quote": "Cropland 28.97 1.14 1.98 6.09 38.18 1.83 0.88 9.79 0 12.50 25.68 ... Grassland NR, DD 22.37 1.14 2.50 3.84 29.85 1.83 0.88 9.79 0 12.50 17.35",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Wilson et al. (2016), Table 5, temperate: drained grassland (nutrient-rich, deeply drained) 22.37 CO₂ + 1.14 DOC + 3.84 N₂O against rewetted 1.83 + 0.88: 24.6 t CO₂e; cropland 28.97 + 1.14 + 6.09 − 2.71 = 33.5; shallow-drained grassland 13.2 + 1.14 + 0.75 − 2.71 = 12.4. About a quarter of the EU's agricultural peat is cropland: 25 (12-33). Read by every model that credits rewetting the EU's farm peat."
+    },
+    {
+      "id": "peat_rewet_methane_added_t",
+      "domain": "positive",
+      "label": "Rewetted temperate farm peat: extra methane a hectare emits, a year",
+      "unit": "t CO₂e / ha / year",
+      "format": "number",
+      "value": {
+        "low": 3,
+        "best": 6,
+        "high": 9
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Wilson et al. (2016), Greenhouse gas emission factors associated with rewetting of organic soils, Mires and Peat 17:04",
+        "url": "https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf",
+        "page": "Table 5",
+        "quote": "CH4 = 34 and N2O = 298 (Myhre et al. 2013)",
+        "retrieved": "2026-12-10"
+      },
+      "explainer": "Wilson et al. (2016), Table 5, temperate: 9.79 t CO₂e of methane rewetted against 1.98-2.50 drained, at a GWP of 34; × 27/34 for the site's GWP-100: 5.8-6.2 (3-9 for the spread between sites). Counted at methane's own value through methane_share: at the site's discount rate this harm takes most of the CO₂ benefit, as Giving Green's report on wetlands warns. Models count it at methane's own value through methane_share."
     }
   ]
 }
