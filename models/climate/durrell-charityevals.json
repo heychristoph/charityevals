@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "durrell",
   "owner": "charityevals",
-  "summary": "Durrell Wildlife Conservation Trust, based at Jersey Zoo, breeds, releases and protects some of the world's most threatened species with partners in Madagascar, Mauritius, India, Montserrat and Saint Lucia, and runs the zoo, a training academy and education in Jersey. We model all of its charitable spending (£12.1 million in 2025, set against its 2021-2025 average) by counting the threatened species directly: for each species its programmes work on, its chance of extinction within 100 years by its Red List category (a shared figure) × the share of that chance the programme removes while it is kept up × the share of the gains that holds, made lasting by a shared factor and spread over the decades of work it takes, at Durrell's share of the credit. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, almost all of it the Mauritian reptiles, the Madagascar pochard and other Malagasy species, the pygmy hog and the Caribbean's mountain chicken and racer, and it moves one for one with that value. The biggest uncertainties are how many years of work the gains take, how much of each species' extinction chance the programmes remove (judgments anchored on expert counterfactuals, Bolam et al. 2021 and Young et al. 2025), what share no one else would have done, and Durrell's share of the credit; the model takes the missing-data discount, since no extinction outcome is measured. The zoo's visits, education and community work are counted as small effects not modelled.",
+  "summary": "Durrell Wildlife Conservation Trust, based at Jersey Zoo, breeds, releases and protects some of the world's most threatened species with partners in Madagascar, Mauritius, India, Montserrat and Saint Lucia, and runs the zoo, a training academy and education in Jersey. We model all of its charitable spending (£12.1 million in 2025, set against its 2021-2025 average, with the zoo counted net of what visitors pay) by counting the threatened species directly: for each species its programmes work on, its chance of extinction within 100 years by its Red List category (a shared figure; for species that expert studies judge would be gone without the work, the category they would hold without it) × the share of that chance the programme removes while it is kept up × the share of the gains that holds, made lasting by a shared factor (except where the gain needs upkeep) and spread over each programme's years of work, past and to come, at Durrell's share of the credit. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, almost all of it the Mauritian reptiles, the Madagascar pochard and other Malagasy species, the Caribbean's mountain chicken and racer and the pygmy hog, and it moves one for one with that value. The biggest uncertainties are how much of each species' extinction chance the programmes remove (judgments anchored on expert counterfactuals, Bolam et al. 2021 and Young et al. 2025), the years of work the gains take, what share no one else would have done, and Durrell's share of the credit; the model takes the missing-data discount, since no extinction outcome is measured. Education, training, community work and other species are counted as small effects not modelled.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Durrell Wildlife Conservation Trust",
@@ -312,12 +312,32 @@
       "drawn_with": "commercial_cost_gbp"
     },
     {
+      "id": "zoo_visit_income_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Jersey Zoo's income from visitors, 2025: admissions, memberships and animal encounters (pounds)",
+      "format": "number",
+      "value": 2263000,
+      "kind": "observed",
+      "source": {
+        "title": "Durrell Wildlife Conservation Trust, Annual report and financial statements 2025 (group accounts audited by Grant Thornton Limited)",
+        "url": "https://www.durrell.org/media/zuhnkimf/dwct-annual-report-2025.pdf",
+        "page": "Note 5, Income from charitable activities, p. 46 (£'000)",
+        "quote": "Visitor admissions 1,204 … Membership of Durrell 1,034 … 2,263",
+        "retrieved": "2026-12-11",
+        "note": "Animal encounters 23 make up the rest. Members get free entry to the zoo all year."
+      },
+      "explainer": "What visitors pay for their visits to Jersey Zoo. The visits are an exchange, like the shops and café: visitors get about what they pay for (gaps), so the zoo is counted net of this income, and what is left is what the species work costs (zoo_visit_paid_share).",
+      "unit": "£",
+      "drawn_with": "commercial_income_gbp"
+    },
+    {
       "id": "total_expenses",
       "section": "cost",
       "label": "Total cost, 2025: charitable activities, fundraising and other costs, with trading at its net result, in dollars",
       "format": "usd",
       "formula": "(program_expenses_gbp + fundraising_cost_gbp + other_expenditure_gbp + commercial_cost_gbp - commercial_income_gbp) * @fx.usd_per_gbp_2025",
-      "explainer": "Everything the year's charitable work cost once raising the money is included: £12.14 million of charitable activities, £1.83 million of fundraising and £0.48 million of other costs, less the £0.22 million trading made (shops, catering and accommodation counted by their net result, not their £2.9 million of gross costs). Zoo admissions (£1.2 million) and memberships (£1.0 million) are income, not netted off: the zoo's whole cost is in the charitable activities, and the visits themselves are left out of the benefits (gaps)."
+      "explainer": "Everything the year's charitable work cost once raising the money is included: £12.14 million of charitable activities, £1.83 million of fundraising and £0.48 million of other costs, less the £0.22 million trading made (shops, catering and accommodation counted by their net result, not their £2.9 million of gross costs). What visitors pay for their visits to the zoo comes off in cost_total (zoo_visit_paid_share)."
     },
     {
       "id": "overhead_ratio",
@@ -328,11 +348,20 @@
       "explainer": "Spreads fundraising and governance, less the trading surplus, over the charitable activities in proportion to their cost (support costs are already allocated to the activities in the accounts, Note 8)."
     },
     {
+      "id": "zoo_visit_paid_share",
+      "section": "cost",
+      "label": "Share of the year's cost that visitors pay for their visits to the zoo",
+      "format": "percent",
+      "formula": "zoo_visit_income_gbp / (program_expenses_gbp + fundraising_cost_gbp + other_expenditure_gbp + commercial_cost_gbp - commercial_income_gbp)",
+      "explainer": "Visitors' admissions, memberships and encounters (zoo_visit_income_gbp) over the year's whole cost (total_expenses, in pounds). The zoo's visits are an exchange, as trading is: valued at what visitors pay, they pay for this share of the cost, and the species work costs the rest. Applied to the average year in cost_total, as the overhead ratio is."
+    },
+    {
       "id": "cost_total",
       "section": "cost",
       "label": "Cost of the modelled program, including overhead",
       "format": "usd",
-      "formula": "program_spend * overhead_ratio"
+      "formula": "program_spend * overhead_ratio * (1 - zoo_visit_paid_share)",
+      "explainer": "The 2021-2025 average year of charitable spending with fundraising and other costs spread over it (overhead_ratio), net of the share of the cost visitors pay for their visits to the zoo (zoo_visit_paid_share): what the species work costs."
     },
     {
       "id": "hectares_protected",
@@ -768,29 +797,60 @@
       "id": "mau_reptile_risk_removed",
       "domain": "share",
       "section": "effect",
-      "label": "Mauritius reptiles: share of each species' 100-year extinction chance the programme, kept up, removes",
+      "label": "Mauritius reptiles: share of a Critically Endangered species' 100-year extinction chance the programme, kept up, removes",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.45,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Each species' chance of extinction within 100 years at its category (sp_chance_*) already assumes the average conservation attention species get; the share here is what the islet programme (invasive species removal, biosecurity, translocations to new islets, safety populations at Jersey Zoo, habitat restoration) removes of it while it is kept up. Anchor: Young et al. 2025, a Green Status assessment with counterfactuals by Durrell, the Mauritian Wildlife Foundation, the government and Oxford: conservation prevented the extinction of nine of the ten species, and the reptiles depend most on its continuing, two of them likely gone within a decade without it. That is more than the whole of an average Vulnerable species' 100-year chance, so most of the chance counted here is removed: our judgment 60% (30% to 85%), below 100% for cyclones, oil spills and new invaders the programme can't stop. The programme's other partners are in the credit share (attribution_share_shared).",
+      "explainer": "Counted against the chance each reptile would have without the programme. Young et al. 2025, a Green Status assessment with counterfactuals by Durrell, the Mauritian Wildlife Foundation, the government and Oxford, found that without conservation nine of its ten species would likely be extinct by now (Durrell's summary of the paper); the exception, Bojer's skink, would survive in one tiny isolated population and is Critically Endangered today. So each reptile is read at the Critically Endangered chance (sp_chance_cr) and this row is the share of it the programme removes while kept up. For a species the programme has already brought down to Endangered or Vulnerable, the share can't be more than the fall from Critically Endangered to its category now (1 − sp_chance_en/sp_chance_cr or 1 − sp_chance_vu/sp_chance_cr, about a half and three quarters at the best guesses): mau_reptile_species_raw takes the smaller. The one cause this share is for: the threats the programme can't reach in normal years (invaders that arrive undetected between checks, inbreeding in small islet populations, competitors). Cyclones, oil spills and the arrival of new invaders that the biosecurity misses at scale are in mau_success, not here. Our judgment: 75% (45% to 90%). The programme's other partners are in the credit share (attribution_share_shared).",
       "source": {
         "title": "Young, Hudson, Cole et al. (2025), Assessing the past and future impact of a long-term island restoration program, Conservation Science and Practice 7(11): e70109",
         "url": "https://doi.org/10.1111/csp2.70109",
         "page": "Abstract",
-        "quote": "We found that conservation efforts have prevented extinction in all but one species assessed",
         "retrieved": "2026-12-11",
-        "note": "Abstract (Crossref); Durrell's summary of the paper (https://www.durrell.org/news/nine-mauritian-species-likely-extinct-without-conservation-intervention/, 21 August 2025) names the ten: pink pigeon, Telfair's skink, lesser night gecko, Round Island boa, Bojer's skink, Mauritius kestrel, Günther's gecko, echo parakeet, Round Island hurricane palm and orange-tailed skink, and says the Round Island boa and orange-tailed skink 'could disappear completely in as little as a decade' if conservation stopped."
+        "quote": "We found that conservation efforts have prevented extinction in all but one species assessed",
+        "note": "Abstract (Crossref). Durrell's summary of the paper (https://www.durrell.org/news/nine-mauritian-species-likely-extinct-without-conservation-intervention/, 21 August 2025): 'Without conservation intervention, nine of the species assessed would likely have gone extinct by now. The exception, Bojer’s skink, is expected to have survived in only a single, tiny, and very isolated population.' It names the ten: pink pigeon, Telfair's skink, lesser night gecko, Round Island boa, Bojer's skink, Mauritius kestrel, Günther's gecko, echo parakeet, Round Island hurricane palm and orange-tailed skink."
+      }
+    },
+    {
+      "id": "mau_reptile_species_raw",
+      "section": "effect",
+      "label": "Mauritius reptiles: species-equivalents the programme removes, within 100 years (before success and credit)",
+      "format": "small",
+      "formula": "sp_chance_cr * (mau_reptile_n_cr * mau_reptile_risk_removed + mau_reptile_n_en * max(0, min(mau_reptile_risk_removed, 1 - sp_chance_en / sp_chance_cr)) + mau_reptile_n_vu * max(0, min(mau_reptile_risk_removed, 1 - sp_chance_vu / sp_chance_cr)))",
+      "unit": "species",
+      "explainer": "Each reptile at the Critically Endangered chance it would have without the programme (Young et al. 2025), × the share the programme removes, at most the fall to its category now (and never below 0)."
+    },
+    {
+      "id": "mau_reptile_dependent_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Mauritius reptiles: share of the gain that lasts only while the programme is kept up",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The shared factor for a lasting change (sp_horizon_factor) counts the years after 100 for a threat removed for good. Young et al. 2025 found the reptiles more reliant on continued conservation than the other taxa, and the paper's authors say that if the work stopped the Round Island boa and orange-tailed skink could be gone within a decade: on islets, invaders keep arriving (43 invasion events on 11 islets since 2006, by the Mauritian Wildlife Foundation's count) and must be found and removed for as long as the species are to stay. The part of the gain that needs that upkeep isn't lasting in the factor's sense, and its years after 100 would need upkeep the programme's years (mau_programme_years) don't pay for, so that part is counted over 100 years only. Our judgment: 80% (50% to 100%); the rest are gains that hold without upkeep, such as islets restored and populations large enough to persist.",
+      "source": {
+        "title": "Young, Hudson, Cole et al. (2025), Assessing the past and future impact of a long-term island restoration program, Conservation Science and Practice 7(11): e70109",
+        "url": "https://doi.org/10.1111/csp2.70109",
+        "page": "Abstract",
+        "retrieved": "2026-12-11",
+        "quote": "the reptiles assessed in this study being more reliant on continued conservation than the other taxa",
+        "note": "Durrell's summary (https://www.durrell.org/news/nine-mauritian-species-likely-extinct-without-conservation-intervention/): 'If current conservation efforts were to stop today, these species could experience dramatic population declines within just ten years … In as little as a decade, the Round Island boa and orange-tailed skink could disappear completely.' Mauritian Wildlife Foundation, Annual Report 2025, PDF p. 37 (https://www.mauritian-wildlife.org/mwf-files/files/files/MWF_Annual%20Report_2025_Full_vF.pdf): 'Since 2006, we have detected 43 animal invasion events on 11 islets by 16 non-native species, of which early detection and removal/eradication has been possible in 27 cases.'"
       }
     },
     {
       "id": "mau_plant_n_cr",
       "domain": "positive",
       "section": "reach",
-      "label": "Mauritius: Critically Endangered plants of the islet programme (Round Island hurricane palm)",
+      "label": "Mauritius: Critically Endangered plants of the islet programme (the hurricane palm, Dictyosperma album, whose Round Island variety the programme saves)",
       "format": "integer",
       "value": 1,
       "kind": "observed",
@@ -817,7 +877,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Anchor as for the reptiles: Young et al. 2025 found conservation prevented the extinction of nine of its ten species, the palm among them (one wild tree was left on Round Island before propagation). Its seedlings now grow on the restored island, but it rests on few trees; our judgment 50% (20% to 80%).",
+      "explainer": "Young et al. 2025 found conservation prevented the extinction of nine of its ten species, the Round Island variety of the hurricane palm among them (one wild tree was left on Round Island before propagation). The species is Critically Endangered already, so it is read at its own category. Its seedlings now grow on the restored island, but it rests on few trees; our judgment 50% (20% to 80%) of the variety's chance. The variety's share of the species is in mau_plant_taxon_share.",
       "source": {
         "title": "Young, Hudson, Cole et al. (2025), Assessing the past and future impact of a long-term island restoration program, Conservation Science and Practice 7(11): e70109",
         "url": "https://doi.org/10.1111/csp2.70109",
@@ -825,6 +885,28 @@
         "quote": "We found that conservation efforts have prevented extinction in all but one species assessed",
         "retrieved": "2026-12-11",
         "note": "Abstract (Crossref); Durrell's summary of the paper (https://www.durrell.org/news/nine-mauritian-species-likely-extinct-without-conservation-intervention/, 21 August 2025) names the ten: pink pigeon, Telfair's skink, lesser night gecko, Round Island boa, Bojer's skink, Mauritius kestrel, Günther's gecko, echo parakeet, Round Island hurricane palm and orange-tailed skink, and says the Round Island boa and orange-tailed skink 'could disappear completely in as little as a decade' if conservation stopped."
+      }
+    },
+    {
+      "id": "mau_plant_taxon_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Round Island hurricane palm: the Round Island variety's share of the species",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "The site counts species kept from extinction. Young et al. 2025 assess the Round Island variety (Dictyosperma album var. conjugatum), but the species whose Red List category the row reads also includes var. album, widely grown as an ornamental palm in the tropics, so losing the Round Island variety would not make the species extinct. A distinct variety counts as part of a species: our judgment 25% (10% to 50%), for the genetic distinctness lost with it.",
+      "source": {
+        "title": "Young, Hudson, Cole et al. (2025), Assessing the past and future impact of a long-term island restoration program, Conservation Science and Practice 7(11): e70109",
+        "url": "https://doi.org/10.1111/csp2.70109",
+        "page": "Abstract",
+        "retrieved": "2026-12-11",
+        "quote": "We found that conservation efforts have prevented extinction in all but one species assessed",
+        "note": "The assessed taxon is the Round Island variety; the species' category (GBIF, https://api.gbif.org/v1/species/5293187/iucnRedListCategory) is for Dictyosperma album as a whole."
       }
     },
     {
@@ -870,15 +952,15 @@
       "id": "mau_bird_risk_removed",
       "domain": "share",
       "section": "effect",
-      "label": "Mauritius birds: share of each species' 100-year extinction chance removed by the part of their programmes Durrell takes part in",
+      "label": "Mauritius birds: share of a Critically Endangered species' 100-year extinction chance their recovery programmes, kept up, remove",
       "format": "percent",
       "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.25
+        "low": 0.45,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "The birds' recovery programmes prevented their extinction (Bolam et al. 2021: pink pigeon and echo parakeet among the birds with a 90% or higher chance their extinction was prevented, 1993-2020), but today the Mauritian Wildlife Foundation and the government run them; Durrell's part is the pink pigeon's breeding population at Jersey Zoo and its genetic rescue (birds returned in 2019, 2024 and 2025), training and science. Counted here is only what that part removes: our judgment 10% (3% to 25%) of each bird's chance.",
+      "explainer": "Counted against the chance each bird would have without its programme, as for the reptiles: Bolam et al. 2021 put the pink pigeon and echo parakeet among the birds with a 90% or higher chance that conservation prevented their extinction (1993-2020), and Young et al. 2025 found the kestrel among the nine Mauritian species that would likely be extinct without it. So each is read at the Critically Endangered chance (sp_chance_cr), and this row is the share of it the whole recovery programmes (the Mauritian Wildlife Foundation's, the government's and Durrell's together) remove while kept up, at most the fall to its category now (the pigeon and parakeet are Vulnerable, the kestrel Endangered and declining again). Cyclones and disease are in mau_success. Our judgment: 75% (45% to 90%). Durrell's own share of these programmes is mau_bird_credit, used in place of the general credit share for the birds.",
       "source": {
         "title": "Bolam et al. (2021), How many bird and mammal extinctions has recent conservation action prevented?, Conservation Letters 14: e12762",
         "url": "https://doi.org/10.1111/conl.12762",
@@ -889,13 +971,44 @@
       }
     },
     {
+      "id": "mau_bird_credit",
+      "domain": "share",
+      "section": "effect",
+      "label": "Mauritius birds: Durrell's share of the resources behind the birds' recovery, over the programmes' years",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "The Mauritian Wildlife Foundation (about 110 staff) and the government's National Parks and Conservation Service run the birds' recovery; Durrell helped start it in the 1970s and 1980s, sits on the Foundation's council, and today holds about 30% of the European pink pigeon breeding population at Jersey Zoo (birds returned in 2019, 2024 and 2025), gives technical help at the Gerald Durrell Endemic Wildlife Sanctuary, and trains the Foundation's staff. Our judgment: 10% (3% to 25%) of everyone's resources over the programmes' years. It takes the place of the general credit share (attribution_share_shared) for the birds, so the bird term is divided by that share: the credit is split once.",
+      "source": {
+        "title": "Mauritian Wildlife Foundation, Annual Report 2025",
+        "url": "https://www.mauritian-wildlife.org/mwf-files/files/files/MWF_Annual%20Report_2025_Full_vF.pdf",
+        "page": "Organisational structure, PDF p. 7; Pink pigeon, PDF p. 19; Gerald Durrell Endemic Wildlife Sanctuary, PDF p. 34",
+        "quote": "MWF employs around 110 Mauritian and Rodriguan staff at all levels of responsibility, and up to 5 expatriate staff.",
+        "retrieved": "2026-12-11",
+        "note": "The same report: 'in 2025 were repatriated to Mauritius from Jersey Zoo (Durrell)'; 'We received technical assistance from the Durrell Wildlife Conservation Trust - Jersey Zoo'. Durrell's Impact Report 2017-2025, p. 68: about 30% of the European pink pigeon breeding population at Jersey Zoo."
+      }
+    },
+    {
+      "id": "mau_bird_species_raw",
+      "section": "effect",
+      "label": "Mauritius birds: Durrell's species-equivalents within 100 years, at its own share (before success; the general credit share undone)",
+      "format": "small",
+      "formula": "sp_chance_cr * (mau_bird_n_en * max(0, min(mau_bird_risk_removed, 1 - sp_chance_en / sp_chance_cr)) + mau_bird_n_vu * max(0, min(mau_bird_risk_removed, 1 - sp_chance_vu / sp_chance_cr))) * mau_bird_credit / attribution_share_shared",
+      "unit": "species",
+      "explainer": "Each bird at the Critically Endangered chance, × the share the whole programmes remove (at most the fall to its category now), × Durrell's own share (mau_bird_credit) ÷ the general credit share, which the adjustments apply to every branch: so the birds carry Durrell's own share, once."
+    },
+    {
       "id": "mau_species_raw",
       "section": "effect",
       "label": "Mauritius: species-equivalents the programme removes, within 100 years (before success and credit)",
       "format": "small",
-      "formula": "(mau_reptile_n_cr * sp_chance_cr + mau_reptile_n_en * sp_chance_en + mau_reptile_n_vu * sp_chance_vu) * mau_reptile_risk_removed + mau_plant_n_cr * sp_chance_cr * mau_plant_risk_removed + (mau_bird_n_en * sp_chance_en + mau_bird_n_vu * sp_chance_vu) * mau_bird_risk_removed",
+      "formula": "mau_reptile_species_raw + mau_plant_n_cr * sp_chance_cr * mau_plant_risk_removed * mau_plant_taxon_share + mau_bird_species_raw",
       "unit": "species",
-      "explainer": "Each species' 100-year chance of extinction by category × the share the programme removes; each species once."
+      "explainer": "The reptiles, the palm's Round Island variety (at its share of the species) and the birds (at Durrell's own share); each species once."
     },
     {
       "id": "mau_success",
@@ -909,7 +1022,7 @@
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Islet populations can be lost to cyclones, oil spills (the Wakashio spill of 2020 hit the lesser night gecko's and Bojer's skink's islets) and new invaders; the programme's biosecurity on 10 islands and Jersey Zoo's safety populations are there for that. Our judgment: 80% (60% to 95%) of the gains hold."
+      "explainer": "The catastrophes the programme can't prevent, kept here and out of the risk-removed shares: islet populations can be lost to cyclones, oil spills (the Wakashio spill of 2020 hit the lesser night gecko's and Bojer's skink's islets) and new invaders that slip past the biosecurity at scale; the programme's biosecurity on 10 islands and Jersey Zoo's safety populations are there for that. Our judgment: 80% (60% to 95%) of the gains hold."
     },
     {
       "id": "mau_species",
@@ -920,18 +1033,27 @@
       "unit": "species"
     },
     {
+      "id": "mau_species_lasting",
+      "section": "effect",
+      "label": "Mauritius: species-equivalents for good, with the reptiles' upkeep-dependent part counted over 100 years only",
+      "format": "small",
+      "formula": "mau_species * sp_horizon_factor - mau_reptile_species_raw * mau_success * mau_reptile_dependent_share * (sp_horizon_factor - 1)",
+      "unit": "species",
+      "explainer": "The shared factor for a lasting change (sp_horizon_factor) on everything except the part of the reptiles' gain that lasts only while the programme is kept up (mau_reptile_dependent_share), which counts its 100-year change."
+    },
+    {
       "id": "mad_pochard_risk_removed",
       "domain": "share",
       "section": "effect",
       "label": "Madagascar pochard: share of its 100-year extinction chance the programme, kept up, removes",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.45,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Critically Endangered (the shared chance sp_chance_cr). Rediscovered in 2006 (16 birds found on one lake in 2007), it now has a captive population and a second wild population at Lake Sofia from 125 birds released in 2018-2023, about 70 birds with 102 wild-born chicks fledged (Impact Report pp. 36-38, 60), saved in 2024-2025 by an emergency dam when the lake drained to 2% of its area. Anchor: Bolam et al. 2021 put the pochard among the birds with a 50% to 90% chance that conservation prevented its extinction in 2010-2020, more than the whole of an average Critically Endangered species' 100-year chance. Our judgment: the programme removes 60% (30% to 85%) of the shared chance, less than all for two small populations on degraded lakes.",
+      "explainer": "Critically Endangered (the shared chance sp_chance_cr), the category it would hold without the programme too. Rediscovered in 2006 (16 birds found on one lake in 2007), it now has a captive population and a second wild population at Lake Sofia from 125 birds released in 2018-2023, about 70 birds with 102 wild-born chicks fledged (Impact Report pp. 36-38, 60), saved in 2024-2025 by an emergency dam when the lake drained to 2% of its area. Anchor: Bolam et al. 2021 put the pochard among the birds with a 50% to 90% chance that conservation prevented its extinction in 2010-2020, more than the whole of an average Critically Endangered species' 100-year chance. The one cause this share is for: the threats the programme can't reach in normal years (hunting and nets on the lakes, inbreeding in two small populations). The loss of a site (Lake Sofia draining, the few sites under pressure) is in mad_success, not here. Our judgment: 75% (45% to 90%).",
       "source": {
         "title": "Durrell Wildlife Conservation Trust, Rewild Our World Impact Report 2017-2025",
         "url": "https://www.durrell.org/media/4dlodh3m/6009-impact-report-2025.pdf",
@@ -1001,7 +1123,7 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "The gains rest on few sites under pressure: Lake Sofia nearly drained in 2024, poaching and fires continue, Menabe's forest is still being cleared, and the country office was restructured in 2025. Our judgment: 60% (35% to 85%) of the gains hold."
+      "explainer": "The loss of sites and the setbacks the programmes can't prevent, kept here and out of the risk-removed shares: the gains rest on few sites under pressure (Lake Sofia nearly drained in 2024), poaching and fires continue, Menabe's forest is still being cleared, and the country office was restructured in 2025. Our judgment: 60% (35% to 85%) of the gains hold."
     },
     {
       "id": "mad_species",
@@ -1085,15 +1207,15 @@
       "id": "ind_hog_risk_removed",
       "domain": "share",
       "section": "effect",
-      "label": "Pygmy hog: share of its 100-year extinction chance the programme, kept up, removes",
+      "label": "Pygmy hog: share of a Critically Endangered species' 100-year extinction chance the programme, kept up, removes",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Endangered (sp_chance_en; https://api.gbif.org/v1/species/2441220/iucnRedListCategory, 'ENDANGERED'). The Pygmy Hog Conservation Programme, started by Durrell in 1995 with Aaranyak, the Assam Forest Department and India's environment ministry, breeds hogs and has released 179 into restored grasslands in 2017-2025 (63 at two sites in eastern Manas, with 19 active nests recorded in 2025), adding new populations to the last wild one. Anchor: Bolam et al. 2021 put the pygmy hog among the mammals with a 50% to 90% chance that conservation prevented its extinction, in 1993-2020 and again in 2010-2020, more than the whole of an average Endangered species' 100-year chance. Our judgment: 70% (40% to 90%) of the shared chance.",
+      "explainer": "Endangered today (https://api.gbif.org/v1/species/2441220/iucnRedListCategory, 'ENDANGERED'). The Pygmy Hog Conservation Programme, started by Durrell in 1995 with Aaranyak, the Assam Forest Department and India's environment ministry, breeds hogs and has released 179 into restored grasslands in 2017-2025 (63 at two sites in eastern Manas, with 19 active nests recorded in 2025), adding new populations to the last wild one. Bolam et al. 2021 put the pygmy hog among the mammals with a 50% to 90% chance that conservation prevented its extinction, in 1993-2020 and again in 2010-2020, so it is read at the Critically Endangered chance it would have without the programme (sp_chance_cr). This row is the share of that chance the programme removes while kept up, at most the fall to Endangered (1 − sp_chance_en/sp_chance_cr, a half at the best guesses), which ind_species_raw takes. Floods, fire and disease in the few grassland sites are in ind_success. Our judgment: 60% (35% to 85%), mostly at that bound.",
       "source": {
         "title": "Bolam et al. (2021), How many bird and mammal extinctions has recent conservation action prevented?, Conservation Letters 14: e12762",
         "url": "https://doi.org/10.1111/conl.12762",
@@ -1107,7 +1229,7 @@
       "id": "ind_florican_risk_removed",
       "domain": "share",
       "section": "effect",
-      "label": "Bengal florican: share of its 100-year extinction chance Durrell's grassland work removes",
+      "label": "Bengal florican: share of its 100-year extinction chance the grassland work in Manas (Durrell and its partners) removes",
       "format": "percent",
       "value": {
         "low": 0.01,
@@ -1115,7 +1237,7 @@
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Critically Endangered (sp_chance_cr; https://api.gbif.org/v1/species/2474855/iucnRedListCategory, 'CRITICALLY_ENDANGERED'). Its Manas population is 'stable and breeding successfully' in the grasslands Durrell and the communities manage for the pygmy hog, but the species ranges across India, Nepal and Cambodia, and others protect most of it. Our judgment: 5% (1% to 15%).",
+      "explainer": "Critically Endangered (sp_chance_cr; https://api.gbif.org/v1/species/2474855/iucnRedListCategory, 'CRITICALLY_ENDANGERED'). Its Manas population is 'stable and breeding successfully' in the grasslands that the pygmy hog programme (Durrell, Aaranyak, the Forest Department) and the communities manage, but the species ranges across India, Nepal and Cambodia, and others protect most of it. The share is the whole Manas grassland work's effect on the species; Durrell's part of that work is the credit share, applied once. Our judgment: 5% (1% to 15%).",
       "source": {
         "title": "Durrell Wildlife Conservation Trust, Rewild Our World Impact Report 2017-2025",
         "url": "https://www.durrell.org/media/4dlodh3m/6009-impact-report-2025.pdf",
@@ -1129,8 +1251,9 @@
       "section": "effect",
       "label": "India: species-equivalents the programme removes, within 100 years (before success and credit)",
       "format": "small",
-      "formula": "sp_chance_en * ind_hog_risk_removed + sp_chance_cr * ind_florican_risk_removed",
-      "unit": "species"
+      "formula": "sp_chance_cr * max(0, min(ind_hog_risk_removed, 1 - sp_chance_en / sp_chance_cr)) + sp_chance_cr * ind_florican_risk_removed",
+      "unit": "species",
+      "explainer": "The pygmy hog at the Critically Endangered chance it would have without the programme (Bolam et al. 2021), at most the fall to Endangered; the Bengal florican at its own category. Each species once."
     },
     {
       "id": "ind_success",
@@ -1166,7 +1289,7 @@
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Endangered (sp_chance_en; https://api.gbif.org/v1/species/2436480/iucnRedListCategory, 'ENDANGERED'). Durrell funds tree corridors planted by Instituto de Pesquisas Ecológicas (IPÊ) to join the tamarin's forest fragments (434,459 trees on 217 hectares, 2017-2025) and tested its nest boxes at Jersey Zoo. IPÊ leads the species' conservation. Bolam et al. 2021 placed the black lion tamarin below a 50% chance that conservation prevented its extinction in 1993-2020. Our judgment: 5% (1% to 15%).",
+      "explainer": "Endangered (sp_chance_en; https://api.gbif.org/v1/species/2436480/iucnRedListCategory, 'ENDANGERED'). Durrell funds tree corridors planted by Instituto de Pesquisas Ecológicas (IPÊ) to join the tamarin's forest fragments (434,459 trees on 217 hectares, 2017-2025) and tested its nest boxes at Jersey Zoo. IPÊ leads the species' conservation. Bolam et al. 2021 placed the black lion tamarin below a 50% chance that conservation prevented its extinction in 1993-2020. Our judgment: 5% (1% to 15%), for the corridors Durrell pays for only. Since that is already Durrell's own part, the general credit share is undone on this term (bra_species ÷ attribution_share_shared): the credit is split once.",
       "source": {
         "title": "Durrell Wildlife Conservation Trust, Rewild Our World Impact Report 2017-2025",
         "url": "https://www.durrell.org/media/4dlodh3m/6009-impact-report-2025.pdf",
@@ -1192,24 +1315,85 @@
     {
       "id": "bra_species",
       "section": "effect",
-      "label": "Brazil: species-equivalents, after the share that holds",
+      "label": "Brazil: species-equivalents, after the share that holds (Durrell's own corridors; the general credit share undone)",
       "format": "small",
-      "formula": "sp_chance_en * bra_tamarin_risk_removed * bra_success",
-      "unit": "species"
+      "formula": "sp_chance_en * bra_tamarin_risk_removed * bra_success / attribution_share_shared",
+      "unit": "species",
+      "explainer": "The tamarin at its own category (Bolam et al. 2021 put it below 50% prevented, so no counterfactual category), × the share the corridors Durrell funds remove, × the share that holds, ÷ the general credit share, since the row counts only Durrell's own corridors."
     },
     {
-      "id": "sp_programme_years",
+      "id": "mau_programme_years",
       "domain": "positive",
       "section": "effect",
-      "label": "Years of work, past and still to come, that the programmes' lasting gains take",
+      "label": "Mauritius: years of work, past and still to come, that the programme's gain takes",
       "format": "number",
       "value": {
-        "low": 25,
-        "best": 50,
+        "low": 60,
+        "best": 80,
+        "high": 120
+      },
+      "kind": "judgment",
+      "explainer": "The species rows count the programme's whole gain: the chance each species would have without it (its category before the work, for species with a published counterfactual) less the chance with it, kept up. That gain is bought by the programme's years of work, past and still to come, so a year's spending buys this share of it (the stock-to-flow step, Convention 3). The Mauritian programmes began in the 1970s (Durrell's own account of the Mauritian work: 'nearly 50 years'; the reptile translocations since 2006 build on decades of islet restoration since Round Island's goats and rabbits were removed in the 1970s and 1980s), and the reptiles will need biosecurity and monitoring for decades more (Young et al. 2025; the Mauritian Wildlife Foundation: 'To maintain this success, MWF and Durrell need to continue the high level of research and monitoring on the islands'). About 50 years so far + 30 to come: 80 (60 to 120). Our judgment, the programme's age and the upkeep still ahead.",
+      "unit": "years"
+    },
+    {
+      "id": "mad_programme_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Madagascar: years of work, past and still to come, that the programme's gain takes",
+      "format": "number",
+      "value": {
+        "low": 45,
+        "best": 60,
         "high": 100
       },
       "kind": "judgment",
-      "explainer": "The rows above count what each programme removes of a species' extinction chance while it is kept up, for good (× sp_horizon_factor). That takes many years of work: the Mauritian programmes have run since the 1970s and their reptiles still depend on them (Young et al. 2025), the pygmy hog programme since 1995, the pochard's since 2006, and each has decades of upkeep ahead before the species stand without help. A year's spending buys one year of it. Our judgment: 50 years (25 to 100), the programmes' ages so far and the upkeep still to come. This is the stock-to-flow step (Convention 3): the whole gain over the years of work.",
+      "explainer": "The species rows count the programme's whole gain: the chance each species would have without it (its category before the work, for species with a published counterfactual) less the chance with it, kept up. That gain is bought by the programme's years of work, past and still to come, so a year's spending buys this share of it (the stock-to-flow step, Convention 3). Durrell has worked in Madagascar since the 1980s (the ploughshare tortoise, Lake Alaotra), the pochard programme since its rediscovery in 2006; the lakes and forests will need protection for decades more. About 40 years so far, weighted towards the pochard's 20, + 20 to 40 to come: 60 (45 to 100). Our judgment, the programme's age and the upkeep still ahead.",
+      "unit": "years"
+    },
+    {
+      "id": "car_programme_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "The Caribbean: years of work, past and still to come, that the programme's gain takes",
+      "format": "number",
+      "value": {
+        "low": 30,
+        "best": 45,
+        "high": 80
+      },
+      "kind": "judgment",
+      "explainer": "The species rows count the programme's whole gain: the chance each species would have without it (its category before the work, for species with a published counterfactual) less the chance with it, kept up. That gain is bought by the programme's years of work, past and still to come, so a year's spending buys this share of it (the stock-to-flow step, Convention 3). The mountain chicken's breeding programme began after chytrid reached Dominica in 2002 and Montserrat in 2009, and the Saint Lucia racer's work in the 2010s; neither species can yet live without the programmes, and a cure or resistant populations are decades away. About 15 to 20 years so far + 25 to come: 45 (30 to 80). Our judgment, the programme's age and the upkeep still ahead.",
+      "unit": "years"
+    },
+    {
+      "id": "ind_programme_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "India: years of work, past and still to come, that the programme's gain takes",
+      "format": "number",
+      "value": {
+        "low": 45,
+        "best": 60,
+        "high": 90
+      },
+      "kind": "judgment",
+      "explainer": "The species rows count the programme's whole gain: the chance each species would have without it (its category before the work, for species with a published counterfactual) less the chance with it, kept up. That gain is bought by the programme's years of work, past and still to come, so a year's spending buys this share of it (the stock-to-flow step, Convention 3). The Pygmy Hog Conservation Programme began in 1995 ('In India, we celebrated 30 years of the Pygmy Hog Conservation Programme', Annual Report 2025, p. 4); releases go on, and the grasslands need managing against fire and floods for decades more. 30 years so far + 30 to come: 60 (45 to 90). Our judgment, the programme's age and the upkeep still ahead.",
+      "unit": "years"
+    },
+    {
+      "id": "bra_programme_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Brazil: years of work, past and still to come, that the programme's gain takes",
+      "format": "number",
+      "value": {
+        "low": 25,
+        "best": 40,
+        "high": 70
+      },
+      "kind": "judgment",
+      "explainer": "The species rows count the programme's whole gain: the chance each species would have without it (its category before the work, for species with a published counterfactual) less the chance with it, kept up. That gain is bought by the programme's years of work, past and still to come, so a year's spending buys this share of it (the stock-to-flow step, Convention 3). Durrell has funded IPÊ's corridors for the black lion tamarin since about 2017 (434,459 trees on 217 hectares in 2017-2025); trees take decades to make a usable canopy and need upkeep until they do. About 10 years so far + 30 to come: 40 (25 to 70). Our judgment, the programme's age and the upkeep still ahead.",
       "unit": "years"
     },
     {
@@ -1228,21 +1412,21 @@
       "unit": "years"
     },
     {
-      "id": "sp_later_credit",
+      "id": "sp_later_share",
       "section": "effect",
-      "label": "Credit for work others would have done later, as a multiple of the never-happen share's count",
+      "label": "Credit for work others would have done later, per species-equivalent counted within 100 years",
       "format": "multiple",
-      "formula": "1 + (1 - counterfactual_adj) / counterfactual_adj * sp_years_brought_forward / (100 * sp_horizon_factor)",
-      "explainer": "The counterfactual step keeps only the share no one else would ever have done (counterfactual_adj). The rest counts the risk over the years it came sooner: about those years' share of the 100-year chance (a steady yearly risk), over the lasting change (× sp_horizon_factor). Written as a multiple of the count so that, with the counterfactual step, the outcome is counterfactual_adj × the lasting change + (1 − counterfactual_adj) × the years brought forward's share of it."
+      "formula": "(1 - counterfactual_adj) / counterfactual_adj * sp_years_brought_forward / 100",
+      "explainer": "The counterfactual step keeps only the share no one else would ever have done (counterfactual_adj). The rest counts the risk over the years it came sooner: about those years' share of the 100-year chance (a steady yearly risk). Written per species-equivalent within 100 years and divided by counterfactual_adj, so that with the counterfactual step the outcome is counterfactual_adj × the lasting change + (1 − counterfactual_adj) × the years brought forward's share of the 100-year change."
     },
     {
       "id": "sp_species_kept",
       "section": "effect",
       "label": "Threatened species kept from extinction for good a year, counted directly (species-equivalents, before credit)",
       "format": "small",
-      "formula": "(mau_species + mad_species + car_species + ind_species + bra_species) * sp_horizon_factor * sp_later_credit / sp_programme_years * (1 + $discount_rate) ^ -years_until_avoided",
+      "formula": "((mau_species_lasting + mau_species * sp_later_share) / mau_programme_years + mad_species * (sp_horizon_factor + sp_later_share) / mad_programme_years + car_species * (sp_horizon_factor + sp_later_share) / car_programme_years + ind_species * (sp_horizon_factor + sp_later_share) / ind_programme_years + bra_species * (sp_horizon_factor + sp_later_share) / bra_programme_years) * (1 + $discount_rate) ^ -years_until_avoided",
       "unit": "species",
-      "explainer": "The direct-species path: Σ over the named threatened species of the change the programmes make in their chance of extinction within 100 years, × the share of the gains that holds, × the shared factor for a change that lasts (sp_horizon_factor), × the credit for work others would have done later (sp_later_credit), spread over the years of work the gains take (sp_programme_years), discounted for the wait. The credit share, the counterfactual and the missing-data step apply in the adjustments, as for every branch."
+      "explainer": "The direct-species path: for each programme, the named threatened species' change in their chance of extinction within 100 years, × the share of the gains that holds, made lasting by the shared factor (sp_horizon_factor; for the Mauritian reptiles only the part that holds without upkeep), plus the credit for work others would have done later (sp_later_share), spread over that programme's years of work (<p>_programme_years), discounted for the wait. The credit share, the counterfactual and the missing-data step apply in the adjustments, as for every branch (the birds and the tamarin carry Durrell's own share in their rows instead)."
     },
     {
       "id": "species_kept",
@@ -1301,7 +1485,7 @@
         "high": 0.75
       },
       "kind": "judgment",
-      "explainer": "The share of the work no one else would ever have done, over the long horizon the species are counted for. Durrell began several programmes no one else ran (the pygmy hog, the pochard after its rediscovery, Round Island's reptiles, the mountain chicken's breeding programme), and few groups breed and release such species; but governments and other groups work on most of them, and over decades someone might have taken some up. Our judgment: 50% (25% to 75%). The rest would have been done later by others: the years it came sooner count in the effect section (sp_years_brought_forward, sp_later_credit), not here."
+      "explainer": "The share of the work no one else would ever have done, over the long horizon the species are counted for. Durrell began several programmes alone, with no one else working on the species: the pygmy hog's breeding programme in 1995, the pochard's after its rediscovery in 2006, the mountain chicken's bio-secure breeding population after chytrid, and Round Island's reptile translocations; few groups can breed and release such species. Over decades another group might have started some of them, as zoos and national agencies took up other island species. Our judgment: 50% (25% to 75%). Partners working beside Durrell are in the credit share, not here. The rest would have been done later by others: the years it came sooner count in the effect section (sp_years_brought_forward, sp_later_share), not here."
     },
     {
       "id": "attribution_share_shared",
@@ -1315,7 +1499,15 @@
         "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "Durrell's share of everyone's resources behind the species' recovery (Convention 2, co-funders): in Mauritius the Mauritian Wildlife Foundation and the National Parks and Conservation Service; for the pochard the Wildfowl & Wetlands Trust, The Peregrine Fund and Asity; for the pygmy hog Aaranyak and the Assam Forest Department; for the mountain chicken the zoos of its breeding programme and Montserrat's government; in Madagascar the government and community associations that co-manage the sites. Durrell leads or co-leads most of these programmes. No budget split was found; our judgment: 35% (20% to 55%)."
+      "explainer": "Durrell's share of everyone's resources behind the recovery of the species this share applies to (Convention 2, co-funders; the Mauritian birds and the black lion tamarin carry Durrell's own share in their rows instead), weighted by each programme's part of those species-equivalents (Mauritius's reptiles and palm about 45%, Madagascar 30%, the Caribbean 15%, India 10%). No budget split by programme is published: the Mauritian Wildlife Foundation's 2025 annual report gives no accounts, and Durrell's accounts, The Peregrine Fund's, the Wildfowl & Wetlands Trust's and Aaranyak's don't split spending by country or species. So by programme, on staff and roles: Mauritius 30% (the Foundation employs about 110 staff and the government's National Parks and Conservation Service works beside it; Durrell has a small island-restoration team in Mauritius, holds the reptiles' safety populations at Jersey Zoo and co-leads the translocations since 2006); Madagascar 45% (Durrell runs the programmes with the government and community associations, and the pochard's breeding with the Wildfowl & Wetlands Trust, The Peregrine Fund and Asity); the Caribbean 35% (Durrell coordinates the mountain chicken's recovery programme, with the European zoos that hold the breeding population and the islands' governments); India 35% (Durrell started and funds the Pygmy Hog Conservation Programme, which Aaranyak runs with the Assam Forest Department). Weighted: 0.45 × 30% + 0.3 × 45% + 0.15 × 35% + 0.1 × 35% ≈ 35% (20% to 55%). Durrell's own resources include Jersey Zoo's breeding and care of the named species (the reptiles' and mountain chickens' safety populations, the pink pigeons), whose cost is in the model's cost.",
+      "source": {
+        "title": "Mauritian Wildlife Foundation, Annual Report 2025",
+        "url": "https://www.mauritian-wildlife.org/mwf-files/files/files/MWF_Annual%20Report_2025_Full_vF.pdf",
+        "page": "Organisational structure, PDF p. 7; Reptile recovery, PDF pp. 36-37",
+        "quote": "MWF employs around 110 Mauritian and Rodriguan staff at all levels of responsibility, and up to 5 expatriate staff.",
+        "retrieved": "2026-12-11",
+        "note": "pp. 36-37: 'Since 2006, MWF, NPCS, and Durrell, with support of the Forestry Services have been reintroducing threatened reptile species to other islets, with 2,609 reptiles from seven species released … through direct translocation, captive headstarting within Mauritius and captive breeding at Durrell’s Jersey Zoo.' Durrell's Annual Report 2025 (Note on subsidiaries): Durrell Conservation Training Limited in Mauritius 'employs two (2024: two) full time members of staff for the duration of the courses'."
+      }
     },
     {
       "id": "attribution_share",
@@ -1323,7 +1515,7 @@
       "label": "Share of credit used",
       "format": "percent",
       "formula": "attribution_share_shared",
-      "explainer": "Island Conservation's share of the credit (attribution_share_shared), the coalition-credit convention's delivery class.",
+      "explainer": "Durrell's share of the credit (attribution_share_shared), the coalition-credit convention's delivery class.",
       "credit": "delivery"
     },
     {
@@ -1340,13 +1532,15 @@
       "section": "adjustments",
       "label": "Leverage and funging",
       "format": "multiple",
-      "value": {
-        "low": 0.8,
-        "best": 0.9,
-        "high": 1.05
-      },
-      "kind": "judgment",
-      "explainer": "Below 1: grants are 23% of income (£3.0 million in 2025), some from governments and foundations (Jersey Overseas Aid among them) whose money might have reached similar work through others; above 1 where Durrell's programmes draw partners' money and zoos' breeding places. Our judgment: 0.9 (0.8 to 1.05), the template's anchor."
+      "explainer": "1: funging asks whether others would have paid for this work without the donation. No funder covers Durrell's deficits (£3.9 million in 2025 and £4.4 million in 2024 before investment gains, with free reserves of £3.9 million below the board's £5.1 million minimum), so a donation isn't replaced by money that would have come anyway. Grants from governments and foundations are part of what pays for the work, not a reason to count less of it; and partners' money and zoos' breeding places that the programmes draw are co-funders, counted in the credit share (attribution_share_shared, Convention 2).",
+      "formula": "1",
+      "source": {
+        "title": "Durrell Wildlife Conservation Trust, Annual report and financial statements 2025 (group accounts audited by Grant Thornton Limited)",
+        "url": "https://www.durrell.org/media/zuhnkimf/dwct-annual-report-2025.pdf",
+        "page": "Financial review, p. 21",
+        "quote": "Free reserves at the year end were £3.9 million, below the minimum target of £5.1 million set under the Board’s current reserves policy.",
+        "retrieved": "2026-12-11"
+      }
     },
     {
       "id": "missing_data_adj",
@@ -1371,12 +1565,12 @@
       "label": "Benefits and harms not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.02,
-        "best": 0.12,
-        "high": 0.3
+        "low": -0.01,
+        "best": 0.17,
+        "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "Effects not modelled, as signed shares of the modelled value: about 48 more species Durrell supports or prepares to restore (training, captive breeding, scientific support, feasibility work: 24 'supporting' and 24 'enabling' species in its impact report), +5% (0% to +15%); community health and livelihoods in Madagascar (reproductive health for 1,149 women in 2025, boreholes, savings groups, farmer field schools), +4% (+1% to +10%); conservationists trained at the Durrell Conservation Academy and in Madagascar and Mauritius working on others' species, +2% (+0.5% to +5%); carbon in Scottish peat and Brazilian corridors, +0.5% (0% to +2%); school visits and nature connection in Jersey, +0.5% (0% to +2%); harms: captive animals' welfare at Jersey Zoo, sign unknown, and travel to the zoo, −0.5% to −2%. Net +12% (−2% to +30%).",
+      "explainer": "Effects not modelled, as signed shares of the modelled value: about 48 more species Durrell supports or prepares to restore (training, captive breeding, scientific support, feasibility work: 24 'supporting' and 24 'enabling' species in its impact report), +5% (0% to +15%); about 29 more species among the 50 it restores whose names and categories aren't published (some threatened, many not: Jersey's choughs and agile frogs, Scotland's species, Round Island's replanted plants), with other threatened species at the same sites, +4% (+1% to +10%); community health and livelihoods in Madagascar (reproductive health for 1,149 women in 2025, boreholes, savings groups, farmer field schools), +4% (+1% to +10%); conservationists trained at the Durrell Conservation Academy and in Madagascar and Mauritius working on others' species, +2% (+0.5% to +5%); science and methods others use (the IUCN Green Status of Species, population-management research), +1% (0% to +3%); carbon in Scottish peat and Brazilian corridors, +0.5% (0% to +2%); school visits and nature connection in Jersey, +0.5% (0% to +2%); harms: captive animals' welfare at Jersey Zoo, sign unknown, and travel to the zoo, −0.5% to −2%. Net +17% (−1% to +40%).",
       "side_effect": "added"
     },
     {
@@ -1590,7 +1784,7 @@
   "story": {
     "sentence": "$1,000 helps Durrell breed, release and protect threatened species, keeping about **{1000 * 1000000 * species_kept * total_adj * donor_cost_share * marginal_vs_past_average / cost_total} millionths of a threatened species** from extinction.",
     "questions": {
-      "sp_programme_years": "How many years of work does it take to make a species' recovery last?",
+      "mau_programme_years": "How many years of work, past and to come, does the Mauritian programme's gain take?",
       "mau_reptile_risk_removed": "How much of the Mauritian reptiles' extinction chance does the islet programme remove?",
       "counterfactual_adj": "What share of the work would no one else ever have done?",
       "attribution_share_shared": "What share of the credit is Durrell's, among the governments and partners?",
@@ -1632,14 +1826,14 @@
     {
       "what": "About 48 more species Durrell supports or prepares to restore",
       "handling": "catch-all",
-      "share": 0.05,
+      "share": 0.04,
       "of": "result",
       "note": "Durrell's impact report counts 116 species 'on the road to recovery' in 2017-2025: 50 it restores directly (the named species here are the threatened ones among them with the most of its work), 24 it supports (training, captive breeding, scientific support for others' programmes: e.g. EEP breeding at Jersey Zoo, the straw-headed bulbul in Sumatra) and 24 it is preparing to restore (research, feasibility). Their share of each species' risk is smaller and unmeasured; in effects not modelled (0% to +15%). Raises the result."
     },
     {
       "what": "Community health and livelihoods in Madagascar",
       "handling": "catch-all",
-      "share": 0.04,
+      "share": 0.03,
       "of": "result",
       "note": "Reproductive health support (1,149 women in 2025, 8,937 in 2017-2025), 13 boreholes for 20 communities, 335 savings groups and climate-smart farming for 5,563 farmers. Sized at the defaults: about 1 death averted a year from contraception and some diarrhoea averted, a few tens of healthy years a year before credit, against several hundred from the species; much of it is Jersey Overseas Aid's programme. In effects not modelled (+1% to +10%); at a value of a species near 0 it would be most of the result. Raises the result."
     },
@@ -1649,6 +1843,13 @@
       "share": 0.02,
       "of": "result",
       "note": "£0.25 million in 2025 (2% of charitable spending): the DESMAN course (15 graduates from 11 countries in 2025), protected-area managers in Madagascar (495 trained since 2022), Mauritian interns. Trainees rate the training 'significantly influential' on their work (impact report), but no species outcome is traced to it. Its cost stays in; its benefit is in effects not modelled (+0.5% to +5%). Raises the result."
+    },
+    {
+      "what": "Science and methods others use: the IUCN Green Status of Species and population-management research",
+      "handling": "catch-all",
+      "share": 0.01,
+      "of": "result",
+      "note": "Durrell helped develop the IUCN Green Status of Species and used it to assess 35 species of its own (Impact Report pp. 24-25), and publishes population-management research others use. No species outcome is traced to it. In effects not modelled (0% to +3%). Raises the result."
     },
     {
       "what": "Carbon in Scottish peat and Brazilian corridors",
@@ -1662,7 +1863,7 @@
       "handling": "left-out",
       "share": 0.005,
       "of": "result",
-      "note": "170,656 visits in 2025 and 3,736 children taught at the zoo and 1,766 in schools. Visitors pay £1.2 million in admissions and £1.0 million in memberships, about what the visit is worth to them, and no study gives a lasting change in life satisfaction or behaviour from a zoo visit. At Jersey's incomes the value of the visits in the site's income terms is a few healthy years a year. The zoo's whole cost (46% of charitable spending) stays in. Leaving the visits out lowers the result slightly."
+      "note": "170,656 visits in 2025 and 3,736 children taught at the zoo and 1,766 in schools. Visitors pay £1.2 million in admissions and £1.0 million in memberships, about what the visit is worth to them: the model takes that £2.26 million off the zoo's cost (zoo_visit_income_gbp), which values the visits at their price, as trading is counted by its net result. Any value of a visit beyond its price, and lasting changes from school visits (no study gives one), are left out: a few healthy years a year at most. Leaving them out lowers the result slightly."
     },
     {
       "what": "Scotland: rewilding the Dalnacardoch estate",
@@ -1686,9 +1887,11 @@
       "note": "Durrell held 600 Darwin's finches in captivity during the 2023 eradication and works with partners on reintroductions. Its share of Floreana's species is not counted here; the species are in another build at its own lead's share of credit. Leaving Durrell's share out lowers the result slightly."
     },
     {
-      "what": "Unnamed threatened species at Durrell's sites",
-      "handling": "left-out",
-      "note": "Only named threatened species with Durrell's own work are counted; other threatened species at Lake Alaotra, Menabe, Baly Bay, Round Island (its 29 replanted native plants) and Manas benefit from the same protection, and unassessed invertebrates are not counted. The habitat path is not used, so they count nowhere. Lowers the result."
+      "what": "About 29 more species Durrell restores, and other threatened species at its sites",
+      "handling": "catch-all",
+      "note": "Durrell's impact report counts 50 species it restores directly (pp. 23-24: Restoring 50, Supporting 24, Enabling 24, Concluded 18); 21 of them are named here, the threatened ones with the most of its work. The other 29 are not listed by name in its reports, so their Red List categories can't be read; they include species not threatened worldwide (Jersey's red-billed choughs and agile frogs, the Scottish estate's species, many of Round Island's 29 replanted native plants) and some threatened ones that gain less from Durrell's work than the named species. Other threatened species at Lake Alaotra, Menabe, Baly Bay and Manas benefit from the same protection, and unassessed invertebrates are not counted. Sized as a few lesser species at a tenth of the named species' average each: +4% (+1% to +10%), in effects not modelled. Raises the result.",
+      "share": 0.035,
+      "of": "result"
     },
     {
       "what": "Captive animals' welfare at Jersey Zoo",
@@ -1702,15 +1905,18 @@
       "actor": "Durrell, the Mauritian Wildlife Foundation and the government",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.45,
+      "share": 0.41,
       "decision": "modelled",
       "rows": [
+        "mau_reptile_species_raw",
+        "mau_bird_species_raw",
         "mau_species_raw",
         "mau_success",
         "mau_species",
+        "mau_species_lasting",
         "sp_species_kept"
       ],
-      "note": "The largest part: six reptiles, the Round Island hurricane palm, and Durrell's part in three birds' programmes.",
+      "note": "About two fifths of the result: six reptiles and the Round Island hurricane palm's variety, read at the chance they would have without the programme (Young et al. 2025), and the three birds at Durrell's own share of their programmes.",
       "overlap": "Different species from the other modelled routes: each species is counted once, in its own programme's route; the zoo's breeding for a species is inside that species' route."
     },
     {
@@ -1718,7 +1924,7 @@
       "actor": "Durrell, partners and Malagasy communities",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.3,
+      "share": 0.24,
       "decision": "modelled",
       "rows": [
         "mad_species_raw",
@@ -1726,7 +1932,7 @@
         "mad_species",
         "sp_species_kept"
       ],
-      "note": "About three tenths of the result.",
+      "note": "About a quarter of the result.",
       "overlap": "Different species from the other modelled routes: each species is counted once, in its own programme's route; the zoo's breeding for a species is inside that species' route."
     },
     {
@@ -1734,7 +1940,7 @@
       "actor": "Durrell, zoos, Montserrat's and Saint Lucia's governments",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.12,
+      "share": 0.11,
       "decision": "modelled",
       "rows": [
         "car_species_raw",
@@ -1750,7 +1956,7 @@
       "actor": "Durrell, Aaranyak, the Assam Forest Department",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.1,
+      "share": 0.09,
       "decision": "modelled",
       "rows": [
         "ind_species_raw",
@@ -1758,7 +1964,7 @@
         "ind_species",
         "sp_species_kept"
       ],
-      "note": "About a tenth of the result.",
+      "note": "About a tenth of the result: the pygmy hog read at the chance it would have without the programme (Bolam et al. 2021); the florican at its own category.",
       "overlap": "Different species from the other modelled routes: each species is counted once, in its own programme's route; the zoo's breeding for a species is inside that species' route."
     },
     {
@@ -1766,13 +1972,13 @@
       "actor": "IPÊ with Durrell's funding",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.005,
+      "share": 0.015,
       "decision": "modelled",
       "rows": [
         "bra_species",
         "sp_species_kept"
       ],
-      "note": "Well under 1%.",
+      "note": "About 1.5%: the corridors Durrell pays for, at Durrell's own share.",
       "overlap": "Different species from the other modelled routes: each species is counted once, in its own programme's route; the zoo's breeding for a species is inside that species' route."
     },
     {
@@ -1780,7 +1986,16 @@
       "actor": "other programmes, zoos",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.05,
+      "share": 0.04,
+      "decision": "catch-all",
+      "note": "See gaps."
+    },
+    {
+      "route": "About 29 more species Durrell restores, and other threatened species at its sites",
+      "actor": "Durrell and partners",
+      "outcome": "threatened species' chance of extinction cut",
+      "sign": "good",
+      "share": 0.035,
       "decision": "catch-all",
       "note": "See gaps."
     },
@@ -1789,7 +2004,7 @@
       "actor": "communities near Durrell's sites",
       "outcome": "health and income",
       "sign": "good",
-      "share": 0.04,
+      "share": 0.03,
       "decision": "catch-all",
       "note": "See gaps."
     },
@@ -1801,6 +2016,15 @@
       "share": 0.02,
       "decision": "catch-all",
       "note": "See gaps."
+    },
+    {
+      "route": "Science and methods others use: the IUCN Green Status of Species and population-management research",
+      "actor": "other conservationists and the IUCN",
+      "outcome": "others' species work",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "catch-all",
+      "note": "Durrell helped develop the Green Status of Species, the IUCN's measure of species recovery, and publishes population-management research (Impact Report p. 25). No species outcome is traced to it: +1% (0% to +3%) in effects not modelled (unmodelled_benefits_adj)."
     },
     {
       "route": "Carbon in Scottish peat and Brazilian corridors",
@@ -1818,7 +2042,7 @@
       "sign": "good",
       "share": 0.005,
       "decision": "left-out",
-      "note": "See gaps."
+      "note": "Valued at what visitors pay, taken off the zoo's cost (zoo_visit_income_gbp); value beyond the price left out. See gaps."
     },
     {
       "route": "Habitat path: the sites' hectares × species per hectare",
