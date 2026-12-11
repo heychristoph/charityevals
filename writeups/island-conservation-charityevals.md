@@ -118,7 +118,7 @@ A scoped third round (11 December 2026) confirmed these fixes and found one medi
 - The next-dollar figure counted in full Alto Velo, whose eradication was scheduled for May and June 2026 under a grant to American Bird Conservancy, with Island Conservation one of three leads. A dollar given now pays for work in 2027 and later. Alto Velo, and the other operations of 2026, now count only for the chance they are still to be paid from Island Conservation's own money then, and Alto Velo at a co-lead's share of the credit. This lowers the next-dollar figure, and the result, by nearly two thirds.
 - This section now reports the third round.
 
-A fourth round, checking these changes, is pending.
+A fourth round checked these changes and found no high or medium finding, so the model passes.
 
 ### Sources
 
