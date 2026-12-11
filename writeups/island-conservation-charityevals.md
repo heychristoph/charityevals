@@ -55,7 +55,7 @@ Together, within 100 years: about {{row:flo_species}} species-equivalents on Flo
 - **Credit:** {{row:attribution_share_shared}}, Island Conservation's share among the park, governments, co-executing foundations and funders.
 - **Leverage and funging:** {{row:leverage_funging_adj}}, as part of its money is government grants and fees that might have reached eradications through others.
 - **Missing data:** the site's discount, as the change in each species' risk is a judgment.
-- **The next dollar:** {{row:marginal_vs_past_average}}. The model divides five years of spending by everything those years achieved, and Floreana gives nearly all of it. So the projects of 2026 to 2028 are counted the same way, species by species at the shared chances, against what they cost. They are Alto Velo in the Dominican Republic, Savana in the US Virgin Islands, a seven-year German-funded project on 58 islands and islets in Palau, Samoa, Tonga and Wallis and Futuna, Sonsorol and Niulakita in the Pacific, and two penguin islets in Chile. Most of them are islets like the Pacific ones of 2021 to 2025, whose wildlife is mostly seabirds that are not threatened. Alto Velo is the exception: its two Critically Endangered lizards live nowhere else, and they give nearly all of the pipeline's count. Per dollar, the pipeline keeps a little over half as many species as the 2021-2025 average. Without Alto Velo it would be under a tenth. Money is fairly tight: 2025 spending was above revenue, with a few months of spending in free reserves.
+- **The next dollar:** {{row:marginal_vs_past_average}}. The model divides five years of spending by everything those years achieved, and Floreana gives nearly all of it. So what a dollar given now pays for, work in 2027 and later, is counted the same way, species by species at the shared chances, against what it costs. That is Savana in the US Virgin Islands, a seven-year German-funded project on 58 islands and islets in Palau, Samoa, Tonga and Wallis and Futuna, and two penguin islets in Chile. Most of them are islets like the Pacific ones of 2021 to 2025, whose wildlife is mostly seabirds that are not threatened. The richest project, Alto Velo in the Dominican Republic, has two Critically Endangered lizards found nowhere else. But its operation was set for May and June 2026 under another organisation's grant, with Island Conservation one of three leads. So it counts only for the chance it is still to be paid from Island Conservation's own money in 2027 or later, and at a co-lead's share; Sonsorol and Niulakita, also run in 2026, are counted the same way. Per dollar, what the next dollar buys keeps about a fifth as many species as the 2021-2025 average. Money is fairly tight: 2025 spending was above revenue, with a few months of spending in free reserves.
 
 The model page's story shows the share of a threatened species each $1,000 keeps after all of these.
 
@@ -81,7 +81,7 @@ At the default value of a species, the species are essentially all of the result
 - **Floreana's outcome.** Rodents survived the 2023 baiting in one area, and cats were still being removed in 2025. If the island is reinvaded, most of the result goes.
 - **The unassessed invertebrates.** They are about a quarter of Floreana's count. No island checklist was read to say how many live only on Floreana, so the split is a judgment.
 - **How long the protection counts.** The shared chances of extinction stop at 100 years; the factor that makes them lasting is a judgment, from 1.2 to 4, and moves the result in proportion.
-- **The next dollar.** It rests on the accounts and on a species count of the next projects, nearly all of it one islet's two lizards, whose taxonomy is disputed. Only one project's budget is public, so the others are costed at the average 2021-2025 islet.
+- **The next dollar.** It rests on the accounts and on a species count of the next projects. Most of that count is one islet's two lizards, whose taxonomy is disputed, and whether that operation still needs Island Conservation's money after 2026 is a judgment: if it slipped into 2027 unfunded, the next dollar would do more than twice as much. Only one project's budget is public, so the others are costed at the average 2021-2025 islet.
 - **Credit.** No project budgets were found to split the credit among the partners.
 
 The result fits what others have found. Island eradications have benefited 236 native species, 107 of them highly threatened, across 251 eradications (Jones et al. 2016). The 107 islands where eradication would most help highly threatened vertebrates hold 151 populations of 80 Critically Endangered and Endangered species (Holmes et al. 2019), Floreana among them; at the shared chances, a typical one of those islands would count well under a tenth of a species-equivalent, and Floreana nearly one.
@@ -113,7 +113,12 @@ A scoped second round (11 December 2026) confirmed these fixes and found one med
 - A species' lasting chance of extinction (the 100-year chance times the factor that makes it lasting) could pass 1 at the ends of the ranges. It is now capped at 1. This changes the range, not the central result.
 - The share of eradications no one else would have done is now set against a reference class: who led the rodent eradications on comparable islands since 2000, from the global eradications database.
 
-A third round, checking these changes, is pending.
+A scoped third round (11 December 2026) confirmed these fixes and found one medium and one low finding, both addressed:
+
+- The next-dollar figure counted in full Alto Velo, whose eradication was scheduled for May and June 2026 under a grant to American Bird Conservancy, with Island Conservation one of three leads. A dollar given now pays for work in 2027 and later. Alto Velo, and the other operations of 2026, now count only for the chance they are still to be paid from Island Conservation's own money then, and Alto Velo at a co-lead's share of the credit. This lowers the next-dollar figure, and the result, by nearly two thirds.
+- This section now reports the third round.
+
+A fourth round, checking these changes, is pending.
 
 ### Sources
 
