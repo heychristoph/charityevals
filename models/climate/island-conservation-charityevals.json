@@ -6,10 +6,10 @@
   "beneficiaries": "world",
   "beneficiaries_note": "Our build: the result is the threatened species kept from extinction, counted for their own sake, so spread by world population; the rodents' suffering from the poison (well under 1%, a harm) is left in the same bucket.",
   "template": "conservation",
-  "estimate_basis": "unit_cost",
+  "estimate_basis": "past_average",
   "charity": "island-conservation",
   "owner": "charityevals",
-  "summary": "Island Conservation removes invasive rats, mice and cats from islands so that threatened native species recover: from 2021 to 2025 it led or was technical lead on twelve eradications, Floreana in the Galápagos (17,125 hectares, dozens of threatened species, 2023) and eleven Pacific atolls and islets. We model all of its programme spending ($10.4 million in 2025, set against its 2021-2025 average) by counting the threatened species directly: for each species the work helps, its chance of extinction within 100 years by its Red List category (a shared figure) × the share of that chance the eradication removes × the chance the island stays free, at Island Conservation's share of the credit. No hectares are counted, so no species counts twice. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, nearly all of it Floreana's species, and it moves one for one with that value. The biggest uncertainties are how much of each species' extinction chance the eradication removes (a judgment anchored on McCreless et al. 2016), whether Floreana stays free of rodents after remnants were found, and Island Conservation's share of credit among the many partners; the model takes the missing-data discount, since no extinction outcome is measured. The rats' and mice's suffering from the poison is counted as a small harm.",
+  "summary": "Island Conservation removes invasive rats, mice and cats from islands so that threatened native species recover: from 2021 to 2025 it led or was technical lead on twelve eradications, Floreana in the Galápagos (17,125 hectares, dozens of threatened species, 2023) and eleven Pacific atolls and islets. We model all of its programme spending ($10.4 million in 2025, set against its 2021-2025 average) by counting the threatened species directly: for each species the work helps, its chance of extinction within 100 years by its Red List category (a shared figure) × the share of that chance the eradication removes × the chance the island stays free, made lasting by a shared factor so that a species kept counts as in the site's habitat path, at Island Conservation's share of the credit. No hectares are counted, so no species counts twice. The model is a past average: the next dollar goes to smaller islets than Floreana, so it is counted at Island Conservation's own next-dollar figure. The result is about {{result}} years of healthy life per $1,000 at the default value of a species, nearly all of it Floreana's species, and it moves one for one with that value. The biggest uncertainties are how much of each species' extinction chance the eradication removes (a judgment anchored on McCreless et al. 2016), whether Floreana stays free of rodents after remnants were found, what share of the eradications no one else would have done, and Island Conservation's share of credit among the many partners; the model takes the missing-data discount, since no extinction outcome is measured. The rats' and mice's suffering from the poison is counted as a small harm.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Island Conservation",
@@ -336,7 +336,7 @@
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Spending in the window plans, carries out and confirms operations in the same few years: baiting usually comes a year or two after the money is raised and success is confirmed a year or two after it. Our judgment: 1 year (0 to 3), discounted at the shared rate. The mockingbird's return, later still, is in its own row."
+      "explainer": "Spending in the window plans, carries out and confirms operations in the same few years: baiting usually comes a year or two after the money is raised and success is confirmed a year or two after it. Our judgment: 1 year (0 to 3), discounted at the shared rate. The mockingbird's return, later still, waits a further flo_mockingbird_wait_years less this."
     },
     {
       "id": "fuel_share",
@@ -632,7 +632,7 @@
       "label": "Chance a Critically Endangered species goes extinct within 100 years",
       "format": "percent",
       "formula": "@nature.extinction_chance_100y_cr",
-      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance."
+      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor)."
     },
     {
       "id": "sp_chance_en",
@@ -649,6 +649,14 @@
       "format": "percent",
       "formula": "@nature.extinction_chance_100y_vu",
       "explainer": "The shared figure (facts: nature.extinction_chance_100y_vu)."
+    },
+    {
+      "id": "sp_horizon_factor",
+      "section": "effect",
+      "label": "A threat removed for good: change in a species' eventual extinction chance over its change within 100 years",
+      "format": "multiple",
+      "formula": "@nature.extinction_change_lasting_vs_100y",
+      "explainer": "The shared factor (facts: nature.extinction_change_lasting_vs_100y; docs/normalization.md 2.28): the chances above stop at 100 years, but an island kept free goes on lowering its species' risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by {{row:sp_horizon_factor}} (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable). Fixed: shared fact only; don't edit."
     },
     {
       "id": "flo_petrel_risk_removed",
@@ -716,13 +724,35 @@
       "explainer": "Endangered, a few hundred birds on two islets of under 1 km² beside Floreana; the eradication is what makes its planned return to Floreana possible, which would multiply its range and cut its risk from a single storm, drought or disease. Our judgment: about 60% that the return succeeds × about 70% of its chance removed if it does = 0.4 (0.15 to 0.7). The return is the partners' work (the national park, Durrell, the Charles Darwin Foundation): their part is in the credit share."
     },
     {
+      "id": "flo_mockingbird_wait_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Floreana: years from the spending until the mockingbird's return",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 2,
+        "best": 3,
+        "high": 6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Fondation Segré, Eradication of remnant rodents on Floreana Island: implementation of the rapid response plan (2024-2025)",
+        "url": "https://www.fondationsegre.org/eradication-of-remnant-rodents-on-floreana-island-implementation-of-the-rapid-response-plan/",
+        "page": "Project description",
+        "quote": "ready for the reintroduction of 12 native and endemic species from 2026",
+        "retrieved": "2026-12-11"
+      },
+      "explainer": "The return is planned from 2026, after Floreana is confirmed free; the window's money was spent around 2023 (years_until_avoided after it). Our judgment: 3 years (2 to 6), the extra wait beyond the eradication's own discounted at the shared rate in flo_key_species."
+    },
+    {
       "id": "flo_key_species",
       "section": "effect",
       "label": "Floreana: species-equivalents kept among its three best-documented threatened birds (before success and credit)",
       "format": "small",
       "unit": "species",
-      "formula": "sp_chance_cr * flo_petrel_risk_removed + sp_chance_cr * flo_finch_risk_removed + sp_chance_en * flo_mockingbird_risk_removed",
-      "explainer": "Each bird's chance of extinction within 100 years by its Red List category × the share of it the eradication removes. Counted once each, and kept out of the groups below."
+      "formula": "sp_chance_cr * flo_petrel_risk_removed + sp_chance_cr * flo_finch_risk_removed + sp_chance_en * flo_mockingbird_risk_removed * (1 + $discount_rate) ^ -(flo_mockingbird_wait_years - years_until_avoided)",
+      "explainer": "Each bird's chance of extinction within 100 years by its Red List category × the share of it the eradication removes; the mockingbird's, which comes with its return to Floreana, discounted for the years that return comes after the eradication. Counted once each, and kept out of the groups below."
     },
     {
       "id": "flo_vert_n_en",
@@ -779,16 +809,17 @@
       "section": "reach",
       "label": "Floreana: Critically Endangered plants",
       "format": "integer",
-      "value": 5,
+      "value": 2,
       "kind": "observed",
       "source": {
         "title": "Island Conservation, Galápagos National Park and partners, Floreana Island Ecological Restoration: Rodent and Cat Eradication Feasibility Analysis (version 6.1, 2013)",
         "url": "https://www.cbd.int/doc/lifeweb/Ecuador/images/FeasibilityAnalysis.pdf",
         "page": "pp. 15-18, Table 3",
         "quote": "Thirty-two plants species on the island were considered globally threatened by IUCN in 2006 (5 critically endangered, 8 endangered, 19 vulnerable)",
-        "retrieved": "2026-12-11"
+        "retrieved": "2026-12-11",
+        "note": "Table 3 lists 32 plant taxa as threatened on the IUCN Red List of 2006, counting varieties and subspecies as species (Chamaesyce nummularia twice) and using categories since revised. Here: one entry per species, at its category on the Red List as GBIF's copy of the IUCN checklist gives it (api.gbif.org, species/match then iucnRedListCategory, read 2026-12-11), and at Table 3's 2006 category where GBIF's copy has none. CR (2): Linum cratericola (CR), Lecocarpus pinnatifidus (2006). EN (5): Psychotria angustata (EN; CR in 2006), Alternanthera nesiotes (EN), Baccharis steetzii, Galium galapagoense, Salvia prostrata (2006). VU (16): Lippia salicifolia (VU; CR in 2006), Lithophila subscaposa (VU; CR in 2006), Scalesia pedunculata (VU; EN in 2006), Alternanthera galapagensis, Scalesia villosa, Tournefortia rufo-sericea (VU), Acmella darwinii, Borreria dispersa, Iochroma ellipticum, Mollugo floriana, Nolana galapagensis, Paspalum redundans, Plantago galapagensis, Polygala sancti-georgii, Psidium galapageium, Psychotria rufipes (2006). No longer threatened, left out: Lithophila radicata (NT), Opuntia megasperma, Salvia pseudoserotina, Euphorbia (Chamaesyce) nummularia (both varieties), Jasminocereus thouarsii, Mollugo flavescens, Polygala galapageia, Scalesia affinis (LC). The assessment years could not be read from GBIF; none of the changes is likely to reflect the 2023 baiting, which no plant assessment yet covers. Ten species keep their 2006 category untested: some may now be lower."
       },
-      "explainer": "Table 3: five Critically Endangered plants, among them the Floreana endemics Linum cratericola, Lecocarpus pinnatifidus, Lippia salicifolia and Psychotria angustata."
+      "explainer": "Critically Endangered plants on Floreana, one per species at its current Red List category (the list in the source note): Linum cratericola and Lecocarpus pinnatifidus, both found only on Floreana. Table 3's other three CR plants are now listed lower."
     },
     {
       "id": "flo_plant_n_en",
@@ -796,17 +827,18 @@
       "section": "reach",
       "label": "Floreana: Endangered plants",
       "format": "integer",
-      "value": 8,
+      "value": 5,
       "kind": "observed",
       "drawn_with": "flo_plant_n_cr",
       "source": {
         "title": "Island Conservation, Galápagos National Park and partners, Floreana Island Ecological Restoration: Rodent and Cat Eradication Feasibility Analysis (version 6.1, 2013)",
         "url": "https://www.cbd.int/doc/lifeweb/Ecuador/images/FeasibilityAnalysis.pdf",
         "page": "pp. 15-18, Table 3",
-        "quote": "(5 critically endangered, 8 endangered, 19 vulnerable)",
-        "retrieved": "2026-12-11"
+        "quote": "Thirty-two plants species on the island were considered globally threatened by IUCN in 2006 (5 critically endangered, 8 endangered, 19 vulnerable)",
+        "retrieved": "2026-12-11",
+        "note": "See flo_plant_n_cr."
       },
-      "explainer": "Table 3."
+      "explainer": "Endangered plants on Floreana, one per species at its current Red List category (list in flo_plant_n_cr's source note)."
     },
     {
       "id": "flo_plant_n_vu",
@@ -814,17 +846,18 @@
       "section": "reach",
       "label": "Floreana: Vulnerable plants",
       "format": "integer",
-      "value": 19,
+      "value": 16,
       "kind": "observed",
       "drawn_with": "flo_plant_n_cr",
       "source": {
         "title": "Island Conservation, Galápagos National Park and partners, Floreana Island Ecological Restoration: Rodent and Cat Eradication Feasibility Analysis (version 6.1, 2013)",
         "url": "https://www.cbd.int/doc/lifeweb/Ecuador/images/FeasibilityAnalysis.pdf",
         "page": "pp. 15-18, Table 3",
-        "quote": "(5 critically endangered, 8 endangered, 19 vulnerable)",
-        "retrieved": "2026-12-11"
+        "quote": "Thirty-two plants species on the island were considered globally threatened by IUCN in 2006 (5 critically endangered, 8 endangered, 19 vulnerable)",
+        "retrieved": "2026-12-11",
+        "note": "See flo_plant_n_cr."
       },
-      "explainer": "Table 3."
+      "explainer": "Vulnerable plants on Floreana, one per species at its current Red List category (list in flo_plant_n_cr's source note)."
     },
     {
       "id": "flo_plant_risk_removed",
@@ -845,7 +878,7 @@
         "quote": "Many large-seeded plants are also likely affected by introduced rodents, including the Opuntia cactus, a keystone species in many arid Galápagos ecosystems.",
         "retrieved": "2026-12-11"
       },
-      "explainer": "Rats eat seeds and topple Opuntia cactus, but the plants' main threats are grazing (goats and donkeys, removed by 2011), invasive plants and farming, and most of the 32 also grow on other islands. Our judgment: 3% of their chance (0.5% to 10%), well below the vertebrates' share for the island's endemics."
+      "explainer": "Rats eat seeds and topple Opuntia cactus, but the plants' main threats are grazing (goats and donkeys, removed by 2011), invasive plants and farming, and most of the 23 also grow on other islands. Our judgment: 3% of their chance (0.5% to 10%), well below the vertebrates' share for the island's endemics."
     },
     {
       "id": "flo_invert_n_cr",
@@ -913,24 +946,25 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Island Conservation, Galápagos National Park and partners, Floreana Island Ecological Restoration: Rodent and Cat Eradication Feasibility Analysis (version 6.1, 2013)",
-        "url": "https://www.cbd.int/doc/lifeweb/Ecuador/images/FeasibilityAnalysis.pdf",
-        "page": "p. 21",
-        "quote": "Five other extant endemic vascular plants and 20 land snails are present on Floreana; none of which evolved with endemic rodents (Steadman 1986).",
-        "retrieved": "2026-12-11"
+        "title": "Chiba (2010), Invasive rats alter assemblage characteristics of land snails in the Ogasawara Islands, Biological Conservation 143:1558-1563",
+        "url": "https://doi.org/10.1016/j.biocon.2010.03.040",
+        "page": "Abstract",
+        "quote": "Radical declines in many land snail species have occurred since 2006 due to increasing predation by black rats (Rattus rattus).",
+        "retrieved": "2026-12-11",
+        "note": "Abstract read via Europe PMC. Also: 'The frequency of shells with predation scars was greater on larger species and on those living on the trees and in a shallower position in the litter, suggesting greater predation pressure on these species.' Floreana: 'Five other extant endemic vascular plants and 20 land snails are present on Floreana; none of which evolved with endemic rodents (Steadman 1986)' (feasibility study, p. 21)."
       },
-      "explainer": "Rats are among the main predators of island land snails, and these snails live mostly on Floreana; habitat change and invasive ants and plants also threaten them. Our judgment: 10% (2% to 30%), below McCreless et al.'s 41-75% for vertebrates, whose response to eradication is far better documented."
+      "explainer": "The reference class is island land snails under rat predation: on the Ogasawara Islands black rats drove 'radical declines in many land snail species' within a few years, hitting large, tree-living and shallow-litter snails hardest (Chiba 2010). Floreana's threatened Naesiotus snails live mostly or only on Floreana, so rats are a main threat there; habitat change, invasive ants and invasive plants are the others, and the moths are less exposed. Our judgment: 10% (2% to 30%), below McCreless et al.'s 41-75% for vertebrates, whose response to eradication is far better documented, because no study measures how much of a snail's extinction chance an eradication removes."
     },
     {
       "id": "flo_invert_unassessed",
       "domain": "positive",
       "section": "reach",
-      "label": "Floreana: invertebrates threatened but never assessed, that the eradication helps the same way (species)",
+      "label": "Floreana: invertebrates threatened but never assessed, living only or mostly on Floreana, that the eradication helps the same way (species)",
       "format": "integer",
       "value": {
-        "low": 5,
-        "best": 20,
-        "high": 60
+        "low": 2,
+        "best": 7,
+        "high": 25
       },
       "kind": "judgment",
       "source": {
@@ -940,7 +974,21 @@
         "quote": "Over 1500 terrestrial invertebrates are endemic to the Galápagos archipelago. In 2006, an evaluation of 103 invertebrate species with IUCN criteria resulted in two species being classed as extinct and 61 species as globally threatened.",
         "retrieved": "2026-12-11"
       },
-      "explainer": "The site counts every species alike, named or not (its pool is all 8.7 million, nature.species_total), so species the Red List never assessed count too. Floreana has at least 125 invertebrates endemic to the Galápagos; of the 103 Galápagos endemics assessed, 61 (59%) were threatened. 59% of 125 is 74, less the 14 assessed: 60, halved because assessors picked likely-threatened species first: about 30, taken as 20 (5 to 60) to allow for species also living on other islands. Each counts at the assessed invertebrates' average chance and the same share removed."
+      "explainer": "The site counts every species alike, named or not (its pool is all 8.7 million, nature.species_total), so species the Red List never assessed count too. Floreana has at least 125 invertebrates endemic to the Galápagos, but 'it is unknown how many of these are Floreana endemics' (feasibility study, p. 15); of the 103 Galápagos endemics assessed, 61 (59%) were threatened. 59% of 125 is 74, less the 14 assessed: 60, halved because assessors picked likely-threatened species first: about 30 threatened. Only those living only or mostly on Floreana take the snails' share removed; no island checklist was read, so about a quarter to a third of the 30 are taken as Floreana-restricted: 7 (2 to 25), each at the assessed invertebrates' average chance and share removed. The others, also on other islands, are in flo_invert_unassessed_wide."
+    },
+    {
+      "id": "flo_invert_unassessed_wide",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Floreana: invertebrates threatened but never assessed, also living on other islands (species)",
+      "format": "integer",
+      "value": {
+        "low": 5,
+        "best": 20,
+        "high": 50
+      },
+      "kind": "judgment",
+      "explainer": "The rest of the about 30 never-assessed threatened invertebrates on Floreana (flo_invert_unassessed): Galápagos endemics that also live on other islands, where Floreana holds a small part of each species. Each counts at the assessed invertebrates' average chance × the vertebrates' share removed (flo_vert_risk_removed, McCreless et al.'s share for the island population × Floreana's part of the species), not the snails'. Our judgment: 20 (5 to 50)."
     },
     {
       "id": "flo_species_raw",
@@ -948,8 +996,8 @@
       "label": "Floreana: species-equivalents kept if the eradication holds (before credit)",
       "format": "small",
       "unit": "species",
-      "formula": "flo_key_species + (flo_vert_n_en * sp_chance_en + flo_vert_n_vu * sp_chance_vu) * flo_vert_risk_removed + (flo_plant_n_cr * sp_chance_cr + flo_plant_n_en * sp_chance_en + flo_plant_n_vu * sp_chance_vu) * flo_plant_risk_removed + (flo_invert_n_cr * sp_chance_cr + flo_invert_n_en * sp_chance_en + flo_invert_n_vu * sp_chance_vu) * flo_invert_risk_removed * (1 + flo_invert_unassessed / (flo_invert_n_cr + flo_invert_n_en + flo_invert_n_vu))",
-      "explainer": "Σ over the threatened species the eradication helps of (chance of extinction within 100 years by Red List category × the share of it removed). Species-extinction-equivalents: all species weighted equally, as the site's other species rows count them."
+      "formula": "flo_key_species + (flo_vert_n_en * sp_chance_en + flo_vert_n_vu * sp_chance_vu) * flo_vert_risk_removed + (flo_plant_n_cr * sp_chance_cr + flo_plant_n_en * sp_chance_en + flo_plant_n_vu * sp_chance_vu) * flo_plant_risk_removed + (flo_invert_n_cr * sp_chance_cr + flo_invert_n_en * sp_chance_en + flo_invert_n_vu * sp_chance_vu) / (flo_invert_n_cr + flo_invert_n_en + flo_invert_n_vu) * ((flo_invert_n_cr + flo_invert_n_en + flo_invert_n_vu + flo_invert_unassessed) * flo_invert_risk_removed + flo_invert_unassessed_wide * flo_vert_risk_removed)",
+      "explainer": "Σ over the threatened species the eradication helps of (chance of extinction within 100 years by Red List category × the share of it removed); made lasting in sp_species_kept. Species-extinction-equivalents: all species weighted equally, as the site's other species rows count them."
     },
     {
       "id": "flo_success",
@@ -972,7 +1020,7 @@
         "retrieved": "2026-12-11",
         "note": "Spatz et al. 2022 (Scientific Reports 12:13391, https://doi.org/10.1038/s41598-022-14982-5): '1550 eradication attempts on 998 islands, with an 88% success rate'; of the 760 successful rodent eradications of 1990-2025 in the Database of Island Invasive Species Eradications (diise.islandconservation.org, its public map service, read 11 December 2026), 168 (22%) are marked reinvaded."
       },
-      "explainer": "One event: either Floreana ends up free of rats, mice and cats or it doesn't. Rodents survived in one area after the 2023 baiting and a rapid response followed in 2024-2025; cats were still being trapped and hunted. Floreana is the largest inhabited island ever treated for rodents and cats together, with a port and farms, so reinvasion is a standing risk. Anchors: 88% of eradications succeed (Spatz et al. 2022), and 22% of successful rodent eradications in the global database were later reinvaded (0.88 × 0.78 = 0.69), lower here for the remnants found, the island's size and its people: 55% (30% to 80%)."
+      "explainer": "One event: either Floreana ends up free of rats, mice and cats or it doesn't. Rodents survived in one area after the 2023 baiting and a rapid response followed in 2024-2025; cats were still being trapped and hunted. Floreana is the largest inhabited island ever treated for rodents and cats together, with a port and farms, so reinvasion is a standing risk. Anchors: 88% of eradications succeed (Spatz et al. 2022), and 22% of successful rodent eradications in the global database were later reinvaded (0.88 × 0.78 = 0.69), lower here for the remnants found, the island's size and its people: 55% (30% to 80%). Over the horizon the species are counted for (sp_horizon_factor: for good, not 100 years): the 22% is the record so far of islands eradicated since 1990, and over centuries reinvasion grows; against that, rodents found early can be removed again by the biosecurity and response the project leaves in place (as with the rapid response of 2024-2025). Our judgment keeps 55% for the island being free in the long run; a shorter effective protection is in the horizon factor's low end (1.2)."
     },
     {
       "id": "flo_species",
@@ -1135,7 +1183,7 @@
         "retrieved": "2026-12-11",
         "note": "Reinvasion: of the 760 successful rodent eradications of 1990-2025 in the Database of Island Invasive Species Eradications (diise.islandconservation.org, its public map service, read 11 December 2026), 168 (22%) are marked reinvaded. Wake's last baiting in June 2024 left Polynesian rats, removed by follow-up trapping before success was declared in December 2025."
       },
-      "explainer": "A share of eleven operations, not one event. 88% of eradications succeed (Spatz et al. 2022) and 22% of successful rodent eradications in the global database were later reinvaded: 0.88 × 0.78 = 0.69; remote, uninhabited islets are reinvaded less often than the near-shore islands in that count, so 75% (60% to 90%). Ulong, Wake, Bikar, Jemo and Nukufetau have been confirmed free; Kelefesia, Tonumea, Takutea and Nu'utele were awaiting confirmation in the sources found."
+      "explainer": "A share of eleven operations, not one event. 88% of eradications succeed (Spatz et al. 2022) and 22% of successful rodent eradications in the global database were later reinvaded: 0.88 × 0.78 = 0.69; remote, uninhabited islets are reinvaded less often than the near-shore islands in that count, so 75% (60% to 90%). Ulong, Wake, Bikar, Jemo and Nukufetau have been confirmed free; Kelefesia, Tonumea, Takutea and Nu'utele were awaiting confirmation in the sources found. Taken over the same lasting horizon as the species (sp_horizon_factor): the database's reinvasions are a long-run record, and remote, uninhabited islets see few boats."
     },
     {
       "id": "pac_species",
@@ -1146,13 +1194,36 @@
       "formula": "pac_species_raw * pac_success"
     },
     {
+      "id": "sp_years_brought_forward",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years sooner than another group would have done the eradications that would have happened anyway",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 5,
+        "best": 25,
+        "high": 60
+      },
+      "kind": "judgment",
+      "explainer": "For the share of eradications someone else would have done in time (1 − counterfactual_adj), the work counts only the risk over the years it came sooner. Large operations wait years to decades for a group able to plan and fund them (Floreana's plan dates from 2013 and earlier). Our judgment: 25 years (5 to 60)."
+    },
+    {
+      "id": "sp_later_credit",
+      "section": "effect",
+      "label": "Credit for the eradications others would have done later, as a multiple of the never-happen share's count",
+      "format": "multiple",
+      "formula": "1 + (1 - counterfactual_adj) / counterfactual_adj * sp_years_brought_forward / (100 * sp_horizon_factor)",
+      "explainer": "The counterfactual step keeps only the share no one else would have done (counterfactual_adj). The rest counts the risk over the years it came sooner: about those years' share of the 100-year chance (a steady yearly risk), over the lasting change (× sp_horizon_factor). Written as a multiple of the count so that, with the counterfactual step, the outcome is counterfactual_adj × the lasting change + (1 − counterfactual_adj) × the years brought forward's share of it."
+    },
+    {
       "id": "sp_species_kept",
       "section": "effect",
-      "label": "Threatened species kept from extinction a year, counted directly (species-equivalents, before credit)",
+      "label": "Threatened species kept from extinction for good a year, counted directly (species-equivalents, before credit)",
       "format": "small",
       "unit": "species",
-      "formula": "(flo_species + pac_species) / sp_window_years * (1 + $discount_rate) ^ -years_until_avoided",
-      "explainer": "The direct-species path: Σ over the named threatened species the eradications help of the change in their chance of extinction within 100 years, × the chance the eradication holds, per year of the five-year window, discounted for the wait until it takes effect. The credit share, the counterfactual and the missing-data step apply in the adjustments, as for every branch."
+      "formula": "(flo_species + pac_species) * sp_horizon_factor * sp_later_credit / sp_window_years * (1 + $discount_rate) ^ -years_until_avoided",
+      "explainer": "The direct-species path: Σ over the named threatened species the eradications help of the change in their chance of extinction within 100 years, × the chance the eradication holds, × the shared factor for a change that lasts (sp_horizon_factor), so that species count with no time limit as in the habitat path, × the credit for eradications others would have done later (sp_later_credit), per year of the five-year window, discounted for the wait until it takes effect. The credit share, the counterfactual and the missing-data step apply in the adjustments, as for every branch."
     },
     {
       "id": "species_kept",
@@ -1160,7 +1231,7 @@
       "label": "Species kept from extinction (species-equivalents)",
       "format": "small",
       "formula": "eco_intact_ha_kept * eco_species_per_intact_ha + sp_species_kept",
-      "explainer": "Species-extinction-equivalents kept a year: the habitat path (intact hectares × species per hectare, 0 here) plus the direct-species path (sp_species_kept): named threatened species, each counted as the change in its chance of extinction within 100 years. One path per species: the islands' hectares are not counted, so no species counts twice."
+      "explainer": "Species-extinction-equivalents kept a year: the habitat path (intact hectares × species per hectare, 0 here) plus the direct-species path (sp_species_kept): named threatened species, each counted as the change in its chance of extinction, for good (the 100-year change × the shared factor for a change that lasts). One path per species: the islands' hectares are not counted, so no species counts twice."
     },
     {
       "id": "existence_dalys",
@@ -1262,12 +1333,12 @@
       "label": "Share of the outcome that wouldn't have happened anyway",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The share of the eradications that wouldn't have happened without Island Conservation at all: the Galápagos park and the Pacific governments wanted them, and other technical groups (New Zealand's Department of Conservation, BirdLife's Pacific partners, consultancies) lead some Pacific eradications; but few groups plan and run large operations, and Floreana's took over a decade of Island Conservation's planning. Where another group would have done it later, the species' risk in the meantime is the part counted. Our judgment: 60% (30% to 90%)."
+      "explainer": "The share of the eradications that no one else would have carried out at all, over the long horizon the species are counted for: the Galápagos park and the Pacific governments wanted them, and other technical groups (New Zealand's Department of Conservation, BirdLife's Pacific partners, consultancies) lead some Pacific eradications; few groups plan and run large operations, and Floreana's took over a decade of Island Conservation's planning. Over centuries someone might well have done some of them, so this is lower than the share that wouldn't have happened in the next decade or two. Our judgment: 50% (25% to 80%). The rest would have been done later by others: the years they came sooner count in the effect section (sp_years_brought_forward, sp_later_credit), not here."
     },
     {
       "id": "attribution_share_shared",
@@ -1504,12 +1575,22 @@
       "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
     },
     {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much the next dollar does compared with the average dollar so far",
+      "format": "percent",
+      "formula": "@next_dollar.island_conservation",
+      "published": 1,
+      "explainer": "Island Conservation's own figure (facts: next_dollar, docs/normalization.md 2.10): room 0.8 × use 0.5 × run 1.0 = {{row:marginal_vs_past_average}} (15% to 75%). The model's dollar is 2021-2025 spending over those years' twelve eradications, Floreana's among them; the next projects are smaller islets with fewer threatened species. 1 in `published`: what the past average itself says."
+    },
+    {
       "id": "dalys_per_donor_dollar",
       "section": "donor",
       "label": "Years of healthy life per dollar you give",
       "format": "small",
-      "formula": "dalys_per_dollar * donor_cost_share",
-      "unit": "Years of healthy life / $"
+      "formula": "dalys_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "Years of healthy life / $",
+      "explainer": "The result per dollar × the share of the full cost cash pays (staff's forgone pay counted with credit by share) × how much the next dollar does compared with the 2021-2025 average."
     }
   ],
   "output": {
@@ -1522,12 +1603,12 @@
     }
   },
   "story": {
-    "sentence": "$1,000 helps Island Conservation remove rats, mice and cats from islands, keeping about **{1000 * 1000000 * species_kept * total_adj * donor_cost_share / cost_total} millionths of a threatened species** from extinction.",
+    "sentence": "$1,000 helps Island Conservation remove rats, mice and cats from islands, keeping about **{1000 * 1000000 * species_kept * total_adj * donor_cost_share * marginal_vs_past_average / cost_total} millionths of a threatened species** from extinction.",
     "questions": {
       "flo_success": "What is the chance Floreana ends up and stays free of rats, mice and cats?",
       "flo_invert_risk_removed": "How much of Floreana's threatened snails' and moths' extinction chance do the rats account for?",
       "flo_petrel_risk_removed": "How much of the Galápagos petrel's extinction chance does the eradication remove?",
-      "counterfactual_adj": "What share of the eradications would not have happened without Island Conservation?",
+      "counterfactual_adj": "What share of the eradications would no one else ever have carried out?",
       "attribution_share_shared": "What share of the credit is Island Conservation's, among the park, governments and partners?"
     },
     "steps": [
@@ -1536,15 +1617,15 @@
         "text": "given to Island Conservation"
       },
       {
-        "op": "× {1000 * 1000000 * species_kept * total_adj * donor_cost_share / cost_total / 1000}",
-        "text": "millionths of a species kept per dollar, after the chance the islands stay free and Island Conservation's share of the credit"
+        "op": "× {1000 * 1000000 * species_kept * total_adj * donor_cost_share * marginal_vs_past_average / cost_total / 1000}",
+        "text": "millionths of a species kept for good per dollar, after the chance the islands stay free, Island Conservation's share of the credit and what the next dollar does"
       },
       {
-        "total": "1000 * 1000000 * species_kept * total_adj * donor_cost_share / cost_total",
+        "total": "1000 * 1000000 * species_kept * total_adj * donor_cost_share * marginal_vs_past_average / cost_total",
         "text": "millionths of a threatened species kept from extinction"
       },
       {
-        "op": "× {(result * existence_dalys / (dalys_direct + dalys_from_ced)) / (1000 * 1000000 * species_kept * total_adj * donor_cost_share / cost_total)}",
+        "op": "× {(result * existence_dalys / (dalys_direct + dalys_from_ced)) / (1000 * 1000000 * species_kept * total_adj * donor_cost_share * marginal_vs_past_average / cost_total)}",
         "text": "years of healthy life for each millionth, at your value of a species"
       },
       {
@@ -1613,9 +1694,11 @@
       "note": "Only named threatened land birds and coastal species are counted on the eleven Pacific operations; their endemic invertebrates and plants are unknown. Floreana's unassessed invertebrates are counted (flo_invert_unassessed). Leaving the Pacific ones out lowers the result a little."
     },
     {
-      "what": "Extinction chance beyond 100 years",
-      "handling": "partial",
-      "note": "Each species counts the change in its chance of extinction within 100 years (the shared facts nature.extinction_chance_100y_*); an island that stays free keeps protecting it after that. The habitat path counts a species-equivalent with no time limit, so this path counts the same work lower, which lowers the result; an owner question in the template proposal."
+      "what": "Other species returned to Floreana from 2026",
+      "handling": "left-out",
+      "share": 0.01,
+      "of": "result",
+      "note": "The project plans to bring back 12 native and endemic species locally extinct on Floreana from 2026 (Fondation Segré), among them the Floreana giant tortoise lineage and the lava gull and Galápagos hawk listed as extirpated in the feasibility study's Table 2. Only the mockingbird's return is counted (flo_mockingbird_risk_removed); the others are not threatened by category or hold little of their risk on Floreana, about 1% of the result. Leaving them out lowers the result."
     }
   ],
   "routes": [
@@ -1624,16 +1707,19 @@
       "actor": "Galápagos National Park, Island Conservation and partners",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.92,
+      "share": 0.91,
       "decision": "modelled",
       "rows": [
         "flo_key_species",
         "flo_species_raw",
+        "flo_invert_unassessed",
+        "flo_invert_unassessed_wide",
         "flo_success",
         "flo_species",
+        "sp_horizon_factor",
         "sp_species_kept"
       ],
-      "note": "About 92% of the result: the Galápagos petrel, medium tree finch and Floreana mockingbird, 5 threatened vertebrates more, 32 threatened plants and the threatened land snails and moths, assessed or not, each at its Red List category's chance of extinction × the share removed, × the chance the island stays free.",
+      "note": "Nearly all of the result: the Galápagos petrel, medium tree finch and Floreana mockingbird, 5 threatened vertebrates more, 23 threatened plants and the threatened land snails and moths, assessed or not, each at its Red List category's chance of extinction × the share removed, made lasting by the shared horizon factor, × the chance the island stays free.",
       "overlap": "Different species from the Pacific route: Floreana's are Galápagos species, none of which live on the Pacific islets; each species is counted once, in its own route."
     },
     {
@@ -1641,15 +1727,16 @@
       "actor": "Pacific governments, communities, SPREP and Island Conservation",
       "outcome": "threatened species' chance of extinction cut",
       "sign": "good",
-      "share": 0.08,
+      "share": 0.09,
       "decision": "modelled",
       "rows": [
         "pac_species_raw",
         "pac_success",
         "pac_species",
+        "sp_horizon_factor",
         "sp_species_kept"
       ],
-      "note": "About 8% of the result: The tooth-billed pigeon, ma'oma'o and shy ground dove (Nu'utele), the Palau ground dove (Ulong), and hawksbill turtles and coconut crabs on a few islets.",
+      "note": "About a tenth of the result: the tooth-billed pigeon, ma'oma'o and shy ground dove (Nu'utele), the Palau ground dove (Ulong), and hawksbill turtles and coconut crabs on a few islets.",
       "overlap": "Different species from Floreana's route; each hawksbill or coconut-crab islet is a separate population, counted at a share of the species' chance small enough that the overlap between islets doesn't matter."
     },
     {
@@ -1657,7 +1744,7 @@
       "actor": "the rodents killed",
       "outcome": "extra days of severe pain",
       "sign": "harm",
-      "share": 0.0004,
+      "share": 0.0002,
       "decision": "modelled",
       "rows": [
         "sp_rodents_killed",
@@ -1666,7 +1753,7 @@
         "sads_other",
         "ced_other"
       ],
-      "note": "A side effect, counted on the shared SAD figure for a rodenticide death less a natural death. About 0.04% of the result at the defaults, against it."
+      "note": "A side effect, counted on the shared SAD figure for a rodenticide death less a natural death. Well under 0.1% of the result at the defaults, against it."
     },
     {
       "route": "Seabirds' nutrients feeding nearby reefs and their fish",

@@ -2153,6 +2153,17 @@ biodiversity mainly for itself (round 2, 8 December 2026), so the default is not
   test checks it and that every model's rows are the standard ones). At 0.5 and 0, half the land is in neither:
   a price effect would draw on that half first. The land per kilogram cancels in the species term. The reducer's own health is not part of this: it is
   the health row (`@diet_effects.health_dalys_per_kg_meat`); the money a household saves on meat is not counted.
+- **Named threatened species, counted directly (conservation family, 11 December 2026).** Work aimed at named
+  threatened species that changes no land use (eradicating invaders from islands, reintroductions) counts each
+  species as the change it makes in the species' chance of extinction within 100 years, by Red List category
+  (`@nature.extinction_chance_100y_cr`/`_en`/`_vu`/`_nt`: Bates et al. 2024's observed rates doubled for
+  possibly extinct species, CR 0.30) × the share of that chance the work removes × the chance the work holds.
+  The habitat path counts species lost with no time limit, so a threat removed for good is multiplied by
+  `@nature.extinction_change_lasting_vs_100y` (2, 1.2 to 4, a judgment on Mooers et al. 2008's 500-year over
+  100-year chances), in a fixed row `sp_horizon_factor`; the model's own success and counterfactual rows are then
+  judged over the same lasting horizon, and others' later work counts only the years it came sooner. One path
+  per species: land whose species are counted directly has `hectares_protected` 0. First used by Island
+  Conservation (template proposal 2026-12-11-conservation-direct-species-path).
 - **Counted once:** climate-driven loss per tonne, habitat-driven loss per hectare or per kilogram. A model's
   land-use tonnes carry the tonne's term like any tonne and never the habitat term; the habitat term is never
   put into tonnes; neither is inside S, P or R below, which are what nature does for people.
@@ -2228,6 +2239,7 @@ not. Its "albedo" and "warming-induced emissions" pathways are warming, already 
 | Disease from habitat loss | the pandemic step (`risk_per_ha_year`) | ecosystem rows |
 | **Species lost to warming, for their own sake** | the tonne: the species term of the `tco2e` conversion, × `$species_existence_value` | per hectare, per kilogram; S, P, R |
 | **Species lost to habitat conversion, for their own sake** | per intact hectare kept (`species_kept`, conservation) and on the freed farmland that returns to nature (`freed_land_to_nature_share` × `freed_land_ha` × `habitat_species_per_freed_ha`, diet models), × `$species_existence_value` | the tonne (a model's land-use tonnes carry the climate term only); S, P, R |
+| **Named threatened species kept by work aimed at them, for their own sake** | the direct-species path (`sp_species_kept`, conservation), × `sp_horizon_factor` and `$species_existence_value` | the same land's hectares (`hectares_protected` 0 there) |
 | **Farmland a diet change frees** (`freed_land_ha`, diet models) | one stock, shared out by shared facts: the share that returns to nature (`@nature.freed_land_to_nature_share`, 1) carries the species term above; the share that stays in farming and makes food cheaper (`@nature.freed_land_to_cheaper_food_share`, 0) is the slot for a later world-food-price effect, not built; the two sum to at most 1 | the same hectare in both; the eaters' own health (the health row, `@diet_effects.health_dalys_per_kg_meat`) |
 | What people would pay to keep species (their own welfare from knowing species exist) | not counted separately: it is the source of the slider's default, so counting it again as wellbeing would double count | wellbeing branches |
 | Ecological breakdown that ends the future | not counted (dropped by the owner, round 2) | |
