@@ -1,6 +1,6 @@
 # Audit: wetlands-international-charityevals, round 3
 Result: 9.384e-6 daly/$ = 0.009384 years of healthy life per 1,000 dollars (range 0.001832–0.04709, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.002902 (×3.2). Verdict: pass.
-Model-sha: 0732dc459d7301d643104b6dabaa70aa13ea44a4e7569d612853df70202a660c
+Model-sha: 4424467b5c0335e84c4d92609b18212f159452a03e3a7327434d5689c6703caf
 Rules: 0.16.2
 Scope: a scoped verification of commit 9f89478ca (fixes for round 2) against e6cdc6dc4. It covers facts/nature.json (`richness_mangrove_vs_average`), the model (the richness explainer, the summary, and `eu_ha_years`, `eu_credit` and `eu_dalys_raw`), the write-up, and WWF's two explainers and write-up, which quote the same fact (receipt: audits/wwf-charityevals/audit-r10.md). Programme scope is unchanged from round 1.
 Preflight: one blocking line, `{{range}}: no plausible range`. It is the same false positive as in round 2, and I checked it: builders don't commit generated/distributions.json (scripts/merge-branch.py regenerates it), and audit-model simulated this draft's range (0.001832–0.04709). It clears when `scripts/summaries.ts` runs at merge. There are also two lows: distributions and usage are out of date. audit-model: 0 lint findings, no invariant violations.
@@ -27,3 +27,5 @@ Checks of the fixes:
 ## Drivers
 - The top five are unchanged and shared: `$species_existence_value` (the reader's slider), `$missing_data_discount`, `@nature.species_share_lost_per_ha`, `$discount_rate` and `$mobiliser_share`. After them come `@nature.richness_mangrove_vs_average` (0.8–3.5 gives 0.004630–0.01533), which is now on the shared land base, and `@next_dollar.wetlands_international` (an estimate, verified in round 1).
 - What would most improve the model is the same as in round 1: a matched comparison for the ecological-restoration sites (own restoration is 44% of the result), and a measured share of others' restoration that follows Wetlands International's methods.
+
+Re-stamped (11 Dec 2026): Reads the shared EU Nature Restoration Law credit split (facts/coalition_credit.json); value unchanged. Mechanical: headline unchanged, against fc52daf2.
