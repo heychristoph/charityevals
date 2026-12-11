@@ -170,6 +170,8 @@ A verification round (round 2, 11 December 2026) found 1 high, 1 medium and 4 lo
 
 Together these raised the result, mostly through the intactness a restored hectare gains.
 
+A third round (11 December 2026) found no high or medium finding, so the model passes. Its two lows: the share of the law's measures that is peat rewetting is typed in this model rather than read from a shared figure, and this section, now updated. A check of Wetlands International's model, which shares the law's credit and cost figures, corrected the shared area of EU farm peat (4.5 million hectares, from 4.3), which moves this result by under 0.1%.
+
 ### Sources
 
 - [BirdLife International, Trustees' Report and Financial Statements 2025 and 2024 (Charity Commission register, 1042125)](https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1042125/accounts-and-annual-returns)
