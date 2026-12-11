@@ -598,6 +598,50 @@
         "note": "The direct-species path counts the change in a species' chance of extinction within 100 years (nature.extinction_chance_100y_*); the habitat path counts species lost 'sooner or later' (nature.species_share_lost_per_ha), with no time limit. A threat removed for good (an island kept free of rats) goes on lowering the risk after year 100, so the 100-year change undercounts a lasting one. Mooers et al.'s 500-year over 100-year chances: NT 2.0, VU 3.9, EN 1.5, CR 1.0; CR and EN level off only because criterion E's chances are already near 1, while the empirical 100-year chances the site uses (CR 0.15-0.30) are far from 1, and Bates et al.'s empirical curves are still rising at 100 years ('We capped the model output at 100 years, the maximum timescale used by Red List Criterion E'; their Fig. 2). Best guess 2: Mooers et al.'s NT ratio, between their EN and VU ratios, for species whose 100-year chance is well below 1. Low 1.2: most of the risk falls in the first century, or later threats (climate change, new invaders) come to dominate those the work removed. High 4: Mooers et al.'s VU ratio, a hazard that stays near constant for 500 years. Beyond 500 years nothing is counted. Whether the protection itself lasts (reinvasion, other groups' later work) is the model's own success and counterfactual rows, judged over the same horizon."
       },
       "explainer": "How much more a lasting protection does for a species than its change in extinction chance within 100 years shows. The shared chances of extinction by Red List category stop at 100 years; a threat removed for good keeps lowering the risk after that, and the habitat path counts species lost with no time limit. So the direct-species path multiplies its 100-year change by this factor, and species from the two paths count alike. Our judgment: 2 (1.2 to 4), anchored on the Red List criterion's own 500-year over 100-year chances (Mooers et al. 2008: 2.0 for Near Threatened, 3.9 for Vulnerable)."
+    },
+    {
+      "id": "recovery_programme_cut",
+      "domain": "share",
+      "label": "Share of a threatened species' shared (average-attention) chance of extinction within 100 years that a sustained recovery programme removes beyond average attention",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on Bolam et al. 2021, How many bird and mammal extinctions has recent conservation action prevented? Conservation Letters 14:e12762 (gold open access, CC BY)",
+        "url": "https://doi.org/10.1111/conl.12762",
+        "page": "Abstract",
+        "quote": "We found that conservation prevented 21–32 bird and 7–16 mammal extinctions since 1993, and 9–18 bird and 2–7 mammal extinctions since 2010. Many remain highly threatened, and may still become extinct in the near future. Nonetheless, given that ten bird and five mammal species did go extinct (or are strongly suspected to) since 1993, extinction rates would have been 2.9–4.2 times greater without conservation action.",
+        "retrieved": "2026-12-11",
+        "note": "For the direct-species path's ongoing species work (a portfolio of priority species funded year after year, not a one-off threat removal). The base is the shared chance of extinction by Red List category (nature.extinction_chance_100y_*), which already holds 'an average level of conservation attention per species' (Bates et al.): this fact is the share of that chance a sustained programme removes beyond the average attention, for the whole programme by everyone behind it; a year of support counts its share (÷ nature.recovery_programme_years), the charity's part of the programme is the model's attribution share, and the model takes no further counterfactual cut. Bolam et al.'s rates 2.9-4.2 times greater without action mean about two thirds to three quarters of the no-action extinctions among birds and mammals were prevented. That compares all action with none: on the shared base, which already counts average attention, it is an upper bound (if average attention were nothing, the cut would be that high; the more average attention already removes, the less a further programme can). It is also for the flagship species experts named; many programmes are thinner, and plants, fish and invertebrates have less evidence. Best guess 30%, below half the upper bound for both reasons; low 10%, high 60%, near the upper bound. Whether the cut outlasts the programme's funding (and so earns the lasting factor nature.extinction_change_lasting_vs_100y) is the model's own judgment."
+      },
+      "explainer": "How much of a threatened species' chance of extinction, as the shared figures by Red List category give it with the average attention species get, a recovery programme sustained over decades removes beyond that attention. Our judgment 30% (10-60%), well below the two thirds or more of no-action extinctions that all conservation action prevented for birds and mammals in 1993-2020 (Bolam et al. 2021), an upper bound on this base, since most programmes are thinner."
+    },
+    {
+      "id": "recovery_programme_years",
+      "domain": "positive",
+      "label": "Years of support a sustained recovery programme takes to make its cut in a species' chance of extinction",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 15,
+        "best": 30,
+        "high": 80
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on Bolam et al. 2021 (Conservation Letters 14:e12762) and Butchart, Stattersfield & Collar 2006, How many bird extinctions have we prevented? Oryx 40:266-278",
+        "url": "https://doi.org/10.1111/conl.12762",
+        "page": "Abstract",
+        "quote": "We found that conservation prevented 21–32 bird and 7–16 mammal extinctions since 1993, and 9–18 bird and 2–7 mammal extinctions since 2010. Many remain highly threatened, and may still become extinct in the near future. Nonetheless, given that ten bird and five mammal species did go extinct (or are strongly suspected to) since 1993, extinction rates would have been 2.9–4.2 times greater without conservation action.",
+        "retrieved": "2026-12-11",
+        "note": "The years of sustained work nature.recovery_programme_cut needs, so a year's support counts 1/years of it. Bolam et al.'s window is 27 years (1993-2020). Butchart, Stattersfield & Collar 2006 (https://doi.org/10.1017/S0030605306000950, p. 275, read 2026-12-11) count 16 bird species saved in 1994-2004 and 'at least 10 other species [that] would very probably have gone extinct without conservation interventions prior to 1994, e.g. black robin Petroica traversi was reduced to five individuals in 1980, and Mauritius kestrel Falco punctatus fell to four individuals in the wild in 1974', and say 'Many of the other species still have very small populations and are reliant on continued conservation efforts': programmes of 25 years and more, still running. McCarthy et al. 2012 (nature.downlisting_cost_usd_per_year) cost downlisting as a yearly spend for good, which longer horizons approach. Best guess 30, low 15, high 80."
+      },
+      "explainer": "The years of support a recovery programme's cut takes, so that a year's support counts its share. Our judgment 30 years (15-80), from Bolam et al.'s 27-year window and the birds saved by programmes begun in the 1970s and 1980s and still running in 2005 (Butchart et al. 2006)."
     }
   ]
 }
