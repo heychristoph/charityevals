@@ -30,3 +30,6 @@ None.
 | prosocial-movement-charityevals | 2.723 | 2.723 | unchanged | climate_side_effect | re-stamp |
 | supermarket-plant-protein-ratio-aim | 0.4767 | 0.4767 | unchanged | climate_side_effect | - |
 | supermarket-plant-protein-ratio-charityevals | 0.1279 | 0.1279 | unchanged | climate_side_effect | re-stamp |
+
+
+At 0%: the 18 newly tagged models ×0.04 to ×0.69, median ×0.27 (Automated violation reporting turns positive, Free Vegan Food and Prosocial ×1.00); the 18 tagged before move only at 25% (−0.9% to +1.7%); climate models unchanged at every setting (audit r1).

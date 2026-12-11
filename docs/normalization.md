@@ -1491,13 +1491,16 @@ resistance, herd immunity...), never their grantee-level adjustments (delivery r
 `$resource_shares`); spillovers to non-recipients, neighbours, household members and older children;
 our builds' unmodelled-benefit shares. Failure, no effect and backfire stay in the main chain.
 
-**Greenhouse gases outside climate** (owner decision 2026-12-11, rule climate-side-effect): in a model whose
-cause isn't climate (diet change, cage-free, aid, housing) the tonnes are a side effect: a tagged row on
-the tonnes' path (`tco2e_total`, or `climate_side_effect` = 1 on `tco2e_bridged` where a share upstream is
-already tagged), and the bridge's own non-death weight reads 1 there (src/engine/model.ts), so the whole climate
-part counts at the setting once. At 100% nothing moves; a test checks every such bridge is 0 at 0%.
+**Greenhouse gases outside climate** (owner decision 2026-12-11, rule climate-side-effect): tonnes a model
+whose cause isn't climate (diet change, cage-free, aid, housing) counts through its own tco2e bridge are a side
+effect: a tagged row on the tonnes' path (the tonnes themselves where a model tagged them before, or
+`climate_side_effect` = 1 on `tco2e_bridged`), and every `$side_effect_weight` the bridge reads reads 1 there
+(src/engine/model.ts), so the whole climate part counts at the setting once. Where a tagged spillover share sits
+upstream, its climate is weighted twice, as its health and habitat are. A climate programme read as the climate
+average (`#cause:climate`) counts as climate models do. At 100% nothing moves; at 0% the 18 models tagged by the
+rule ×0.04–0.69 (median ×0.27); a test checks every such bridge is 0 at 0%.
 
-**Effect.** At 100% nothing moves. At 0%, 185 of 365 models move, median ×0.73.
+**Effect** (November 2026). At 100% nothing moves. At 0%, 185 of 365 models move, median ×0.73.
 
 ### 2.17 Programmes from the accounts; every way of having impact in the model (November 2026)
 

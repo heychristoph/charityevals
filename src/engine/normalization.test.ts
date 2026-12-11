@@ -421,6 +421,7 @@ describe("climate conversion", () => {
     const missed: string[] = [];
     for (const m of lib.models.values()) {
       if (m.cause === "climate") continue;
+      if (m.output?.unit === "tco2e") missed.push(`${m.id}: output in tonnes outside climate: count them through a tco2e bridge`);
       const bridges = m.rows.filter((r) => (r.formula ?? "").includes("@climate.nondeath_damages_vs_deaths"));
       if (!bridges.length) continue;
       const full = compute(lib, m, av), none = compute(lib, m, { ...av, side_effect_weight: 0 }), quarter = compute(lib, m, { ...av, side_effect_weight: 0.25 });
