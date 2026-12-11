@@ -113,7 +113,7 @@ Round 1 found 3 high, 4 medium and 9 low findings, all fixed:
 
 A second, scoped audit round (11 December 2026) found every round-1 high and medium resolved and no new high or medium, so the audit passed in round 2. Of its low findings, this section's wording is fixed. Two are left open, as fixing them means changing a value:
 
-- **The pygmy hog's share.** Its best guess for the share of risk the programme removes sits above its own cap (the fall from Critically Endangered to Endangered), so the model uses the cap in most draws and the stated best guess, and the part of its range above the cap, do nothing. It should be judged at or below the cap.
+- **The pygmy hog's share.** Its best guess for the share of risk the programme removes is higher than its own cap (the fall from Critically Endangered to Endangered), so the model uses the cap in most draws and the stated best guess, and the part of its range above the cap, do nothing. It should be judged at or below the cap.
 - **The zoo's paid share.** The share of the zoo's cost that visitors pay is the 2025 ratio, applied to the 2021–2025 average; paying visits were likely a smaller share in 2021, after the COVID closures. It should average the five years' visit income over the five years' cost.
 
 ### Sources
