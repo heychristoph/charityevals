@@ -29,7 +29,7 @@ for mid in models:
 p = 'src/engine/model.ts'; s = open(p).read()
 old = "          row.node = withRowWeights(node, weighted);\n"
 assert s.count(old) == 1
-s = s.replace(old, old + "          // Greenhouse gases in a model whose cause isn't climate are a side effect (docs/normalization.md 2.16):\n          // its tonnes carry the weight once, so the tonnes' conversion reads its own non-death weight as 1.\n          if (tonnesSideEffect && row.formula.includes(\"@climate.nondeath_damages_vs_deaths\")) row.node = withAssumptionAt(row.node, SIDE_EFFECT_WEIGHT, 1);\n")
+s = s.replace(old, "          // Greenhouse gases in a model whose cause isn't climate are a side effect (docs/normalization.md 2.16):\n          // its tonnes carry the weight once, so the tonnes' conversion reads its own non-death weight as 1.\n          const once = tonnesSideEffect && row.formula.includes(\"@climate.nondeath_damages_vs_deaths\") ? withAssumptionAt(node, SIDE_EFFECT_WEIGHT, 1) : node;\n          row.node = withRowWeights(once, weighted);\n")
 old = "    const resolved: ResolvedRow[] = [];\n"
 assert s.count(old) == 1
 s = s.replace(old, "    const tonnesSideEffect = (file.cause ?? parent?.cause) !== \"climate\";\n" + old, 1)
