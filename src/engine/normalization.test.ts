@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assumptionValues, buildLibrary, headline, toCommon } from "./model";
+import { assumptionValues, buildLibrary, compute, headline, toCommon } from "./model";
 import { applyWaivers, checkAll, costsOutsideShare, inv10, inv11, inv13, inv14, inv16, inv17, inv18, inv22, inv2b, inv2c, inv2d, inv3, inv5, inv5b, inv6, inv7, inv9b, inv9c, inv24, keyOf, type Allowlist, type Waivers } from "./invariants";
 
 const root = join(import.meta.dirname, "../..");
@@ -414,6 +414,22 @@ describe("climate conversion", () => {
     const to = assumptions.units.tco2e.to_common;
     expect(to).toContain("(1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths)");
     expect(to.split("nondeath_damages_vs_deaths").length).toBe(2);
+  });
+
+  it("outside climate the tonnes are a side effect, weighted once: every tonnes bridge is 0 at side effects 0% and a quarter of itself at 25% (docs/normalization.md 2.16)", () => {
+    const av = assumptionValues(assumptions);
+    const missed: string[] = [];
+    for (const m of lib.models.values()) {
+      if (m.cause === "climate") continue;
+      const bridges = m.rows.filter((r) => (r.formula ?? "").includes("@climate.nondeath_damages_vs_deaths"));
+      if (!bridges.length) continue;
+      const full = compute(lib, m, av), none = compute(lib, m, { ...av, side_effect_weight: 0 }), quarter = compute(lib, m, { ...av, side_effect_weight: 0.25 });
+      for (const r of bridges) {
+        if (none[r.id] !== 0) missed.push(`${m.id}.${r.id}: ${none[r.id]} at 0%: tag tco2e_total (side_effect added), or add climate_side_effect = 1 (tagged) to tco2e_bridged`);
+        else if (quarter[r.id] / full[r.id] > 0.25 + 1e-9) missed.push(`${m.id}.${r.id}: ${quarter[r.id] / full[r.id]} of itself at 25%: weighted more than once`);
+      }
+    }
+    expect(missed).toEqual([]);
   });
 
   it("damage beyond deaths is its parts: level output loss × persistence + the deaths and harm the models leave out (facts/climate.json)", () => {

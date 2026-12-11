@@ -219,6 +219,7 @@ export function* buildLibrarySteps(
     const sideEffects = new Map(rows.filter((r) => r.side_effect).map((r) => [r.id, r.side_effect!]));
     const neverStarted = new Set(rows.filter((r) => r.never_started).map((r) => r.id));
     const weighted: RowWeights = new Map([...new Set([...sideEffects.keys(), ...neverStarted])].map((x) => [x, { side: sideEffects.get(x), neverStarted: neverStarted.has(x) }]));
+    const tonnesSideEffect = (file.cause ?? parent?.cause) !== "climate";
     const resolved: ResolvedRow[] = [];
     for (const r of rows) {
       const { inheritedFrom, overridden, ...plain } = r;
@@ -234,7 +235,10 @@ export function* buildLibrarySteps(
           // assumptionDeps keeps the name the row wrote as well. factDeps are the facts the row wrote
           // (a derived assumption's own are the assumption's, checked below).
           const { written, node, plain } = formulaOf(row.formula, shares, where, row.descendants !== false);
-          row.node = withRowWeights(node, weighted);
+          // Greenhouse gases in a model whose cause isn't climate are a side effect (docs/normalization.md 2.16):
+          // its tonnes carry the weight once, so the tonnes' conversion reads its own non-death weight as 1.
+          const once = tonnesSideEffect && row.formula.includes("@climate.nondeath_damages_vs_deaths") ? withAssumptionAt(node, SIDE_EFFECT_WEIGHT, 1) : node;
+          row.node = withRowWeights(once, weighted);
           const used = refs(row.node);
           row.deps = [...used.rows];
           // What the row itself reads: the lives its shared figures add are kept apart (livesAdded).
@@ -611,6 +615,20 @@ export function withRowWeights(n: Node, marks: RowWeights): Node {
           : started;
       }
       // A part that reads no marked row stays the node it was: shared parts and their names go by identity.
+      case "neg": { const a = walk(x.arg); return a === x.arg ? x : { ...x, arg: a }; }
+      case "bin": { const l = walk(x.left), r = walk(x.right); return l === x.left && r === x.right ? x : { ...x, left: l, right: r }; }
+      case "call": { const args = x.args.map(walk); return args.every((a, i) => a === x.args[i]) ? x : { ...x, args }; }
+      default: return x;
+    }
+  };
+  return walk(n);
+}
+
+/** A formula with one assumption read as a fixed number. */
+export function withAssumptionAt(n: Node, name: string, value: number): Node {
+  const walk = (x: Node): Node => {
+    switch (x.type) {
+      case "ref": return x.scope === "assumption" && x.name === name ? { type: "num", value } : x;
       case "neg": { const a = walk(x.arg); return a === x.arg ? x : { ...x, arg: a }; }
       case "bin": { const l = walk(x.left), r = walk(x.right); return l === x.left && r === x.right ? x : { ...x, left: l, right: r }; }
       case "call": { const args = x.args.map(walk); return args.every((a, i) => a === x.args[i]) ? x : { ...x, args }; }
