@@ -1,6 +1,6 @@
 # Audit: birdlife-international-charityevals, round 3
 Result: 2.451e-5 daly/$ = 0.02451 years of healthy life per 1,000 dollars (range 0.002554–0.1825, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.002033 (×12.1). Verdict: pass.
-Model-sha: 3f2b5380863a7186b7b2a82d121fb4ca5dc09a12c005ebf84f5f12d13723b9cc
+Model-sha: 6e6baca91b4e513d164bed082bd76edbd0586a9e9300c94c3cc46303fa1cd43e
 Rules: 0.19.2
 Scope: a scoped verification of commit e6775793 (fixes for round 2) against a2b3dba4. It covers the model, facts/compliance_costs.json (`eu_nature_restoration_law_cost_eur_total` corrected; new `eu_nature_restoration_law_cost_eur_per_ha_year` and `eu_nature_restoration_law_peat_rewetting_cost_eur_per_ha_year`), facts/nature.json (`eu_drained_ag_peat_ha`, `peat_rewet_nonmethane_cut_t`, `peat_rewet_methane_added_t`, moved from Wetlands International), the `methane_share` waiver in src/engine/normalization-waivers.json, Wetlands International's EU branch and both write-ups. Programme scope is as in rounds 1 and 2 (all six charitable activities, £36.06M in 2025, 2023-2025 average, nine branches, 30% of spending left out with reasons).
 Preflight: pass (/tmp/sp/birdlife-preflight-r3.txt). Its two low lines only say generated/distributions.json and generated/usage.json are not regenerated. audit-model: `far-above` 12.1× the climate median, the same rows as traced in round 1 (the EU law and the value of a species; it rose from 9.9× through the intactness fix), so not a finding. Wetlands International: preflight passes (/tmp/sp/wetlands-preflight.txt), headline 0.009349.
@@ -34,3 +34,5 @@ Checks of the changes: `eu_rewet_share_of_measures` = 4.3M × 1/6 / (422.5M × 0
 The fixes moved the result from 0.02018 to 0.02451, mostly through the intactness fix (+23.8%). The cost change is −2.2% and the peat tonnes +0.7%. What would most improve the model now is the impact assessment's split of the law's measures by type and ecosystem (Annex VI). It could replace the intactness and new-share judgments, and the €260's choice of area.
 
 Re-stamped (12 Dec 2026): Codex review on PR 142: direct-species extinction chances capped at 1 ÷ the lasting factor applied (rule 2.28); best guess unchanged. Mechanical: headline 0.02451 → 0.02452 (+0.048%), 28 rows changed, against e6775793.
+
+Re-stamped (12 Dec 2026): Explainers state the cap. Mechanical: headline unchanged, against HEAD~1.
