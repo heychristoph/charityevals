@@ -137,11 +137,11 @@
         "text": "square metres of intact wetland kept or brought back for good"
       },
       {
-        "op": "× {(1 - (dalys_from_tco2e * leverage_funging_adj / outcome_total) - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total)) * result / (10000 * 1000 * eco_intact_ha_kept / cost_total)}",
+        "op": "× {(1 - (dalys_from_tco2e * leverage_funging_adj / outcome_total) - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total) - (eu_compliance_uov * uov_value_here * leverage_funging_adj / outcome_total)) * result / (10000 * 1000 * eco_intact_ha_kept / cost_total)}",
         "text": "years of healthy life for each, mostly the species it holds, with your values"
       },
       {
-        "total": "(1 - (dalys_from_tco2e * leverage_funging_adj / outcome_total) - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total)) * result|y",
+        "total": "(1 - (dalys_from_tco2e * leverage_funging_adj / outcome_total) - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total) - (eu_compliance_uov * uov_value_here * leverage_funging_adj / outcome_total)) * result|y",
         "text": "years of healthy life from the wetland"
       },
       {
@@ -149,8 +149,16 @@
         "text": "from the carbon kept out of the air"
       },
       {
-        "total": "(1 - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total)) * result|y",
+        "total": "(1 - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total) - (eu_compliance_uov * uov_value_here * leverage_funging_adj / outcome_total)) * result|y",
         "text": "years of healthy life from the wetland and the carbon"
+      },
+      {
+        "op": "− {-(eu_compliance_uov * uov_value_here * leverage_funging_adj / outcome_total) * result|y}",
+        "text": "for what rewetting the EU's farm peat costs the farmers and taxpayers who pay for it"
+      },
+      {
+        "total": "(1 - (liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total)) * result|y",
+        "text": "years of healthy life from the wetland and the carbon, less that cost"
       },
       {
         "op": "+ {(liv_uov * liv_credit * uov_value_here * leverage_funging_adj / outcome_total) * result|y}",
@@ -427,6 +435,22 @@
       ],
       "overlap": "Netted out of the EU target's and the peatland sites' tonnes, so the same change is not counted twice.",
       "note": "At the site's discount rate the methane takes most of rewetting's near-term climate benefit, as Giving Green's wetlands report warns."
+    },
+    {
+      "route": "Harm: farmers and taxpayers pay for the EU's peat rewetting",
+      "actor": "farmers, member states, the EU budget",
+      "outcome": "money lost by those who pay",
+      "sign": "harm",
+      "share": 0.004,
+      "decision": "modelled",
+      "rows": [
+        "eu_cost_usd_per_ha_year",
+        "eu_payer_consumption",
+        "eu_compliance_uov",
+        "uov_bridged"
+      ],
+      "overlap": "Only the rewetting's cost, at the shared per-hectare figure every model crediting the law reads, and at this model's share of the one split of the credit for the law.",
+      "note": "A won rule's compliance cost (normalization.md 2.21): the farm income forgone, maintenance and works of a rewetted hectare (the Commission's impact assessment, shared in @compliance_costs), through the same years, credit and delivered share as the rewetting."
     },
     {
       "route": "Harm: leakage, clearing and drainage moved to land outside the sites",
@@ -1847,25 +1871,12 @@
     },
     {
       "id": "eu_ag_peat_ha",
-      "domain": "positive",
       "section": "reach",
       "label": "EU: drained peatland in agricultural use (hectares)",
       "format": "integer",
-      "value": {
-        "low": 3500000,
-        "best": 4300000,
-        "high": 5500000
-      },
-      "kind": "estimate",
+      "formula": "@nature.eu_drained_ag_peat_ha",
       "unit": "ha",
-      "source": {
-        "title": "van Giersbergen et al. (2025), Identifying hotspots of greenhouse gas emissions from drained peatlands in the European Union, Nature Communications 16, 10825",
-        "url": "https://www.nature.com/articles/s41467-025-65841-6",
-        "page": "Results, Land use distribution",
-        "quote": "Around 75% of all Croplands (1302 kha) on peatland are located in Germany (391 kha), the United Kingdom (198 kha), Lithuania (158 kha), Poland (153 kha), Finland (138 kha), Hungary (135 kha) and the Netherlands (127 kha ... The largest areas of Grasslands on peatland can be found in Germany (954 kha), the United Kingdom (720 kha), Poland (558 kha), Ireland (432 kha), Iceland (283 kha) and the Netherlands (254 kha), together covering 75%",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "van Giersbergen et al. (2025): 1,302 thousand hectares of cropland on peat in the EU and its neighbours (198 thousand in the UK), and grassland on peat of which Germany 954, the UK 720, Poland 558, Ireland 432, Iceland 283 and the Netherlands 254 thousand make up three quarters. Without the UK, Iceland and Norway: about 1.1 million hectares of cropland and 3.2 million of grassland in the EU. 4.3 million (3.5-5.5)."
+      "explainer": "The shared figure (@nature, van Giersbergen et al. 2025): 4.5 million hectares (4.1-5.5) of cropland and grassland on peat in the EU-27 (its Table 1), read by every model that credits the law's peat target."
     },
     {
       "id": "eu_rewet_share_2050",
@@ -1920,47 +1931,21 @@
     },
     {
       "id": "eu_nonmethane_cut_t",
-      "domain": "positive",
       "section": "effect",
       "label": "EU: CO₂, nitrous oxide and dissolved carbon a rewetted hectare stops emitting, a year",
       "format": "number",
-      "value": {
-        "low": 12,
-        "best": 25,
-        "high": 33
-      },
-      "kind": "estimate",
+      "formula": "@nature.peat_rewet_nonmethane_cut_t",
       "unit": "t CO₂e / ha / year",
-      "source": {
-        "title": "Wilson et al. (2016), Greenhouse gas emission factors associated with rewetting of organic soils, Mires and Peat 17:04",
-        "url": "https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf",
-        "page": "Table 5 (temperate)",
-        "quote": "Cropland 28.97 1.14 1.98 6.09 38.18 1.83 0.88 9.79 0 12.50 25.68 ... Grassland NR, DD 22.37 1.14 2.50 3.84 29.85 1.83 0.88 9.79 0 12.50 17.35",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "Wilson et al. (2016), Table 5, temperate: drained grassland (nutrient-rich, deeply drained) 22.37 CO₂ + 1.14 DOC + 3.84 N₂O against rewetted 1.83 + 0.88: 24.6 t CO₂e; cropland 28.97 + 1.14 + 6.09 − 2.71 = 33.5; shallow-drained grassland 13.2 + 1.14 + 0.75 − 2.71 = 12.4. About a quarter of the EU's agricultural peat is cropland: 25 (12-33)."
+      "explainer": "The shared figure (@nature, Wilson et al. 2016, Table 5, temperate): 25 t CO₂e (12-33), with about a quarter of the EU's agricultural peat cropland, read by every model that credits the law's rewetting."
     },
     {
       "id": "eu_methane_added_t",
-      "domain": "positive",
       "section": "effect",
       "label": "EU: extra methane a rewetted hectare emits, a year",
       "format": "number",
-      "value": {
-        "low": 3,
-        "best": 6,
-        "high": 9
-      },
-      "kind": "estimate",
+      "formula": "@nature.peat_rewet_methane_added_t",
       "unit": "t CO₂e / ha / year",
-      "source": {
-        "title": "Wilson et al. (2016), Greenhouse gas emission factors associated with rewetting of organic soils, Mires and Peat 17:04",
-        "url": "https://nora.nerc.ac.uk/id/eprint/514571/1/N514571JA.pdf",
-        "page": "Table 5",
-        "quote": "CH4 = 34 and N2O = 298 (Myhre et al. 2013)",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "Wilson et al. (2016), Table 5, temperate: 9.79 t CO₂e of methane rewetted against 1.98-2.50 drained, at a GWP of 34; × 27/34 for the site's GWP-100: 5.8-6.2 (3-9 for the spread between sites). Counted at methane's own value through methane_share: at the site's discount rate this harm takes most of the CO₂ benefit, as Giving Green's report on wetlands warns."
+      "explainer": "The shared figure (@nature, Wilson et al. 2016, Table 5): 6 t CO₂e (3-9) at the site's GWP-100. Counted at methane's own value through methane_share: at the site's discount rate this harm takes most of the CO₂ benefit, as Giving Green's report on wetlands warns."
     },
     {
       "id": "eu_tco2e",
@@ -2013,28 +1998,15 @@
       "label": "EU: counterfactual",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: whether the target would have come anyway is the years it was brought forward (years_protected), not this row (Convention 5)."
+      "explainer": "1: whether the target would have come anyway is the years it was brought forward (years_protected), not this row (Convention 5). No earlier EU or national rule required rewetting farmed peat, so all the target's rewetting is counted as added, unlike the law's measures as a whole, much of which existing Natura 2000 management and agri-environment schemes would deliver anyway."
     },
     {
       "id": "eu_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
-      "label": "EU: Wetlands International's share among the groups that won the peat target",
+      "label": "EU: Wetlands International's share of the credit for the Nature Restoration Law (shared split)",
       "format": "percent",
-      "value": {
-        "low": 0.02,
-        "best": 0.06,
-        "high": 0.15
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Wetlands International, The Source: Annual Review 2024",
-        "url": "https://www.wetlands.org/download/12658/",
-        "page": "PDF p. 15",
-        "quote": "We helped ensure that the new EU Nature Restoration Law, coming into force in 2025, includes a mandatory target on peatland restoration.",
-        "retrieved": "2026-12-10"
-      },
-      "explainer": "Wetlands International's Europe office says it helped ensure the mandatory peat target; BirdLife, the European Environmental Bureau, WWF, ClientEarth, the Greifswald Mire Centre and many national groups campaigned for the law, and the Commission proposed it. Our judgment: 6% (2-15%)."
+      "formula": "@coalition_credit.eu_nature_restoration_law_wetlands_international",
+      "explainer": "Rule coalition-credit (normalization.md 2.24): Wetlands International's row of the one split of the credit for the EU Nature Restoration Law that every model crediting the law reads (@coalition_credit, whose shares for the groups that campaigned add to 100%; the value is the one this row had). Its Europe office says it helped ensure the law includes a mandatory peat target (Annual Review 2024, p. 15: \"We helped ensure that the new EU Nature Restoration Law, coming into force in 2025, includes a mandatory target on peatland restoration.\"); BirdLife, the European Environmental Bureau, WWF, ClientEarth, the Greifswald Mire Centre and many national groups campaigned for the law, and the Commission proposed it."
     },
     {
       "id": "eu_attribution_share",
@@ -2070,7 +2042,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "The river-restoration target (25,000 km of free-flowing rivers), which its Swimways mapping fed, and the EU's carbon-farming rules for peat (+); farmers' lost output (−, small: payments compensate). 5% (−10% to +30%).",
+      "explainer": "The river-restoration target (25,000 km of free-flowing rivers), which its Swimways mapping fed, and the EU's carbon-farming rules for peat (+). Farmers' lost output and the cost of the works are counted in eu_compliance_uov, not here. 5% (−10% to +30%).",
       "side_effect": "added"
     },
     {
@@ -2095,6 +2067,31 @@
       "format": "percent",
       "formula": "eu_total_adj * (1 + eu_unmodelled_benefits_adj) * marginal_vs_past_average",
       "explainer": "The branch's adjustments together. The win is already spread over the period's six years in eu_ha_years, so this credit, like every branch's, multiplies yearly outcomes."
+    },
+    {
+      "id": "eu_cost_usd_per_ha_year",
+      "section": "adjustments",
+      "label": "EU: cost of a hectare-year of rewetted farm peat (2024 dollars)",
+      "format": "usd",
+      "formula": "@compliance_costs.eu_nature_restoration_law_peat_rewetting_cost_eur_per_ha_year * @cpi.deu_2024 / @cpi.deu_2020 * @fx.usd_per_eur_2024",
+      "explainer": "The shared cost of rewetting a hectare of drained farm peat under the law, a year (@compliance_costs, from the Commission's impact assessment: the farm income forgone, about €525, maintenance and the works; about €840 in 2020 euros), moved to 2024 prices by Germany's consumer prices (the site has no euro-area index) and to dollars at 2024's rate. Every model that credits the law's rewetting reads the same figure."
+    },
+    {
+      "id": "eu_payer_consumption",
+      "section": "adjustments",
+      "label": "EU consumption per person, survey scale",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr * @public_funds.eu_consumption_vs_uk_2024",
+      "explainer": "UK household consumption per person on the survey scale × the shared ratio of EU to UK consumption per person: the farmers and taxpayers who pay for the rewetting (the compensation is public money) are measured against it, times the shared payer multiple."
+    },
+    {
+      "id": "eu_compliance_uov",
+      "section": "adjustments",
+      "label": "EU: compliance cost of the rewetting, units of value (negative)",
+      "format": "number",
+      "unit": "UoV",
+      "formula": "-eu_ha_years * eu_cost_usd_per_ha_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * eu_counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_missing_data_adj * marginal_vs_past_average",
+      "explainer": "A won rule's compliance cost (docs/normalization.md 2.21): the rewetted hectare-years the target brings forward, per year of the period, × the cost of a hectare-year, valued as money lost by those who bear it (farmers, and the taxpayers behind the payments that compensate them: the shared payer multiple times EU consumption per person), on the log scale; with the branch's years, wait, counterfactual, credit, delivered share, missing-data step and next-dollar factor (the factor the branch's eu_credit applies), not its evidence adjustment (which is about the benefits) or its effects not modelled. Compensation from public budgets is still a cost to those who pay it."
     },
     {
       "id": "fw_mgmt_ha",
@@ -2933,8 +2930,9 @@
       "section": "bridges",
       "label": "Income, catastrophic risk and ecosystem breakdown: units of value credited",
       "format": "number",
-      "formula": "liv_uov * liv_credit + catastrophe_deaths * annual_risk_reduction * protection_years * catastrophe_value_per_death + ecosystem_uov",
-      "unit": "UoV"
+      "formula": "liv_uov * liv_credit + catastrophe_deaths * annual_risk_reduction * protection_years * catastrophe_value_per_death + ecosystem_uov + eu_compliance_uov",
+      "unit": "UoV",
+      "explainer": "Includes the EU peat target's compliance cost (eu_compliance_uov, negative; docs/normalization.md 2.21)."
     },
     {
       "id": "dalys_from_uov",
