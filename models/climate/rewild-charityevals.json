@@ -1394,8 +1394,8 @@
       "section": "effect",
       "label": "Named species whose threat stays: species-equivalents a year within 100 years (before adjustments)",
       "format": "small",
-      "formula": "sp_chance_cr * (sp_rhino_risk_removed + sp_tamaraw_risk_removed + sp_gorilla_risk_removed + sp_turtle_risk_removed) + sp_chance_en * sp_shark_risk_removed",
-      "explainer": "The Javan rhino, tamaraw, Grauer's gorilla, Bourret's box turtle and leopard shark, whose threats (poaching, the pet trade, fishing) stay and need the work to go on: each one's Red List category's chance of extinction within 100 years × the share the year's work removes, summed: about {{row:sp_named_raw}}. A breeding colony is counted here, as it needs keeping; the share of such cuts that lasts is sp_lasting_share.",
+      "formula": "min(sp_chance_cr, 1 / sp_ongoing_horizon_factor) * (sp_rhino_risk_removed + sp_tamaraw_risk_removed + sp_gorilla_risk_removed + sp_turtle_risk_removed) + min(sp_chance_en, 1 / sp_ongoing_horizon_factor) * sp_shark_risk_removed",
+      "explainer": "The Javan rhino, tamaraw, Grauer's gorilla, Bourret's box turtle and leopard shark, whose threats (poaching, the pet trade, fishing) stay and need the work to go on: each one's Red List category's chance of extinction within 100 years × the share the year's work removes, summed: about {{row:sp_named_raw}}. A breeding colony is counted here, as it needs keeping; the share of such cuts that lasts is sp_lasting_share. Each chance is capped at 1 ÷ the lasting factor this branch applies, so a species never counts more than once (docs/normalization.md 2.28).",
       "unit": "species"
     },
     {
@@ -1403,8 +1403,8 @@
       "section": "effect",
       "label": "Named species given a secure population for good: species-equivalents a year within 100 years (before adjustments)",
       "format": "small",
-      "formula": "sp_chance_cr * sp_iguana_risk_removed + sp_chance_en * sp_racer_risk_removed",
-      "explainer": "The Lesser Antillean iguana's population on the Prickly Pear Cays, free of green iguanas, and the Anguilla Bank racer's second population in a park kept free of invasive predators: threats removed for good (docs/normalization.md 2.28's direct-species bullet), so the lasting factor applies in full. About {{row:sp_named_lasting_raw}}.",
+      "formula": "min(sp_chance_cr, 1 / sp_horizon_factor) * sp_iguana_risk_removed + min(sp_chance_en, 1 / sp_horizon_factor) * sp_racer_risk_removed",
+      "explainer": "The Lesser Antillean iguana's population on the Prickly Pear Cays, free of green iguanas, and the Anguilla Bank racer's second population in a park kept free of invasive predators: threats removed for good (docs/normalization.md 2.28's direct-species bullet), so the lasting factor applies in full. About {{row:sp_named_lasting_raw}}. Each chance is capped at 1 ÷ the lasting factor this branch applies, so a species never counts more than once (docs/normalization.md 2.28).",
       "unit": "species"
     },
     {
@@ -1585,8 +1585,8 @@
       "section": "effect",
       "label": "Portfolio: species-equivalents a year within 100 years (before adjustments)",
       "format": "small",
-      "formula": "(sp_port_n_cr * sp_chance_cr + sp_port_n_en * sp_chance_en + sp_port_n_vu * sp_chance_vu) * sp_programme_cut / sp_programme_years",
-      "explainer": "Each category's species × its chance of extinction within 100 years × the share a sustained programme removes ÷ its years: a year's share. About {{row:sp_port_raw}}. Cross-check: at McCarthy et al.'s cost of about $200,000 a species a year for a one-category downlisting, Re:wild's Wildlife spending would buy a similar change.",
+      "formula": "(sp_port_n_cr * min(sp_chance_cr, 1 / sp_ongoing_horizon_factor) + sp_port_n_en * min(sp_chance_en, 1 / sp_ongoing_horizon_factor) + sp_port_n_vu * min(sp_chance_vu, 1 / sp_ongoing_horizon_factor)) * sp_programme_cut / sp_programme_years",
+      "explainer": "Each category's species × its chance of extinction within 100 years × the share a sustained programme removes ÷ its years: a year's share. About {{row:sp_port_raw}}. Cross-check: at McCarthy et al.'s cost of about $200,000 a species a year for a one-category downlisting, Re:wild's Wildlife spending would buy a similar change. Each chance is capped at 1 ÷ the lasting factor this branch applies, so a species never counts more than once (docs/normalization.md 2.28).",
       "unit": "species"
     },
     {

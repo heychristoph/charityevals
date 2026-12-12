@@ -931,8 +931,8 @@
       "section": "effect",
       "label": "Islands: species-extinction-equivalents the eradications remove within 100 years, if they hold",
       "format": "small",
-      "formula": "isl_n_cr * sp_chance_cr * isl_cr_risk_removed + (isl_n_en * sp_chance_en + isl_n_vu * sp_chance_vu) * isl_en_vu_risk_removed + isl_n_nt * sp_chance_nt * isl_nt_risk_removed",
-      "explainer": "Each named species' chance of extinction within 100 years by its Red List category \u00d7 the share the work removes, summed (the direct-species path, normalization.md 2.28)."
+      "formula": "isl_n_cr * min(sp_chance_cr, 1 / sp_horizon_factor) * isl_cr_risk_removed + (isl_n_en * min(sp_chance_en, 1 / sp_horizon_factor) + isl_n_vu * min(sp_chance_vu, 1 / sp_horizon_factor)) * isl_en_vu_risk_removed + isl_n_nt * min(sp_chance_nt, 1 / sp_horizon_factor) * isl_nt_risk_removed",
+      "explainer": "Each named species' chance of extinction within 100 years by its Red List category \u00d7 the share the work removes, summed (the direct-species path, normalization.md 2.28). Each chance is capped at 1 ÷ the lasting factor this branch applies, so a species never counts more than once (docs/normalization.md 2.28)."
     },
     {
       "id": "isl_success",

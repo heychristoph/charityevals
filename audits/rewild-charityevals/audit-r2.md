@@ -1,6 +1,6 @@
 # Audit: rewild-charityevals, round 2
 Result: 5.481e-5 daly/$ = 0.0548 years of healthy life per 1,000 dollars (range 0.0116–0.292, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.00203 (×27.0). Verdict: pass.
-Model-sha: aa71dec6815c32471f11dfac3a9659dee872420e4ca15df79fcbaa715cfc0dc5
+Model-sha: 9abf5bd0eb222d920d25c7a9981bc29207faa11fcb19f00cdf57382c4cd29189
 Rules: 0.19.2
 Scope: unchanged since round 1. All programme spending is covered: $74.8M (year to June 2025) and $66.4M (2024, restated) plus the $7.5M of Guafo land, averaged in 2025 dollars, in five branches. This round is a scoped verification of round 1's four mediums and of the changes made for them (commit 2a23d565). The fixes touched a top-5 driver (`@next_dollar.rewild`), so this round ran on the strongest model.
 Preflight: pass. The one low "generated" line only says summaries are not regenerated. audit-model: one medium, `far-above` (×27.0 the climate median). Its row is found: `existence_dalys` is 5,925 of the 5,930 direct healthy years, the conservation family's species term at the shared 20,000 healthy years a species. This is the same explained gap as in round 1, so it is not carried as a finding.
@@ -49,3 +49,5 @@ Peers: ×27.0 the climate median, from `existence_dalys`, as in round 1. Within 
 Sanity check of the page: nothing a donor would find odd. The range is 0.0116–0.292 with no draws at or below zero. The summary's "about four fifths through the forest … a fifth through the threatened species" matches the branch shares (species branch 17.2% of the result, about 18% of species kept). Round 1's sign note on finding 10 is correct: the two-year mean lowers the species branch, so round 1's "+2%" had the wrong sign.
 
 Re-stamped (11 Dec 2026): Round-2 lows: wording fixed; value-changing lows listed in the write-up. Mechanical: headline unchanged, against 2a23d565.
+
+Re-stamped (12 Dec 2026): Codex review on PR 142: direct-species extinction chances capped at 1 ÷ the lasting factor applied (rule 2.28); best guess unchanged. Mechanical: headline 0.05481 → 0.05481 (+0.0000044%), 24 rows changed, against d4eb28c0.
