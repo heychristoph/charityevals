@@ -1,6 +1,6 @@
 # Audit: birdlife-international-charityevals, round 3
 Result: 2.451e-5 daly/$ = 0.02451 years of healthy life per 1,000 dollars (range 0.002554–0.1825, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.002033 (×12.1). Verdict: pass.
-Model-sha: 6e6baca91b4e513d164bed082bd76edbd0586a9e9300c94c3cc46303fa1cd43e
+Model-sha: bfe9f1f8800e7dbe8e00cc8730164668cd1a1c738d81478cff46d623c0dd2a9e
 Rules: 0.19.2
 Scope: a scoped verification of commit e6775793 (fixes for round 2) against a2b3dba4. It covers the model, facts/compliance_costs.json (`eu_nature_restoration_law_cost_eur_total` corrected; new `eu_nature_restoration_law_cost_eur_per_ha_year` and `eu_nature_restoration_law_peat_rewetting_cost_eur_per_ha_year`), facts/nature.json (`eu_drained_ag_peat_ha`, `peat_rewet_nonmethane_cut_t`, `peat_rewet_methane_added_t`, moved from Wetlands International), the `methane_share` waiver in src/engine/normalization-waivers.json, Wetlands International's EU branch and both write-ups. Programme scope is as in rounds 1 and 2 (all six charitable activities, £36.06M in 2025, 2023-2025 average, nine branches, 30% of spending left out with reasons).
 Preflight: pass (/tmp/sp/birdlife-preflight-r3.txt). Its two low lines only say generated/distributions.json and generated/usage.json are not regenerated. audit-model: `far-above` 12.1× the climate median, the same rows as traced in round 1 (the EU law and the value of a species; it rose from 9.9× through the intactness fix), so not a finding. Wetlands International: preflight passes (/tmp/sp/wetlands-preflight.txt), headline 0.009349.
@@ -36,3 +36,5 @@ The fixes moved the result from 0.02018 to 0.02451, mostly through the intactnes
 Re-stamped (12 Dec 2026): Codex review on PR 142: direct-species extinction chances capped at 1 ÷ the lasting factor applied (rule 2.28); best guess unchanged. Mechanical: headline 0.02451 → 0.02452 (+0.048%), 28 rows changed, against e6775793.
 
 Re-stamped (12 Dec 2026): Explainers state the cap. Mechanical: headline unchanged, against HEAD~1.
+
+Re-stamped (12 Dec 2026): Codex review on PR 142: the forest branches' pandemic rows read the shared COVID-scale deaths and ages (catastrophe_deaths was 0), +0.6%. Mechanical: headline 0.02452 → 0.02468 (+0.63%), 22 rows changed, against HEAD~1.
