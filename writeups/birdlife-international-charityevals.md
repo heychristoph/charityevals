@@ -170,7 +170,9 @@ A verification round (round 2, 11 December 2026) found 1 high, 1 medium and 4 lo
 
 Together these raised the result, mostly through the intactness a restored hectare gains.
 
-A third round (11 December 2026) found no high or medium finding, so the model passes. Its two lows: the share of the law's measures that is peat rewetting is typed in this model rather than read from a shared figure, and this section, now updated. A check of Wetlands International's model, which shares the law's credit and cost figures, corrected the shared area of EU farm peat (4.5 million hectares, from 4.3), which moves this result by under 0.1%.
+A third round (11 December 2026) found no high or medium finding, so the model passes. Its two lows: the share of the law's measures that is peat rewetting is typed in this model rather than read from a shared figure, and this section, now updated. A check of the shared figures for the law's credit and cost corrected the shared area of EU farm peat (4.5 million hectares, from 4.3), which moves this result by under 0.1%.
+
+After the audit, an automated code review found that the forest branches' pandemic rows counted no deaths: the deaths a COVID-scale pandemic causes had been left at 0. They now read the site's shared figures (14.9 million deaths, at the shared ages), so the pandemic risk the forests cut counts as the write-up says; this raises the result by under 1%. The extinction chances on the island branch are also now capped so that no species counts more than once.
 
 ### Sources
 
