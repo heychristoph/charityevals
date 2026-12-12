@@ -707,24 +707,24 @@
       "section": "effect",
       "label": "Chance a Critically Endangered species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_cr",
-      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor)."
+      "formula": "min(@nature.extinction_chance_100y_cr, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure by Red List category (facts: nature.extinction_chance_100y_*): the observed rate since 1996 doubled for species listed as possibly extinct (Bates et al. 2024; the doubling measured for birds), from the observed rate to the Red List's own criterion E extrapolated (Mooers et al. 2008). The direct-species path counts a species kept as the change the work makes in this chance, times the shared factor for a change that lasts (sp_horizon_factor). Capped at 1 ÷ the lasting factor so a species never counts more than once (docs/normalization.md 2.28)."
     },
     {
       "id": "sp_chance_en",
       "section": "effect",
       "label": "Chance an Endangered species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_en",
-      "explainer": "The shared figure (facts: nature.extinction_chance_100y_en)."
+      "formula": "min(@nature.extinction_chance_100y_en, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure (facts: nature.extinction_chance_100y_en), capped at 1 ÷ the lasting factor so a species never counts more than once (docs/normalization.md 2.28)."
     },
     {
       "id": "sp_chance_vu",
       "section": "effect",
       "label": "Chance a Vulnerable species goes extinct within 100 years",
       "format": "percent",
-      "formula": "@nature.extinction_chance_100y_vu",
-      "explainer": "The shared figure (facts: nature.extinction_chance_100y_vu)."
+      "formula": "min(@nature.extinction_chance_100y_vu, 1 / @nature.extinction_change_lasting_vs_100y)",
+      "explainer": "The shared figure (facts: nature.extinction_chance_100y_vu), capped at 1 ÷ the lasting factor so a species never counts more than once (docs/normalization.md 2.28)."
     },
     {
       "id": "sp_horizon_factor",

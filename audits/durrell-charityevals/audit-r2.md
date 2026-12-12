@@ -1,6 +1,6 @@
 # Audit: durrell-charityevals, round 2
 Result: 4.935e-6 daly/$ = 0.00494 years of healthy life per 1,000 dollars (range 0.00126–0.0220, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.00203 (×2.43). Verdict: pass.
-Model-sha: 71ea3a4667d9bfbb2096573df667b4fa4f9299cd100e3ec71b864b3611bc79d7
+Model-sha: 814eb9e7c2672f384ed51adf47799d1b73884e14ba1026cc2c7c5b1320ac3389
 Rules: 0.19.2
 Scope: unchanged from round 1 (all four charitable activities, 2021–2025 average in 2025 pounds), with the zoo now net of what visitors pay (`zoo_visit_paid_share` 15.9% of the year's cost, in `cost_total`; netting fees in `cost_total` has precedents: `netted_fees`, `clinic_fees`).
 Preflight: pass (one low "generated" line: the simulation summary isn't regenerated). audit-model: no finding; `npm run check` shows no failure for this model.
@@ -43,3 +43,5 @@ New in the changes: no high or medium. The birds' and tamarin's terms divide by 
 Next come `counterfactual_adj` (judgment, anchored on programmes Durrell began alone) and the lasting factor. `mau_programme_years` has dropped to 10th (0.0042–0.0057). The model's own joint low–high is 0.00023–0.039. The most useful improvement would be a published budget split by programme for the credit share, if Durrell's field spending by country is ever disclosed.
 
 Peers: ×2.43 the cause median, well inside the band. Sanity check: 0.0049 healthy years per $1,000 (0.0013–0.022), no draws at or below zero. The +40% since round 1 is traced to its parts: funging +11%, zoo netting +19%, the unmodelled-effects share 1.12 → 1.17 (+4.5%), and the species count about level. Nothing on the page is untraced.
+
+Re-stamped (12 Dec 2026): Codex review on PR 142: Durrell's extinction chances capped at 1 ÷ the lasting factor (rule 2.28; best guess unchanged). Mechanical: headline unchanged, 4 rows changed, against 6230526a.
