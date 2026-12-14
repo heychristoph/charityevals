@@ -56,22 +56,80 @@ export function programOf(c: Charity, m: ResolvedModel): string | undefined {
   return (modelled.find((p) => p.models === m.id) ?? modelled.find((p) => new RegExp(p.models!).test(m.id)))?.id;
 }
 
+/** What an own model leaves out of the charity's programme spending (`gaps` "left-out" with a share of
+ * spending), less what a line no model matches already holds: a line left out counts once. */
+function leftOutGaps(c: { lines?: { id: string; label: string; models?: string }[] }, m: ResolvedModel): { what: string; share: number }[] {
+  const unmatched = (c.lines ?? []).filter((l) => !l.models);
+  return (m.gaps ?? []).filter((g) => g.handling === "left-out" && g.of === "spending" && g.share !== undefined && g.share > 0
+    && !unmatched.some((l) => g.what.includes(l.id) || g.what.toLowerCase().includes(l.label.toLowerCase().slice(0, 20))))
+    .map((g) => ({ what: g.what, share: g.share! }));
+}
+
 /** How much of a charity's programme spending one evaluator's models cover: the money of the lines its ranked
- * model matches, over its programme spending (or over all its lines' money where that is missing).
+ * model matches (each at its `covers` share), less what its own models' gaps leave out of spending, over its
+ * programme spending (or over all its lines' money where that is missing). `unknown`: lines a ranked model
+ * covers only part of, by an unpublished amount (`covers` without a share), counted whole in `share`.
  * Undefined without lines with money. */
-export function coverage(lib: Library, charity: string, owner: string): { covered: number; total: number; share: number; unmodelled: { id: string; label: string; dollars: number }[] } | undefined {
+export type Coverage = { covered: number; total: number; share: number; unmodelled: { id: string; label: string; dollars: number }[]; unknown: string[] };
+const coverages = new WeakMap<Library, Map<string, Coverage | undefined>>();
+export function coverage(lib: Library, charity: string, owner: string): Coverage | undefined {
+  let cache = coverages.get(lib);
+  if (!cache) coverages.set(lib, (cache = new Map()));
+  const key = `${charity}:${owner}`;
+  if (!cache.has(key)) cache.set(key, coverageOf(lib, charity, owner));
+  return cache.get(key);
+}
+
+function coverageOf(lib: Library, charity: string, owner: string): Coverage | undefined {
   const c = lib.charities.get(charity);
   if (!c?.lines?.length || !c.lines.every((l) => l.dollars !== undefined)) return undefined;
   // Each evaluator's figure is its own: what its models cover, never another's.
   // A model of one project inside a line (`covers`) covers only its share of the line's money.
-  const ranked = new Map(rankingPlan(lib, charity).filter((e) => e.owner === owner).flatMap((e) => e.parts.map((p) => [p.program, p.model.covers?.share ?? 1] as const)));
-  const covered = c.lines.filter((l) => ranked.has(l.id)).reduce((s, l) => s + l.dollars! * ranked.get(l.id)!, 0);
+  const parts = rankingPlan(lib, charity).filter((e) => e.owner === owner).flatMap((e) => e.parts);
+  const ranked = new Map(parts.map((p) => [p.program, p.model.covers?.share ?? 1] as const));
+  const covered0 = c.lines.filter((l) => ranked.has(l.id)).reduce((s, l) => s + l.dollars! * ranked.get(l.id)!, 0);
   // Donated money only: programme spending less lines no donated money reaches (0: paid by their own income).
   const selfFunded = c.spending ? c.lines.filter((l) => l.dollars === 0).length : 0;
   const total = c.spending && !selfFunded ? c.spending.programme : c.lines.reduce((s, l) => s + l.dollars!, 0);
   const unmodelled = c.lines.filter((l) => (ranked.get(l.id) ?? 0) < 1 && l.dollars! > 0)
     .map((l) => ({ id: l.id, label: ranked.has(l.id) ? `the rest of ${l.label.charAt(0).toLowerCase()}${l.label.slice(1)}` : l.label, dollars: l.dollars! * (1 - (ranked.get(l.id) ?? 0)) }));
-  return total > 0 ? { covered, total, share: Math.min(1, covered / total), unmodelled } : undefined;
+  // An own model's gaps say what it leaves out inside its line; one gap listed by two models counts once.
+  const gaps = new Map(parts.flatMap((p) => leftOutGaps(c, p.model).map((g) => [g.what, g] as const)));
+  let covered = covered0;
+  for (const g of gaps.values()) {
+    const dollars = Math.min(covered, g.share * total);
+    covered -= dollars;
+    unmodelled.push({ id: "gap", label: g.what.split(/[:(]/)[0].trim(), dollars });
+  }
+  const unknown = parts.filter((p) => p.model.covers && p.model.covers.share === undefined).map((p) => c.lines!.find((l) => l.id === p.program)?.label ?? p.program);
+  return total > 0 ? { covered, total, share: Math.min(1, covered / total), unmodelled, unknown } : undefined;
+}
+
+/** Where an evaluator's coverage leaves a ranked charity's figure unchecked or a ranked import says nothing
+ * of its scope (npm run check): every ranked import declares `covers`; every charity with a ranked model has
+ * lines with money (a company selling the modelled output, `buys_output`, needs none); its programme
+ * spending isn't taken from a ranked model's own sheet. */
+const SHEET = /docs\.google\.com\/spreadsheets|\.xlsx?\b|getguesstimate\.com|airtable\.com/i;
+export function coverageProblems(lib: Library): string[] {
+  const out: string[] = [];
+  for (const c of lib.charities.values()) {
+    const parts = rankingPlan(lib, c.id).flatMap((e) => e.parts).filter((p) => !p.model.theoretical);
+    if (!parts.length) continue;
+    for (const p of parts)
+      if (p.model.owner !== "charityevals" && !p.model.covers)
+        out.push(`${p.model.id}: no covers: compare the model's scope (grant, country, project, years) with its line "${p.program}" of charities/${c.id}.json and set covers (share 1 with why it is the whole line, a share below 1 with its source, or no share where the part's money isn't published) (docs/normalization.md 2.17)`);
+    if (c.buys_output) continue;
+    if (!c.lines?.length || !c.lines.every((l) => l.dollars !== undefined))
+      out.push(`charities/${c.id}.json: a ranked charity needs lines with dollars from its accounts, or its coverage can't be checked (docs/normalization.md 2.17)`);
+    // The model's own sheet (a grant page's amount is the grant's money, not the model's cost).
+    const urls = new Set(parts.flatMap((p) => [p.model.source?.url, p.model.source?.sheet]).filter((u): u is string => !!u && SHEET.test(u))
+      .map((u) => /\/spreadsheets\/d\/([\w-]+)/.exec(u)?.[1] ?? u.split(/[?#]/)[0]));
+    // Lines may come from an evaluator's sheet (its per-programme figures); the total they are measured
+    // against may not.
+    const s = c.spending?.source ?? "";
+    if ([...urls].some((u) => s.includes(u))) out.push(`charities/${c.id}.json: spending comes from a ranked model's own sheet, so coverage is full by construction: use the charity's accounts (docs/normalization.md 2.17)`);
+  }
+  return out;
 }
 
 /** Below this share of a charity's programme spending, an evaluator's figure carries a caveat. */
@@ -102,9 +160,13 @@ export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
   const key = `${m.charity}:${m.owner}`;
   if (!cache.has(key)) {
     const c = coverage(lib, m.charity, m.owner);
-    cache.set(key, c && c.share < COVERAGE_FLAG_BELOW
-      ? { level: "warn", short: "partial coverage", text: `${possessive(lib.owners.get(m.owner)?.short ?? m.owner)} models cover about ${Math.round(c.share * 100)}% of the money behind the charity's programmes; ${c.unmodelled.map((l) => l.label).join(", ")} ${c.unmodelled.length === 1 ? "isn't" : "aren't"} modelled` }
-      : null);
+    const who = `${possessive(lib.owners.get(m.owner)?.short ?? m.owner)} models`;
+    const low = c && c.share < COVERAGE_FLAG_BELOW;
+    const parts = [
+      low ? `${who} cover about ${Math.round(c.share * 100)}% of the money behind the charity's programmes; ${c.unmodelled.map((l) => l.label).join(", ")} ${c.unmodelled.length === 1 ? "isn't" : "aren't"} modelled` : "",
+      c?.unknown.length ? `${low ? "they" : who} cover only part of ${c.unknown.map((l) => l.charAt(0).toLowerCase() + l.slice(1)).join(", ")}, by an amount the accounts don't show` : "",
+    ].filter(Boolean);
+    cache.set(key, parts.length ? { level: "warn", short: "partial coverage", text: parts.join("; ") } : null);
   }
   return cache.get(key) ?? undefined;
 }
@@ -297,7 +359,9 @@ export function spendingOf(lib: Library, charity: string): number {
 /** `#cause:x`: the cause's portfolio (assumptions `portfolios`: named charities, weights from a published
  * fund's grants), each charity at the figure the rankings show it by its primary evaluator; the reading
  * model's own charity left out. Never the charities that happen to be on the site: adding one doesn't
- * move another's figure. docs/normalization.md 2.8. */
+ * move another's figure. docs/normalization.md 2.8. The evaluator is the first in owner order, even where the
+ * rankings lead with another's fuller coverage (`primaryModel`): a portfolio's weights come from a fund's
+ * grants, valued at the figure of the evaluator that names them. */
 export function causeMembers(lib: Library, cause: string, reader?: string): [owner: string, charity: string, weight: number][] {
   let cache = causes.get(lib);
   if (!cache) causes.set(lib, (cache = new Map()));
@@ -347,7 +411,12 @@ export function primaryModel(lib: Library, charity: string): ResolvedModel | und
   // An idea's estimate (`theoretical`) is never the charity's main model while a model of its actual work
   // exists: Ambitious Impact comes before most owners, and its pre-founding estimates stay on the Ideas page.
   const plans = rankingPlan(lib, charity);
-  const parts = (plans.find((p) => p.parts.some((x) => !x.model.theoretical)) ?? plans[0])?.parts.filter((x, _, all) => !x.model.theoretical || all.every((y) => y.model.theoretical)) ?? [];
+  // The first owner in order leads, unless its models cover under 90% of the programmes (or an unknown part)
+  // and another's cover the rest: a whole-charity figure leads over one grant's.
+  const actual = plans.filter((p) => p.parts.some((x) => !x.model.theoretical));
+  const full = (owner: string) => { const c = coverage(lib, charity, owner); return !!c && c.share >= COVERAGE_FLAG_BELOW && !c.unknown.length; };
+  const lead = actual.length > 1 && !full(actual[0].owner) ? actual.find((p) => full(p.owner)) ?? actual[0] : actual[0];
+  const parts = (lead ?? plans[0])?.parts.filter((x, _, all) => !x.model.theoretical || all.every((y) => y.model.theoretical)) ?? [];
   const main = parts[0]?.model.owner === "charityevals" ? [...parts].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0))[0] : parts[0];
   return main?.model ?? modelsOf(lib, charity)[0];
 }

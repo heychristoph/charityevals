@@ -1,7 +1,7 @@
 # Audit: lever-foundation-charityevals, round 6 (re-verification of rules coalition-credit and pledge-cost)
 Result: 1.309 ced/$ = 0.007747 years of healthy life per 1,000 dollars (range -0.03644 - 0.08197, 25% of draws at or below zero); unchanged by the fix (text only).
 Verdict: pass
-Model-sha: 6f52159e85b23564f36b8c4d0dd9b4ed55b95473106454688b284be74fc16de8
+Model-sha: a24a2ef2e683832bc8aeafc8dc7a7c96c666e245d6f03ff4564ae01d40a47561
 Rules: 0.14.0
 Scope: `git show fa80b24f` (the `gaps` and `routes` entries on the cost of switching) against round 5 finding 1; the model, write-up and summary searched for any remaining "egg prices" or "not counted" wording.
 Previous round: round 5 (fail: 1 medium).
@@ -20,3 +20,5 @@ Unchanged: `daly_per_sad`, `chicken_vs_person`, `sads_per_hen_year_cage_to_aviar
 Sanity check: 0.0077, 5.2x the ranked animal-welfare median, 25% of draws at or below zero; plausible for a result that carries the LMIC payers' cost.
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (14 Dec 2026): gap share dropped: the grant is outside spending.programme, so coverage doesn't subtract it twice. Mechanical: headline unchanged, against origin/main.

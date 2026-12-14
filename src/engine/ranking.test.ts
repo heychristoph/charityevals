@@ -79,7 +79,7 @@ describe("ranking plan", () => {
   it("a model of one project inside a line (covers) counts only its share of the line's money", () => {
     const m = lib.models.get("opportunity-green-giving-green")!;
     const c = coverage(lib, m.charity, m.owner)!;
-    expect(c.share).toBeCloseTo(m.covers!.share, 6);
+    expect(c.share).toBeCloseTo(m.covers!.share!, 6);
     expect(c.unmodelled[0].label).toMatch(/^the rest of /);
     expect(coverage(lib, m.charity, "charityevals")!.share).toBe(1);
   });
