@@ -5,6 +5,6 @@ GiveWell and The Life You Can Save published 3 public models of this charity's w
 | --- | --- | --- | --- | --- |
 | [Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant, 2024](/one-acre-fund/one-acre-fund-updated-value-information-rwanda) | [GW](/evaluators/givewell) | January 2024 | {{result:one-acre-fund-updated-value-information-rwanda}} | 656, 32 kept fixed |
 | [One Acre Fund seedlings rough estimate, 2022](/one-acre-fund) | [GW](/evaluators/givewell) | January 2023 | {{result}} | 656, 32 kept fixed |
-| [One Acre Fund (The Life You Can Save, 2025)](/one-acre-fund/one-acre-fund-tlycs) | [TLYCS](/evaluators/the-life-you-can-save) | September 2025 | {{result:one-acre-fund-tlycs}} | 24 |
+| [One Acre Fund (The Life You Can Save, 2025)](/one-acre-fund) | [TLYCS](/evaluators/the-life-you-can-save) | September 2025 | {{result:one-acre-fund-tlycs}} | 24 |
 
 We haven't written our own evaluation of this charity yet. [How imported models work](/method#imported-models).

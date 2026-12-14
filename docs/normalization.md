@@ -1517,6 +1517,23 @@ Every line gets a full model (owner decision 2026-11-10: no sampling, no short s
 independent (owner, 2026-11-12): an evaluator's figure is only its own models, never filled in with
 another's; charityevals' own model of a charity covers every line itself.
 
+**Coverage: model scope against the line** (owner, 2026-12-14). A model counts for the whole of the line it
+matches only if its scope (grant, country, project, years) is that line. Every ranked import says so in
+`covers` (npm run check): `share` 1 with why it is the whole line; a share below 1 for one project inside a
+line the accounts don't split, from the project's published money a year over the line's (a grant counted
+as one year's money where its period isn't published, "at most"); no share where the part's money isn't
+published, which always carries the caveat. An earlier period, or the same work with related entities, is
+not a smaller scope (share 1). Our own models carry no `covers`: their `gaps` "left-out" with a share of
+spending lower their coverage, except a gap naming a line no model matches (counted once, as that line).
+Every charity with a ranked model has lines with dollars from its accounts. Exceptions: a company whose
+buyers' money buys exactly the modelled output (`buys_output`: Climeworks, BURN, Tradewater) covers all a
+purchase does; a charity that publishes no accounts (`coverage_unknown`, with why) carries the caveat with no
+share. Programme spending is never the cost an evaluator's model is built on (npm run check refuses the
+model's own sheet as its source): that makes coverage full by construction. Where one evaluator's models
+cover under 90% of the charity (or an unknown part) and another's cover 90% or more, the charity's figure
+leads with the latter (src/engine/ranking.ts `primaryModel`); a cause portfolio keeps the first evaluator
+in owner order (2.8). The caveat shows on the rankings and on the charity's page.
+
 **No theory of change** (owner, 2026-11-12): no separate field or diagram; every way we think a charity
 has impact goes into its model as rows. A step an evaluator's sheet leaves out (what would have happened
 anyway, the charity's share of the credit) gets a row in our section, ×1 with its reason or a value, the

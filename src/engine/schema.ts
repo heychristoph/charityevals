@@ -213,15 +213,25 @@ export const Charity = z
     donate: z.string().url().optional(),
     /** Set when `donate` goes through an evaluator's form rather than the charity's own page. */
     donate_via: z.string().optional(),
+    /** For a company whose buyers' money buys exactly the output its model counts (tonnes removed, credits
+     * retired): why its models cover all a gift does, so it needs no accounts or lines for coverage
+     * (src/engine/ranking.ts `coverageProblems`). */
+    buys_output: z.string().min(1).optional(),
+    /** Why the charity's programme money can't be split into lines: it publishes no accounts (say where they
+     * were looked for), or they aren't read yet. A short clause the caveat ends with ("it publishes no
+     * accounts"). Its evaluators' figures then always carry the partial-coverage caveat, with no share. */
+    coverage_unknown: z.string().min(1).optional(),
     summary: z.string().optional(),
     /** For a charity of several programmes, the sentence its page leads with (docs/story.md): what $1,000
      * pays for, its numbers live from the programmes' models, `{<line id>: <expression>|<format>}` over
      * that programme's rows, `result` and `share` (the programme's share of the money). */
     story: z.string().optional(),
     resources: z.array(Resource).default([]),
-    /** What the charity spends on its programmes in a year: from its accounts, or, for a charity without
-     * published accounts, the annual programme cost its evaluator's model is built on (named in `source`).
-     * Never an average or a guess. The total its lines are part of. */
+    /** What the charity spends on its programmes in a year, from its accounts: never an average, a guess or
+     * the cost an evaluator's model is built on (that makes coverage full by construction; npm run check
+     * refuses a source that is a ranked model's own sheet), except for a company that sells the modelled
+     * output (`buys_output`) or a charity whose coverage is unknown (`coverage_unknown`). The total its lines
+     * are part of. */
     spending: z
       .object({
         /** Programme expenses (no fundraising or management), in USD, for the year named. */
@@ -374,11 +384,14 @@ export const Model = z
      * `mobiliser_share` and the evaluator view pins it to 1; `false`, own delivery, which reads none.
      * Variants inherit it. charityevals' own models classify each branch on its share row (`credit`). */
     mobilised: z.boolean().optional(),
-    /** The share of its programme line's money (charities/<id>.json `lines`) the model covers, where it models
-     * one project inside a line the accounts don't split further; `note` says where the share comes from.
-     * Unset: the whole line. The evaluator's coverage counts only this share, so the partial-coverage caveat
-     * fires as it does for a line left out. */
-    covers: z.object({ share: z.number().gt(0).max(1), note: z.string().min(1) }).strict().optional(),
+    /** The share of its programme line's money (charities/<id>.json `lines`) the model covers: `share` 1 with a
+     * note on why the model's scope (grant, country, project, years) is the whole line; below 1 where it models
+     * one project inside a line the accounts don't split further, `note` saying where the share comes from; no
+     * `share` where the model is of part of the line and the part's money isn't published (the note says so).
+     * The evaluator's coverage counts only this share, and an unknown share always carries the
+     * partial-coverage caveat. Required on every ranked import (src/engine/ranking.ts `coverageProblems`);
+     * our own models say what they leave out in `gaps` instead, which coverage reads. */
+    covers: z.object({ share: z.number().gt(0).max(1).optional(), note: z.string().min(1) }).strict().optional(),
     /** For charityevals' own models: the build-cea template family the model follows. */
     template: TemplateFamily.optional(),
     /** The charity this model is about (inherited by variants). */

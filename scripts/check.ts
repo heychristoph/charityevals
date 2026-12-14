@@ -7,7 +7,7 @@ import { buildLibrary, assumptionValues, compute, comparable, isIdeaCharity } fr
 import { checkModel } from "../src/engine/check-model";
 import { attributionErrors } from "../src/engine/attribution";
 import { checkCharityStory, checkStory, storyValueSets } from "../src/engine/story";
-import { primaryModel, rankingPlan } from "../src/engine/ranking";
+import { coverageProblems, primaryModel, rankingPlan } from "../src/engine/ranking";
 import { sensitivity } from "../src/engine/sensitivity";
 import { judgmentShare, modelFlags, modelRange } from "../src/engine/figures";
 import { comparisonFindings, namesFor } from "../src/engine/lint";
@@ -38,6 +38,10 @@ const only = process.argv[2];
 
 const fmt = (x: number) => (Math.abs(x) >= 1000 || Math.abs(x) < 0.01 ? x.toExponential(3) : x.toFixed(3));
 const years = (x: number) => (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 1 ? x.toFixed(1) : x.toPrecision(2));
+
+// Every ranked figure's coverage can be checked and every ranked import says what of its line it models
+// (docs/normalization.md 2.17).
+errors.push(...coverageProblems(lib));
 
 const storyAt = storyValueSets(lib);
 // A charity's own sentence (docs/story.md) reads live numbers from its programmes' models.

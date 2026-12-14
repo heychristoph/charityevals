@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { AlertTriangle } from "lucide-react";
 import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
 import type { Basis } from "../engine/ranking";
@@ -7,6 +6,7 @@ import { useFigure, type Figure, type MetricId } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
 import InfoTip from "./InfoTip";
+import CaveatSign from "./CaveatSign";
 import { useGivingCountry, useDeductibleFilter, nameOf } from "./GivingCountry";
 import { givingOf, givingCharities } from "../lib/giving-data";
 import { waysIn } from "../lib/giving";
@@ -172,7 +172,6 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
           const name = idea ? idea.idea : c.name;
           const key = keyOf(r);
           const multi = r.evaluators.length > 1;
-          const warns = [...new Map(r.evaluators.flatMap((x) => x.flags.filter((f) => f.level === "warn")).map((f) => [f.short, f])).values()];
           const owners = r.evaluators.map((x) => lib.owners.get(x.owner)!);
           const clampedLow = (r.barLow ?? r.low) > 0 && (r.barLow ?? r.low) < DOMAIN[0];
           const reachesZero = Math.min(r.low, r.high) <= 0;
@@ -187,21 +186,7 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                   <div className="r-meta small">
                     <a className="r-cause" href={idea ? `/ideas/${c.cause}` : `/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
                     <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by <RunBy charity={c.id} name={c.name} /></>}</span>
-                    {warns.length > 0 && (
-                      <InfoTip
-                        className="r-flags"
-                        label={`${warns.length} ${warns.length === 1 ? "caveat" : "caveats"} on this estimate`}
-                        icon={<AlertTriangle size={13} aria-hidden />}
-                      >
-                        <p className="r-flag-lead">
-                          <strong>Read with care.</strong> The warning sign marks an estimate with{" "}
-                          {warns.length === 1 ? "a reason" : "reasons"} to trust it less:
-                        </p>
-                        <ul className="r-flag-list">
-                          {warns.map((f) => <li key={f.short}>{f.text}.</li>)}
-                        </ul>
-                      </InfoTip>
-                    )}
+                    <CaveatSign flags={r.evaluators.flatMap((x) => x.flags)} />
                   </div>
                 </div>
               </div>
