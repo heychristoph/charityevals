@@ -213,16 +213,13 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   The bottom line is the best-guess column at the grant's location or, for a sheet of many locations,
   the median of all of them, funded or not (the others as variants); never a bound or scenario column
   (INV-16 checks the location against the title). One dot
-  per evaluator; the charity's row shows its primary evaluator's figure. Where the charity has `lines`,
+  per evaluator. Where the charity has `lines`,
   your model id must match a line's `models` pattern (edit the pattern), or it doesn't rank.
 - charities/<id>.json gets `spending` (programme expenses, USD, the year, the accounts' URL and page) and
   `lines` (the accounts' finest split, each with `dollars`, `source` and, where a model of it exists, a
   `models` pattern over model ids), summing to programme spending (normalization.md 2.17); other
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
-  under 90% coverage, a caveat. Compare the model's scope (grant, country, project, years) with its line
-  and set `covers` on the model (required for a ranked import; normalization.md 2.17 "Coverage"): share 1
-  with why it is the whole line, a sourced share below 1, or no share where the part's money isn't
-  published. Spending never from the model's own sheet. A model with location variants gets `locations` (every
+  under 90% coverage, a caveat; set `covers` (2.17 "Coverage"). A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
 
 ## 7. Write-up
