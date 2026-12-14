@@ -21,7 +21,7 @@ Consumption is valued on a log scale, the site's shared way, so a gain counts fo
 
 ### How the model works
 
-The [model](/village-enterprise/village-enterprise-charityevals) follows the site's cash and income template.
+The [model](/village-enterprise) follows the site's cash and income template.
 
 - **Cost:** all program spending in fiscal year 2025, with management and fundraising spread over it, from the audited financial statements. Every program is a version of the same model, so all of it is set against all the entrepreneurs it trained.
 - **Reach:** 47,505 households, about 6.5 people each, split by country with the charity's published counts. Household size starts from the site's survey figure for each country, weighted by where the charity worked. It is then raised by the ratio the trial measured: the poorest households the program enrols are about 1.4 times the national rural average.

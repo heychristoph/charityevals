@@ -48,7 +48,9 @@ never a finding.
   (every programme, none left out; the latest year with audited financials and reach; no case study or
   pilot standing in; thin data on its family's chain, never another model's result; Convention 12).
   Check the accounts yourself: a programme missing is high; charities/<id>.json `spending` and `lines`
-  match them (normalization.md 2.17).
+  match them (normalization.md 2.17). Model scope against its line: an import's `covers` share (or no
+  share) matches what the model covers of the line's money, an own model's `gaps` "left-out" shares of
+  spending are right; wrong and under 90% is high.
 - **Every model** (docs/normalization.md is the rule; these are the usual breaches):
   - `source.published` the estimate's date;
   - `estimate_basis` right for what the dollar is (Convention 11): a past average's cost and wins from the same period, in one year's prices

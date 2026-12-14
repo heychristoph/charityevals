@@ -219,7 +219,10 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   `lines` (the accounts' finest split, each with `dollars`, `source` and, where a model of it exists, a
   `models` pattern over model ids), summing to programme spending (normalization.md 2.17); other
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
-  under 90% coverage, a caveat. A model with location variants gets `locations` (every
+  under 90% coverage, a caveat. Compare the model's scope (grant, country, project, years) with its line
+  and set `covers` on the model (required for a ranked import; normalization.md 2.17 "Coverage"): share 1
+  with why it is the whole line, a sourced share below 1, or no share where the part's money isn't
+  published. Spending never from the model's own sheet. A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
 
 ## 7. Write-up

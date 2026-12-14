@@ -107,7 +107,8 @@ function coverageOf(lib: Library, charity: string, owner: string): Coverage | un
 
 /** Where an evaluator's coverage leaves a ranked charity's figure unchecked or a ranked import says nothing
  * of its scope (npm run check): every ranked import declares `covers`; every charity with a ranked model has
- * lines with money (a company selling the modelled output, `buys_output`, needs none); its programme
+ * lines with money (a company selling the modelled output, `buys_output`, or one whose coverage can't be
+ * known, `coverage_unknown`, needs none); its programme
  * spending isn't taken from a ranked model's own sheet. */
 const SHEET = /docs\.google\.com\/spreadsheets|\.xlsx?\b|getguesstimate\.com|airtable\.com/i;
 export function coverageProblems(lib: Library): string[] {
@@ -116,9 +117,9 @@ export function coverageProblems(lib: Library): string[] {
     const parts = rankingPlan(lib, c.id).flatMap((e) => e.parts).filter((p) => !p.model.theoretical);
     if (!parts.length) continue;
     for (const p of parts)
-      if (p.model.owner !== "charityevals" && !p.model.covers)
+      if (p.model.owner !== "charityevals" && !p.model.covers && !c.coverage_unknown)
         out.push(`${p.model.id}: no covers: compare the model's scope (grant, country, project, years) with its line "${p.program}" of charities/${c.id}.json and set covers (share 1 with why it is the whole line, a share below 1 with its source, or no share where the part's money isn't published) (docs/normalization.md 2.17)`);
-    if (c.buys_output) continue;
+    if (c.buys_output || c.coverage_unknown) continue;
     if (!c.lines?.length || !c.lines.every((l) => l.dollars !== undefined))
       out.push(`charities/${c.id}.json: a ranked charity needs lines with dollars from its accounts, or its coverage can't be checked (docs/normalization.md 2.17)`);
     // The model's own sheet (a grant page's amount is the grant's money, not the model's cost).
@@ -161,11 +162,13 @@ export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
   if (!cache.has(key)) {
     const c = coverage(lib, m.charity, m.owner);
     const who = `${possessive(lib.owners.get(m.owner)?.short ?? m.owner)} models`;
+    const reason = lib.charities.get(m.charity)?.coverage_unknown;
     const low = c && c.share < COVERAGE_FLAG_BELOW;
     const parts = [
       low ? `${who} cover about ${Math.round(c.share * 100)}% of the money behind the charity's programmes; ${c.unmodelled.map((l) => l.label).join(", ")} ${c.unmodelled.length === 1 ? "isn't" : "aren't"} modelled` : "",
       c?.unknown.length ? `${low ? "they" : who} cover only part of ${c.unknown.map((l) => l.charAt(0).toLowerCase() + l.slice(1)).join(", ")}, by an amount the accounts don't show` : "",
     ].filter(Boolean);
+    if (reason && !c) parts.push(`how much of the charity's programmes ${who} cover can't be checked: ${reason}`);
     cache.set(key, parts.length ? { level: "warn", short: "partial coverage", text: parts.join("; ") } : null);
   }
   return cache.get(key) ?? undefined;

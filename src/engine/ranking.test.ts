@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildLibrary, modelsOf } from "./model";
-import { combine, combineLocations, coverage, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, programOf, rankingPlan } from "./ranking";
+import { combine, combineLocations, coverage, coverageFlag, coverageProblems, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, primaryModel, programOf, rankingPlan } from "./ranking";
 import type { ResolvedModel } from "./model";
 
 const root = join(import.meta.dirname, "../..");
@@ -82,6 +82,37 @@ describe("ranking plan", () => {
     expect(c.share).toBeCloseTo(m.covers!.share!, 6);
     expect(c.unmodelled[0].label).toMatch(/^the rest of /);
     expect(coverage(lib, m.charity, "charityevals")!.share).toBe(1);
+  });
+
+  it("every ranked import says what of its line it models, every ranked charity's coverage can be checked, no spending from a model's own sheet", () => {
+    expect(coverageProblems(lib)).toEqual([]);
+  });
+
+  it("an own model's gaps left out of spending lower its coverage, a line left out counted once", () => {
+    expect(coverage(lib, "birdlife-international", "charityevals")!.share).toBeCloseTo(0.7, 2);
+    // Casa Pueblo's gap names its unmodelled line: not subtracted again.
+    const casa = coverage(lib, "casa-pueblo", "charityevals")!;
+    expect(casa.share).toBeCloseTo(359125 / 552500, 3);
+  });
+
+  it("a model of an unpublished part of its line always carries the caveat, with no share", () => {
+    const m = lib.models.get("end-fund-deworming-sogive-2022")!;
+    expect(m.covers?.share).toBeUndefined();
+    expect(coverage(lib, m.charity, m.owner)!.unknown.length).toBe(1);
+    expect(coverageFlag(lib, m)?.text).toMatch(/only part of .*by an amount the accounts don't show/);
+  });
+
+  it("a charity without accounts carries the caveat; a company selling the modelled output doesn't", () => {
+    const ansh = lib.models.get("ansh-kangaroo-care-2024")!;
+    expect(coverageFlag(lib, ansh)?.text).toMatch(/can't be checked/);
+    expect(coverageFlag(lib, lib.models.get("climeworks-giving-green")!)).toBeUndefined();
+  });
+
+  it("the charity's figure leads with an evaluator whose models cover it over one whose don't", () => {
+    // GiveWell's Kenya seedlings model covers a sliver of One Acre Fund; The Life You Can Save's the whole.
+    expect(primaryModel(lib, "one-acre-fund")?.owner).toBe("the-life-you-can-save");
+    // Owner order where the first evaluator covers the charity.
+    expect(primaryModel(lib, "against-malaria-foundation")?.owner).toBe("givewell");
   });
 
   it("every model of a charity with lines matches a line, or it wouldn't rank", () => {

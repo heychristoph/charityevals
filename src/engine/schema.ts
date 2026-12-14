@@ -217,6 +217,10 @@ export const Charity = z
      * retired): why its models cover all a gift does, so it needs no accounts or lines for coverage
      * (src/engine/ranking.ts `coverageProblems`). */
     buys_output: z.string().min(1).optional(),
+    /** Why the charity's programme money can't be split into lines: it publishes no accounts (say where they
+     * were looked for), or they aren't read yet. A short clause the caveat ends with ("it publishes no
+     * accounts"). Its evaluators' figures then always carry the partial-coverage caveat, with no share. */
+    coverage_unknown: z.string().min(1).optional(),
     summary: z.string().optional(),
     /** For a charity of several programmes, the sentence its page leads with (docs/story.md): what $1,000
      * pays for, its numbers live from the programmes' models, `{<line id>: <expression>|<format>}` over
@@ -226,7 +230,8 @@ export const Charity = z
     /** What the charity spends on its programmes in a year, from its accounts: never an average, a guess or
      * the cost an evaluator's model is built on (that makes coverage full by construction; npm run check
      * refuses a source that is a ranked model's own sheet), except for a company that sells the modelled
-     * output (`buys_output`). The total its lines are part of. */
+     * output (`buys_output`) or a charity whose coverage is unknown (`coverage_unknown`). The total its lines
+     * are part of. */
     spending: z
       .object({
         /** Programme expenses (no fundraising or management), in USD, for the year named. */
