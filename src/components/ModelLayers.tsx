@@ -80,7 +80,7 @@ export default function ModelLayers({ model, values, av, edits, u, engine, about
       <div className="ly-top" ref={top}>
         <div className="ly-range">
           <p className="ly-range-line"><span key={`${fig.format(range.low)}-${fig.format(range.high)}`} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{fig.format(range.low) === fig.format(range.high) ? fig.format(range.low) : `${fig.format(range.low)} to ${fig.format(range.high)}`}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
-          <Curve places={whole.places} page={model.id} engine={engine} pos={pos} range={range} />
+          <Curve places={whole.places} page={model.id} engine={engine} pos={pos} range={range} unanalysed={whole.unanalysed} />
         </div>
       </div>
 
@@ -221,7 +221,7 @@ export function UnanalysedSteps({ u, from, to, format, unit }: { u: Unanalysed; 
 /** The likely range as a bar shaded by the simulation's shape, on the same log axis. Each location's
  * stored 5%, 10% … 95% points (multiples of its best guess) are placed on its range and averaged by
  * funding share, as the range itself is. A plain band where a model has no usable simulation. */
-export function Curve({ places, page, engine, pos, range }: { places: Whole["places"]; page: string; engine: Library; pos: (x: number) => number; range: { low: number; high: number } }) {
+export function Curve({ places, page, engine, pos, range, unanalysed }: { places: Whole["places"]; page: string; engine: Library; pos: (x: number) => number; range: { low: number; high: number }; unanalysed?: Unanalysed }) {
   const xs = useMemo(() => {
     const per = places.map((p) => {
       const d = (p.model.id === page ? engine : lib).distributions?.[p.model.id];
@@ -230,8 +230,10 @@ export function Curve({ places, page, engine, pos, range }: { places: Whole["pla
       return d.q.map((v) => v * s);
     });
     if (per.some((x) => !x)) return undefined;
-    return per[0]!.map((_, k) => places.reduce((sum, p, i) => sum + p.share * per[i]![k], 0));
-  }, [places, page, engine]);
+    // The spending the models leave out moves every point the same way as the range (src/engine/figures.ts).
+    const blend = (x: number) => (unanalysed ? x + unanalysed.weight * (unanalysed.median - x) : x);
+    return per[0]!.map((_, k) => blend(places.reduce((sum, p, i) => sum + p.share * per[i]![k], 0)));
+  }, [places, page, engine, unanalysed]);
   const band = (style: React.CSSProperties) => <div className="ly-band" aria-hidden><span className="ly-track" /><span className="ly-fill" style={style} /></div>;
   if (!xs || xs.some((x) => !(x > 0))) {
     return band({ left: `${Math.round(pos(range.low) * 10) / 10}%`, width: `${Math.max(1, Math.round((pos(range.high) - pos(range.low)) * 10) / 10)}%` });

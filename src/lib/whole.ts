@@ -50,7 +50,8 @@ export function placesOf(model: ResolvedModel): Place[] {
 
 /** `edits` are the page model's (editsFor). `engine` computes the page's own model (its live simulation).
  * `charity`: the figure as the charity's (the spending its evaluator's models leave out counted, as on the
- * rankings); off for one programme of several (charityOf counts it once, for them all). */
+ * rankings) where this model is its evaluator's figure; off for one programme of several (charityOf counts
+ * it once, for them all). */
 export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits: Record<string, number>, engine: Library = lib, charity = true): Whole {
   const pageBase = compute(engine, model, av);
   const places: PlaceFigure[] = placesOf(model).map((p) => {
@@ -86,7 +87,11 @@ export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits:
     const central = headline(lib, x, av);
     return { central, ...modelRange(lib, x, central, av) };
   });
-  const unanalysed = charity ? unanalysedOf(lib, model.charity, model.owner, av) : undefined;
+  // Only on the page of the model that is its evaluator's figure for the charity: not a country's, an older
+  // report's or one programme's of several.
+  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
+  const own = charity && plan?.length === 1 && plan[0].model.id === model.id;
+  const unanalysed = own ? unanalysedOf(lib, model.charity, model.owner, av) : undefined;
   const f = withUnanalysed({ central: fig.central, low: Math.min(fig.low, fig.high), high: Math.max(fig.low, fig.high) }, unanalysed);
   return {
     places,

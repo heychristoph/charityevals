@@ -75,7 +75,7 @@ export default function WholeLayers({ id, children }: { id: string; children?: R
       <div className="ly-top" ref={top}>
         <div className="ly-range">
           <p className="ly-range-line"><span key={shown} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{shown}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
-          <Curve places={c.places} page="" engine={lib} pos={pos} range={range} />
+          <Curve places={c.places} page="" engine={lib} pos={pos} range={range} unanalysed={c.unanalysed} />
         </div>
       </div>
 

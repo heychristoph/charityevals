@@ -1539,7 +1539,8 @@ a share s below 1 counts the rest between the modelled programmes and the median
 cause on the rankings (before this step, ideas left out): x + (1 − s)(1 − g)(M − x), g the reader's
 `$unanalysed_like_modelled` (default 50%; Evidence-based 25%, since it trusts unmeasured results least).
 Low and high move the same way. Full or unknown coverage (`buys_output`, `coverage_unknown`) is unchanged,
-and so are cause portfolios (2.8) and a model's own page (src/engine/figures.ts `blendUnanalysed`).
+and so are cause portfolios (2.8) and the pages of a country's, an older report's or one programme's model;
+the page of the model that is the evaluator's figure shows it blended (src/engine/figures.ts `unanalysedOf`).
 
 **No theory of change** (owner, 2026-11-12): no separate field or diagram; every way we think a charity
 has impact goes into its model as rows. A step an evaluator's sheet leaves out (what would have happened
