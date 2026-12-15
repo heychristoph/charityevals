@@ -3,7 +3,8 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildLibrary, modelsOf } from "./model";
+import { assumptionValues, buildLibrary, headline, modelsOf } from "./model";
+import { charityFigure, unanalysedMedian } from "./figures";
 import { combine, combineLocations, coverage, coverageChip, coverageFlag, coverageProblems, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, primaryModel, programOf, rankingPlan } from "./ranking";
 import type { ResolvedModel } from "./model";
 
@@ -114,6 +115,30 @@ describe("ranking plan", () => {
     expect(coverageChip(lib, "against-malaria-foundation", "givewell")).toBeUndefined();
     // Pallium India's model covers an unpublished part of its line: the share is a ceiling.
     expect(coverageChip(lib, "pallium-india", "hli")).toMatch(/^At most \d+% of spending analysed$/);
+  });
+
+  it("spending no model covers counts between the modelled programmes and the cause's median, by the reader's setting", () => {
+    const at = (g: number) => {
+      const av = assumptionValues(lib.assumptions, { unanalysed_like_modelled: g });
+      const point = (m: ResolvedModel) => { const v = headline(lib, m, av); return { central: v, low: v, high: v }; };
+      return { av, point, fig: (id: string) => charityFigure(lib, id, av, point)! };
+    };
+    const full = at(1), half = at(0.5), none = at(0);
+    const m = unanalysedMedian(lib, "global-health", half.av, half.point);
+    expect(m).toBeGreaterThan(0);
+    const s = coverage(lib, "birdlife-international", "charityevals")!.share;
+    const mc = unanalysedMedian(lib, "climate", half.av, half.point);
+    const x = full.fig("birdlife-international").central;
+    expect(half.fig("birdlife-international").central).toBeCloseTo(x + (1 - s) * 0.5 * (mc - x), 10);
+    expect(none.fig("birdlife-international").central).toBeCloseTo(s * x + (1 - s) * mc, 10);
+    // Jhpiego's GiveWell grant is 1% of its spending: at 0% its figure keeps only a few percent of the grant's.
+    expect(none.fig("jhpiego").central / full.fig("jhpiego").central).toBeLessThan(0.05);
+    // Full coverage and unknown coverage are left alone.
+    expect(half.fig("against-malaria-foundation").central).toBe(full.fig("against-malaria-foundation").central);
+    expect(half.fig("ansh").central).toBe(full.fig("ansh").central);
+    // The default is halfway; Evidence-based counts the rest mostly like the median.
+    expect(assumptionValues(lib.assumptions).unanalysed_like_modelled).toBe(0.5);
+    expect(lib.assumptions.presets?.find((p) => p.id === "evidence-first")?.values.unanalysed_like_modelled).toBe(0.25);
   });
 
   it("the charity's figure leads with an evaluator whose models cover it over one whose don't", () => {
