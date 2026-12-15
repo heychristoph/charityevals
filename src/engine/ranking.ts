@@ -174,6 +174,17 @@ export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
   return cache.get(key) ?? undefined;
 }
 
+/** The chip beside a charity's name on an evaluator's page of it: how much of its programme spending that
+ * evaluator's models analyse, where it is under 90% or partly unknown (the partial-coverage caveat); none
+ * otherwise, or where it can't be worked out. */
+export function coverageChip(lib: Library, charity: string, owner: string): string | undefined {
+  const c = coverage(lib, charity, owner);
+  if (!c || (c.share >= COVERAGE_FLAG_BELOW && !c.unknown.length)) return undefined;
+  if (c.share >= COVERAGE_FLAG_BELOW) return "Part of spending analysed";
+  const pct = c.share * 100;
+  return `${pct < 1 ? "<1" : Math.round(pct)}% of spending analysed`;
+}
+
 const published = (m: ResolvedModel) => m.source?.published ?? "";
 
 /** Models by owner as given, each owner's newest first by source.published, hand-built or bulk import

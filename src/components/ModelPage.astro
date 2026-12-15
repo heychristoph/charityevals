@@ -26,7 +26,7 @@ import CaveatSign from "./CaveatSign.tsx";
 import { charityFigure, modelFigure } from "../engine/figures";
 import { assumptionValues } from "../engine/model";
 import { givingOf } from "../lib/giving-data";
-import { rankingPlan } from "../engine/ranking";
+import { coverageChip, rankingPlan } from "../engine/ranking";
 
 interface Props {
   modelId: string;
@@ -96,6 +96,8 @@ const donatable = !model.theoretical && !isIdeaCharity(lib, charity.id) && !!(ch
 const defaults = assumptionValues(lib.assumptions);
 const ranked = model.theoretical ? undefined : charityFigure(lib, charity.id, defaults, (m) => modelFigure(lib, m, defaults))?.evaluators.find((e) => e.owner === model.owner);
 const caveats = ranked?.programs.some((p) => p.result.model.id === model.id) ? ranked.programs.flatMap((p) => p.result.flags) : [];
+// How much of the charity's spending this evaluator's models analyse, where the caveat says it's partial.
+const chip = caveats.length ? coverageChip(lib, charity.id, model.owner) : undefined;
 // When this page's model, write-up or charity last changed (the sitemap and JSON-LD give the same date).
 const updated = updatedOn(modelUrl(lib, model));
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
@@ -111,7 +113,7 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
       <header class="m-header">
         <div class="m-title">
           <div class="m-name-row">
-            <h1 class="m-name"><CharityLogo id={charity.id} name={charity.name} size={40} lazy={false} className="m-logo" /> {charity.name}{caveats.length > 0 && <CaveatSign client:visible flags={caveats} className="r-flags m-flags" />}</h1>
+            <h1 class="m-name"><CharityLogo id={charity.id} name={charity.name} size={40} lazy={false} className="m-logo" /> {charity.name}{caveats.length > 0 && <CaveatSign client:visible flags={caveats} className="r-flags m-flags" />}{chip && <span class="m-chip">{chip}</span>}</h1>
             {donatable && (
               <DonateBox client:load charity={charity.id} name={charity.name} donate={charity.donate} donateVia={charity.donate_via} giving={giving} />
             )}
