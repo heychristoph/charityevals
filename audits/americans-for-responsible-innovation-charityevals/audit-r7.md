@@ -1,0 +1,14 @@
+# Audit: americans-for-responsible-innovation-charityevals, round 7 (re-verification of coverage gap)
+
+Result: 0.1796 years of healthy life per $1,000 (was 0.0539). Verdict: pass.
+Model-sha: 4d0ffacbb3013f52b43600c363e9cd8146d91426d5a340c57c87fa69009975ec
+Rules: 0.19.7
+Scope: coverage re-audit Dec 2026: the share of spending whose work the model credits, and the cost cut to the modelled work. Change checked against /home/user/audit/fixes.md (`git diff 31c33716 -- models/catastrophic-risk/americans-for-responsible-innovation-charityevals.json writeups/americans-for-responsible-innovation-charityevals.md`): modelled work is the catastrophe-relevant share of the conferences (ai_catastrophe_relevant_share, 30%); the gap left out is 70% of spending (the conferences content not bearing on a catastrophe). No source or scope re-audit beyond that.
+Previous round: round 6 (Verdict: pass); this round does not re-open its findings.
+
+| Severity | Finding | Fix |
+|---|---|---|
+| medium (fixed) | speedup_base_dollars read cost_total, so the speed-up harm fell to 30% with the cost cut (headline 0.054 to 0.20), though the harm comes from all the conferences. | Set it to cost_total / ai_catastrophe_relevant_share; headline now 0.180; write-up sentence about the result reworded. |
+| none | Cost cut once and branch dollars kept: The cost is programme spending times ai_catastrophe_relevant_share once, and ai_evidence_adj no longer multiplies that share again (value per modelled dollar is cri_grant_evidence_adj alone), so the share is not counted twice: goods are unchanged in total, cost is 30%. The thread's concern was checked: the speed-up harm comes from all the conferences (the harm row's own explainer says the near-term-harms content shares the framing, and the geopolitics, race and capabilities sessions drive it), so it must NOT shrink with the cost. As first edited, speedup_base_dollars stayed cost_total, which cut the harm to 30% and lifted the headline to 0.20; it is now cost_total / ai_catastrophe_relevant_share (all the spending), as in the other models. Headline 0.054 to 0.180 is simply the old net per full dollar divided by 0.3. | none needed |
+| none | Gap entry: handling left-out, of spending, share equal to the cost cut at the defaults. Related side-effect share: The catch-all gap becomes left-out, 0.7 of spending (1 minus the best guess 30%); the prose that said the whole programme is counted and that the result is about zero was reworded (the headline at the default weighting is now positive). | none needed |
+| none | Prose: summary and write-up say the figure is for the modelled work and that the rest is left out of cost and value; no hard-coded old cost or result; `npx tsx scripts/check.ts americans-for-responsible-innovation-charityevals` passes (0.1796 years per $1,000). | none needed |

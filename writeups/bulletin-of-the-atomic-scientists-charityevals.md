@@ -35,7 +35,7 @@ Each area gets its own adjustments:
 
 The Bulletin informs rather than campaigns, so its nuclear work counts below a typical project's. Its AI and climate coverage sits in crowded fields, where much of it would be written elsewhere. Its share of the resources is below 1 because outside experts write most articles and the Clock's scientists give their time.
 
-Side effects add 10%: coverage of a single detonation or a limited war, which has no shared forecast, the subjects outside the four risks, and the archive. No harm is added beyond a typical project's chance of backfiring.
+Side effects add 9%: coverage of a single detonation or a limited war, which has no shared forecast, and the archive. The subjects outside the four risks are left out of the cost and the value. No harm is added beyond a typical project's chance of backfiring.
 
 The Bulletin had about six months of reserves at June 2025, after deficits of $0.6 million and $0.75 million in the last two years. The next dollar counts at 60% of the past average.
 

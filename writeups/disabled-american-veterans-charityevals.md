@@ -1,6 +1,6 @@
 ### Summary
 
-Disabled American Veterans (DAV) is a congressionally chartered US veterans' organisation whose benefits advocates file and argue VA disability claims for veterans free of charge, whose volunteers drive veterans to VA medical care, and which runs job fairs, caregiver support, disaster relief and lobbying. Our model of every programme in calendar 2025 comes to **{{result}} years of healthy life per $1,000**.
+Disabled American Veterans (DAV) is a congressionally chartered US veterans' organisation whose benefits advocates file and argue VA disability claims for veterans free of charge, whose volunteers drive veterans to VA medical care, and which runs job fairs, caregiver support, disaster relief and lobbying. Our model of the programmes in calendar 2025 that earn an outcome (83% of programme spending) comes to **{{result}} years of healthy life per $1,000**.
 
 Almost all of it is the benefits service: DAV's advocates filed {{row:ben_claims}} claims in 2025, and the awards they help win raise veterans' household incomes for years. But the help goes to US households that already consume about {{row:ben_baseline_consumption}} a person, the awards are paid by taxpayers who are on average only a little better off, and much of what DAV wins another free representative would have won, or would have come later with back pay. What is left after those steps is small for each dollar of award, and the range runs from net harm (where the veterans helped are as well off as the taxpayers who pay) to several times the central figure.
 

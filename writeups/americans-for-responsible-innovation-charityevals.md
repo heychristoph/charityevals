@@ -87,7 +87,7 @@ Audit round 3 found that the text did not say why the headline sits at about zer
 
 After round 4, a code review found the model counting the years for a won policy, though CRI won none; the education now counts the site's years for other work ({{row:years_of_impact}}), which raises the result by about three-fifths.
 
-The result went from 0.240 to {{result}} years of healthy life per $1,000. The change of scope cut the good about eightfold, and at the default weighting of long shots the chance of speeding AI up brings what is left to about zero. CRI's reserves also lower its next-dollar figure.
+The result went from 0.240 to {{result}} years of healthy life per $1,000. The change of scope cut the good about eightfold, and at the default weighting of long shots the chance of speeding AI up takes most of what is left. In the December 2026 coverage fix the cost was cut to the catastrophe-relevant 30% of the programme, so the figure is per dollar of that work; the speed-up harm is still charged for all the conferences' spending, since all of it carries the same framing. CRI's reserves also lower its next-dollar figure.
 
 ### Sources
 
