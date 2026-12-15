@@ -5,7 +5,10 @@
   "cause": "climate",
   "beneficiaries": "world",
   "beneficiaries_note": "Climate: the good of a tonne of CO₂ averted is spread over the world, by population.",
-  "missing_data": {"thin_share":1,"note":"Thin: Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."},
+  "missing_data": {
+    "thin_share": 1,
+    "note": "Thin: Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."
+  },
   "estimate_basis": "past_average",
   "charity": "sunrise-movement-education-fund",
   "owner": "giving-green",
@@ -152,7 +155,10 @@
       }
     ]
   },
-  "covers": {"share": 1, "note": "The model is of the whole of Sunrise's work (Education Fund, c4 and PAC together) in an earlier period (to 2021), a difference of period and entities, not of scope (https://8741752a-7092-4caf-b230-9daa257c43a3.usrfiles.com/ugd/311d34_b54ec172a573440fb105fda20de85a53.pdf)."},
+  "covers": {
+    "share": 0.5,
+    "note": "Giving Green divides the whole budget of Sunrise's three entities (2017-2021) by the good of its campaigning for two federal climate bills only; no accounts split spending by campaign, so the share is our estimate (about half, modelled_work_share). The model row turns the figure into one per dollar of that work."
+  },
   "rows": [
     {
       "id": "clean_energy_80",
@@ -602,6 +608,20 @@
       "explainer": "Sunrise Movement Education Fund's own figure (facts: next_dollar.sunrise_movement_education_fund, docs/normalization.md 2.10): room × use × run = {{row:marginal_vs_past_average}}. Giving Green's cost per tonne divides the movement's past budget by what that work helped win, so the next dollar is judged against it: reserves of about two years of spending, a 2024 programme of disaster response and trainings rather than the 2018–20 build-up the average counts, and Giving Green's own later view that donations after 2020 \"likely had little impact\". 1 in `published`: Giving Green's figure is that average itself."
     },
     {
+      "id": "modelled_work_share",
+      "section": "per_dollar",
+      "label": "Share of the Sunrise Movement's budget on the work the model counts (campaigning for the two federal climate bills)",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "published": 1,
+      "explainer": "Giving Green divides the whole 2017–2021 budget of the Education Fund, the 501(c)(4) and the PAC ($35.3 million) by the good of one thing: a higher chance that two federal climate bills passed. Trainings, local hubs' state and city campaigns, electoral work and disaster response count as nothing. No accounts split spending by campaign, so this is our estimate: about half (30% to 75%), since the national bill campaigns were Sunrise's main work in 2019–21 and the 501(c)(4), which can lobby, spent $7.5 million of the $19.2 million itemised for 2019–20. The model's tonnes per dollar are per dollar of that work; the rest is counted by the site's setting for spending no model covers. 1 in `published`: Giving Green counts the whole budget.",
+      "kind": "judgment"
+    },
+    {
       "id": "mobiliser_share",
       "section": "per_dollar",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -649,8 +669,8 @@
       "label": "Tonnes of CO₂e averted per dollar",
       "format": "number",
       "unit": "t CO₂e per $",
-      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided * years_counted_scale) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the charity's next-dollar figure (row above). Times the years counted over Giving Green's window (above). The cost is the whole movement's budget, its 501(c)(3), 501(c)(4) and PAC together, so a gift to the Education Fund is counted at the movement's average."
+      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided * years_counted_scale) / modelled_work_share * mobiliser_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the charity's next-dollar figure (row above). Times the years counted over Giving Green's window (above). The cost is the whole movement's budget, its 501(c)(3), 501(c)(4) and PAC together, so a gift to the Education Fund is counted at the movement's average.\n\nDivided by the share of the budget spent on the work the model counts (modelled_work_share): per dollar of that work. The rest of the budget is counted by the site's setting for spending no model covers (docs/normalization.md 2.17)."
     },
     {
       "id": "air_pollution_weight",

@@ -1523,7 +1523,9 @@ matches only if its scope (grant, country, project, years) is that line. Every r
 line the accounts don't split, from the project's published money a year over the line's (a grant counted
 as one year's money where its period isn't published, "at most"); no share where the part's money isn't
 published, which always carries the caveat. An earlier period, or the same work with related entities, is
-not a smaller scope (share 1). Our own models carry no `covers`: their `gaps` "left-out" with a share of
+not a smaller scope (share 1). A model that divides the whole budget by the good of some of the work only
+(GFI's and Sunrise's in Giving Green's) covers the share of the budget that work takes: `covers.share` that
+share, and a row `modelled_work_share` in our section divides its per-dollar result by it (owner, 2026-12-15). Our own models carry no `covers`: their `gaps` "left-out" with a share of
 spending lower their coverage, except a gap naming a line no model matches (counted once, as that line).
 Every charity with a ranked model has lines with dollars from its accounts. Exceptions: a company whose
 buyers' money buys exactly the modelled output (`buys_output`: Climeworks, BURN, Tradewater) covers all a

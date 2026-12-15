@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
-import type { Basis } from "../engine/ranking";
+import { coverageChip, type Basis } from "../engine/ranking";
 import { useFigure, type Figure, type MetricId } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
@@ -108,6 +108,13 @@ function useFlip(order: string) {
   };
 }
 
+/** A coverage chip in the few characters a dot holds: "50% of spending analysed" → "50%", "At most 9% …"
+ * → "≤9%", "Part of spending analysed" → "part". */
+function shortChip(chip: string): string {
+  const n = /(\d+|<1)%/.exec(chip)?.[1];
+  return n ? `${/^At most/.test(chip) ? "≤" : ""}${n}%` : "part";
+}
+
 /** The charity that runs an idea today, linked to its page here or, without one, its own website. */
 function RunBy({ charity, name }: { charity: string; name: string }) {
   const href = charityHref(lib, charity);
@@ -207,13 +214,19 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                     style={{ clipPath: clipSpan(span[0], span[1], clampedLow || clampedHigh ? `${clampedLow ? 0 : 4}px ${clampedHigh ? 0 : 4}px ${clampedHigh ? 0 : 4}px ${clampedLow ? 0 : 4}px` : "4px") }}
                   />
                 )}
-                {r.evaluators.map((x, k) => (
-                  <span key={x.owner} className="r-dot-layer" style={{ transform: `translateX(${pct(x.central)})`, ["--lane" as string]: multi ? `${k % 2 ? LANE : -LANE}px` : undefined }}>
-                    <span className={`r-dot ${multi ? "r-dot-owner" : ""} ${multi && x.owner !== r.primary ? "r-dot-other" : ""}`} title={`${owners[k].name}: ${fig.format(x.central)}${BASIS[x.basis](x.programs.length)}`}>
-                      {multi && <span className="r-dot-label">{owners[k].mark ?? owners[k].short}</span>}
+                {r.evaluators.map((x, k) => {
+                  // How much of the charity's spending this figure analyses, on the dot that shows it (under 90%).
+                  const chip = idea ? undefined : coverageChip(lib, c.id, x.owner);
+                  const share = chip && shortChip(chip);
+                  const label = [multi ? owners[k].mark ?? owners[k].short : "", share ?? ""].filter(Boolean).join(" ");
+                  return (
+                    <span key={x.owner} className="r-dot-layer" style={{ transform: `translateX(${pct(x.central)})`, ["--lane" as string]: multi ? `${k % 2 ? LANE : -LANE}px` : undefined }}>
+                      <span className={`r-dot ${label ? "r-dot-owner" : ""} ${multi && x.owner !== r.primary ? "r-dot-other" : ""}`} title={`${owners[k].name}: ${fig.format(x.central)}${BASIS[x.basis](x.programs.length)}${chip ? ` · ${chip}` : ""}`}>
+                        {label && <span className="r-dot-label">{label}</span>}
+                      </span>
                     </span>
-                  </span>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="r-value">

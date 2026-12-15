@@ -5,7 +5,10 @@
   "cause": "climate",
   "beneficiaries": "world",
   "beneficiaries_note": "Climate: the good of a tonne of CO₂ averted is spread over the world, by population.",
-  "missing_data": {"thin_share":1,"note":"Thin: Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."},
+  "missing_data": {
+    "thin_share": 1,
+    "note": "Thin: Giving Green's estimate of policy or innovation advocacy: the policy's tonnes and the charity's part in winning it are judgments."
+  },
   "estimate_basis": "past_average",
   "charity": "good-food-institute",
   "owner": "giving-green",
@@ -88,8 +91,50 @@
       "explainer": "charityevals' step, not Giving Green's: with credit by share of resources on, staff's pay below what they could earn elsewhere counts as an in-kind contribution and gets its share of the outcome. Off by default."
     }
   ],
-  "story": {"sentence":"Giving Green estimates that every **{cost_per_tonne|$}** spent on its 2016–22 work for alternative-protein research and public funding keeps **one tonne of CO₂e** out of the air.","questions":{"rd_probability_change":"How much does more research raise the chance alternative proteins replace some livestock?","gfi_rd_share":"How much of that research push is GFI's?","funding_probability_change":"How much does more public funding raise that chance?","gfi_funding_share":"How much of the push for public funding is GFI's?","years_until_avoided":"How many years until the tonnes are avoided?"},"steps":[{"total":"1000|$","text":"given to the Good Food Institute"},{"op":"÷ {cost_per_tonne|$}","text":"per tonne, Giving Green's estimate for this work"},{"total":"1000 / cost_per_tonne","text":"tonnes of CO₂e, by Giving Green's estimate"},{"op":"× {tco2e_per_donor_dollar * cost_per_tonne|%}","text":"counted, for the next dollar, the charity's share of what others carry out and the wait"},{"total":"1000 * tco2e_per_donor_dollar","text":"tonnes counted"},{"op":"× {result / (1000 * tco2e_per_donor_dollar)}","text":"years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
-  "covers": {"share": 1, "note": "Giving Green's model is of GFI's whole programme work (all its budget lines), in an earlier period (2016-2022) than the line's 2024 accounts (https://www.givinggreen.earth/research/good-food-institute-top-climate-nonprofit-evaluation-2026)."},
+  "story": {
+    "sentence": "Giving Green estimates that every **{cost_per_tonne|$}** spent on its 2016–22 work for alternative-protein research and public funding keeps **one tonne of CO₂e** out of the air.",
+    "questions": {
+      "rd_probability_change": "How much does more research raise the chance alternative proteins replace some livestock?",
+      "gfi_rd_share": "How much of that research push is GFI's?",
+      "funding_probability_change": "How much does more public funding raise that chance?",
+      "gfi_funding_share": "How much of the push for public funding is GFI's?",
+      "years_until_avoided": "How many years until the tonnes are avoided?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the Good Food Institute"
+      },
+      {
+        "op": "÷ {cost_per_tonne|$}",
+        "text": "per tonne, Giving Green's estimate for this work"
+      },
+      {
+        "total": "1000 / cost_per_tonne",
+        "text": "tonnes of CO₂e, by Giving Green's estimate"
+      },
+      {
+        "op": "× {tco2e_per_donor_dollar * cost_per_tonne|%}",
+        "text": "counted, for the next dollar, the charity's share of what others carry out and the wait"
+      },
+      {
+        "total": "1000 * tco2e_per_donor_dollar",
+        "text": "tonnes counted"
+      },
+      {
+        "op": "× {result / (1000 * tco2e_per_donor_dollar)}",
+        "text": "years of healthy life per tonne, from fewer heat and air-pollution deaths, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "covers": {
+    "share": 0.6065,
+    "note": "Giving Green divides GFI's whole budget by the good of its science-and-technology and policy work only (research, talent, public research funding); those departments are 60.65% of programme expenses in GFI's audited 2024 accounts ($16.10M of $26.55M). The model row modelled_work_share turns the figure into one per dollar of that work."
+  },
   "rows": [
     {
       "id": "gfi_budget",
@@ -389,6 +434,20 @@
       "explainer": "The Good Food Institute's own figure (facts: next_dollar.good_food_institute, docs/normalization.md 2.10): room × use × run = {{row:marginal_vs_past_average}}, the same figure charityevals' own model of the charity reads. Giving Green's cost per tonne divides past or planned spending by what that spending won, so the next dollar is judged against it. 1 in `published`: Giving Green's figure is that average itself."
     },
     {
+      "id": "modelled_work_share",
+      "section": "per_dollar",
+      "label": "Share of GFI's programme spending on the work the model counts (science and technology, policy)",
+      "format": "percent",
+      "value": 0.6065,
+      "published": 1,
+      "source": {
+        "title": "The Good Food Institute, audited financial statements 2024 (statement of activities: program services expense)",
+        "url": "https://gfi.org/wp-content/uploads/2026/02/GFI-2024-Audited-Financials.pdf"
+      },
+      "explainer": "Giving Green divides GFI's whole 2016–2022 budget by the good of two pathways only: research and talent (Science and Technology) and public funding for research (Policy). Corporate engagement, international affiliates and communication count as nothing. In GFI's audited 2024 accounts those two departments are $16.10 million of $26.55 million programme expenses (Science and Technology $10,244,441, Policy $5,854,461): 60.65%. The model's tonnes per dollar are per dollar of that work; the rest is counted by the site's setting for spending no model covers. 1 in `published`: Giving Green counts the whole budget.",
+      "kind": "observed"
+    },
+    {
       "id": "mobiliser_share",
       "section": "per_dollar",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -402,8 +461,8 @@
       "label": "Tonnes of CO₂e averted per dollar",
       "format": "number",
       "unit": "t CO₂e per $",
-      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the share of the past average you set (row above)."
+      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided) / modelled_work_share * mobiliser_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the share of the past average you set (row above).\n\nDivided by the share of the budget spent on the work the model counts (modelled_work_share): per dollar of that work. The rest of the budget is counted by the site's setting for spending no model covers (docs/normalization.md 2.17)."
     },
     {
       "id": "fuel_share",
