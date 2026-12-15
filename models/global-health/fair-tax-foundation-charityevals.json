@@ -10,7 +10,7 @@
   "estimate_basis": "past_average",
   "charity": "fair-tax-foundation",
   "owner": "charityevals",
-  "summary": "The Fair Tax Foundation, a UK not-for-profit community benefit society (not a registered charity; GBP 452,000 spent in 2025 and GBP 36,000 paid in interest to its member shareholders, 90% of its income fees from the businesses it certifies), runs the Fair Tax Mark, a certification of responsible tax conduct held by 275 businesses paying GBP 4.1 billion a year in corporate income tax, an index benchmarking 21 multinationals that pay over EUR 30 billion, and campaigns for public country-by-country reporting in the UK. An average year of its spending since 2014 (about three fifths of 2025's in real terms) is counted against the tax those firms would otherwise avoid that the mark and the index remove (judged 15% and 2% of a judged 3% avoided), for the years a won reform counts less firms dropping out, and against a small share of a chance that the UK adopts public reporting. The tax is valued as public revenue spread over citizens' consumption where it is paid, net of what it costs the richer people who pay it; the eighth paid in Brazil, Peru, Mexico and other upper-middle income countries (from Repsol's own country-by-country report and a judgment for Iberdrola) counts about seven times as much per dollar and is half the result. With the next dollar at 40% of the average (fees pay for certification, so a gift funds the advocacy), it comes to about {{result}} years of healthy life per 1,000 dollars. The result is mostly uncertainty: how much tax certified firms would have avoided and how much the mark changed are unmeasured, the model's own ranges span over two-hundred-thousandfold, and every branch is discounted by the shared missing-data slider.",
+  "summary": "The Fair Tax Foundation, a UK not-for-profit community benefit society (not a registered charity; GBP 452,000 spent in 2025 and GBP 36,000 paid in interest to its member shareholders, 90% of its income fees from the businesses it certifies), runs the Fair Tax Mark, a certification of responsible tax conduct held by 275 businesses paying GBP 4.1 billion a year in corporate income tax, an index benchmarking 21 multinationals that pay over EUR 30 billion, and campaigns for public country-by-country reporting in the UK. An average year of its spending since 2014 (about three fifths of 2025's in real terms, less the 12% on Councils for Fair Tax, Fair Tax Week, the reporting hub and investor research, which have no effect counted) is counted against the tax those firms would otherwise avoid that the mark and the index remove (judged 15% and 2% of a judged 3% avoided), for the years a won reform counts less firms dropping out, and against a small share of a chance that the UK adopts public reporting. The tax is valued as public revenue spread over citizens' consumption where it is paid, net of what it costs the richer people who pay it; the eighth paid in Brazil, Peru, Mexico and other upper-middle income countries (from Repsol's own country-by-country report and a judgment for Iberdrola) counts about seven times as much per dollar and is half the result. With the next dollar at 40% of the average (fees pay for certification, so a gift funds the advocacy), it comes to about {{result}} years of healthy life per 1,000 dollars. The result is mostly uncertainty: how much tax certified firms would have avoided and how much the mark changed are unmeasured, the model's own ranges span over two-hundred-thousandfold, and every branch is discounted by the shared missing-data slider.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Fair Tax Foundation",
@@ -374,10 +374,24 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Programme spending in an average year of the work counted",
+      "label": "Spending on the modelled work in an average year of the work counted",
       "format": "usd",
-      "formula": "program_expenses * average_spend_vs_year",
-      "explainer": "2025's spending scaled to the average real year since 2014, the period whose results are counted."
+      "formula": "program_expenses * average_spend_vs_year * modelled_work_share",
+      "explainer": "2025's spending scaled to the average real year since 2014, the period whose results are counted, less the share on work with nothing counted (modelled_work_share)."
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the society's spending on the work modelled (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 0.88,
+        "high": 0.92
+      },
+      "kind": "judgment",
+      "explainer": "The three branches credit certification, the benchmarking index and the UK public-reporting campaign. Councils for Fair Tax, Fair Tax Week, the country-by-country reporting hub, investor research and commentary on avoidance have no effect counted here. The accounts give one cost line, but non-commercial research and advocacy is paid from grants (Annual Report 2025, p.5: funds that cannot be freely used for non-commercial research and advocacy): GBP 45,000 of GBP 448,000 in 2025 (10%) and about GBP 140,000 to 175,000 in 2022-2024 (30% to 37% of turnover), part of which funds credited certification and the reporting campaign. So about 12% of an average year is uncredited advocacy, our estimate (8% to 20%)."
     },
     {
       "id": "overhead_ratio",
@@ -1614,6 +1628,15 @@
       "format": "small",
       "formula": "uov_per_dollar * donor_cost_share * marginal_vs_past_average",
       "unit": "Units of value / $"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Councils for Fair Tax, Fair Tax Week, the country-by-country reporting information hub, investor research and avoidance commentary: no effect counted",
+      "handling": "left-out",
+      "share": 0.12,
+      "of": "spending",
+      "note": "Our estimate, 8% to 20%: the accounts have one cost line. Non-commercial research and advocacy runs on grants (GBP 45,000 of GBP 448,000 in 2025, about GBP 140,000 to 175,000 in 2022-2024), part of it funding credited certification and the reporting campaign. The cost counts the other 88% (modelled_work_share) and the result is per dollar of that work."
     }
   ],
   "output": {

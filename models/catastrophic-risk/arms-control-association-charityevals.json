@@ -128,19 +128,20 @@
   "rows": [
     {
       "id": "program_spend",
-      "domain": "positive",
       "section": "cost",
-      "label": "Spending on all programmes in fiscal 2025",
+      "label": "Spending on the modelled work in fiscal 2025 (programmes less the conventional and chemical work)",
       "format": "usd",
-      "value": 1589959,
-      "kind": "observed",
-      "source": {
-        "title": "Arms Control Association, Form 990 for the year ended 30 June 2025 (filed 14 May 2026; IRS e-file XML, object 202621349349307892)",
-        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05B.zip",
-        "retrieved": "2026-11-14",
-        "page": "Part III lines 4a-4e; Part IX line 25 (B): 1,589,959"
-      },
-      "explainer": "All of the Arms Control Association's programme expenses in the year to 30 June 2025, every programme modelled: research, publications and special projects $591,487 (issue briefs and reports, the Physicists Coalition for Nuclear Threat Reduction), the journal Arms Control Today $558,563, communications $182,997, membership $155,973 and meetings, workshops and public outreach $100,939 (the annual meeting, briefings, the campaigners' strategy retreat)."
+      "explainer": "All of the Arms Control Association's programme expenses in the year to 30 June 2025, every programme modelled: research, publications and special projects $591,487 (issue briefs and reports, the Physicists Coalition for Nuclear Threat Reduction), the journal Arms Control Today $558,563, communications $182,997, membership $155,973 and meetings, workshops and public outreach $100,939 (the annual meeting, briefings, the campaigners' strategy retreat). The cost counts only the modelled work: these expenses times modelled_work_share ({{row:modelled_work_share}}), leaving out the work in no area (other_cost_share, a gap).",
+      "formula": "program_expenses * modelled_work_share"
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of programme spending on the modelled work (all but the work in no area)",
+      "format": "percent",
+      "formula": "1 - other_cost_share",
+      "explainer": "One minus other_cost_share: the cost counts only the work that has an effect branch; the work in no area is left out and listed in gaps. The branch shares stay shares of all the programme spending, so each branch's dollars are unchanged and the result is per dollar of the modelled work."
     },
     {
       "id": "total_expenses",
@@ -405,7 +406,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -413,7 +414,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -547,7 +548,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -555,7 +556,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -675,7 +676,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -683,7 +684,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -699,7 +700,7 @@
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Work outside the catastrophic risks: the Arms Trade Treaty, landmines and cluster munitions, the Chemical Weapons Convention (Syria's remaining chemical weapons, which the Association tracks). It cuts no risk of a global catastrophe, so it is in no area; its value is a small share in unmodelled_benefits_adj. 7% (3% to 15%), our judgment from the journal's and the website's subjects; the 990 doesn't split programmes by weapon."
+      "explainer": "Work outside the catastrophic risks: the Arms Trade Treaty, landmines and cluster munitions, the Chemical Weapons Convention (Syria's remaining chemical weapons, which the Association tracks). It cuts no risk of a global catastrophe, so it is in no area: its cost is left out of the model's cost (modelled_work_share) and listed in gaps, and its good is not counted. 7% (3% to 15%), our judgment from the journal's and the website's subjects; the 990 doesn't split programmes by weapon."
     },
     {
       "id": "pol_cost_share",
@@ -940,7 +941,7 @@
       "label": "Check: the cost shares add up to all the modelled spending",
       "format": "percent",
       "formula": "ai_cost_share + bio_cost_share + nuclear_cost_share + other_cost_share + pol_cost_share + fb_cost_share",
-      "explainer": "Must be 1: every dollar of the modelled programme is in exactly one branch (other_cost_share is the conventional and chemical work, in no area)."
+      "explainer": "Must be 1: every dollar of the modelled programme is in exactly one branch (other_cost_share is the conventional and chemical work, in no area and left out of the cost)."
     },
     {
       "id": "deaths_averted",
@@ -982,7 +983,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1090,11 +1091,11 @@
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.1,
-        "high": 0.3
+        "best": 0.09,
+        "high": 0.29
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted, each part a share of the modelled value: work against a single detonation or a limited nuclear war (the test moratorium, Iran's and North Korea's programmes), which kills far fewer than 10% of people and has no shared forecast (nuclear_smaller_per_year 0), 8%; the conventional and chemical arms control in other_cost_share (7% of the cost, its harms far smaller than a nuclear war's), 1%; the journal and fact sheets as a public record other groups and teachers use, 1%. 10% (0 to 30%) in all, our judgment.",
+      "explainer": "Good beyond the catastrophes counted, each part a share of the modelled value: work against a single detonation or a limited nuclear war (the test moratorium, Iran's and North Korea's programmes), which kills far fewer than 10% of people and has no shared forecast (nuclear_smaller_per_year 0), 8%; the journal and fact sheets as a public record other groups and teachers use, 1%. 9% (0 to 29%) in all, our judgment.",
       "side_effect": "added"
     },
     {
@@ -1253,6 +1254,13 @@
     }
   },
   "gaps": [
+    {
+      "what": "Conventional and chemical arms control: the Arms Trade Treaty, landmines and cluster munitions, the Chemical Weapons Convention",
+      "handling": "left-out",
+      "share": 0.07,
+      "of": "spending",
+      "note": "About 7% of spending by our judgment (other_cost_share, 3% to 15%; the return doesn't split programmes by weapon). It cuts no risk of a global catastrophe and has no effect branch: its cost is left out of the model's cost and its good is not counted, and the rest is counted at the median charity's figure. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
+    },
     {
       "what": "The later careers of the charity's own staff",
       "handling": "left-out",

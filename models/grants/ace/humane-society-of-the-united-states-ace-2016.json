@@ -68,8 +68,8 @@
       "kind": "ours"
     }
   ],
-  "story": {"sentence":"$1,000 funds campaigns that win **{1000 * cage_free_hen_years_per_dollar} hen-years** out of battery cages, and better lives for broilers, fish and pigs.","questions":{"hsus_fapc_s_responsibility_for_changes":"What share of the credit for these company and policy changes belongs to HSUS?","hens_affected_yearly_by_cage_free_policies_hsus_fa":"How many hens a year are covered by the cage-free policies HSUS worked on?"},"steps":[{"total":"1000|$","text":"given to HSUS for its farm animal campaigns"},{"op":"÷ {1 / cage_free_hen_years_per_dollar|$}","text":"per hen-year out of a battery cage, with HSUS's share of credit"},{"total":"1000 * cage_free_hen_years_per_dollar","text":"hen-years out of battery cages"},{"op":"× {ced_per_donor_dollar / cage_free_hen_years_per_dollar}","text":"days of a chicken's suffering spared for each, counting broilers, fish and pigs too"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
-  "covers": {"share": 1, "note": "ACE's 2016 model covers HSUS's whole farm animal protection campaign (corporate, public policy, institutional meat reduction, social media), which includes the farm animals line; the difference is the period (2016 vs 2025) (https://animalcharityevaluators.org/charity-review/hsus-farm-animal-protection-campaign/2016-nov/)."},
+  "story": {"sentence":"$1,000 funds campaigns that win **{1000 * cage_free_hen_years_per_dollar} hen-years** out of battery cages, and better lives for broilers, fish and pigs.","questions":{"hsus_fapc_s_responsibility_for_changes":"What share of the credit for these company and policy changes belongs to HSUS?","hens_affected_yearly_by_cage_free_policies_hsus_fa":"How many hens a year are covered by the cage-free policies HSUS worked on?"},"steps":[{"total":"1000|$","text":"given to HSUS for its farm animal campaigns"},{"op":"÷ {1 / cage_free_hen_years_per_dollar|$}","text":"per hen-year out of a battery cage, with HSUS's share of credit"},{"total":"1000 * cage_free_hen_years_per_dollar","text":"hen-years out of battery cages"},{"op":"× {ced_per_donor_dollar / cage_free_hen_years_per_dollar}","text":"days of a chicken's suffering spared for each, counting broilers, fish and pigs too, per dollar of the budget that goes to credited work"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "covers": {"share": 0.87, "note": "ACE's four programmes cost $3.46M in 2016: institutional meat reduction $1.85M, corporate policy $1.15M, public policy $0.45M and social media $0.02M. Public policy (13%) has no effect term and counts as zero; the other three are credited, 87% of the budget. The model covers HSUS's farm animal protection campaign, which includes the farm animals line, for an earlier period (2016 vs 2025) (https://animalcharityevaluators.org/charity-review/hsus-farm-animal-protection-campaign/2016-nov/)."},
   "rows": [
     {
       "id": "institutional_meat_reduction_as_proportion_of_prog",
@@ -983,6 +983,21 @@
       "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of the budget spent on the work the model credits",
+      "format": "percent",
+      "value": 0.87,
+      "kind": "observed",
+      "source": {
+        "title": "ACE's 2016 model of HSUS's farm animal protection campaign (rows total_budget, public_policy_cost)",
+        "url": "https://animalcharityevaluators.org/charity-review/hsus-farm-animal-protection-campaign/2016-nov/"
+      },
+      "explainer": "Ours, not the source's. ACE's model divides by the whole 2016 farm animal protection budget ($3.46M) but credits only institutional meat reduction, corporate policy and social media: 87% of it. Public policy ($0.45M) has a cost row and no effect estimate. The result is per dollar of the work that is credited, and the charity's page counts the rest (covers) separately. The evaluator view keeps ACE's per-dollar figure (1).",
+      "published": 1
+    },
+    {
       "id": "mobiliser_share",
       "section": "species",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1079,8 +1094,8 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_chicken_2025 + ced_fish + ced_pig + ced_cattle + ced_from_uov) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+      "formula": "(ced_chicken + ced_chicken_2025 + ced_fish + ced_pig + ced_cattle + ced_from_uov) * mobiliser_share / modelled_work_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share), over the share of the budget spent on the work the model credits (modelled_work_share): per dollar of that work.\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],
   "output": {

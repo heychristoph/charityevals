@@ -187,11 +187,26 @@
       "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the donor-funded domestic programme spending on work the model credits (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.9,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "The model credits disaster money, goods, meals and shelter, emotional support, smoke alarms and military emergency messages. The writeup lists work it does not count: preparedness apps and education, evacuation-shelter and home-repair work and the 'whole health' and respite programmes for military families. No split is published; our estimate is 10% of the $721M (5-15%), left out of the cost (a gap)."
+    },
+    {
       "id": "cost_total",
       "section": "cost",
       "label": "Cost of the modelled program, including overhead",
       "format": "usd",
-      "formula": "program_spend * overhead_ratio"
+      "formula": "program_spend * modelled_work_share * overhead_ratio",
+      "explainer": "The donor-funded programme spending times the share on work the model credits (our estimate), with its share of fundraising and administration."
     },
     {
       "id": "disaster_people_reported",
@@ -1117,8 +1132,8 @@
       "section": "adjustments",
       "label": "The Red Cross's share of the resources behind the outcome",
       "format": "percent",
-      "explainer": "The Red Cross's cost over its cost plus partners' resources plus its volunteers' unpaid time at the US value of a volunteer hour (less the part already booked as expense): about 0.7. Volunteers are a large part of what a disaster response is.",
-      "formula": "cost_total / (cost_total * (1 + partner_resources_share) + volunteer_hours * volunteer_share_domestic * volunteer_hour_value - contributed_services_recorded)"
+      "explainer": "The Red Cross's cost over its cost plus partners' resources plus its volunteers' unpaid time at the US value of a volunteer hour (less the part already booked as expense), the volunteers' time cut to the share of the work the model credits (modelled_work_share) as the cost is: about 0.7. Volunteers are a large part of what a disaster response is.",
+      "formula": "cost_total / (cost_total * (1 + partner_resources_share) + (volunteer_hours * volunteer_share_domestic * volunteer_hour_value - contributed_services_recorded) * modelled_work_share)"
     },
     {
       "id": "attribution_share",
@@ -1354,5 +1369,14 @@
       "row": "dalys_per_dollar",
       "unit": "daly"
     }
-  }
+  },
+  "gaps": [
+    {
+      "what": "Preparedness apps and education, evacuation shelters and home repairs, military 'whole health' and respite programmes (listed in the writeup as not counted)",
+      "handling": "left-out",
+      "share": 0.094,
+      "of": "spending",
+      "note": "Our estimate, 10% (5-15%) of the $721M the model costs (disaster services $625.4M, services to the armed forces $80.6M, community services $15.0M, FY2025), which is $72M or 9.4% of the $770M of donor-funded programme spending; no split is published. Left out of the cost (modelled_work_share) and valued only through the small unmodelled-benefits share. Leaving them out lowers the charity's figure only where they do more good per dollar than the modelled work."
+    }
+  ]
 }
