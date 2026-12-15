@@ -48,6 +48,27 @@ export function placesOf(model: ResolvedModel): Place[] {
     .sort((a, b) => b.share - a.share);
 }
 
+/** The row a model that divides the whole budget by part of the work's good carries for that work's share
+ * of the budget (docs/normalization.md 2.17); its `covers.share` is the same number. */
+const WORK_SHARE = "modelled_work_share";
+
+/** The spending left out once the reader edits the work's share on the page: the rest of the budget is
+ * 1 − that share, counted at the same setting. The rankings keep the model's own share. */
+function withEditedWorkShare(u: Unanalysed | undefined, edited: number | undefined): Unanalysed | undefined {
+  if (!u || edited === undefined || !Number.isFinite(edited)) return u;
+  const share = 1 - Math.min(1, Math.max(0, edited));
+  if (share <= 0) return undefined;
+  const keep = u.share > 0 ? u.weight / u.share : 0;
+  return { ...u, share, weight: share * keep };
+}
+
+/** Whether this model is its evaluator's figure for the charity: its one ranked programme (not a
+ * country's, an older report's or one programme's of several). */
+export function isEvaluatorFigure(model: ResolvedModel): boolean {
+  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
+  return plan?.length === 1 && plan[0].model.id === model.id;
+}
+
 /** `edits` are the page model's (editsFor). `engine` computes the page's own model (its live simulation).
  * `charity`: the figure as the charity's (the spending its evaluator's models leave out counted, as on the
  * rankings) where this model is its evaluator's figure; off for one programme of several (charityOf counts
@@ -89,9 +110,8 @@ export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits:
   });
   // Only on the page of the model that is its evaluator's figure for the charity: not a country's, an older
   // report's or one programme's of several.
-  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
-  const own = charity && plan?.length === 1 && plan[0].model.id === model.id;
-  const unanalysed = own ? unanalysedOf(lib, model.charity, model.owner, av) : undefined;
+  const own = charity && isEvaluatorFigure(model);
+  const unanalysed = own ? withEditedWorkShare(unanalysedOf(lib, model.charity, model.owner, av), edits[WORK_SHARE]) : undefined;
   const f = withUnanalysed({ central: fig.central, low: Math.min(fig.low, fig.high), high: Math.max(fig.low, fig.high) }, unanalysed);
   return {
     places,

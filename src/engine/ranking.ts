@@ -177,6 +177,13 @@ export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
 /** The chip beside a charity's name on an evaluator's page of it: how much of its programme spending that
  * evaluator's models analyse, where it is under 90% or partly unknown (the partial-coverage caveat); none
  * otherwise, or where it can't be worked out. */
+/** A coverage chip in the few characters a pill holds: "50% of spending analysed" → "50%", "At most 9% …"
+ * → "≤9%", "Part of spending analysed" → "Part". The rankings' dots and the page's figure show it alike. */
+export function shortChip(chip: string): string {
+  const n = /(\d+|<1)%/.exec(chip)?.[1];
+  return n ? `${/^At most/.test(chip) ? "≤" : ""}${n}%` : "Part";
+}
+
 export function coverageChip(lib: Library, charity: string, owner: string): string | undefined {
   const c = coverage(lib, charity, owner);
   if (!c || (c.share >= COVERAGE_FLAG_BELOW && !c.unknown.length)) return undefined;

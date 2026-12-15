@@ -13,6 +13,7 @@ import { clearEdits, setPageModels, useEdits } from "../lib/edit-state";
 import { charityOf, fullModel, programsOf, type ProgramFigure } from "../lib/whole";
 import { Curve, Question, StoryChain, UnanalysedSteps, useWorking } from "./ModelLayers";
 import { charityDrivers } from "../lib/page-drivers";
+import CoverageNote from "./CoverageNote";
 import { WaterfallInSlot } from "./Waterfall";
 import "./layers.css";
 
@@ -74,7 +75,7 @@ export default function WholeLayers({ id, children }: { id: string; children?: R
     <section className="model-tree layers" aria-label="What a donation does" ref={section}>
       <div className="ly-top" ref={top}>
         <div className="ly-range">
-          <p className="ly-range-line"><span key={shown} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{shown}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
+          <p className="ly-range-line"><span key={shown} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{shown}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span><CoverageNote charity={model.charity} owner={model.owner} /></p>
           <Curve places={c.places} page="" engine={lib} pos={pos} range={range} unanalysed={c.unanalysed} />
         </div>
       </div>
