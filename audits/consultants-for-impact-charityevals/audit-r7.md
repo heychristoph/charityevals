@@ -1,7 +1,7 @@
 # Audit: consultants-for-impact-charityevals, round 7 (scoped verification of the merge of rules no-staff-alumni/talent-to-labs with reform-speedup)
 Result: 1.091 years of healthy life per 1,000 dollars (range 0.147 to 5.75; round 6 receipt basis 1.157; audit-model.ts prints 1.091).
 Verdict: pass (0 high, 0 medium)
-Model-sha: fb5016e68eee8624a9751fcbea086e3a64d7b32dd3460a472e93780e211f0648
+Model-sha: 523cc7f4bcc24e349d1ab5a6e30e341434d8bf9dee74650a544f8cbc1f4bde4c
 Rules: 0.17.0
 Scope: the text only (summary, story, gaps, routes, write-up); values, formulas and ranges are the mechanical sum of both sides' verified changes. The builder's text fixes (write-up mobiliser 0.15 to 5.4 and missing data 0.18 to 2.6; outside-causes transitions "about 1%" in the write-up and gap, gap share 0.01; harm route share 0.0002) are checked.
 
@@ -16,3 +16,5 @@ Checks:
 - Shares: global health 80% of value ("about four fifths") per the builder's measurement; AI 6%, biosecurity and nuclear 14%.
 - Rules: no win-years slider and no staff-alumni route in the summary, story, gaps, routes or write-up; the talent-to-labs paragraph matches careers_capabilities_value.
 - Preflight: passes (no blocking problem); the distributions-out-of-date line is low (run `npx tsx scripts/summaries.ts`).
+
+Re-stamped (15 Dec 2026), rule lead-figure-refs: Every #owner:charity reference reads the charity's lead evaluator (INV-29); evaluators' own models keep their own figures. Mechanical: headline 1.091 → 1.091 (−0.026%), 9 rows changed, against the tree before the rule.

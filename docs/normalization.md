@@ -863,6 +863,17 @@ own figures instead of the average.
 | CEARCH | 43.5 → 65.5 | 160 → 242 (reads V) |
 | Better Futures Guide | 7.44 → 7.97 | 27.9 |
 
+**15 December 2026 (owner): read at the lead, checked (INV-29).** A destination's `#owner:charity` names the
+evaluator the charity's page leads with (src/engine/ranking.ts `primaryModel`), so a reference goes stale when a
+coverage rule moves the lead (2.17, 14 December: The Humane League's lead moved from ACE's import to our own
+models, while eight meta models kept reading `#ace:the-humane-league`). INV-29 fails on any reference to a
+non-lead figure. The one exception: a model of an evaluator reads that evaluator's own figures for the charities
+it recommends (the ACE model at ACE's, GiveWell's at GiveWell's; owners.json `charity` names the evaluator's
+record where it differs from its id). Fixed by rule lead-figure-refs: The Humane League at our own models in
+FarmKind, 80,000 Hours, Consultants for Impact, Effektiv Spenden, First Domino, Giving What We Can and High
+Impact Professionals; the Good Food Institute at Giving Green's in FarmKind; One Acre Fund at The Life You Can
+Save's in its own model. FarmKind 0.00294 → 0.00164 (−44%); the others move under 1%.
+
 **November 2026: a cause's portfolio (`#cause:x`).** Money to a cause with no recipient named is valued at
 the cause's portfolio: named charities weighted by what a published fund gave them for that cause's work
 (assumptions `portfolios`, each with its source and the share of the fund's money its members cover), each
@@ -2329,6 +2340,7 @@ shrinks).
 | INV-25 | Lives that never start are weighed where they are read, and never in the evaluator view (2.25). | Every row marked `never_started` is read by a row on the path; no row reads `$never_started_weight` itself; a row reading a piece of the lives a result adds (`$descendants_*`, `$newborn_*`, `$animal_dalys_per_person_year_*`) also reads `$lives_added`; the evaluator headline is the same with the weight, the pain-free setting and the switch off and on, unless the model pins the weight. |
 | INV-24 | Side-effect rows are tagged (2.16). | Every row on the path whose label or id names excluded effects, a spillover, additional benefits or GiveWell's supplemental intervention-level adjustments (not leverage, funging, costs, downsides or corrections for inflation and exchange rates; not a total of benefit streams that reads development effects) carries `side_effect`, reads a tagged row or is read by one. November 2026: 25 imports tagged (GiveWell's excluded-effects totals or, where a total holds development effects, its components; HLI's and SoGive's household spillovers, split out where folded into a total). |
 | INV-28 | A cage-free or broiler-commitment branch counts its compliance cost (2.21). | Every model with a result in common units (not templates or variants, ideas included) and a row on the path to its output that reads `sad_factors.sads_per_hen_year_cage_to_aviary` or `_enriched_to_aviary`: a row on the path reads a shared hen cost (`cage_free_cost_per_hen_year_eur`, or a law's or import rule's cost of the same change); one that reads `sads_per_broiler_bcc` or `_space_only`: a row reads `compliance_costs.broiler_ecc_cost_per_bird_eur`. Waived with reasons in `PLEDGE_COST_WAIVERS` (src/engine/invariants.ts). |
+| INV-29 | A charity's figure is read at its lead evaluator (2.8). | Every `#owner:charity` reference in every model names the evaluator the charity's page and the rankings lead with (`primaryModel`), unless the reading model is of that evaluator itself (owners.json `charity`, else the owner's id), which reads its own figures for the charities it recommends. Probe test in src/engine/normalization.test.ts. |
 
 Engine changes these need: unit `ced`; assumptions `chicken_vs_person` (stored 0.332),
 `daly_per_sad`, toggle `rp_species_weights`; `output.native` and `output.species` in the
