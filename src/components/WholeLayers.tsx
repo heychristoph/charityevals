@@ -11,7 +11,7 @@ import { useFigure } from "../lib/metric";
 import { useAssumptionValues } from "../lib/use-results";
 import { clearEdits, setPageModels, useEdits } from "../lib/edit-state";
 import { charityOf, fullModel, programsOf, type ProgramFigure } from "../lib/whole";
-import { Curve, Question, StoryChain, useWorking } from "./ModelLayers";
+import { Curve, Question, StoryChain, UnanalysedSteps, useWorking } from "./ModelLayers";
 import { charityDrivers } from "../lib/page-drivers";
 import { WaterfallInSlot } from "./Waterfall";
 import "./layers.css";
@@ -75,7 +75,7 @@ export default function WholeLayers({ id, children }: { id: string; children?: R
       <div className="ly-top" ref={top}>
         <div className="ly-range">
           <p className="ly-range-line"><span key={shown} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{shown}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
-          <Curve places={c.places} page="" engine={lib} pos={pos} range={range} />
+          <Curve places={c.places} page="" engine={lib} pos={pos} range={range} unanalysed={c.unanalysed} />
         </div>
       </div>
 
@@ -113,7 +113,9 @@ export default function WholeLayers({ id, children }: { id: string; children?: R
                 </li>
               );
             })}
-            <li className="ly-total ly-end"><span className="ly-v num">{fig.format(c.result)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()}</span></li>
+            {c.unanalysed
+              ? <><li className="ly-total"><span className="ly-v num">{fig.format(c.modelled)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()} from the modelled programmes</span></li><UnanalysedSteps u={c.unanalysed} from={c.modelled} to={c.result} format={fig.format} unit={fig.metric.unit} /></>
+              : <li className="ly-total ly-end"><span className="ly-v num">{fig.format(c.result)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()}</span></li>}
           </ol>
         </div>
       </details>

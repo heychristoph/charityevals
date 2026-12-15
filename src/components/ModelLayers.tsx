@@ -12,6 +12,7 @@ import { clearEdits, setEdit } from "../lib/edit-state";
 import { fillStory, storyNumber, storyValue } from "../lib/story";
 import { Node, pathTo, resolve, rootsOf, type Ctx, type Factor } from "./Working";
 import { wholeOf, type Whole } from "../lib/whole";
+import type { Unanalysed } from "../engine/figures";
 import { pickDrivers } from "../lib/page-drivers";
 import { ChevronRight } from "lucide-react";
 import { Markdown, Slider } from "./AssumptionsPanel";
@@ -32,7 +33,7 @@ export default function ModelLayers({ model, values, av, edits, u, engine, about
   // The range bar's axis stays put while the reader moves things: 1/30 to 30 times the result at default values.
   const base = useMemo(() => wholeOf(model, assumptionValues(lib.assumptions), {}).result, [model]);
   const years = (x: number) => fig.format(x);
-  const fill = (t: string) => fillStory(t, whole.values, result, years);
+  const fill = (t: string) => fillStory(t, whole.values, whole.modelled, years);
 
   // The page model's rows before the reader's own edits: what an edit returns to.
   const unedited = useMemo(() => compute(engine, model, av), [engine, model, av]);
@@ -79,7 +80,7 @@ export default function ModelLayers({ model, values, av, edits, u, engine, about
       <div className="ly-top" ref={top}>
         <div className="ly-range">
           <p className="ly-range-line"><span key={`${fig.format(range.low)}-${fig.format(range.high)}`} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{fig.format(range.low) === fig.format(range.high) ? fig.format(range.low) : `${fig.format(range.low)} to ${fig.format(range.high)}`}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
-          <Curve places={whole.places} page={model.id} engine={engine} pos={pos} range={range} />
+          <Curve places={whole.places} page={model.id} engine={engine} pos={pos} range={range} unanalysed={whole.unanalysed} />
         </div>
       </div>
 
@@ -159,14 +160,16 @@ export function useWorking(model: ResolvedModel, whole: Whole, av: Record<string
 export function StoryChain({ w, whole, scale = 1 }: { w: Working; whole: Whole; scale?: number }) {
   const { story, fig, lines, open, toggle, place, setPlace, ctx } = w;
   const years = (x: number) => fig.format(x);
-  const fill = (t: string) => fillStory(t, whole.values, whole.result, years);
+  const fill = (t: string) => fillStory(t, whole.values, whole.modelled, years);
   const total = (spec: string) => {
-    if (scale === 1) return storyNumber(spec, whole.values, whole.result, years);
+    if (scale === 1) return storyNumber(spec, whole.values, whole.modelled, years);
     const [src, f] = spec.split("|").map((x) => x.trim());
-    const x = storyValue(src, whole.values, whole.result) * scale;
+    const x = storyValue(src, whole.values, whole.modelled) * scale;
     return f === "y" ? years(x) : formatValue(x, f === "$" ? "usd" : f === "%" ? "percent" : "number");
   };
   const last = story.steps.length - 1;
+  // On its own page the charity's figure counts the spending the models leave out (src/engine/figures.ts).
+  const rest = scale === 1 ? whole.unanalysed : undefined;
   return (
     <ol className="ly-chain">
       {story.steps.map((s, i) => {
@@ -176,7 +179,7 @@ export function StoryChain({ w, whole, scale = 1 }: { w: Working; whole: Whole; 
         // Scaled to a programme's share, the last step is that programme's part, no longer "per $1,000".
         const text = scale !== 1 && i === last ? fill(s.text).replace(/ per \$1,000$/, "") : fill(s.text);
         return (
-          <li key={i} className={`${s.total !== undefined ? "ly-total" : "ly-op"} ${i === last && scale === 1 ? "ly-end" : ""} ${roots.length ? "ly-drill" : ""} ${isOpen ? "open" : ""}`}>
+          <li key={i} className={`${s.total !== undefined ? "ly-total" : "ly-op"} ${i === last && scale === 1 && !rest ? "ly-end" : ""} ${roots.length ? "ly-drill" : ""} ${isOpen ? "open" : ""}`}>
             {roots.length
               ? <button type="button" className="ly-v num" aria-expanded={isOpen} onClick={() => toggle(line)}>{v}</button>
               : <span className="ly-v num">{v}</span>}
@@ -197,14 +200,28 @@ export function StoryChain({ w, whole, scale = 1 }: { w: Working; whole: Whole; 
           </li>
         );
       })}
+      {rest && <UnanalysedSteps u={rest} from={whole.modelled} to={whole.result} format={years} unit={fig.metric.unit} />}
     </ol>
+  );
+}
+
+/** The chain's last steps where the models cover only part of the charity's spending: the rest counted
+ * between the modelled work and the cause's median charity, at the reader's setting. */
+export function UnanalysedSteps({ u, from, to, format, unit }: { u: Unanalysed; from: number; to: number; format: (x: number) => string; unit: string }) {
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const like = u.share > 0 ? 1 - u.weight / u.share : 1;
+  return (
+    <>
+      <li className="ly-op"><span className="ly-v num">{from !== 0 ? `× ${Number((to / from).toPrecision(2))}` : "+"}</span><span className="ly-t">The {pct(u.share)} of the spending no model covers counts {pct(like)} like this work and {pct(1 - like)} like the cause's median charity ({format(u.median)})</span></li>
+      <li className="ly-total ly-end"><span className="ly-v num">{format(to)}</span><span className="ly-t">{unit.toLowerCase()}</span></li>
+    </>
   );
 }
 
 /** The likely range as a bar shaded by the simulation's shape, on the same log axis. Each location's
  * stored 5%, 10% … 95% points (multiples of its best guess) are placed on its range and averaged by
  * funding share, as the range itself is. A plain band where a model has no usable simulation. */
-export function Curve({ places, page, engine, pos, range }: { places: Whole["places"]; page: string; engine: Library; pos: (x: number) => number; range: { low: number; high: number } }) {
+export function Curve({ places, page, engine, pos, range, unanalysed }: { places: Whole["places"]; page: string; engine: Library; pos: (x: number) => number; range: { low: number; high: number }; unanalysed?: Unanalysed }) {
   const xs = useMemo(() => {
     const per = places.map((p) => {
       const d = (p.model.id === page ? engine : lib).distributions?.[p.model.id];
@@ -213,8 +230,10 @@ export function Curve({ places, page, engine, pos, range }: { places: Whole["pla
       return d.q.map((v) => v * s);
     });
     if (per.some((x) => !x)) return undefined;
-    return per[0]!.map((_, k) => places.reduce((sum, p, i) => sum + p.share * per[i]![k], 0));
-  }, [places, page, engine]);
+    // The spending the models leave out moves every point the same way as the range (src/engine/figures.ts).
+    const blend = (x: number) => (unanalysed ? x + unanalysed.weight * (unanalysed.median - x) : x);
+    return per[0]!.map((_, k) => blend(places.reduce((sum, p, i) => sum + p.share * per[i]![k], 0)));
+  }, [places, page, engine, unanalysed]);
   const band = (style: React.CSSProperties) => <div className="ly-band" aria-hidden><span className="ly-track" /><span className="ly-fill" style={style} /></div>;
   if (!xs || xs.some((x) => !(x > 0))) {
     return band({ left: `${Math.round(pos(range.low) * 10) / 10}%`, width: `${Math.max(1, Math.round((pos(range.high) - pos(range.low)) * 10) / 10)}%` });

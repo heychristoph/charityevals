@@ -3,7 +3,7 @@
 // page's own model, moves every location by the same proportion, since locations differ (malaria deaths
 // in Chad are not DRC's).
 import { buildLibrary, compute, headline, type Library, type ResolvedModel } from "../engine/model";
-import { modelRange } from "../engine/figures";
+import { modelRange, unanalysedOf, withUnanalysed, type Unanalysed } from "../engine/figures";
 import { declaredLocations, locationsOf, locationWeights, programmeFigure, rankingPlan } from "../engine/ranking";
 import { fullRaw, lib, rawFacts, summarised } from "./data";
 import { editsFor } from "./edit-state";
@@ -22,6 +22,10 @@ export type Whole = {
   result: number;
   low: number;
   high: number;
+  /** The result before the spending the models leave out is counted: what the story's steps reach. */
+  modelled: number;
+  /** The spending this evaluator's models leave out, counted as the reader says (src/engine/figures.ts). */
+  unanalysed?: Unanalysed;
 };
 
 /** The places a model's money goes to, with their shares of it; a model without declared locations is
@@ -44,8 +48,11 @@ export function placesOf(model: ResolvedModel): Place[] {
     .sort((a, b) => b.share - a.share);
 }
 
-/** `edits` are the page model's (editsFor). `engine` computes the page's own model (its live simulation). */
-export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits: Record<string, number>, engine: Library = lib): Whole {
+/** `edits` are the page model's (editsFor). `engine` computes the page's own model (its live simulation).
+ * `charity`: the figure as the charity's (the spending its evaluator's models leave out counted, as on the
+ * rankings) where this model is its evaluator's figure; off for one programme of several (charityOf counts
+ * it once, for them all). */
+export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits: Record<string, number>, engine: Library = lib, charity = true): Whole {
   const pageBase = compute(engine, model, av);
   const places: PlaceFigure[] = placesOf(model).map((p) => {
     const own = p.model.id === model.id;
@@ -80,13 +87,21 @@ export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits:
     const central = headline(lib, x, av);
     return { central, ...modelRange(lib, x, central, av) };
   });
+  // Only on the page of the model that is its evaluator's figure for the charity: not a country's, an older
+  // report's or one programme's of several.
+  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
+  const own = charity && plan?.length === 1 && plan[0].model.id === model.id;
+  const unanalysed = own ? unanalysedOf(lib, model.charity, model.owner, av) : undefined;
+  const f = withUnanalysed({ central: fig.central, low: Math.min(fig.low, fig.high), high: Math.max(fig.low, fig.high) }, unanalysed);
   return {
     places,
     values: rowMean((p) => p.values, pageValues),
     base: rowMean((p) => p.base, pageBase),
-    result: fig.central,
-    low: Math.min(fig.low, fig.high),
-    high: Math.max(fig.low, fig.high),
+    result: f.central,
+    low: f.low,
+    high: f.high,
+    modelled: fig.central,
+    unanalysed,
   };
 }
 
@@ -96,7 +111,7 @@ export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits:
 
 export type Program = { program: string; label: string; share: number; model: ResolvedModel };
 export type ProgramFigure = Program & { edits: Record<string, number>; whole: Whole };
-export type Charity = { programs: ProgramFigure[]; places: PlaceFigure[]; result: number; low: number; high: number };
+export type Charity = { programs: ProgramFigure[]; places: PlaceFigure[]; result: number; low: number; high: number; modelled: number; unanalysed?: Unanalysed };
 
 const built = new Map<unknown, ResolvedModel>();
 /** A model in full: the browser has only a summary of some (lib/browser-models.ts), and the page
@@ -130,15 +145,20 @@ export function charityOf(programs: Program[], av: Record<string, number>, urlEd
   const figs = programs.map((p) => {
     const model = fullModel(p.model);
     const edits = editsFor(model, urlEdits, lib);
-    return { ...p, model, edits, whole: wholeOf(model, av, edits) };
+    return { ...p, model, edits, whole: wholeOf(model, av, edits, lib, false) };
   });
   const sum = (f: (p: ProgramFigure) => number) => figs.reduce((s, p) => s + p.share * f(p), 0);
+  const first = programs[0]?.model;
+  const unanalysed = first ? unanalysedOf(lib, first.charity, first.owner, av) : undefined;
+  const f = withUnanalysed({ central: sum((p) => p.whole.result), low: sum((p) => p.whole.low), high: sum((p) => p.whole.high) }, unanalysed);
   return {
     programs: figs,
     places: figs.flatMap((p) => p.whole.places.map((x) => ({ ...x, share: x.share * p.share }))),
-    result: sum((p) => p.whole.result),
-    low: sum((p) => p.whole.low),
-    high: sum((p) => p.whole.high),
+    result: f.central,
+    low: f.low,
+    high: f.high,
+    modelled: sum((p) => p.whole.result),
+    unanalysed,
   };
 }
 

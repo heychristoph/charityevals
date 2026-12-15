@@ -171,6 +171,7 @@ function modelText(m: ResolvedModel, seen: Set<string>): string {
   if (m.summary) out.push("", m.summary.trim());
   if (t.story?.steps) out.push("", "How it's worked out:", ...t.story.steps.map((s) => `- ${s}`));
   for (const p of t.story?.programmes ?? []) out.push("", `${p.programme} (${p.dollars} of the $1,000, ${p.result} ${HEALTHY_YEARS.replace(" per $1,000", "")}):`, ...(p.steps ?? []).map((s) => `- ${s}`));
+  if (t.story?.unanalysed) out.push("", "The programmes together, with the spending no model covers:", ...t.story.unanalysed.map((s) => `- ${s}`));
   if (t.depends_on.length) {
     out.push("", "What it depends on (most of the uncertainty in the result):");
     for (const q of t.depends_on) out.push(`- ${q.question} ${q.value} (plausible ${q.low} to ${q.high}; ${q.kind}${q.programme ? `, ${q.programme}` : ""})`);

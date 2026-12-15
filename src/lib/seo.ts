@@ -104,7 +104,7 @@ function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
   const programs = primary ? programsOf(m) : undefined;
   const c = programs && charityOf(programs, av, {});
   const w = c ? undefined : wholeOf(m, av, {});
-  const sentence = c ? charitySentence(c) : fillStory(m.story.sentence, w!.values, w!.result, formatYears);
+  const sentence = c ? charitySentence(c) : fillStory(m.story.sentence, w!.values, w!.modelled, formatYears);
   const [low, high] = c ? [c.low, c.high] : [w!.low, w!.high];
   if (!sentence) return undefined;
   const range = formatYears(low) === formatYears(high) ? formatYears(low) : `${formatYears(low)} to ${formatYears(high)}`;

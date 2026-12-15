@@ -493,6 +493,20 @@
       "explainer": "Some charities don't measure what their work achieves. We still estimate it, from research on that kind of work, but such programmes tend to do less than the research shows. This says how much those unmeasured results count.\n\nThe default, 50%, counts them at half. 100% trusts them fully."
     },
     {
+      "id": "unanalysed_like_modelled",
+      "section": "evidence",
+      "label": "Spending no model covers counts … % like the modelled programmes",
+      "technical": "Where an evaluator's models cover only part of a charity's spending (coverage share s from its lines, docs/normalization.md 2.17), its figure x becomes x + (1 − s)(1 − this)(M − x), M the median figure of the charity's cause on the rankings before this step; 100% counts the rest like the modelled programmes, 0% like the median charity",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Some estimates cover only part of what a charity spends: one programme, one grant or one country. The rest of the money does something too, but nobody has worked out how much good.\n\nThe default, 50%, counts that rest halfway between the modelled programmes and the middle charity of its cause. 100% assumes it does as well as the modelled work; 0% that it does only as well as the middle charity."
+    },
+    {
       "id": "side_effect_weight",
       "section": "evidence",
       "label": "Side effects count … %",
@@ -845,12 +859,13 @@
     {
       "id": "evidence-first",
       "label": "Evidence-based",
-      "about": "Counts each charity's average result; results nobody measured count 13% and side effects a quarter.",
+      "about": "Counts each charity's average result; results nobody measured count 13% and side effects a quarter, and spending no model covers counts mostly like the cause's middle charity.",
       "values": {
         "missing_data_discount": 0.13,
         "long_shot_value": 10,
         "mobiliser_share": 1,
-        "side_effect_weight": 0.25
+        "side_effect_weight": 0.25,
+        "unanalysed_like_modelled": 0.25
       }
     },
     {

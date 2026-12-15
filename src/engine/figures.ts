@@ -3,7 +3,7 @@
 // snippets and the audit tools all call these, so no two of them can disagree.
 import { assumptionValues, comparable, compute, headline, plausibleRange, ranks, referencedModels, unstableFlag, type Distribution, type JointEnds, type Library, type ResolvedModel } from "./model";
 import { simulate } from "./montecarlo";
-import { combine, coverageFlag, nextDollarFlag, primaryModel, programmeFigure, rankingPlan, type Basis, type EvaluatorPlan, type Figure, type LocationShare } from "./ranking";
+import { combine, coverage, coverageFlag, nextDollarFlag, primaryModel, programmeFigure, rankingPlan, type Basis, type EvaluatorPlan, type Figure, type LocationShare } from "./ranking";
 import { flags, sensitivity, type Flag } from "./sensitivity";
 import { uncertainty, type Uncertainty } from "./uncertainty";
 import type { Charity } from "./schema";
@@ -119,7 +119,14 @@ export function modelFigure(lib: Library, m: ResolvedModel, av: Record<string, n
 // --- One charity ---------------------------------------------------------------------------------
 
 export type ProgrammeFigure<R extends Figure> = Figure & { program: string; result: R; weight?: number; locations: number; locationBasis: Basis; parts?: LocationShare[] };
-export type EvaluatorFigure<R extends Figure> = Figure & { owner: string; basis: Basis; programs: ProgrammeFigure<R>[] };
+export type EvaluatorFigure<R extends Figure> = Figure & {
+  owner: string;
+  basis: Basis;
+  programs: ProgrammeFigure<R>[];
+  /** Where the evaluator's models leave part of the spending out: that share, the cause's median it is
+   * counted towards and the weight the median gets at the reader's setting (UNANALYSED_SETTING). */
+  unanalysed?: { share: number; median: number; weight: number };
+};
 export type CharityFigure<R extends Figure> = Figure & {
   charity: Charity;
   /** The evaluator whose figure is the charity's number: the one its page leads with. */
@@ -165,6 +172,11 @@ export function charityFigure<R extends Figure & { barLow?: number }>(
     return kept.length ? [evaluatorFigure(lib, c, owner, kept, result)] : [];
   });
   if (!evaluators.length) return undefined;
+  return withLead(lib, c, blendUnanalysed(lib, c, evaluators, av));
+}
+
+function withLead<R extends Figure & { barLow?: number }>(lib: Library, c: Charity, evaluators: EvaluatorFigure<R>[]): CharityFigure<R> {
+  const charity = c.id;
   const lead = evaluators.find((e) => e.owner === primaryModel(lib, charity)?.owner) ?? evaluators[0];
   const low = Math.min(...evaluators.map((e) => e.low));
   const starts = evaluators.flatMap((e) => e.programs.map((p) => p.result.barLow)).filter((x): x is number => x !== undefined && x > 0);
@@ -177,6 +189,69 @@ export function charityFigure<R extends Figure & { barLow?: number }>(
     evaluators,
     barLow: low > 0 ? low : starts.length ? Math.min(...starts) : undefined,
   };
+}
+
+// --- Spending no model covers (docs/normalization.md 2.17) ------------------------------------------
+
+/** The reader's setting: how much the spending an evaluator's models leave out (coverage) counts like the
+ * programmes they model (1) rather than like the cause's median charity (0). */
+export const UNANALYSED_SETTING = "unanalysed_like_modelled";
+
+/** How the reader counts the spending an evaluator's models leave out of a charity: its share, the cause's
+ * median and the weight the median gets, x + weight × (median − x). Undefined where coverage is full or
+ * unknown (no accounts, a company selling the output), or at a setting of 100%. */
+export function unanalysedOf(lib: Library, charity: string, owner: string, av: Record<string, number>): Unanalysed | undefined {
+  const g = Math.min(1, Math.max(0, av[UNANALYSED_SETTING] ?? 1));
+  const c = lib.charities.get(charity);
+  const cov = coverage(lib, charity, owner);
+  if (g >= 1 || !c || !cov || cov.share >= 1) return undefined;
+  const median = unanalysedMedian(lib, c.cause, av);
+  if (!Number.isFinite(median)) return undefined;
+  const share = 1 - Math.max(0, cov.share);
+  return { share, median, weight: share * (1 - g) };
+}
+
+export type Unanalysed = { share: number; median: number; weight: number };
+
+/** A figure with the spending its models leave out counted as the reader says (unanalysedOf). */
+export function withUnanalysed<F extends Figure>(f: F, u: Unanalysed | undefined): F {
+  if (!u) return f;
+  const mix = (x: number) => x + u.weight * (u.median - x);
+  return { ...f, central: mix(f.central), low: mix(f.low), high: mix(f.high) };
+}
+
+function blendUnanalysed<R extends Figure>(lib: Library, c: Charity, evaluators: EvaluatorFigure<R>[], av: Record<string, number>): EvaluatorFigure<R>[] {
+  return evaluators.map((e) => {
+    const u = unanalysedOf(lib, c.id, e.owner, av);
+    return u ? { ...withUnanalysed(e, u), unanalysed: u } : e;
+  });
+}
+
+const medians = new WeakMap<Library, WeakMap<Record<string, number>, Map<string, number>>>();
+
+/** The median of a cause's charities as the rankings show them at values `av`, before the spending their
+ * models leave out is counted: what that spending is counted like. Ideas (charities known only by an
+ * idea's estimate) left out; NaN with fewer than three. */
+export function unanalysedMedian(lib: Library, cause: string, av: Record<string, number>): number {
+  let byAv = medians.get(lib);
+  if (!byAv) medians.set(lib, (byAv = new WeakMap()));
+  let byCause = byAv.get(av);
+  if (!byCause) byAv.set(av, (byCause = new Map()));
+  if (!byCause.has(cause)) {
+    const point = (m: ResolvedModel) => { const v = headline(lib, m, av); return { central: v, low: v, high: v }; };
+    const xs = rankableCharities(lib).filter((c) => c.cause === cause).flatMap((c) => {
+      const evaluators = plansOf(lib, c.id).flatMap(({ owner, parts }) => {
+        const kept = parts.filter((p) => ranks(lib, p.model, av));
+        return kept.length ? [evaluatorFigure(lib, c, owner, kept, point)] : [];
+      });
+      if (!evaluators.length) return [];
+      const f = withLead(lib, c, evaluators);
+      const idea = plansOf(lib, c.id).find((p) => p.owner === f.primary)!.parts.every((p) => p.model.theoretical);
+      return idea || !Number.isFinite(f.central) ? [] : [f.central];
+    }).sort((a, b) => a - b);
+    byCause.set(cause, xs.length < 3 ? NaN : xs.length % 2 ? xs[xs.length >> 1] : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2);
+  }
+  return byCause.get(cause)!;
 }
 
 /** Charities that can rank: those with a model that counts (src/engine/ranking.ts). */
