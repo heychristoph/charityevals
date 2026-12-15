@@ -182,7 +182,9 @@ export function coverageChip(lib: Library, charity: string, owner: string): stri
   if (!c || (c.share >= COVERAGE_FLAG_BELOW && !c.unknown.length)) return undefined;
   if (c.share >= COVERAGE_FLAG_BELOW) return "Part of spending analysed";
   const pct = c.share * 100;
-  return `${pct < 1 ? "<1" : Math.round(pct)}% of spending analysed`;
+  // A part of unknown size counts whole in `share`: the figure is then a ceiling.
+  const n = pct < 1 ? "<1" : Math.round(pct);
+  return c.unknown.length ? `At most ${n}% of spending analysed` : `${n}% of spending analysed`;
 }
 
 const published = (m: ResolvedModel) => m.source?.published ?? "";

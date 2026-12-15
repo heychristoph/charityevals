@@ -112,6 +112,8 @@ describe("ranking plan", () => {
     expect(coverageChip(lib, "jhpiego", "givewell")).toBe("1% of spending analysed");
     expect(coverageChip(lib, "birdlife-international", "charityevals")).toBe("70% of spending analysed");
     expect(coverageChip(lib, "against-malaria-foundation", "givewell")).toBeUndefined();
+    // Pallium India's model covers an unpublished part of its line: the share is a ceiling.
+    expect(coverageChip(lib, "pallium-india", "hli")).toMatch(/^At most \d+% of spending analysed$/);
   });
 
   it("the charity's figure leads with an evaluator whose models cover it over one whose don't", () => {
