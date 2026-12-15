@@ -11,7 +11,7 @@ import { useFigure } from "../lib/metric";
 import { useAssumptionValues } from "../lib/use-results";
 import { clearEdits, setPageModels, useEdits } from "../lib/edit-state";
 import { charityOf, fullModel, programsOf, type ProgramFigure } from "../lib/whole";
-import { Curve, Question, StoryChain, useWorking } from "./ModelLayers";
+import { Curve, Question, StoryChain, UnanalysedSteps, useWorking } from "./ModelLayers";
 import { charityDrivers } from "../lib/page-drivers";
 import { WaterfallInSlot } from "./Waterfall";
 import "./layers.css";
@@ -113,7 +113,9 @@ export default function WholeLayers({ id, children }: { id: string; children?: R
                 </li>
               );
             })}
-            <li className="ly-total ly-end"><span className="ly-v num">{fig.format(c.result)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()}</span></li>
+            {c.unanalysed
+              ? <><li className="ly-total"><span className="ly-v num">{fig.format(c.modelled)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()} from the modelled programmes</span></li><UnanalysedSteps u={c.unanalysed} from={c.modelled} to={c.result} format={fig.format} unit={fig.metric.unit} /></>
+              : <li className="ly-total ly-end"><span className="ly-v num">{fig.format(c.result)}</span><span className="ly-t">{fig.metric.unit.toLowerCase()}</span></li>}
           </ol>
         </div>
       </details>

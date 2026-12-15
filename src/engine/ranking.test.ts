@@ -124,10 +124,10 @@ describe("ranking plan", () => {
       return { av, point, fig: (id: string) => charityFigure(lib, id, av, point)! };
     };
     const full = at(1), half = at(0.5), none = at(0);
-    const m = unanalysedMedian(lib, "global-health", half.av, half.point);
+    const m = unanalysedMedian(lib, "global-health", half.av);
     expect(m).toBeGreaterThan(0);
     const s = coverage(lib, "birdlife-international", "charityevals")!.share;
-    const mc = unanalysedMedian(lib, "climate", half.av, half.point);
+    const mc = unanalysedMedian(lib, "climate", half.av);
     const x = full.fig("birdlife-international").central;
     expect(half.fig("birdlife-international").central).toBeCloseTo(x + (1 - s) * 0.5 * (mc - x), 10);
     expect(none.fig("birdlife-international").central).toBeCloseTo(s * x + (1 - s) * mc, 10);

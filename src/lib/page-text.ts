@@ -12,6 +12,7 @@ import { plain } from "./labels";
 import { charityDrivers, pickDrivers } from "./page-drivers";
 import { fillStory, storyNumber, storyValue } from "./story";
 import { charityOf, charitySentence, programsOf, wholeOf, type Whole } from "./whole";
+import type { Unanalysed } from "../engine/figures";
 
 type Story = NonNullable<ResolvedModel["story"]>;
 const writeups = import.meta.glob<string>("../../writeups/*.md", { eager: true, query: "?raw", import: "default" });
@@ -51,18 +52,29 @@ function programmesOn(m: ResolvedModel) {
 
 /** A story's steps as the page writes them, `scale` the programme's share of $1,000 on a charity's page. */
 function steps(story: Story, whole: Whole, scale = 1): string[] {
-  const fill = (t: string) => bare(fillStory(t, whole.values, whole.result, formatYears));
+  const fill = (t: string) => bare(fillStory(t, whole.values, whole.modelled, formatYears));
   const total = (spec: string) => {
-    if (scale === 1) return storyNumber(spec, whole.values, whole.result, formatYears);
+    if (scale === 1) return storyNumber(spec, whole.values, whole.modelled, formatYears);
     const [src, f] = spec.split("|").map((x) => x.trim());
-    const x = storyValue(src, whole.values, whole.result) * scale;
+    const x = storyValue(src, whole.values, whole.modelled) * scale;
     return f === "y" ? formatYears(x) : formatValue(x, f === "$" ? "usd" : f === "%" ? "percent" : "number");
   };
   const last = story.steps.length - 1;
-  return story.steps.map((s, i) => {
+  const out = story.steps.map((s, i) => {
     const text = scale !== 1 && i === last ? fill(s.text).replace(/ per \$1,000$/, "") : fill(s.text);
     return `${s.total !== undefined ? total(s.total) : fill(s.op ?? "")} ${text}`;
   });
+  return scale === 1 && whole.unanalysed ? [...out, ...unanalysedSteps(whole.unanalysed, whole.modelled, whole.result)] : out;
+}
+
+/** The steps that count the spending the models leave out (src/components/ModelLayers.tsx UnanalysedSteps). */
+function unanalysedSteps(u: Unanalysed, from: number, to: number): string[] {
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const like = u.share > 0 ? 1 - u.weight / u.share : 1;
+  return [
+    `${from !== 0 ? `× ${Number((to / from).toPrecision(2))}` : "+"} The ${pct(u.share)} of the spending no model covers counts ${pct(like)} like this work and ${pct(1 - like)} like the cause's median charity (${formatYears(u.median)})`,
+    `${formatYears(to)} years of healthy life per $1,000`,
+  ];
 }
 
 export type StoryText = {
@@ -91,7 +103,7 @@ export function storyOf(m: ResolvedModel): StoryText | undefined {
   }
   if (!m.story) return undefined;
   const whole = wholeOf(m, av, {});
-  return { sentence: bare(fillStory(m.story.sentence, whole.values, whole.result, formatYears)), steps: steps(m.story, whole) };
+  return { sentence: bare(fillStory(m.story.sentence, whole.values, whole.modelled, formatYears)), steps: steps(m.story, whole) };
 }
 
 export type Question = {

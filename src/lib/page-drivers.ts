@@ -33,7 +33,7 @@ export function charityDrivers(c: Charity, av: Record<string, number>): Ask[] {
   for (const p of c.programs) {
     const values = compute(lib, p.model, av, p.edits);
     const u = uncertainty(lib, p.model, values, av, "charityevals", p.edits);
-    const part = c.result ? (p.share * p.whole.result) / c.result : p.share;
+    const part = c.modelled ? (p.share * p.whole.result) / c.modelled : p.share;
     for (const d of u.drivers) {
       if (d.scope === "model" || (d.scope === "row" && (!p.model.byId.has(d.id) || c.programs.some((o) => o !== p && o.model.byId.has(d.id))))) continue;
       const prev = seen.get(d.key);

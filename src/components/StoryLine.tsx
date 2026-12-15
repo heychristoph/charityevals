@@ -19,7 +19,7 @@ export default function StoryLine({ id, bulk = false }: { id: string; bulk?: boo
     if (!model.story) return "";
     // The whole charity, every location weighted by its money, as on the rest of the page.
     const w = wholeOf(model, av, edits);
-    return fillStory(model.story.sentence, w.values, w.result, (x) => fig.format(x));
+    return fillStory(model.story.sentence, w.values, w.modelled, (x) => fig.format(x));
   }, [model, av, edits, fig]);
   return <>{text.split(/\*\*(.+?)\*\*/g).map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}</>;
 }

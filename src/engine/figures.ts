@@ -172,7 +172,7 @@ export function charityFigure<R extends Figure & { barLow?: number }>(
     return kept.length ? [evaluatorFigure(lib, c, owner, kept, result)] : [];
   });
   if (!evaluators.length) return undefined;
-  return withLead(lib, c, blendUnanalysed(lib, c, evaluators, av, result));
+  return withLead(lib, c, blendUnanalysed(lib, c, evaluators, av));
 }
 
 function withLead<R extends Figure & { barLow?: number }>(lib: Library, c: Charity, evaluators: EvaluatorFigure<R>[]): CharityFigure<R> {
@@ -197,38 +197,52 @@ function withLead<R extends Figure & { barLow?: number }>(lib: Library, c: Chari
  * programmes they model (1) rather than like the cause's median charity (0). */
 export const UNANALYSED_SETTING = "unanalysed_like_modelled";
 
-/** Each evaluator's figure with the share of spending its models don't cover counted between the modelled
- * programmes and the median charity of the charity's cause, at the reader's setting: x + (1 − s)(1 − g)(M − x).
- * Unchanged where coverage is unknown (no accounts, a company selling the output) or full. */
-function blendUnanalysed<R extends Figure>(lib: Library, c: Charity, evaluators: EvaluatorFigure<R>[], av: Record<string, number>, result: (m: ResolvedModel) => R): EvaluatorFigure<R>[] {
+/** How the reader counts the spending an evaluator's models leave out of a charity: its share, the cause's
+ * median and the weight the median gets, x + weight × (median − x). Undefined where coverage is full or
+ * unknown (no accounts, a company selling the output), or at a setting of 100%. */
+export function unanalysedOf(lib: Library, charity: string, owner: string, av: Record<string, number>): Unanalysed | undefined {
   const g = Math.min(1, Math.max(0, av[UNANALYSED_SETTING] ?? 1));
-  if (g >= 1) return evaluators;
+  const c = lib.charities.get(charity);
+  const cov = coverage(lib, charity, owner);
+  if (g >= 1 || !c || !cov || cov.share >= 1) return undefined;
+  const median = unanalysedMedian(lib, c.cause, av);
+  if (!Number.isFinite(median)) return undefined;
+  const share = 1 - Math.max(0, cov.share);
+  return { share, median, weight: share * (1 - g) };
+}
+
+export type Unanalysed = { share: number; median: number; weight: number };
+
+/** A figure with the spending its models leave out counted as the reader says (unanalysedOf). */
+export function withUnanalysed<F extends Figure>(f: F, u: Unanalysed | undefined): F {
+  if (!u) return f;
+  const mix = (x: number) => x + u.weight * (u.median - x);
+  return { ...f, central: mix(f.central), low: mix(f.low), high: mix(f.high) };
+}
+
+function blendUnanalysed<R extends Figure>(lib: Library, c: Charity, evaluators: EvaluatorFigure<R>[], av: Record<string, number>): EvaluatorFigure<R>[] {
   return evaluators.map((e) => {
-    const cov = coverage(lib, c.id, e.owner);
-    if (!cov || cov.share >= 1) return e;
-    const m = unanalysedMedian(lib, c.cause, av, result);
-    if (!Number.isFinite(m)) return e;
-    const w = (1 - Math.max(0, cov.share)) * (1 - g);
-    const mix = (x: number) => x + w * (m - x);
-    return { ...e, central: mix(e.central), low: mix(e.low), high: mix(e.high), unanalysed: { share: 1 - cov.share, median: m, weight: w } };
+    const u = unanalysedOf(lib, c.id, e.owner, av);
+    return u ? { ...withUnanalysed(e, u), unanalysed: u } : e;
   });
 }
 
 const medians = new WeakMap<Library, WeakMap<Record<string, number>, Map<string, number>>>();
 
-/** The median of a cause's charities as the rankings show them at values `av`, before this blend: what
- * spending no model covers is counted like. Ideas (charities known only by an idea's estimate) left out;
- * NaN with fewer than three. */
-export function unanalysedMedian<R extends Figure>(lib: Library, cause: string, av: Record<string, number>, result: (m: ResolvedModel) => R): number {
+/** The median of a cause's charities as the rankings show them at values `av`, before the spending their
+ * models leave out is counted: what that spending is counted like. Ideas (charities known only by an
+ * idea's estimate) left out; NaN with fewer than three. */
+export function unanalysedMedian(lib: Library, cause: string, av: Record<string, number>): number {
   let byAv = medians.get(lib);
   if (!byAv) medians.set(lib, (byAv = new WeakMap()));
   let byCause = byAv.get(av);
   if (!byCause) byAv.set(av, (byCause = new Map()));
   if (!byCause.has(cause)) {
+    const point = (m: ResolvedModel) => { const v = headline(lib, m, av); return { central: v, low: v, high: v }; };
     const xs = rankableCharities(lib).filter((c) => c.cause === cause).flatMap((c) => {
       const evaluators = plansOf(lib, c.id).flatMap(({ owner, parts }) => {
         const kept = parts.filter((p) => ranks(lib, p.model, av));
-        return kept.length ? [evaluatorFigure(lib, c, owner, kept, result)] : [];
+        return kept.length ? [evaluatorFigure(lib, c, owner, kept, point)] : [];
       });
       if (!evaluators.length) return [];
       const f = withLead(lib, c, evaluators);
