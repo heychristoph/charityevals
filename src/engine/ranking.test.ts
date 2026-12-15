@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildLibrary, modelsOf } from "./model";
-import { combine, combineLocations, coverage, coverageFlag, coverageProblems, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, primaryModel, programOf, rankingPlan } from "./ranking";
+import { combine, combineLocations, coverage, coverageChip, coverageFlag, coverageProblems, declaredLocations, isSideSheet, locationsOf, locationWeights, newestFirst, primaryModel, programOf, rankingPlan } from "./ranking";
 import type { ResolvedModel } from "./model";
 
 const root = join(import.meta.dirname, "../..");
@@ -106,6 +106,14 @@ describe("ranking plan", () => {
     const ansh = lib.models.get("ansh-kangaroo-care-2024")!;
     expect(coverageFlag(lib, ansh)?.text).toMatch(/can't be checked/);
     expect(coverageFlag(lib, lib.models.get("climeworks-giving-green")!)).toBeUndefined();
+  });
+
+  it("a chip says how much of the spending a partial figure analyses", () => {
+    expect(coverageChip(lib, "jhpiego", "givewell")).toBe("1% of spending analysed");
+    expect(coverageChip(lib, "birdlife-international", "charityevals")).toBe("70% of spending analysed");
+    expect(coverageChip(lib, "against-malaria-foundation", "givewell")).toBeUndefined();
+    // Pallium India's model covers an unpublished part of its line: the share is a ceiling.
+    expect(coverageChip(lib, "pallium-india", "hli")).toMatch(/^At most \d+% of spending analysed$/);
   });
 
   it("the charity's figure leads with an evaluator whose models cover it over one whose don't", () => {
