@@ -11,7 +11,8 @@ import { useFigure } from "../lib/metric";
 import { clearEdits, setEdit } from "../lib/edit-state";
 import { fillStory, storyNumber, storyValue } from "../lib/story";
 import { Node, pathTo, resolve, rootsOf, type Ctx, type Factor } from "./Working";
-import { wholeOf, type Whole } from "../lib/whole";
+import { isEvaluatorFigure, wholeOf, type Whole } from "../lib/whole";
+import CoverageNote from "./CoverageNote";
 import type { Unanalysed } from "../engine/figures";
 import { pickDrivers } from "../lib/page-drivers";
 import { ChevronRight } from "lucide-react";
@@ -79,7 +80,7 @@ export default function ModelLayers({ model, values, av, edits, u, engine, about
     <section className="model-tree layers" aria-label="What a donation does" ref={section}>
       <div className="ly-top" ref={top}>
         <div className="ly-range">
-          <p className="ly-range-line"><span key={`${fig.format(range.low)}-${fig.format(range.high)}`} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{fig.format(range.low) === fig.format(range.high) ? fig.format(range.low) : `${fig.format(range.low)} to ${fig.format(range.high)}`}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span></p>
+          <p className="ly-range-line"><span key={`${fig.format(range.low)}-${fig.format(range.high)}`} className={`ly-range-num num ${moved ? "ly-moved" : ""}`}>{fig.format(range.low) === fig.format(range.high) ? fig.format(range.low) : `${fig.format(range.low)} to ${fig.format(range.high)}`}</span> <span className="ly-range-unit">{fig.metric.unit.toLowerCase()}</span>{isEvaluatorFigure(model) && <CoverageNote charity={model.charity} owner={model.owner} />}</p>
           <Curve places={whole.places} page={model.id} engine={engine} pos={pos} range={range} unanalysed={whole.unanalysed} />
         </div>
       </div>

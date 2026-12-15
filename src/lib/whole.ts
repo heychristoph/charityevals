@@ -48,6 +48,13 @@ export function placesOf(model: ResolvedModel): Place[] {
     .sort((a, b) => b.share - a.share);
 }
 
+/** Whether this model is its evaluator's figure for the charity: its one ranked programme (not a
+ * country's, an older report's or one programme's of several). */
+export function isEvaluatorFigure(model: ResolvedModel): boolean {
+  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
+  return plan?.length === 1 && plan[0].model.id === model.id;
+}
+
 /** `edits` are the page model's (editsFor). `engine` computes the page's own model (its live simulation).
  * `charity`: the figure as the charity's (the spending its evaluator's models leave out counted, as on the
  * rankings) where this model is its evaluator's figure; off for one programme of several (charityOf counts
@@ -89,8 +96,7 @@ export function wholeOf(model: ResolvedModel, av: Record<string, number>, edits:
   });
   // Only on the page of the model that is its evaluator's figure for the charity: not a country's, an older
   // report's or one programme's of several.
-  const plan = rankingPlan(lib, model.charity).find((e) => e.owner === model.owner)?.parts;
-  const own = charity && plan?.length === 1 && plan[0].model.id === model.id;
+  const own = charity && isEvaluatorFigure(model);
   const unanalysed = own ? unanalysedOf(lib, model.charity, model.owner, av) : undefined;
   const f = withUnanalysed({ central: fig.central, low: Math.min(fig.low, fig.high), high: Math.max(fig.low, fig.high) }, unanalysed);
   return {

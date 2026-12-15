@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
-import { coverageChip, type Basis } from "../engine/ranking";
+import { coverageChip, shortChip, type Basis } from "../engine/ranking";
 import { useFigure, type Figure, type MetricId } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
@@ -106,13 +106,6 @@ function useFlip(order: string) {
     if (el) refs.current.set(id, el);
     else refs.current.delete(id);
   };
-}
-
-/** A coverage chip in the few characters a dot holds: "50% of spending analysed" → "50%", "At most 9% …"
- * → "≤9%", "Part of spending analysed" → "part". */
-function shortChip(chip: string): string {
-  const n = /(\d+|<1)%/.exec(chip)?.[1];
-  return n ? `${/^At most/.test(chip) ? "≤" : ""}${n}%` : "part";
 }
 
 /** The charity that runs an idea today, linked to its page here or, without one, its own website. */
