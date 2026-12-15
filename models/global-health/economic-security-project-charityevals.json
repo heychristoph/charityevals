@@ -171,10 +171,24 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Programme spending in an average year, 2022-2024 (US$)",
+      "label": "Spending on the modelled work in an average year, 2022-2024 (US$)",
       "format": "usd",
-      "formula": "program_expenses_2024 * average_spend_vs_year",
-      "explainer": "All four programme lines (campaigns, guaranteed income, shaping markets and the convening, affiliate and media work spread across them), averaged over the three years whose wins are counted (Convention 11). One model covers every programme: the branches below sum their wins against the whole spending."
+      "formula": "program_expenses_2024 * average_spend_vs_year * modelled_work_share",
+      "explainer": "The four programme lines (campaigns, guaranteed income, shaping markets and the convening, affiliate and media work spread across them), averaged over the three years whose wins are counted (Convention 11), less the part of shaping markets with nothing to count (modelled_work_share). The branches below sum their wins against this spending."
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of programme spending on work with an outcome counted (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 0.85,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The anti-monopoly and public-option grants and the AI convenings (the rest of the shaping-markets line, after the grocery-store campaign) had no win in the period we could credit, so they count nothing and their money is left out of the cost: about $1.2 million of the $1.6 million shaping-markets line, about 15% of the $8.18 million of programme spending (the first audit round's sizing of this model; Form 990 2024, Part III). The convenings, affiliates and media ($2.3 million) serve the three credited campaigns and stay in. Our estimate, 85% (80% to 90%)."
     },
     {
       "id": "total_expenses",
@@ -1558,6 +1572,15 @@
       "format": "small",
       "formula": "uov_per_dollar * donor_cost_share * marginal_vs_past_average",
       "unit": "Units of value / $"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Anti-monopoly and public-option grants, AI convenings (the rest of the shaping-markets line): no win in the period to credit",
+      "handling": "left-out",
+      "share": 0.15,
+      "of": "spending",
+      "note": "About $1.2 million of the $1.6 million shaping-markets line, about 15% of the $8.18 million of programme spending (anti-monopoly grants about $0.80 million, the Public Options fund, AI convenings): the first audit round's sizing; the Form 990 PDF itself could not be fetched. The cost counts the other 85% (modelled_work_share) and the result is per dollar of that work."
     }
   ],
   "output": {

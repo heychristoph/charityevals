@@ -223,10 +223,24 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Programme spending, average year 2021-2025 in 2025 prices",
+      "label": "Spending on the modelled work, average year 2021-2025 in 2025 prices",
       "format": "usd",
-      "formula": "program_expenses * average_spend_vs_year",
-      "explainer": "The 2025 programme expenses scaled to the period's average real spending."
+      "formula": "program_expenses * average_spend_vs_year * modelled_work_share",
+      "explainer": "The 2025 programme expenses scaled to the period's average real spending, times the share of the work whose wins are modelled (modelled_work_share)."
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of programme spending on the work whose wins are modelled (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.6,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Only three groups of wins have a branch: marijuana legalisation in New York, New Jersey and New Mexico, New York City's overdose prevention centres and other harm-reduction laws, and Oregon's Measure 110. DPA's other state and federal drug-policy work and wins of 2021-2025 (other states' legalisation and drug-policy laws, other criminal-justice work, federal work that changed nothing) have no branch and count nothing. The accounts split the $10.07 million of programme services only by function (policy and legal affairs $6.26 million, communication $2.30 million, grants $0.60 million, conferences $0.45 million, harm reduction $0.47 million), not by campaign, so the share is our judgment: 60% modelled (50% to 70%), 40% uncredited (30% to 50%)."
     },
     {
       "id": "overhead_ratio",
@@ -2056,6 +2070,15 @@
       "formula": "dalys_per_dollar * donor_cost_share * marginal_vs_past_average",
       "unit": "Years of healthy life / $",
       "explainer": "The result per dollar, for your dollar's share and the next dollar."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Other state and federal drug-policy work and wins of 2021-2025 with no branch (other states' laws, other criminal-justice work, federal work that changed nothing)",
+      "handling": "left-out",
+      "share": 0.4,
+      "of": "spending",
+      "note": "Our estimate, 30% to 50%: the audited accounts split programme spending by function, not by campaign. The cost counts the other 60% (modelled_work_share) and the result is per dollar of that work."
     }
   ],
   "output": {

@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "allfed",
   "owner": "charityevals",
-  "summary": "ALLFED (the Alliance to Feed the Earth in Disasters) researches foods and food systems that could feed people after a catastrophe that blocks the sun or breaks the food supply, chiefly the famine after a nuclear war's soot cools the climate, and advises governments on plans for it; this model covers all its programmes in 2024 ($1.0M spent). At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical nuclear project's relative cut (Rethink Priorities' cross-cause model) applied not to the chance of a war but to the famine deaths if one comes (the Existential Risk Persuasion Tournament's experts for the chance, Xia et al. 2022 for the famine), with a small part for food in an extreme pandemic and a share of an extinction-level war's future, counted only where you count lives that never start (0% by default). The biggest uncertainty is how much a dollar of such work cuts those deaths: Rethink calls its figures placeholders, the range runs ten times either way, and they were not set with food resilience in mind; the result also moves with the years a cut counts and the discount rate. Both branches, nuclear winter and pandemics, are discounted for missing data: no food plan has been tested in a catastrophe.",
+  "summary": "ALLFED (the Alliance to Feed the Earth in Disasters) researches foods and food systems that could feed people after a catastrophe that blocks the sun or breaks the food supply, chiefly the famine after a nuclear war's soot cools the climate, and advises governments on plans for it; this model covers its programmes in 2024 ($1.0M spent) except the 10% on food after a loss of electricity and industry, which is left out of the cost and the value. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical nuclear project's relative cut (Rethink Priorities' cross-cause model) applied not to the chance of a war but to the famine deaths if one comes (the Existential Risk Persuasion Tournament's experts for the chance, Xia et al. 2022 for the famine), with a small part for food in an extreme pandemic and a share of an extinction-level war's future, counted only where you count lives that never start (0% by default). The biggest uncertainty is how much a dollar of such work cuts those deaths: Rethink calls its figures placeholders, the range runs ten times either way, and they were not set with food resilience in mind; the result also moves with the years a cut counts and the discount rate. Both branches, nuclear winter and pandemics, are discounted for missing data: no food plan has been tested in a catastrophe.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: ALLFED (Alliance to Feed the Earth in Disasters)",
@@ -126,19 +126,20 @@
   "rows": [
     {
       "id": "program_spend",
-      "domain": "positive",
       "section": "cost",
-      "label": "Spending on all programmes in 2024",
+      "label": "Spending on the modelled work in 2024 (programmes less the loss-of-industry work)",
       "format": "usd",
-      "value": 773535,
-      "kind": "observed",
-      "source": {
-        "title": "ALLFED Institute, Form 990 for 2024 (filed 13 November 2025; IRS e-file XML, object 202533179349309783)",
-        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11B.zip",
-        "retrieved": "2026-11-14",
-        "page": "Part III lines 4a-4c; Part IX line 25 (B): 773,535"
-      },
-      "explainer": "All of ALLFED's programme expenses in 2024, every programme modelled: research on foods and food systems resilient to global catastrophes $553,545 (line 4a, including a $25,000 general-support grant to Manifold for Charity, Schedule I), awareness through media, conferences and workshops $148,140 (4b) and policy advice to governments $71,850 (4c). The return is ALLFED's own, prepared on the cash basis and not audited (Part XII); ALLFED UK, a separate charity registered in January 2023, had no income or spending in 2024, so this is all of ALLFED's spending."
+      "explainer": "All of ALLFED's programme expenses in 2024, every programme modelled: research on foods and food systems resilient to global catastrophes $553,545 (line 4a, including a $25,000 general-support grant to Manifold for Charity, Schedule I), awareness through media, conferences and workshops $148,140 (4b) and policy advice to governments $71,850 (4c). The return is ALLFED's own, prepared on the cash basis and not audited (Part XII); ALLFED UK, a separate charity registered in January 2023, had no income or spending in 2024, so this is all of ALLFED's spending. The cost counts only the modelled work: these expenses times modelled_work_share ({{row:modelled_work_share}}), leaving out the work in no area (other_cost_share, a gap).",
+      "formula": "program_expenses * modelled_work_share"
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of programme spending on the modelled work (all but the work in no area)",
+      "format": "percent",
+      "formula": "1 - other_cost_share",
+      "explainer": "One minus other_cost_share: the cost counts only the work that has an effect branch; the work in no area is left out and listed in gaps. The branch shares stay shares of all the programme spending, so each branch's dollars are unchanged and the result is per dollar of the modelled work."
     },
     {
       "id": "total_expenses",
@@ -406,7 +407,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -414,7 +415,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -560,7 +561,7 @@
         "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "ALLFED also studies feeding people after a global loss of electricity and industry (a solar storm, a high-altitude nuclear pulse, a cyber attack on grids). No shared forecast covers those, so this share is in no area here; its value is a named share in unmodelled_benefits_adj. 10% (5% to 20%), our judgment from the subjects of ALLFED's research; the return doesn't split research by catastrophe."
+      "explainer": "ALLFED also studies feeding people after a global loss of electricity and industry (a solar storm, a high-altitude nuclear pulse, a cyber attack on grids). No shared forecast covers those, so this share is in no area here: its cost is left out of the model's cost (modelled_work_share) and listed in gaps, and its good is not counted. 10% (5% to 20%), our judgment from the subjects of ALLFED's research; the return doesn't split research by catastrophe."
     },
     {
       "id": "bio_years_until_effect",
@@ -590,7 +591,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -598,7 +599,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -740,7 +741,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -748,7 +749,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -990,7 +991,7 @@
       "label": "Check: the cost shares add up to all the modelled spending",
       "format": "percent",
       "formula": "ai_cost_share + bio_cost_share + nuclear_cost_share + other_cost_share + pol_cost_share + fb_cost_share",
-      "explainer": "Must be 1: every dollar of the modelled programmes is in exactly one share (the loss-of-industry work in other_cost_share, valued in unmodelled_benefits_adj)."
+      "explainer": "Must be 1: every dollar of the modelled programmes is in exactly one share (the loss-of-industry work in other_cost_share, left out of the cost)."
     },
     {
       "id": "deaths_averted",
@@ -1032,7 +1033,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1377,11 +1378,11 @@
       "format": "percent",
       "value": {
         "low": 0.05,
-        "best": 0.25,
-        "high": 0.6
+        "best": 0.21,
+        "high": 0.56
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted, each a share of the modelled value: the same food work after a volcanic winter, since a magnitude-7 eruption has about a one-in-six chance this century (Cassidy and Mani 2022, Nature, https://www.nature.com/articles/d41586-022-02177-x) and could cut harvests like a regional nuclear war, 13%; nuclear wars that kill fewer than 10% of people (Xia et al.'s smallest war starves 260 million, 3.5% of people), which have no shared forecast, 5%; the loss-of-industry work in other_cost_share (10% of the cost), 4%; help with ordinary food shocks (Argentina's plans for droughts as well as catastrophes), 3%. 25% (5% to 60%) in all, our judgment: ALLFED's food work serves every sun-blocking catastrophe, not only war.",
+      "explainer": "Good beyond the catastrophes counted, each a share of the modelled value: the same food work after a volcanic winter, since a magnitude-7 eruption has about a one-in-six chance this century (Cassidy and Mani 2022, Nature, https://www.nature.com/articles/d41586-022-02177-x) and could cut harvests like a regional nuclear war, 13%; nuclear wars that kill fewer than 10% of people (Xia et al.'s smallest war starves 260 million, 3.5% of people), which have no shared forecast, 5%; help with ordinary food shocks (Argentina's plans for droughts as well as catastrophes), 3%. 21% (5% to 56%) in all, our judgment: ALLFED's food work serves every sun-blocking catastrophe, not only war.",
       "side_effect": "added"
     },
     {
@@ -1541,6 +1542,13 @@
     }
   },
   "gaps": [
+    {
+      "what": "Food after a loss of electricity and industry (solar storm, high-altitude nuclear pulse, cyber attack on grids)",
+      "handling": "left-out",
+      "share": 0.1,
+      "of": "spending",
+      "note": "About a tenth of spending by our judgment (other_cost_share, 5% to 20%; the return doesn't split research by catastrophe). No shared forecast covers these catastrophes, so the work has no effect branch: its cost is left out of the model's cost and its good is not counted, and the rest is counted at the median charity's figure. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
+    },
     {
       "what": "The later careers of the charity's own staff",
       "handling": "left-out",

@@ -1,6 +1,6 @@
 ### Summary
 
-The Arms Control Association is a Washington DC membership organisation that works to lower the chance of nuclear war through research, its journal Arms Control Today, the press and Congress. Our model of all its work in the year to June 2025 comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is and on an estimate of what a typical dollar of such work does to the risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
+The Arms Control Association is a Washington DC membership organisation that works to lower the chance of nuclear war through research, its journal Arms Control Today, the press and Congress. Our model of its work in the year to June 2025, except the 7% on conventional and chemical arms control (left out of the cost and the value), comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is and on an estimate of what a typical dollar of such work does to the risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
 
 ### What the charity does
 
@@ -20,7 +20,7 @@ A typical project cuts that risk by a share per dollar, taken from Rethink Prior
 
 ### How the model works
 
-Every dollar counts as a typical dollar of nuclear work, except about 2% on biological weapons, which counts as pandemic work, and about 7% on conventional and chemical weapons, which cuts no global risk. Then come the adjustments:
+Every dollar counts as a typical dollar of nuclear work, except about 2% on biological weapons, which counts as pandemic work, and about 7% on conventional and chemical weapons, which cuts no global risk and is left out of the cost and the value. Then come the adjustments:
 
 | Adjustment | Value |
 |---|---|
@@ -31,7 +31,7 @@ Every dollar counts as a typical dollar of nuclear work, except about 2% on biol
 
 The first two are our judgment. The share of resources is below 1 because outside authors write for the journal and scientists give their time unpaid. Ploughshares' two grants ($178,000) are part of the Association's costs, so a donor here and Ploughshares each get credit only for their own dollars.
 
-Side effects add 10%: work against a single detonation or a limited war, which has no shared forecast, and the conventional and chemical arms work. No harm is added beyond a typical project's chance of backfiring.
+Side effects add 9%: work against a single detonation or a limited war, which has no shared forecast, and the journal and fact sheets as a public record. No harm is added beyond a typical project's chance of backfiring.
 
 The Association has under nine months of reserves and ran deficits in both of the last two years, while the field's large funders are leaving. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 

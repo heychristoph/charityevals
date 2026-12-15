@@ -2,7 +2,7 @@
 
 Samaritan's Purse is an evangelical Christian relief organisation based in North Carolina. It runs emergency relief in wars and disasters abroad and disaster relief at home, mission hospitals and field hospitals, and Operation Christmas Child, which sends shoebox gifts to children in over 100 countries. Its work does about **{{result}} years of healthy life per 1,000 dollars**.
 
-Most of that is goods valued as what people consume: about four months of food rations a person abroad, and the shoeboxes' contents. Few deaths are averted. US rebuilding counts little: a few thousand dollars means little to an American household, and most of the Hurricane Helene money will wait years before it is spent. The Christian education and evangelism lines get no value on this scale beyond the material aid inside them. Samaritan's Purse publishes no outcome figures, so every part is built from its spending, its own counts and judged costs, and every part is discounted for missing data.
+Most of that is goods valued as what people consume: about four months of food rations a person abroad, and the shoeboxes' contents. Few deaths are averted. US rebuilding counts little: a few thousand dollars means little to an American household, and most of the Hurricane Helene money will wait years before it is spent. The Christian education and evangelism lines get no value on this scale beyond the material aid inside them, and the rest of them (7% of programme spending) is left out of the cost. Samaritan's Purse publishes no outcome figures, so every part is built from its spending, its own counts and judged costs, and every part is discounted for missing data.
 
 ### What the charity does
 
@@ -32,7 +32,7 @@ Figures are the audited consolidated accounts for 2025, with the US parent's For
 - **Heart surgery**: a judged 70 children a year, half of whom would die without surgery. Credit is shared with the hospitals that donate the surgery.
 - **Shoeboxes**: each box is worth 35% of its US retail value to the child (local prices are lower, and a trial of donated shoes found they mostly replaced what children would have had), against the consumption of poor children in Africa, Latin America and Asia.
 - **US disaster relief**: a judged 9,000 households (5,580 families helped in deployments, the rebuilt homes and the grants to individuals). Half the spending reaches them, spread over three years at low-income US consumption. The money waits about {{row:us_gift_to_grant_years}} years: $613 million of restricted disaster funds against $185 million spent in the year.
-- **Faith lines**: a fifth judged to be material aid, valued as goods; the evangelism has no value on this scale but its cost stays in.
+- **Faith lines**: a fifth judged to be material aid, valued as goods; the evangelism has no value on this scale and is left out of the cost (a gap of 7.2% of programme spending).
 - **Adjustments**: each branch has its own evidence, counterfactual and attribution rows and its own waits. Goods valued at their worth (food, shoeboxes, material aid, US relief) take no evidence step. Every branch is discounted for missing data.
 
 ### What drives the result

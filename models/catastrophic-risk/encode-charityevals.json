@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "encode",
   "owner": "charityevals",
-  "summary": "Encode (formerly Encode Justice) is a small US advocacy group, a 501(c)(4) with a 501(c)(3) foundation, that campaigns for laws on frontier AI: in 2025 it co-sponsored California's SB 53, helped pass New York's RAISE Act, ran the coalition that defeated a federal 10-year moratorium on state AI laws, and worked on kids' online safety and youth organising. This model covers all its work in 2025; neither entity has filed accounts yet, so the spending, about {{row:total_expenses}}, is our wide estimate from its staff and grants. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: the two laws are valued by how much of the yearly AI catastrophe risk they remove, our judgment from how mandated safety disclosure changed mining safety, and Encode's share of the campaign for them, the rest of its advocacy as typical AI-risk work scaled by its wins, with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). The biggest swings are the chance AI ends humanity's future (the slider), how much the laws cut the risk and the share of credit for what lawmakers carry out; the result is mostly uncertainty, chiefly about how much a transparency law cuts the risk, and every branch is discounted for missing data, since no outcome on the risk is measured. Tax-deductible gifts go to Encode Research Foundation, the 501(c)(3).",
+  "summary": "Encode (formerly Encode Justice) is a small US advocacy group, a 501(c)(4) with a 501(c)(3) foundation, that campaigns for laws on frontier AI: in 2025 it co-sponsored California's SB 53, helped pass New York's RAISE Act, ran the coalition that defeated a federal 10-year moratorium on state AI laws, and worked on kids' online safety and youth organising. This model covers its work in 2025 except the fifth of its spending on advocacy against everyday AI harms (kids' online safety, deepfakes), which is left out of the cost and the value; neither entity has filed accounts yet, so the spending, about {{row:total_expenses}}, is our wide estimate from its staff and grants. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: the two laws are valued by how much of the yearly AI catastrophe risk they remove, our judgment from how mandated safety disclosure changed mining safety, and Encode's share of the campaign for them, the rest of its advocacy as typical AI-risk work scaled by its wins, with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). The biggest swings are the chance AI ends humanity's future (the slider), how much the laws cut the risk and the share of credit for what lawmakers carry out; the result is mostly uncertainty, chiefly about how much a transparency law cuts the risk, and every branch is discounted for missing data, since no outcome on the risk is measured. Tax-deductible gifts go to Encode Research Foundation, the 501(c)(3).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Encode",
@@ -271,15 +271,15 @@
   "gaps": [
     {
       "what": "Kids' online safety and the TAKE IT DOWN Act: laws against everyday AI harms (AI companions, deepfake pornography)",
-      "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj (about 4%, with the next); raises the result. About a fifth of spending, valued at about 3.5% of the modelled value; laws against everyday harms are valued far below catastrophe risk per dollar.",
+      "handling": "left-out",
       "share": 0.2,
-      "of": "spending"
+      "of": "spending",
+      "note": "About a fifth of spending (ai_cost_share × (1 − youth_share) × (1 − catastrophe_relevant_share): the field work outside youth organising that does not bear on catastrophic risk, 65% relevant, 45% to 85%). Its cost is left out of the model's cost and its good is not counted, so the figure is per dollar of modelled work; the rest is counted at the median charity's figure. Laws against everyday harms are valued far below catastrophe risk per dollar, so leaving them out lowers the charity's figure only where they do more good per dollar than the modelled work."
     },
     {
       "what": "Incident reports and whistleblower protection catch harms short of a catastrophe",
       "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj, with the line above."
+      "note": "In unmodelled_benefits_adj (about 0.5%); raises the result."
     },
     {
       "what": "Other advocates and states copy Encode's coalition method",
@@ -413,10 +413,19 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on all programmes in 2025",
+      "label": "Spending on the modelled work in 2025",
       "format": "usd",
-      "explainer": "All of Encode's programmes in calendar 2025, every one modelled: state advocacy (co-sponsoring California's SB 53, helping pass New York's RAISE Act, bills in Illinois and other states), federal advocacy (the coalition against the 10-year moratorium on state AI laws, the TAKE IT DOWN Act, national-security provisions), its part in the review of OpenAI's for-profit conversion, kids' online safety and youth organising. Our estimate, not a published figure: about {{row:program_spend}}. 2025 alone: its 2024 work behind SB 1047 fed 2025's laws as 2025's work fed Illinois's 2026 law, which is not counted here; the two roughly cancel while spending grows.",
-      "formula": "program_expenses"
+      "explainer": "All of Encode's programmes in calendar 2025, every one modelled except the everyday-harm part of its other advocacy: state advocacy (co-sponsoring California's SB 53, helping pass New York's RAISE Act, bills in Illinois and other states), federal advocacy (the coalition against the 10-year moratorium on state AI laws, the TAKE IT DOWN Act, national-security provisions), its part in the review of OpenAI's for-profit conversion, kids' online safety and youth organising. Our estimate, not a published figure: about {{row:program_expenses}} of programme spending before the cut. 2025 alone: its 2024 work behind SB 1047 fed 2025's laws as 2025's work fed Illinois's 2026 law, which is not counted here; the two roughly cancel while spending grows. The cost counts only the modelled work: programme spending times modelled_work_share ({{row:modelled_work_share}}), which leaves out the advocacy that does not bear on catastrophic risk (kids' online safety, the TAKE IT DOWN Act, other everyday AI harms: a gap).",
+      "formula": "program_expenses * modelled_work_share"
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of programme spending on the modelled work (all but the advocacy outside catastrophe risk)",
+      "format": "percent",
+      "formula": "1 - ai_cost_share * (1 - youth_share) * (1 - catastrophe_relevant_share)",
+      "explainer": "One minus the field work (ai_cost_share, the spending outside the two laws) outside youth organising (1 - youth_share) and outside catastrophic risk (1 - catastrophe_relevant_share): about a fifth of spending, the kids' online safety and everyday-harm advocacy, is left out of the cost and listed in gaps. The branch shares stay shares of all the programme spending and the two laws' value does not depend on spending, so each branch is unchanged (the advocacy still counts its catastrophe-relevant share in ai_evidence_adj) and the result is per dollar of modelled work."
     },
     {
       "id": "total_expenses",
@@ -663,7 +672,7 @@
       "section": "effect",
       "label": "AI: share of the cost spent on work against ai risk (research, evaluations, convening, advocacy)",
       "format": "percent",
-      "explainer": "Every dollar not behind the two laws won in 2025 (pol_cost_share) is AI field work: federal advocacy and the coalition against preempting state AI laws, bills in other states, national-security provisions, the OpenAI restructuring review, kids' online safety and youth organising. Encode works only on AI (its priorities), runs no pandemic or nuclear programme and trains no one for the field, so the remainder, about {{row:ai_cost_share}}. How much of it bears on catastrophic risk is in ai_evidence_adj (catastrophe_relevant_share).",
+      "explainer": "Every dollar not behind the two laws won in 2025 (pol_cost_share) is AI field work: federal advocacy and the coalition against preempting state AI laws, bills in other states, national-security provisions, the OpenAI restructuring review, kids' online safety and youth organising. Encode works only on AI (its priorities), runs no pandemic or nuclear programme and trains no one for the field, so the remainder, about {{row:ai_cost_share}}. The part of the advocacy that does not bear on catastrophic risk (1 - catastrophe_relevant_share) is left out of the cost (modelled_work_share) and listed in gaps; the rest is valued in ai_evidence_adj.",
       "formula": "1 - bio_cost_share - nuclear_cost_share - climate_cost_share - pol_cost_share - fb_cost_share"
     },
     {
@@ -694,7 +703,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -702,7 +711,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -838,7 +847,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -846,7 +855,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -974,7 +983,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -982,7 +991,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -1016,7 +1025,7 @@
       "section": "effect",
       "label": "Climate: value of the climate work (units of value, before adjustments)",
       "format": "number",
-      "formula": "cost_total * climate_cost_share * climate_value_per_dollar",
+      "formula": "cost_total * climate_cost_share / modelled_work_share * climate_value_per_dollar",
       "unit": "UoV",
       "explainer": "The climate spending × a typical climate dollar's value; how far this charity's climate work beats or trails a typical dollar is climate_evidence_adj. The average already counts its own wait and years."
     },
@@ -1363,7 +1372,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1940,11 +1949,11 @@
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.06,
-        "high": 0.2
+        "best": 0.025,
+        "high": 0.165
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted, each a share of the modelled value: the laws' incident reports and whistleblower protection also catch harms far below a catastrophe (over 50 deaths or $1 billion), and its kids' online safety work and the TAKE IT DOWN Act (deepfake pornography a federal crime, signed in May 2025) address everyday AI harms, together about 4%; what other states and advocates learn from its coalition method, about 2%. 6% (0 to 20%), our judgment.",
+      "explainer": "Good beyond the catastrophes counted, each a share of the modelled value: the laws' incident reports and whistleblower protection also catch harms far below a catastrophe (over 50 deaths or $1 billion), about 0.5%; what other states and advocates learn from its coalition method, about 2%. Its kids' online safety work and the TAKE IT DOWN Act (everyday AI harms, about a fifth of spending) are now left out of the cost and the value, in gaps. 2.5% (0 to 16.5%), our judgment.",
       "side_effect": "added"
     },
     {
@@ -1963,7 +1972,7 @@
       "label": "Harm: spending that can push capabilities (US dollars)",
       "unit": "usd",
       "format": "usd",
-      "formula": "cost_total",
+      "formula": "cost_total / modelled_work_share",
       "explainer": "The base of the speedup harm: its spending."
     },
     {

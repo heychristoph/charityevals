@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "americans-for-responsible-innovation",
   "owner": "charityevals",
-  "summary": "Americans for Responsible Innovation (Washington, DC; a 501(c)(4), founded 2024) lobbies Congress on AI policy, and gifts to it are not tax-deductible; this model is of its sister 501(c)(3), the Center for Responsible Innovation (CRI), the only one of the two a deductible gift reaches, which pays for nonpartisan education of policymakers and none of the lobbying. In 2024, its first year, CRI spent $0.95M, almost all of it a $935,000 grant to the Aspen Institute for its conferences on AI for members of Congress (Bellagio, April 2024; Spain, May 2025, which CRI co-sponsored). At the defaults a dollar to it comes to {{result}} years of healthy life per $1,000, about zero, from {{low}} to {{high}} on its plausible range: its best guess does a little good, but the chance that the conferences' push to AI capabilities outweighs that good brings it to about zero once long shots count less (the default). Each dollar is valued as a typical small AI-risk project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament), times how far members' education beats or trails that, counting only the part of the conferences on a catastrophe ({{row:ai_catastrophe_relevant_share}}), the grant's share of the conferences' resources and the harm of speeding up AI, counted in healthy years. The biggest uncertainties are how much a dollar of AI work cuts the risk (ten times either way), the share of the education aimed at misuse ({{row:ai_misuse_cost_share}}) and the next-dollar figure ({{row:marginal_vs_past_average}}: CRI held almost four years of its 2024 spending); the work is discounted for missing data, since no outcome of it is measured.",
+  "summary": "Americans for Responsible Innovation (Washington, DC; a 501(c)(4), founded 2024) lobbies Congress on AI policy, and gifts to it are not tax-deductible; this model is of its sister 501(c)(3), the Center for Responsible Innovation (CRI), the only one of the two a deductible gift reaches, which pays for nonpartisan education of policymakers and none of the lobbying. In 2024, its first year, CRI spent $0.95M, almost all of it a $935,000 grant to the Aspen Institute for its conferences on AI for members of Congress (Bellagio, April 2024; Spain, May 2025, which CRI co-sponsored). At the defaults a dollar to it comes to {{result}} years of healthy life per $1,000 of the modelled work, from {{low}} to {{high}} on its plausible range: its best guess does some good, but the chance that the conferences' push to AI capabilities outweighs that good cuts it once long shots count less (the default). Each dollar is valued as a typical small AI-risk project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament), times how far members' education beats or trails that, counting only the part of the conferences on a catastrophe ({{row:ai_catastrophe_relevant_share}}) in cost and value alike (the other 70% of the content is left out), the grant's share of the conferences' resources and the harm of speeding up AI, counted in healthy years. The biggest uncertainties are how much a dollar of AI work cuts the risk (ten times either way), the share of the education aimed at misuse ({{row:ai_misuse_cost_share}}) and the next-dollar figure ({{row:marginal_vs_past_average}}: CRI held almost four years of its 2024 spending); the work is discounted for missing data, since no outcome of it is measured.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Center for Responsible Innovation (Americans for Responsible Innovation's 501(c)(3))",
@@ -81,7 +81,7 @@
         "ai_deaths_averted"
       ],
       "overlap": "The only modelled good route: one AI field-work branch on one budget (ai_cost_share 1), valued once by its multiplier (ai_evidence_adj).",
-      "note": "The whole programme: its catastrophe-relevant content (30%) at the conferences' uptake (1); about three quarters of the gross value, good and harm together."
+      "note": "The catastrophe-relevant content (30% of the programme, the part the cost counts) at the conferences' uptake (1); about three quarters of the gross value, good and harm together."
     },
     {
       "route": "Members act on AI harms short of a catastrophe (deepfakes and elections, jobs, health care) after the conferences",
@@ -221,8 +221,10 @@
   "gaps": [
     {
       "what": "Members act on AI harms short of a catastrophe (deepfakes and elections, jobs, health care) after the conferences",
-      "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj (about 6%). Raises the result."
+      "handling": "left-out",
+      "share": 0.7,
+      "of": "spending",
+      "note": "The 70% of the conferences' content that does not bear on a catastrophe (1 minus ai_catastrophe_relevant_share, 30% at the best guess, 15% to 50%) has no branch or rate of its own, so the cost counts only the catastrophe-relevant 30% (program_spend). It is valued only through the generic unmodelled_benefits_adj (about 6% of the modelled value), not by what it does. Raises the result slightly."
     },
     {
       "what": "Americans for Responsible Innovation's lobbying, research and coalition letters (the 501(c)(4))",
@@ -402,10 +404,10 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled programme in 2024 (CRI's only programme)",
+      "label": "Spending on the modelled work in 2024 (the catastrophe-relevant part of CRI's only programme)",
       "format": "usd",
-      "explainer": "Every programme of the Center for Responsible Innovation is modelled: its grant for members' education on AI.",
-      "formula": "program_expenses"
+      "explainer": "CRI's one programme is its grant for members' education on AI. Only the part of the conferences' content that bears on an AI catastrophe is modelled (ai_catastrophe_relevant_share, 30% at the best guess), so the cost is that share of the programme spending and the result is per dollar of that work. The rest of the content has no branch of its own: it is a left-out gap, valued only through the generic unmodelled_benefits_adj.",
+      "formula": "program_expenses * ai_catastrophe_relevant_share"
     },
     {
       "id": "total_expenses",
@@ -1359,7 +1361,7 @@
     {
       "id": "ai_catastrophe_relevant_share",
       "domain": "share",
-      "section": "adjustments",
+      "section": "cost",
       "label": "AI work: share of the conferences' content that bears on an AI catastrophe",
       "format": "percent",
       "value": {
@@ -1375,7 +1377,7 @@
         "page": "Agenda, pp. 3-7; conference summary, p. 28",
         "quote": "Although experts downplayed any looming existential risk to humanity from AI, geopolitical competition for AI-related resources and the potential for job displacement across many sectors stood out as significant long term risk factors."
       },
-      "explainer": "Of the sessions at the two Aspen Institute AI conferences the grant paid for, the share that bears on a catastrophe. April 2024 (Bellagio, 22 members of Congress): AI 101, the geopolitics of AI and its security risks, AI in health care, deepfakes and elections, AI in education, health and climate, 'Building AI We Can Trust' (IBM), AI and jobs; about 2 of 7 relevant in part, and its report says 'experts downplayed any looming existential risk'. May 2025 (Málaga and Seville, about 20 members invited): geopolitics, global competition and export controls, jobs, global health, 'Software Singularity', cybersecurity, the race for compute and energy, military AI and the risk of an arms race, and a closing look at the next generation of AI systems; about 5.5 of 10 (House appendix agenda). About 30%, our judgment, 15% (the 2024 conference alone) to 50% (the 2025 one alone): which conference the 2024 grant paid for, or both, isn't stated. The rest (elections, jobs, health) is in unmodelled_benefits_adj."
+      "explainer": "Of the sessions at the two Aspen Institute AI conferences the grant paid for, the share that bears on a catastrophe. April 2024 (Bellagio, 22 members of Congress): AI 101, the geopolitics of AI and its security risks, AI in health care, deepfakes and elections, AI in education, health and climate, 'Building AI We Can Trust' (IBM), AI and jobs; about 2 of 7 relevant in part, and its report says 'experts downplayed any looming existential risk'. May 2025 (Málaga and Seville, about 20 members invited): geopolitics, global competition and export controls, jobs, global health, 'Software Singularity', cybersecurity, the race for compute and energy, military AI and the risk of an arms race, and a closing look at the next generation of AI systems; about 5.5 of 10 (House appendix agenda). About 30%, our judgment, 15% (the 2024 conference alone) to 50% (the 2025 one alone): which conference the 2024 grant paid for, or both, isn't stated. The rest (elections, jobs, health) is a left-out gap: the cost counts only this share of the programme spending (program_spend), and the rest is valued only by the generic unmodelled_benefits_adj."
     },
     {
       "id": "cri_grant_evidence_adj",
@@ -1401,10 +1403,10 @@
     {
       "id": "ai_evidence_adj",
       "section": "adjustments",
-      "label": "AI work: how far the typical project's effect applies (catastrophe-relevant part of the education)",
+      "label": "AI work: how far the typical project's effect applies (to the catastrophe-relevant part of the education)",
       "format": "multiple",
-      "explainer": "The conferences' uptake (cri_grant_evidence_adj) times the share of their content that bears on a catastrophe. Every dollar is valued at a typical small AI-risk project's cut in the risk (the shared figure) times this.",
-      "formula": "cri_grant_evidence_adj * ai_catastrophe_relevant_share"
+      "explainer": "The conferences' uptake (cri_grant_evidence_adj). Every dollar of the modelled work (the catastrophe-relevant part of the conferences, which is all the cost counts: see program_spend) is valued at a typical small AI-risk project's cut in the risk (the shared figure) times this.",
+      "formula": "cri_grant_evidence_adj"
     },
     {
       "id": "bio_evidence_adj",

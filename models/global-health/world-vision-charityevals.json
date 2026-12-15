@@ -124,12 +124,20 @@
       "explainer": "World Vision US's management ($58.7M) and fundraising ($143.0M) spread over its programmes in proportion to their cost: about 1.17. The field offices' own overheads are inside the grants and so inside program_spend."
     },
     {
+      "id": "faith_uncredited_spend",
+      "section": "cost",
+      "label": "Faith and church programmes, fiscal 2025",
+      "format": "usd",
+      "formula": "dev_spend * faith_share",
+      "explainer": "Spiritual nurture of children and work with churches, carved out of development spending and given no value on the site's scale (faith_share). Left out of the cost (a gap): about 2.4% of programme spending."
+    },
+    {
       "id": "cost_total",
       "section": "cost",
       "label": "Cost of the modelled programmes, including overhead",
       "format": "usd",
-      "formula": "program_spend * overhead_ratio",
-      "explainer": "The spending above plus its share of management and fundraising."
+      "formula": "(program_spend - faith_uncredited_spend) * overhead_ratio",
+      "explainer": "The spending above less the faith and church programmes (faith_uncredited_spend, a gap), plus its share of management and fundraising."
     },
     {
       "id": "relief_share",
@@ -1904,5 +1912,14 @@
       "row": "dalys_per_dollar",
       "unit": "daly"
     }
-  }
+  },
+  "gaps": [
+    {
+      "what": "Faith and church programmes (spiritual nurture of children, work with churches), valued at zero",
+      "handling": "left-out",
+      "share": 0.024,
+      "of": "spending",
+      "note": "faith_share, 6% (2% to 12%) of development spending: about $29.7M of the $1,222M programme spending (international $987.7M + awareness $3.4M less donated goods, plus the domestic model's $231M). Left out of the cost; every other branch is credited. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
+    }
+  ]
 }

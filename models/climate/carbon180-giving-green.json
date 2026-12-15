@@ -11,8 +11,8 @@
   "owner": "giving-green",
   "mobilised": true,
   "covers": {
-    "share": 0.6,
-    "note": "Giving Green counts the policy (50%) and government-affairs (10%) shares of Carbon180's 2019–21 budgets (Summary sheet): 60%."
+    "share": 0.35,
+    "note": "Our estimate (range 0.25 to 0.4). Giving Green divides the policy (50%) and government-affairs (10%) shares of Carbon180's 2019–21 budgets (Summary sheet, 60%, $4.37M) by the effects of only three provisions: the 45Q extension, the 45Q payout and direct air capture hubs. Carbon180's soil and land-based removal, low-carbon concrete procurement and RD&D policy work is credited zero (https://www.givinggreen.earth/research/carbon180-top-climate-nonprofit-spotlight, Carbon180 2020 annual report). Carbon180 does not publish the split of its policy time, so the credited share of that 60% (about 0.58) is our estimate: 0.6 × 0.58 = 0.35."
   },
   "summary": "US policy advocacy for carbon removal. A re-implementation of Giving Green's 2021 estimate of what Carbon180's federal policy work from 2019 to 2021 (the 45Q carbon capture tax credit and direct air capture hubs) cost per tonne of CO₂ removed or kept out of the air.",
   "source": {
@@ -104,7 +104,7 @@
       },
       {
         "op": "× {tco2e_per_donor_dollar * cost_per_tonne|%}",
-        "text": "counted, for the next dollar, the charity's share of what others carry out and the wait"
+        "text": "counted, for the next dollar, the charity's share of what others carry out, the wait, and per dollar of the policy money that goes to the credited provisions"
       },
       {
         "total": "1000 * tco2e_per_donor_dollar",
@@ -338,6 +338,21 @@
       "explainer": "Carbon180's own figure (facts: next_dollar.carbon180, docs/normalization.md 2.10): room × use × run = {{row:marginal_vs_past_average}}, the same figure charityevals' own model of the charity reads. Giving Green's cost per tonne divides past or planned spending by what that spending won, so the next dollar is judged against it. 1 in `published`: Giving Green's figure is that average itself."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "per_dollar",
+      "label": "Share of the policy and government-affairs money spent on the work Giving Green credits",
+      "format": "percent",
+      "value": {
+        "low": 0.42,
+        "best": 0.58,
+        "high": 0.67
+      },
+      "kind": "judgment",
+      "explainer": "Ours, not the source's. Giving Green divides all of Carbon180's policy and government-affairs money by the effects of the 45Q extension, the 45Q payout and direct air capture hubs. Carbon180 also works on soil and land-based removal, low-carbon concrete procurement and RD&D policy, which have no effect estimate; the split of its policy time is not published, so about 58% (42% to 67%) credited work is our judgment. The result is per dollar of the credited work, and the charity's page counts the rest (covers) separately. The evaluator view keeps Giving Green's per-dollar figure (1).",
+      "published": 1
+    },
+    {
       "id": "mobiliser_share",
       "section": "per_dollar",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -385,8 +400,8 @@
       "label": "Tonnes of CO₂e averted per dollar",
       "format": "number",
       "unit": "t CO₂e per $",
-      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided * years_counted_scale) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the share of the past average you set (row above). Times the years counted over Giving Green's window (above)."
+      "formula": "(1 / cost_per_tonne * marginal_vs_past_average * (1 + $discount_rate) ^ -years_until_avoided * years_counted_scale) * mobiliser_share / modelled_work_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share), over the share of the policy money spent on the work Giving Green credits (modelled_work_share).\n\nOne over Giving Green's cost per tonne, discounted for the wait until the tonnes are avoided, like every future benefit on the site. How much air pollution these tonnes cut is the rows below. A marginal dollar is counted at the share of the past average you set (row above). Times the years counted over Giving Green's window (above)."
     },
     {
       "id": "fuel_share",

@@ -17,7 +17,7 @@ The EU agreed its new pharmaceutical law in December 2025. Next to a voucher for
 - **Cost:** ARMoR's average yearly spending from September 2023 to December 2025, in 2025 prices: {{row:spent_share_of_receipts}} of the funds it received to March 2025 ({{range:spent_share_of_receipts}}), then {{row:monthly_spend_2025}} a month ({{range:monthly_spend_2025}}), between ARMoR's own figures for a month of full operations in late 2024 and late 2025.
 - **Wins counted:**
   - the EU subscription framework, the only change won in the period;
-  - its national advocacy won no scheme by the end of 2025, and no decision its paid research changed is published, so both count as cost only.
+  - its national advocacy won no scheme by the end of 2025, and no decision its paid research changed is published, so both count nothing, and their money (about 40% of spending, our estimate, 30% to 50%: ARMoR publishes no split) is left out of the cost.
 - **What the framework does:**
   - a {{row:eu_p_used}} chance that member states fund a joint subscription in the years counted ({{range:eu_p_used}}). The framework is voluntary and unfunded, and the EU's earlier joint revenue guarantee stalled;
   - if they do, EUR {{row:eu_subscription_eur_per_year}} a year (EUR {{range:eu_subscription_eur_per_year}});

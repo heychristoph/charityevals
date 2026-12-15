@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "alliance-for-reducing-microbial-resistance",
   "owner": "charityevals",
-  "summary": "ARMoR (the Alliance for Reducing Microbial Resistance) argues in Europe for paying drug makers for new antibiotics through subscriptions, so that new drugs get developed although they are kept in reserve. We count its spending from its launch in September 2023 to December 2025 against what it won: a voluntary framework for member states' joint subscriptions in the EU pharmaceutical package agreed in December 2025, which it had made its key ask, at a {{row:attribution_share_shared}} share of the campaigners' credit. If member states fund it, the extra antibiotics avert deaths from drug-resistant infections, mostly of older people, less what the payments cost those who pay. At the defaults it comes to about {{result}} years of healthy life per $1,000; the result is mostly uncertainty: whether member states ever fund the framework, how many drugs a reward brings and ARMoR's share of the credit are all judgments. Every branch is discounted for missing data, and its national advocacy and paid research won no change in the period, so they count as cost only.",
+  "summary": "ARMoR (the Alliance for Reducing Microbial Resistance) argues in Europe for paying drug makers for new antibiotics through subscriptions, so that new drugs get developed although they are kept in reserve. We count its spending from its launch in September 2023 to December 2025 against what it won: a voluntary framework for member states' joint subscriptions in the EU pharmaceutical package agreed in December 2025, which it had made its key ask, at a {{row:attribution_share_shared}} share of the campaigners' credit. If member states fund it, the extra antibiotics avert deaths from drug-resistant infections, mostly of older people, less what the payments cost those who pay. At the defaults it comes to about {{result}} years of healthy life per $1,000; the result is mostly uncertainty: whether member states ever fund the framework, how many drugs a reward brings and ARMoR's share of the credit are all judgments. Every branch is discounted for missing data, and its national advocacy and paid research won no change in the period, so they are left out of the cost, about 40% of its spending by our estimate (it publishes no split).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: ARMoR",
@@ -213,8 +213,22 @@
       "section": "cost",
       "label": "Spending on the work modelled, September 2023 to December 2025 (average a year, US$)",
       "format": "usd",
-      "explainer": "All of ARMoR's work over the period: its EU advocacy for pull incentives, its country briefs and national advocacy (Norway, Sweden, Denmark, Germany), its G7 work, and the research it did for paying clients (World Bank, Novo Nordisk Foundation, GARDP, SECURE, UICC). Only the EU advocacy won a change in the period; the rest counts as cost only (reach below).",
-      "formula": "total_expenses"
+      "explainer": "All of ARMoR's work over the period: its EU advocacy for pull incentives, its country briefs and national advocacy (Norway, Sweden, Denmark, Germany), its G7 work, and the research it did for paying clients (World Bank, Novo Nordisk Foundation, GARDP, SECURE, UICC). Only the EU advocacy won a change in the period; the rest has no win to count, so its share of the spending is left out of the cost (modelled_work_share) and is a gap of its own.",
+      "formula": "total_expenses * modelled_work_share"
+    },
+    {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of ARMoR's spending on the EU work (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.6,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "ARMoR publishes no split of its spending (financials page, forum post). The national advocacy (Norway, Sweden, Denmark, Germany) and the research it did for paying clients and the G7 work won no change by the end of 2025 (nat_units_affected_per_year and res_units_affected_per_year are 0), so they have no effect to count and their money is left out of the cost. Our judgment, 60% on the EU work (50% to 70%), 40% on the rest (30% to 50%)."
     },
     {
       "id": "overhead_ratio",
@@ -1001,6 +1015,15 @@
       "format": "small",
       "formula": "uov_per_dollar * donor_cost_share * marginal_vs_past_average",
       "unit": "Units of value / $"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "National advocacy (Norway, Sweden, Denmark, Germany), commissioned research and G7 work: no change won in the period, valued at 0",
+      "handling": "left-out",
+      "share": 0.4,
+      "of": "spending",
+      "note": "Our estimate, 30% to 50%: ARMoR publishes no split of its spending. The cost counts only the EU work (modelled_work_share) and the result is per dollar of that work."
     }
   ],
   "output": {

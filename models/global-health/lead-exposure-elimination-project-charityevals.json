@@ -276,12 +276,26 @@
    "explainer": "A past average's cost and wins come from the same years (templates.md Convention 11): the period's spending averaged per year over the latest return's total."
   },
   {
+   "id": "paint_work_share",
+   "domain": "share",
+   "section": "cost",
+   "label": "Share of spending on lead paint work (our estimate)",
+   "format": "percent",
+   "value": {
+    "low": 0.88,
+    "best": 0.92,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "explainer": "LEEP's work on lead in spices and turmeric, eyeliner and plastic foodware was studies and pilots by the end of 2025 with no win yet (other_sources_units_affected_per_year is 0). Its 2025 review gives no split: about $2M of the year's $4.9M was direct programme activities including scoping and delivery of these emerging programmes, and only a quarter of 2025's spending counts here (the rest is lagged), so about 8% of the spending counted (5-12%) goes to non-paint sources, left out of the cost (a gap)."
+  },
+  {
    "id": "cost_total",
    "section": "cost",
    "label": "Cost of an average year of LEEP's work, including overhead (US$, 2025 prices)",
    "format": "usd",
-   "formula": "program_spend * overhead_ratio * average_spend_vs_year",
-   "explainer": "What LEEP spent in an average year of the period whose wins are counted."
+   "formula": "program_spend * paint_work_share * overhead_ratio * average_spend_vs_year",
+   "explainer": "What LEEP spent on lead paint in an average year of the period whose wins are counted, less the non-paint research and pilots (paint_work_share, a gap)."
   },
   {
    "id": "births_mdg",
@@ -1345,5 +1359,14 @@
    "row": "uov_per_dollar",
    "unit": "uov"
   }
- }
+ },
+ "gaps": [
+  {
+   "what": "Research and pilots on non-paint lead sources (spices and turmeric, eyeliner and kohl, plastic foodware): no win yet, valued at zero",
+   "handling": "left-out",
+   "share": 0.08,
+   "of": "spending",
+   "note": "Our estimate, 5-12% of the spending counted; no split is published (LEEP, 2025 in Review). Left out of the cost (paint_work_share). Leaving it out lowers the charity's figure only where it does more good per dollar than the paint work."
+  }
+ ]
 }

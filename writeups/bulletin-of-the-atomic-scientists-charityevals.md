@@ -1,6 +1,6 @@
 ### Summary
 
-The Bulletin of the Atomic Scientists is a Chicago non-profit that publishes expert journalism on nuclear weapons, climate change, biological threats and AI, and sets the Doomsday Clock each January. Our model of all its work in the year to June 2025 comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is and on an estimate of what a typical dollar of such work does to the risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
+The Bulletin of the Atomic Scientists is a Chicago non-profit that publishes expert journalism on nuclear weapons, climate change, biological threats and AI, and sets the Doomsday Clock each January. Our model of its work in the year to June 2025, except the 15% of coverage that bears on none of the four risks (civil nuclear power, other technology and politics, health politics, Arts + Science; left out of the cost and the value), comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is and on an estimate of what a typical dollar of such work does to the risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
 
 ### What the charity does
 

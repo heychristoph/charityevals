@@ -68,8 +68,8 @@
       "kind": "ours"
     }
   ],
-  "story": {"sentence":"$1,000 helps win **cage-free and other farm-animal commitments**, sparing hens, fish and pigs **{1000 * ced_per_donor_dollar} days of a chicken's suffering**.","questions":{"hens_affected_yearly_by_cage_free_policies_asf_was":"How many hens a year do the cage-free policies it helped win cover?","asf_s_responsibility_for_changes":"How much of the credit for those changes belongs to the Foundation?","proportional_improvement_in_welfare_due_to_other_p":"How much better is life for animals under its other policies?"},"steps":[{"total":"1000|$","text":"given to Albert Schweitzer Foundation"},{"op":"× {(ced_chicken + ced_fish + ced_pig + ced_cattle)}","text":"days of a chicken's suffering spared per dollar, across hens, fish and pigs"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)","text":"days of suffering spared, counting all the good done"},{"op":"× {ced_per_donor_dollar / (ced_chicken + ced_fish + ced_pig + ced_cattle)|%}","text":"is credited to the Foundation"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
-  "covers": {"share": 1, "note": "ACE's 2016 model covers all of the foundation's programmes (corporate, lobbying, legal, consumer outreach and others), so it covers the whole of the corporate, policy and legal line; the difference is the period (2016 projection vs the 2025 report)."},
+  "story": {"sentence":"$1,000 helps win **cage-free and other farm-animal commitments**, sparing hens, fish and pigs **{1000 * ced_per_donor_dollar} days of a chicken's suffering**.","questions":{"hens_affected_yearly_by_cage_free_policies_asf_was":"How many hens a year do the cage-free policies it helped win cover?","asf_s_responsibility_for_changes":"How much of the credit for those changes belongs to the Foundation?","proportional_improvement_in_welfare_due_to_other_p":"How much better is life for animals under its other policies?"},"steps":[{"total":"1000|$","text":"given to Albert Schweitzer Foundation"},{"op":"× {(ced_chicken + ced_fish + ced_pig + ced_cattle)}","text":"days of a chicken's suffering spared per dollar, across hens, fish and pigs"},{"total":"1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)","text":"days of suffering spared, counting all the good done"},{"op":"× {mobiliser_share|%}","text":"is credited to the Foundation"},{"op":"÷ {modelled_work_share|%}","text":"of its budget goes to the work counted here, so this is per dollar of that work"},{"total":"1000 * ced_per_donor_dollar","text":"days of a chicken's suffering spared"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of chicken suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "covers": {"share": 0.75, "note": "ACE's 2016 model credits consumer outreach, corporate outreach and media only; scientific work, lobbying and networking, international expansion and legal work (EUR 264k of its EUR 899k budget, 29%) have no effect estimate and count as zero. In the 2025 impact report the campaigns line is companies EUR 2,241,773 + policy EUR 307,554 + law EUR 435,949 (https://albert-schweitzer-stiftung.de/track/uploads/ass_wirkungsbericht_srs_2025.pdf), and only the companies work is credited: 0.75 of the line."},
   "rows": [
     {
       "id": "consumer_outreach_proportion_of_programs",
@@ -1165,6 +1165,21 @@
       "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of the budget spent on the work the model credits",
+      "format": "percent",
+      "value": 0.71,
+      "kind": "observed",
+      "source": {
+        "title": "Guesstimate model 7338 (programme costs, rows total_budget and the three credited programmes)",
+        "url": "https://www.getguesstimate.com/models/7338"
+      },
+      "explainer": "Ours, not the source's. ACE's model divides by the whole 2016 budget (EUR 899k) but credits only consumer outreach (EUR 349k), corporate outreach (EUR 248k) and media (EUR 38k): EUR 635k, 71%. Scientific and evaluative work, lobbying and networking, international expansion and legal work have no effect estimate. The result is per dollar of the work that is credited, and the charity's page counts the rest (covers) separately. The evaluator view keeps ACE's per-dollar figure (1).",
+      "published": 1
+    },
+    {
       "id": "mobiliser_share",
       "section": "species",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1252,8 +1267,8 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_fish + ced_pig + ced_cattle + ced_from_uov) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+      "formula": "(ced_chicken + ced_fish + ced_pig + ced_cattle + ced_from_uov) * mobiliser_share / modelled_work_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share), over the share of the budget spent on the work the model credits (modelled_work_share): per dollar of that work.\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],
   "output": {

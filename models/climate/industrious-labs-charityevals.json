@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "industrious-labs",
   "owner": "charityevals",
-  "summary": "Industrious Labs (Cincinnati) campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. This model counts the four rules it helped win in 2023-2024 (South Coast AQMD's Rules 1146.2 for water heaters, boilers and pool heaters and 1153.1 for commercial ovens, and EPA's 2024 steel-mill and coke-oven air-toxics rules), with its lost steel and aluminium campaigns at zero, against its spending in those years (about $3.7 million a year, from Tides Foundation's grants to it; its own accounts aren't public). At the defaults the deaths and illness the rules' cleaner air avoids in the Los Angeles basin outweigh their compliance costs (the regulators' own figures) many times over, and with their tonnes the rules come to about {{result}} years of healthy life per $1,000, about seven tenths of it the health gain net of the costs: the heat-pump rule's health benefits are about 16 times its costs, and the oven rule's about three times its higher electricity bills. The result stays positive across the discount rate's and the per-unit energy use's ranges, and would turn negative only if the heat pumps cost about 13 times the quotes. Every branch is discounted for missing data: nothing is measured for its work.",
+  "summary": "Industrious Labs (Cincinnati) campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. This model counts the four rules it helped win in 2023-2024 (South Coast AQMD's Rules 1146.2 for water heaters, boilers and pool heaters and 1153.1 for commercial ovens, and EPA's 2024 steel-mill and coke-oven air-toxics rules), with its aluminium, cement and landfill campaigns, which have no win to count (about 35% of its spending, our estimate: no budget split is published), left out of the cost, against the rest of its spending in those years (its whole spending is about $3.7 million a year, from Tides Foundation's grants to it; its own accounts aren't public). At the defaults the deaths and illness the rules' cleaner air avoids in the Los Angeles basin outweigh their compliance costs (the regulators' own figures) many times over, and with their tonnes the rules come to about {{result}} years of healthy life per $1,000, about seven tenths of it the health gain net of the costs: the heat-pump rule's health benefits are about 16 times its costs, and the oven rule's about three times its higher electricity bills. The result stays positive across the discount rate's and the per-unit energy use's ranges, and would turn negative only if the heat pumps cost about 13 times the quotes. Every branch is discounted for missing data: nothing is measured for its work.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Industrious Labs",
@@ -194,12 +194,26 @@
       "explainer": "No accounts split the company's spending between programmes and overhead, so the whole is the cost: every dollar is counted, nothing is left out as overhead."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of Industrious Labs' spending on the work whose wins are modelled (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.65,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "No budget split is published (Climate Strategies Lab LLC has no public accounts). The four won rules stand for the steel and industrial-heat campaigns and the field-building, analytics and communications that serve them. The aluminium, cement and landfill campaigns, and their support, have no win counted here: they are the left-out gap (35% of spending). Our estimate, 65% (50% to 80%)."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled programmes, 2024",
+      "label": "Spending on the modelled work, 2024",
       "format": "usd",
-      "formula": "program_expenses",
-      "explainer": "All of Industrious Labs' work: the four won rules below, and the lost campaigns at zero, are set against all of it."
+      "formula": "program_expenses * modelled_work_share",
+      "explainer": "The part of Industrious Labs' spending behind the four won rules below (modelled_work_share): the steel and industrial-heat campaigns and the work that serves them. The aluminium, cement and landfill campaigns, with no win counted, are left out of the cost and are a gap of their own."
     },
     {
       "id": "overhead_ratio",
@@ -473,7 +487,7 @@
       "format": "number",
       "formula": "(s46_downstream + s53_downstream) / period_years",
       "unit": "t CO₂e / year",
-      "explainer": "The period's won rules with tonnes, each its tonnes a year × the advocacy share × its discounted years, spread over the period's two years. The campaigns lost or still open in 2023-2024 count at zero against the same spending: DOE's 2024 clean-steel and aluminium awards (SSAB withdrew, DOE dismantled the programme in May 2025, Cleveland-Cliffs moved its Middletown award to coal in 2026), U.S. Steel's Gary blast-furnace reline (2025), Cleveland-Cliffs' Burns Harbor reline (put off three times, not decided), the Colorado and California landfill-methane rules (not adopted in the period), Century Aluminum's planned smelter (its power and award unsettled), and research and community training."
+      "explainer": "The period's won rules with tonnes, each its tonnes a year × the advocacy share × its discounted years, spread over the period's two years. The campaigns lost or still open in 2023-2024 count nothing here, and the share of the spending on the aluminium, cement and landfill ones is left out of the cost (modelled_work_share; the left-out gap): DOE's 2024 clean-steel and aluminium awards (SSAB withdrew, DOE dismantled the programme in May 2025, Cleveland-Cliffs moved its Middletown award to coal in 2026), U.S. Steel's Gary blast-furnace reline (2025), Cleveland-Cliffs' Burns Harbor reline (put off three times, not decided), the Colorado and California landfill-methane rules (not adopted in the period), Century Aluminum's planned smelter (its power and award unsettled), and research and community training."
     },
     {
       "id": "evidence_adj",
@@ -1062,6 +1076,15 @@
       "format": "small",
       "formula": "tco2e_per_dollar * donor_cost_share * marginal_vs_past_average",
       "unit": "Tonnes of CO₂e averted / $"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Aluminium, cement and landfill campaigns and their field-building, analytics and communications: no win counted (lost or open campaigns valued at 0)",
+      "handling": "left-out",
+      "share": 0.35,
+      "of": "spending",
+      "note": "Our estimate: no budget split is published. Giving Green lists steel, aluminium, waste, industrial heat, cement, communications, Arc and analytics; the support for the credited steel and heat campaigns stays in the cost. The cost counts the other 65% (modelled_work_share, 50% to 80%) and the result is per dollar of that work."
     }
   ],
   "output": {

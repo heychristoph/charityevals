@@ -34,7 +34,7 @@ Each programme's work becomes one or more of nine branches (the mangrove project
 - **Great Plains grasslands:** ranchers in WWF-US's grazing network commit not to plough for ten years (1.3 million acres over five years), and the year's 10,000 acres of restored grassland take up carbon.
 - **Companies' forests:** Forests Forward covers 10 million acres of forest that companies own, manage or buy from.
 - **Clean energy:** WWF-US co-founded the alliance of US corporate clean-energy buyers, whose members contracted 21.7 GW in 2024. WWF-US's share of that market today is small.
-- **Schools' food waste:** 600 schools in Food Waste Warriors cut cafeteria waste by 14.5%. The rest of public education has no measured effect and is a wide signed share.
+- **Schools' food waste:** 600 schools in Food Waste Warriors cut cafeteria waste by 14.5%. The rest of public education (about 12% of programme spending, our estimate) has no measured effect: its money is left out of the cost, and it is a wide signed share of this branch.
 
 ### How the model works
 
