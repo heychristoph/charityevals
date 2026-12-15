@@ -1,6 +1,6 @@
 # Audit: giving-what-we-can-charityevals, round 8
 Result: 6.833 years of healthy life per 1,000 dollars (range 0.01856 – 2076, as the page shows it). Verdict: pass.
-Model-sha: 1265761e8adca27c85cd2a4bea284a5e8fcb60c9b0922323a5af70bc43a03545
+Model-sha: 22550698e52009ac614c4465f75f58ff7f1a07a1f8dbf22863a4840003bead1e
 Rules: 0.7.1
 Scope: A scoped verification (round 8) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 8.617 → 6.833. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r7): pass.
@@ -15,3 +15,5 @@ No open high or medium.
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline 6.837 → 6.825 (−0.17%), 9 rows changed, against the tree before the rule.
 
 Re-stamped (15 Dec 2026), rule lead-figure-refs: Every #owner:charity reference reads the charity's lead evaluator (INV-29); evaluators' own models keep their own figures. Mechanical: headline 6.872 → 6.868 (−0.057%), 9 rows changed, against the tree before the rule.
+
+Re-stamped (15 Dec 2026): Text: The Humane League named at the figure its page leads with (rule lead-figure-refs). Mechanical: headline unchanged, against 911a6c10.

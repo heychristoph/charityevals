@@ -1,7 +1,7 @@
 # Audit: high-impact-professionals-charityevals, round 6 (scoped verification of the merge of rules no-staff-alumni/talent-to-labs with reform-speedup)
 Result: 2.851 years of healthy life per 1,000 dollars (range 0.594 to 13.19; round 5 receipt basis 2.898; audit-model.ts prints 2.851).
 Verdict: pass (0 high, 0 medium)
-Model-sha: 7a445afe32cc3dcd4a435e59509a761d50cd01435346f0778714e56cb42f0d48
+Model-sha: cfccd7873f637d2276eba3e2ee97ee396dc55565d76e188fa8f14ddd7f6a7dae
 Rules: 0.17.0
 Scope: the text only (summary, story, gaps, routes, write-up); values, formulas and ranges are the mechanical sum of both sides' verified changes. The builder's one text fix (write-up mobiliser "about thirtyfold" to "about thirty-fivefold") is checked.
 
@@ -16,3 +16,5 @@ Checks:
 - Preflight: passes (no blocking problem); the distributions-out-of-date line is low (run `npx tsx scripts/summaries.ts`).
 
 Re-stamped (15 Dec 2026), rule lead-figure-refs: Every #owner:charity reference reads the charity's lead evaluator (INV-29); evaluators' own models keep their own figures. Mechanical: headline 2.852 → 2.85 (−0.076%), 10 rows changed, against the tree before the rule.
+
+Re-stamped (15 Dec 2026): Text: The Humane League named at the figure its page leads with (rule lead-figure-refs). Mechanical: headline unchanged, against 911a6c10.
