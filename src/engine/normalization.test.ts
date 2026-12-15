@@ -643,7 +643,7 @@ describe("INV-11: evaluator-internal exchange rates", () => {
 // INV-29 on the real library: a probe of one of our own models reading a non-lead evaluator's figure is
 // flagged; the model of that evaluator itself, reading its own figure, is not.
 describe("INV-29: a charity's figure is read at its lead evaluator", () => {
-  const fk = raws.find((m) => m.id === "farmkind-charityevals") as { rows: { id: string; formula?: string }[] } & Record<string, unknown>;
+  const fk = raws.find((m) => m.id === "farmkind-charityevals") as unknown as { rows: { id: string; formula?: string }[] } & Record<string, unknown>;
   const probe = JSON.parse(JSON.stringify({ ...fk, id: "farmkind-inv29-probe" }));
   const row = probe.rows.find((r: { id: string }) => r.id === "value_destinations");
   row.formula = row.formula.replace("#charityevals:the-humane-league", "#ace:the-humane-league");
