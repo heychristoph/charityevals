@@ -1,6 +1,6 @@
 ### Summary
 
-Industrious Labs campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. Our model counts the rules it helped win in 2023 and 2024, against what it spent in those years. It comes to **{{result}} years of healthy life per 1,000 dollars**. The deaths and illness the rules' cleaner air avoids outweigh their compliance costs many times over, and their tonnes add about three tenths of the result.
+Industrious Labs campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. Our model counts the rules it helped win in 2023 and 2024, against the part of what it spent in those years that stands behind them (about 65%, our estimate: no budget split is published). The aluminium, cement and landfill campaigns and their support, with no win counted, are left out of the cost. It comes to **{{result}} years of healthy life per 1,000 dollars**. The deaths and illness the rules' cleaner air avoids outweigh their compliance costs many times over, and their tonnes add about three tenths of the result.
 
 ### What the charity does
 
@@ -22,7 +22,7 @@ A won rule cuts emissions or air pollution once it takes effect. The model count
 - **EPA's 2024 rule for integrated steel mills.** It removes 473 tons a year of fine particles. EPA's two benefit cases imply about 16 to 35 early deaths a year avoided. A 2025 exemption delayed it.
 - **EPA's 2024 coke-oven rules.** These are mostly fenceline monitoring, and EPA quantified no benefit. They were exempted in 2025 and restored that October.
 
-The campaigns that lost or stayed open in the period count at zero against the same spending. These are DOE's clean-steel and aluminium awards (mostly withdrawn), U.S. Steel's Gary blast-furnace reline, Cleveland-Cliffs' delayed Burns Harbor reline, and the landfill rules.
+The campaigns that lost or stayed open in the period count nothing, and the share of the spending on the aluminium, cement and landfill ones is left out of the cost (35% of spending, our estimate). These are DOE's clean-steel and aluminium awards (mostly withdrawn), U.S. Steel's Gary blast-furnace reline, Cleveland-Cliffs' delayed Burns Harbor reline, and the landfill rules.
 
 ### How the model works
 

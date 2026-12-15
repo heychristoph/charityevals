@@ -68,8 +68,8 @@
       "kind": "ours"
     }
   ],
-  "story": {"sentence":"$1,000 pays for outreach that spares **{1000 * total_animals_spared_per_dollar * donor_cost_share * mobiliser_share} farm animals** from being raised and killed for food.","questions":{"meal_mix_vs_reference":"How much do animals suffer for a typical meal in Germany?"},"steps":[{"total":"1000|$","text":"given to Vegetarierbund Deutschland (ProVeg)"},{"op":"× {total_animals_spared_per_dollar * donor_cost_share * mobiliser_share}","text":"animals spared per dollar, once its share of the credit is counted"},{"total":"1000 * total_animals_spared_per_dollar * donor_cost_share * mobiliser_share","text":"farm animals spared"},{"op":"× {ced_per_donor_dollar / (total_animals_spared_per_dollar * donor_cost_share * mobiliser_share)}","text":"days of chicken-sized suffering spared for each"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, counted as chicken days"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"chicken days weigh as much as a year of healthy life, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
-  "covers": {"share": 1, "note": "The line is ProVeg e.V.'s whole charitable sphere in Germany (https://proveg.org/de/download/2/documents/171002/proveg_bilanz-2024.pdf, 2024 accounts) and ACE's model lists its programmes there (events, local groups, corporate and institutional outreach, labelling, media), so it covers the line's work, though for an earlier period (2016)."},
+  "story": {"sentence":"$1,000 pays for outreach that spares **{1000 * total_animals_spared_per_dollar * donor_cost_share * mobiliser_share} farm animals** from being raised and killed for food.","questions":{"meal_mix_vs_reference":"How much do animals suffer for a typical meal in Germany?"},"steps":[{"total":"1000|$","text":"given to Vegetarierbund Deutschland (ProVeg)"},{"op":"× {total_animals_spared_per_dollar * donor_cost_share * mobiliser_share}","text":"animals spared per dollar, once its share of the credit is counted"},{"total":"1000 * total_animals_spared_per_dollar * donor_cost_share * mobiliser_share","text":"farm animals spared"},{"op":"× {ced_per_donor_dollar / (total_animals_spared_per_dollar * donor_cost_share * mobiliser_share)}","text":"days of chicken-sized suffering spared for each, per dollar of the budget that goes to credited work"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, counted as chicken days"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"chicken days weigh as much as a year of healthy life, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "covers": {"share": 0.74, "note": "ACE's 2016 model has events, institutional outreach, corporate outreach and labelling and social media with effect estimates; media (about $222k) and lobbying and legal work ($231k) have none and count as zero, about 26% of its budget. The line is ProVeg e.V.'s whole charitable sphere in Germany (https://proveg.org/de/download/2/documents/171002/proveg_bilanz-2024.pdf, 2024 accounts); the model's period is 2016."},
   "rows": [
     {
       "id": "events_and_community_building_proportion_of_progra",
@@ -936,6 +936,21 @@
       "explainer": "Ambitious Impact's 2024 cattle weight (the one the shared meal and dairy figures are stored at) taken out and our cattle welfare range relative to a chicken (welfare_ranges.cattle_vs_chicken) put in. The standard species step (docs/normalization.md 2.4)."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of the budget spent on the work the model credits",
+      "format": "percent",
+      "value": 0.74,
+      "kind": "observed",
+      "source": {
+        "title": "ACE's 2016 model of ProVeg Deutschland (rows total_budget and the programme costs)",
+        "url": "https://animalcharityevaluators.org/charity-review/proveg-international/2016-nov/"
+      },
+      "explainer": "Ours, not the source's. ACE's model divides by the whole 2016 budget (about 1,634k: lobbying and legal 231k, media 222k, institutional 289k, corporate and labelling 429k, events 463k) but credits only events, institutional outreach, corporate outreach and labelling and social media: about 74% (0.72 by the five costs, 0.75 with the social media weight). Media and lobbying and legal work have a cost row and no effect estimate. The result is per dollar of the work that is credited, and the charity's page counts the rest (covers) separately. The evaluator view keeps ACE's per-dollar figure (1).",
+      "published": 1
+    },
+    {
       "id": "mobiliser_share",
       "section": "species",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -948,8 +963,8 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_fish + ced_pig + ced_cattle) * mobiliser_share",
-      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+      "formula": "(ced_chicken + ced_fish + ced_pig + ced_cattle) * mobiliser_share / modelled_work_share",
+      "explainer": "Times the charity's share of the good that others carry out (mobiliser_share), over the share of the budget spent on the work the model credits (modelled_work_share): per dollar of that work.\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],
   "output": {

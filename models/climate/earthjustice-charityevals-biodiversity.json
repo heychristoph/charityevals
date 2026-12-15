@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "earthjustice",
   "owner": "charityevals",
-  "summary": "Earthjustice's species, public-lands and oceans work (our judgment: 30% of its programme spending, $41.2M in the year to June 2025). The one win of fiscal 2022-2025 we can put on the site's scale is the Tongass National Forest's roadless protection, restored in January 2023 on 9.37 million acres after tribes and groups represented by Earthjustice sued, counted for the forest carbon logging would have released, for what the old growth does for people while intact (its pollination, and its share of the risk that ecosystems break down) and for the species its hectares hold, for their own sake at a value the reader sets (nearly nine tenths of the result at the default); the species wins (gray wolves relisted, other Endangered Species Act protections, a marine monument kept closed to fishing) count nothing: whether more wild animals alive is a gain is unknown, and no published measure gives the wins' share of any species' extinction risk, so the value of a species has nothing to multiply. At the defaults it comes to about {{result}} years of healthy life per $1,000 because the Forest Service expected the 2020 exemption to change overall logging little, so the restored protection spares only about a hundred hectares a year of 3.8 million, much of that timber is cut elsewhere instead, and the protection is again under threat. The biggest uncertainties are how much logging the 2020 exemption would have brought, the years counted and the discount rate; the branch is discounted for missing data.",
+  "summary": "Earthjustice's species, public-lands and oceans work (our judgment: 30% of its programme spending, $41.2M in the year to June 2025; about half of it, our estimate, is the work whose wins are modelled and is all the cost counts). The one win of fiscal 2022-2025 we can put on the site's scale is the Tongass National Forest's roadless protection, restored in January 2023 on 9.37 million acres after tribes and groups represented by Earthjustice sued, counted for the forest carbon logging would have released, for what the old growth does for people while intact (its pollination, and its share of the risk that ecosystems break down) and for the species its hectares hold, for their own sake at a value the reader sets (nearly nine tenths of the result at the default); the species wins (gray wolves relisted, other Endangered Species Act protections, a marine monument kept closed to fishing) count nothing, and their share of the spending is left out of the cost (a gap of 15% of Earthjustice's spending): whether more wild animals alive is a gain is unknown, and no published measure gives the wins' share of any species' extinction risk, so the value of a species has nothing to multiply. At the defaults it comes to about {{result}} years of healthy life per $1,000 because the Forest Service expected the 2020 exemption to change overall logging little, so the restored protection spares only about a hundred hectares a year of 3.8 million, much of that timber is cut elsewhere instead, and the protection is again under threat. The biggest uncertainties are how much logging the 2020 exemption would have brought, the years counted and the discount rate; the branch is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Earthjustice (biodiversity)",
@@ -183,12 +183,26 @@
       "explainer": "Our judgment, shared by Earthjustice's three models (facts: earthjustice.biodiversity_share, {{row:area_share}}, 20% to 40%): the accounts split programmes only into litigation and public information; this focus area is the species, public-lands, forest and ocean work."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the biodiversity work that is modelled (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.33,
+        "best": 0.5,
+        "high": 0.67
+      },
+      "kind": "judgment",
+      "explainer": "The one win modelled is the Tongass roadless protection (with the other biodiversity wins in other_wins_share: lease sales, land sales and habitat protections). The species wins (gray wolves, other Endangered Species Act protections), the oceans and the marine monument count nothing, so the cost counts only the part of the biodiversity slice that the modelled wins stand for: about half, our estimate (Earthjustice publishes no split of the slice), a third to two thirds. The rest is a left-out gap of 15% of Earthjustice's spending."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled programme, year to June 2025",
+      "label": "Spending on the modelled work, year to June 2025",
       "format": "usd",
-      "formula": "program_expenses * area_share",
-      "explainer": "Earthjustice's own programme spending times this focus area's share of it (litigation and public information alike: the public-information work publicises and supports the same cases)."
+      "formula": "program_expenses * area_share * modelled_work_share",
+      "explainer": "Earthjustice's own programme spending times this focus area's share of it (litigation and public information alike: the public-information work publicises and supports the same cases), times the share of that slice whose wins are modelled (modelled_work_share); the species and ocean wins are valued at 0 and left out of the cost."
     },
     {
       "id": "overhead_ratio",
@@ -1318,5 +1332,14 @@
       "row": "dalys_per_dollar",
       "unit": "daly"
     }
-  }
+  },
+  "gaps": [
+    {
+      "what": "Species (Endangered Species Act protections, gray wolves), oceans and marine monuments: wins valued at 0",
+      "handling": "left-out",
+      "share": 0.15,
+      "of": "spending",
+      "note": "About half of the 30% biodiversity slice of programme spending, our estimate: Earthjustice publishes no split. Not modelled because no published measure gives the wins' share of any species' extinction risk, so the cost counts only the other half (modelled_work_share) and the result is per dollar of that work."
+    }
+  ]
 }

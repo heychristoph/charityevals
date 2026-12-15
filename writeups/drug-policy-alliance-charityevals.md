@@ -22,7 +22,7 @@ The model has three branches, one for each kind of win in the period.
 ### How the model works
 
 - **Years counted.** Every win counts the site's shared years before it would have come anyway (five), discounted. Measure 110 counts only its years in force.
-- **Cost.** The value of a whole win is spread over the five years of spending. It is set against an average year's cost, $12.5 million in 2025 prices.
+- **Cost.** The value of a whole win is spread over the five years of spending. It is set against an average year's cost of the work modelled: $12.5 million in 2025 prices for the whole programme, times the 60% of it (our estimate, 50% to 70%) that stands behind the wins modelled here.
 - **Time in custody.** Valued with the site's shared figures for a year in prison: both lost wellbeing and the deaths it causes, which are discounted for the wait until they come.
 - **Deaths and income.** Overdose deaths are valued at the ages of US overdose deaths, traffic deaths at ages 15 to 49. Income gains, users' gains and deaths go through the site's shared conversions.
 - **Side effects.** Four things count as side effects, so the side-effect slider changes how much they weigh:
@@ -48,7 +48,7 @@ Most of the gain is users' gains from legal supply, then the overdose deaths the
 ### What isn't modelled
 
 - **Measure 110's treatment money.** It moved cannabis tax from other public uses, and no study yet shows better outcomes from it.
-- **Federal work without a change.** Federal work that changed nothing in the period, such as the proposal to reschedule marijuana, counts nothing.
+- **Federal work without a change.** Federal work that changed nothing in the period, such as the proposal to reschedule marijuana, counts nothing, and with DPA's other state work that has no branch, about 40% of spending (our estimate), it is left out of the cost.
 
 ### How this model was checked
 

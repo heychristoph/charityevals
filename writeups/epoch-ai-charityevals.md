@@ -1,6 +1,6 @@
 ### Summary
 
-Epoch AI tracks and forecasts how AI is developing, and publishes data, benchmarks and research on it. Our model of its work in 2025 comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely an AI catastrophe is and on an estimate of what a typical dollar of AI safety work does to that risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}. The result is below zero at the best guess because its benchmarks and paid work for labs speed up AI by more than its safety-relevant work gains.
+Epoch AI tracks and forecasts how AI is developing, and publishes data, benchmarks and research on it. Our model of the part of its work in 2025 that bears on catastrophic risk (about {{row:modelled_work_share}} of its spending; the rest is left out of the cost and the value) comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely an AI catastrophe is and on an estimate of what a typical dollar of AI safety work does to that risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}. The result is below zero at the best guess because its benchmarks and paid work for labs speed up AI by more than its safety-relevant work gains.
 
 ### What the charity does
 
@@ -27,7 +27,7 @@ All of Epoch's spending is AI work. The model's pandemic, nuclear, policy-win an
 
 | Adjustment | Value | Reason |
 |---|---|---|
-| Share of the work bearing on catastrophic risk | 0.6 | Compute, chip and data-centre data, capability benchmarks and trend research count; the economics, power-demand and investor work doesn't |
+| Share of the work bearing on catastrophic risk | 0.6 | Compute, chip and data-centre data, capability benchmarks and trend research count; the economics, power-demand and investor work doesn't, and is left out of the cost and the value |
 | That work's uptake against a typical AI project | 0.8 | Widely cited by governments and central banks, but aimed at understanding AI, not at reducing its risks |
 | Work no one else would have done now | 0.7 | The AI Index, OECD.AI and commercial analysts also publish trend data, but Epoch's databases are the main free source |
 | Epoch's share of the resources behind its work | 0.72 | Clients' fees for commissioned work (about $1 million) are their share; the rest is mostly its own staff compiling public information, and labs give model access |
@@ -36,7 +36,7 @@ All of Epoch's spending is AI work. The model's pandemic, nuclear, policy-win an
 
 About 1.7% of spending, under 3% of the counted work, is work against misuse: tracking biological AI tools, funded by Sentinel Bio. The rest counts as work against AI escaping control.
 
-Side effects: other benefits add 10% (its economics and energy work informs central banks and planners). Speeding up AI is counted in healthy years, not as a share: each dollar of the work is worth {{row:capabilities_dollars_per_dollar}} of capabilities investment ({{range:capabilities_dollars_per_dollar}}), which at the best guess loses more safety work than the work adds, so the result is below zero; the sign is set by this row. Its benchmarks give labs targets to race on, its paid work for AI companies and investors can pull money into AI, and in April 2025 a co-founder and three staff left to found Mechanize, a start-up that aims to automate all work. Information hazards subtract nothing: it publishes no threat analyses.
+Side effects: other benefits add nothing at the best guess (the economics and energy work that informs central banks and planners is left out of the cost and the value). Speeding up AI is counted in healthy years, not as a share: each dollar of the work is worth {{row:capabilities_dollars_per_dollar}} of capabilities investment ({{range:capabilities_dollars_per_dollar}}), which at the best guess loses more safety work than the work adds, so the result is below zero; the sign is set by this row. Its benchmarks give labs targets to race on, its paid work for AI companies and investors can pull money into AI, and in April 2025 a co-founder and three staff left to found Mechanize, a start-up that aims to automate all work. Information hazards subtract nothing: it publishes no threat analyses.
 
 Epoch raised $10.3 million in 2025 and spent $5 million. Since then Coefficient Giving has given it $22.7 million of general support and more for a data-centre tracker and compute. Money is not its main constraint, so the next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 

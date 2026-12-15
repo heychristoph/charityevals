@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "disabled-american-veterans",
   "owner": "charityevals",
-  "summary": "Disabled American Veterans (DAV) helps US veterans of every era: its benefits advocates filed {{row:ben_claims}} VA claims in 2025, its volunteer drivers gave {{row:trn_rides}} rides to VA care, and it runs job fairs, caregiver support, disaster relief and lobbying. Our model of every programme in calendar 2025 (all {{row:cost_total}} of spending, the joint-cost appeals counted as fundraising) values the VA awards its help wins on the site's log-income scale net of what they and the work they discourage cost taxpayers, with the VA care they open, the rides as money saved and appointments kept, and the rest by income or life satisfaction; it comes to about {{result}} years of healthy life per $1,000, almost all of it the benefits service. The biggest uncertainties are how much poorer the veterans helped are than the taxpayers who pay their awards (the net gain from a transfer is a small difference of two large figures), how many of the awards DAV's help changes would never have come rather than come later with back pay, and how many another free representative would have won as soon; the range includes net harm, where the veterans helped are as well off as the taxpayers who pay their awards. Every branch but the disaster grants is discounted for missing data: DAV counts claims filed, rides and attendees, not awards, hires or health.",
+  "summary": "Disabled American Veterans (DAV) helps US veterans of every era: its benefits advocates filed {{row:ben_claims}} VA claims in 2025, its volunteer drivers gave {{row:trn_rides}} rides to VA care, and it runs job fairs, caregiver support, disaster relief and lobbying. Our model of the programmes in calendar 2025 that earn an outcome (all {{row:cost_total}} of the cost counted, with the joint-cost appeals as fundraising; the membership programme, Patriot Boot Camp and the communications that don't serve claims, about 17% of programme spending, are left out of the cost and recorded as a gap) values the VA awards its help wins on the site's log-income scale net of what they and the work they discourage cost taxpayers, with the VA care they open, the rides as money saved and appointments kept, and the rest by income or life satisfaction; it comes to about {{result}} years of healthy life per $1,000, almost all of it the benefits service. The biggest uncertainties are how much poorer the veterans helped are than the taxpayers who pay their awards (the net gain from a transfer is a small difference of two large figures), how many of the awards DAV's help changes would never have come rather than come later with back pay, and how many another free representative would have won as soon; the range includes net harm, where the veterans helped are as well off as the taxpayers who pay their awards. Every branch but the disaster grants is discounted for missing data: DAV counts claims filed, rides and attendees, not awards, hires or health.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Disabled American Veterans",
@@ -246,12 +246,20 @@
       "explainer": "Spreads fundraising, administration and the joint-cost appeals over the programmes in proportion to their cost."
     },
     {
+      "id": "uncredited_spend",
+      "section": "cost",
+      "label": "Programme spending no branch credits: membership, Patriot Boot Camp and the communications that don't serve claims",
+      "format": "usd",
+      "formula": "mem_spend + ent_spend + (1 - ben_comms_share) * (comms_spend + psa_cash)",
+      "explainer": "The membership programme ($9.30M) and Patriot Boot Camp ($0.62M) are in no branch's cost (mem_spend only sets the Transportation Network's cash, ent_spend appears nowhere else), and the share of communications and announcements that doesn't serve the claims service (member news, calls to act on legislation) is in none either. They have no outcome of their own here and are left out of the cost: about 17% of programme spending, a gap."
+    },
+    {
       "id": "cost_total",
       "section": "cost",
       "label": "Cost of the modelled programmes, including overhead",
       "format": "usd",
-      "formula": "program_spend * overhead_ratio",
-      "explainer": "Every dollar DAV spent in 2025."
+      "formula": "(program_spend - uncredited_spend) * overhead_ratio",
+      "explainer": "Every dollar DAV spent in 2025 on the programmes the model credits: all programme spending less the membership programme, Patriot Boot Camp and the communications that don't serve claims (uncredited_spend, a gap), with its share of fundraising and administration."
     },
     {
       "id": "service_spend_reported",
@@ -2614,5 +2622,14 @@
         "text": "years of healthy life per $1,000"
       }
     ]
-  }
+  },
+  "gaps": [
+    {
+      "what": "Membership programme (member services, chapters, the national convention), Patriot Boot Camp, and the part of communications and announcements that is member news and not claims help",
+      "handling": "left-out",
+      "share": 0.17,
+      "of": "spending",
+      "note": "$9,295,619 + $618,293 + 30% of the $12.79M of communications and cash announcements = $13.75M of $81,008,895 programme spending (DAV 2025 annual report p. 18 and Form 990). Left out of the cost and given no outcome: no branch credits them (membership's good is said to run through the legislative and transportation branches, but it earns no effect of its own here). Leaving them out lowers the charity's figure only where they do more good per dollar than the modelled work."
+    }
+  ]
 }

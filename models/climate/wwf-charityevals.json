@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "wwf",
   "owner": "charityevals",
-  "summary": "WWF-US (World Wildlife Fund, Inc.), the US member of the WWF network, funds long-term financing deals for protected areas in the Amazon, the Andes and Bhutan, runs WWF's offices in Latin America, Bhutan, Namibia and Nepal, and works with ranchers, companies and governments on forests, grasslands and climate. We model all five programme lines of its fiscal year 2025 (July 2024 to June 2025: $289.6 million of programmes, $367.0 million in all) as nine branches and get {{result}} years of healthy life per $1,000. Nearly all of the result (about 90% at the default value of a species) is the species the land kept holds, counted for their own sake at a value the reader sets, and about 9% carbon kept in forests and grassland; the rest is a small cut in pandemic risk from forest kept, what intact land does for people beyond these (its pollination, and its share of the risk that ecosystems break down) and the incomes of the people WWF's mangrove project supports. It rests on the protected-area literature and our judgments rather than on WWF's own measurement: how much local incomes change, how much forest the deals really save and WWF-US's share of the credit are the biggest uncertainties. No branch is measured against a comparison group, so every one takes the missing-data discount, and the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "WWF-US (World Wildlife Fund, Inc.), the US member of the WWF network, funds long-term financing deals for protected areas in the Amazon, the Andes and Bhutan, runs WWF's offices in Latin America, Bhutan, Namibia and Nepal, and works with ranchers, companies and governments on forests, grasslands and climate. We model four of the five programme lines of its fiscal year 2025 (July 2024 to June 2025: $289.6 million of programmes, $367.0 million in all) and the schools' programme within the fifth, public education, as nine branches, against about 88% of its programme spending (the rest of public education, about 12%, has no effect counted and is left out of the cost) and get {{result}} years of healthy life per $1,000. Nearly all of the result (about 90% at the default value of a species) is the species the land kept holds, counted for their own sake at a value the reader sets, and about 9% carbon kept in forests and grassland; the rest is a small cut in pandemic risk from forest kept, what intact land does for people beyond these (its pollination, and its share of the risk that ecosystems break down) and the incomes of the people WWF's mangrove project supports. It rests on the protected-area literature and our judgments rather than on WWF's own measurement: how much local incomes change, how much forest the deals really save and WWF-US's share of the credit are the biggest uncertainties. No branch is measured against a comparison group, so every one takes the missing-data discount, and the result is mostly uncertainty (plausible range {{range}}).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: WWF (World Wildlife Fund, US)",
@@ -189,7 +189,7 @@
         "page": "Part III line 4c",
         "quote": "ExpenseAmt 37204637 (PUBLIC EDUCATION)"
       },
-      "explainer": "Members' magazine, the Wild Classroom curriculum, public service announcements, the website, Earth Hour and the Food Waste Warriors programme for schools. About $21.5 million of WWF-US's programme spending is joint costs shared with fundraising appeals (Part IX line 26: TotalJointCostsGrp ProgramServicesAmt 21507236), most of it likely here; we keep the Form 990's allocation. Modelled as the schools' food-waste branch (edu_); the rest of the education has no measured effect and is a signed share in edu_unmodelled_benefits_adj."
+      "explainer": "Members' magazine, the Wild Classroom curriculum, public service announcements, the website, Earth Hour and the Food Waste Warriors programme for schools. About $21.5 million of WWF-US's programme spending is joint costs shared with fundraising appeals (Part IX line 26: TotalJointCostsGrp ProgramServicesAmt 21507236), most of it likely here; we keep the Form 990's allocation. Modelled as the schools' food-waste branch (edu_); the rest of the education has no measured effect, is valued at 0 and its money is left out of the cost (edu_modelled_share)."
     },
     {
       "id": "market_transformation",
@@ -259,12 +259,26 @@
       "explainer": "$367.0 million, the Form 990's total functional expenses (Part IX line 25 column A: 367009528)."
     },
     {
+      "id": "edu_modelled_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of public education spending that is the schools' food-waste programme (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.05,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Only Food Waste Warriors (600 schools) is a branch; the rest of public education (the members' magazine, Earth Hour, Wild Classroom, public service announcements) is valued at 0 and its money is left out of the cost. WWF-US publishes no split of the $37.2 million: the schools' programme is small, our judgment 5% (2% to 10%). The rest, about 12% of programme spending, is the left-out gap."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Programme spending modelled: every line, FY2025",
+      "label": "Programme spending modelled: the four other lines and the schools' programme, FY2025",
       "format": "usd",
-      "formula": "program_expenses",
-      "explainer": "All of WWF-US's programme spending in WWF-US's fiscal year 2025 (July 2024 to June 2025). Every line is modelled below as one or more branches of this model (Convention 4), and the branches share this one cost: each branch's outcome is for its whole line's work, set against all of WWF-US's spending, so nothing is left out and no part of the budget is set against another part's outcomes. We model WWF-US (World Wildlife Fund, Inc.), not WWF International: it is a separate charity with its own board, audited accounts and donors, a US donation goes to it, and its grants to WWF offices abroad are in its accounts as the work they fund."
+      "formula": "program_expenses - public_education * (1 - edu_modelled_share)",
+      "explainer": "WWF-US's programme spending in its fiscal year 2025 (July 2024 to June 2025) less the part of public education that is not the schools' food-waste programme (the magazine, Earth Hour, Wild Classroom, public service announcements: no effect is counted for them, so their money is left out, about 12% of programme spending). The other lines are modelled below as one or more branches of this model (Convention 4), and the branches share this one cost: each branch's outcome is for its whole line's work, set against the modelled spending, so no part of the budget is set against another part's outcomes. We model WWF-US (World Wildlife Fund, Inc.), not WWF International: it is a separate charity with its own board, audited accounts and donors, a US donation goes to it, and its grants to WWF offices abroad are in its accounts as the work they fund."
     },
     {
       "id": "overhead_ratio",
@@ -2776,12 +2790,12 @@
       "label": "Schools' food waste and public education: effects not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.5,
+        "low": 0,
         "best": 0,
-        "high": 3
+        "high": 0
       },
       "kind": "judgment",
-      "explainer": "The rest of public education (the magazine, Earth Hour, Wild Classroom, public service announcements) has no measured effect and could do much more than the schools' food waste or nothing (Earth Hour's measured effect on electricity use is a few percent for one hour a year). A signed share: 0 (−50% to +300%).",
+      "explainer": "The rest of public education (the magazine, Earth Hour, Wild Classroom, public service announcements) has no measured effect and its money is left out of the cost (edu_modelled_share), so it gets no value here either: 0, fixed (a left-out part is not valued). Earth Hour's measured effect on electricity use is a few percent for one hour a year.",
       "side_effect": "added"
     },
     {
@@ -3200,6 +3214,15 @@
       "unit": "Years of healthy life / $",
       "formula": "dalys_per_dollar * donor_cost_share",
       "explainer": "The result per dollar × the share of the full cost cash pays (staff's forgone pay counted with credit by share). The next-dollar figure acts in the won branches' credit rows."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "The rest of public education (members' magazine, Earth Hour, Wild Classroom, public service announcements): valued at 0",
+      "handling": "left-out",
+      "share": 0.12,
+      "of": "spending",
+      "note": "Public education is $37.2M, 12.8% of the $289.6M of programme spending; less the small Food Waste Warriors programme (no split published, our estimate 5% of the line) it is about 12%. No measured effect, so the cost leaves it out (edu_modelled_share) and the result is per dollar of the rest."
     }
   ],
   "output": {

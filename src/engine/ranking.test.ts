@@ -110,7 +110,7 @@ describe("ranking plan", () => {
   });
 
   it("a chip says how much of the spending a partial figure analyses", () => {
-    expect(coverageChip(lib, "jhpiego", "givewell")).toBe("1% of spending analysed");
+    expect(coverageChip(lib, "jhpiego", "givewell")).toBe("2% of spending analysed");
     expect(coverageChip(lib, "birdlife-international", "charityevals")).toBe("70% of spending analysed");
     expect(coverageChip(lib, "against-malaria-foundation", "givewell")).toBeUndefined();
     // Pallium India's model covers an unpublished part of its line: the share is a ceiling.

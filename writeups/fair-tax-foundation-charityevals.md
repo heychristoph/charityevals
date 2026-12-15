@@ -14,7 +14,7 @@ A business that wants the mark may drop tax arrangements it would otherwise keep
 
 ### How the model works
 
-- **Cost:** an average year of spending since 2014, in 2025 prices, with the interest on members' shares. It is built from the accounts for 2022 to 2025 and the grant disclosures for 2017 to 2021 (income stands in for spending there). The years 2014 to 2016 are judged at GBP 90,000 a year. That comes to three fifths of 2025's cost.
+- **Cost:** an average year of spending since 2014, in 2025 prices, with the interest on members' shares. It is built from the accounts for 2022 to 2025 and the grant disclosures for 2017 to 2021 (income stands in for spending there). The years 2014 to 2016 are judged at GBP 90,000 a year. That comes to three fifths of 2025's cost. We then take off the 12% (our estimate) that went on work with no effect counted here (Councils for Fair Tax, Fair Tax Week, the reporting hub, investor research), and set the rest against the results.
 - **Certification (about 73% of the result):**
   - certified businesses pay GBP 4.1 billion a year. That figure is raised by a tenth to cover the few firms that have dropped out;
   - we judge such firms would avoid 3% of their tax without the mark, below HMRC's 4.3% gap for large UK businesses and below the roughly 10% that profit shifting costs worldwide, because firms that seek the mark are already careful taxpayers. Under strong public pressure, FTSE 100 firms named by a campaign gave up about all of their avoidance against their peers (Dyreng, Hoopes and Wilde). These firms chose the mark and many changed little, so we judge it has 17% of that effect: it removes about 15% of the avoidance;
