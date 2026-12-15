@@ -6,12 +6,12 @@
 import { evaluate, parse, refs, type Node } from "./expr";
 import { ALLOWED_LITERALS, literals } from "./lint";
 import {
-  AGE_DISCOUNT, DISTANCE_DISCOUNT, HOME_COUNTRY, MISSING_DATA_DISCOUNT, assumptionValues, missingDataFactor, bottomLine, compute, conversionLookup, estimateAge, headline, headlineConversion, inputValue, modelDepsOf, perHealthyYearPer1000,
+  AGE_DISCOUNT, isCharityRef, splitCharityRef, DISTANCE_DISCOUNT, HOME_COUNTRY, MISSING_DATA_DISCOUNT, assumptionValues, missingDataFactor, bottomLine, compute, conversionLookup, estimateAge, headline, headlineConversion, inputValue, modelDepsOf, perHealthyYearPer1000,
   pickValue, referencedModels, usedAssumptions, viewAssumptions,
   type Library, type ResolvedModel, type ResolvedRow,
 } from "./model";
 import { CAREER_CHANGE_FORMULA, INFORMED_MONEY, MOBILISER_SHARE, MOVED_DOLLAR_FORMULAS, MOVED_MONEY_ROWS, OWN_SPLIT, SET_DESTINATIONS, SUCCESS_FACT, causeSplitShares, destinationSetRows, destinationSets, isDestinationMix, priorDollarValue, priorDollarValueMix, sameFormula } from "./moved-money";
-import { isSideSheet, rankingPlan } from "./ranking";
+import { isSideSheet, primaryModel, rankingPlan } from "./ranking";
 import { RANKED_UNITS, bridgeRows, bridgesOf } from "./bridges";
 export { bridgeFormula, bridgesOf, type Bridge } from "./bridges";
 import { rowsFeeding } from "./sensitivity";
@@ -1932,10 +1932,37 @@ export function inv28(lib: Library): InvariantReport {
   };
 }
 
+// --- INV-29: a charity's figure is read at its lead evaluator (2.8) ---------------------------------------
+
+/** INV-29 (docs/normalization.md 2.8): `#owner:charity` names the evaluator whose figure the charity's page and
+ * the rankings lead with (src/engine/ranking.ts `primaryModel`), so a destination moves with the lead when a
+ * coverage or ranking rule changes it. The one exception: a model of an evaluator reads that evaluator's own
+ * figures for the charities it recommends (owners.json `charity`, else the owner's id, is the evaluator's charity). */
+export function inv29(lib: Library): InvariantReport {
+  const title = "A charity's figure is read at its lead evaluator";
+  const violations: Violation[] = [];
+  let checked = 0;
+  for (const m of lib.models.values()) {
+    for (const d of modelDepsOf(m)) {
+      if (!isCharityRef(d)) continue;
+      checked++;
+      const [owner, charity] = splitCharityRef(d);
+      const lead = primaryModel(lib, charity)?.owner;
+      if (owner === lead) continue;
+      if (m.charity && m.charity === (lib.owners.get(owner)?.charity ?? owner)) continue;
+      violations.push({ inv: "INV-29", model: m.id, where: `#${d}`, detail: `reads ${owner}'s figure for ${charity}, but the site leads with ${lead ?? "no figure"}'s: read #${lead}:${charity} (docs/normalization.md 2.8: a destination at the figure the rankings show)` });
+    }
+  }
+  return {
+    id: "INV-29", title, status: "checked", checked, violations,
+    how: "Every #owner:charity reference in every model names the evaluator the charity's page and the rankings lead with (primaryModel), unless the reading model is of that evaluator itself (owners.json charity, else the owner's id), which reads its own figures for the charities it recommends.",
+  };
+}
+
 /** Every invariant against every model, in the design's order. */
 export function checkAll(lib: Library): InvariantReport[] {
   const av = asWritten(lib);
-  return [inv1(lib), inv2a(lib, av), inv2b(lib), inv2c(lib, av), inv2d(lib), inv3(lib), inv4(lib), inv5(lib, av), inv6(lib), inv7(lib), inv8(lib, av), inv9(lib), inv9b(lib, av), inv9c(lib, av), inv5b(lib), inv10(lib, av), sameChange(lib, av), inv11(lib), inv12(lib), inv13(lib), inv14(lib), inv16(lib), inv17(lib, av), inv18(lib, av), inv19(lib, av), inv20(lib, av), inv21(lib, av), inv22(lib, av), inv23(lib, av), inv24(lib), inv25(lib), inv26(lib), inv27(lib), inv28(lib)];
+  return [inv1(lib), inv2a(lib, av), inv2b(lib), inv2c(lib, av), inv2d(lib), inv3(lib), inv4(lib), inv5(lib, av), inv6(lib), inv7(lib), inv8(lib, av), inv9(lib), inv9b(lib, av), inv9c(lib, av), inv5b(lib), inv10(lib, av), sameChange(lib, av), inv11(lib), inv12(lib), inv13(lib), inv14(lib), inv16(lib), inv17(lib, av), inv18(lib, av), inv19(lib, av), inv20(lib, av), inv21(lib, av), inv22(lib, av), inv23(lib, av), inv24(lib), inv25(lib), inv26(lib), inv27(lib), inv28(lib), inv29(lib)];
 }
 
 /** Allowlist file shape: invariant id → sorted "model where" keys. */

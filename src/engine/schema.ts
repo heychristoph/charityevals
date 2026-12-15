@@ -195,6 +195,9 @@ export const Owner = z
     /** Set when the evaluator gave us permission to publish its models (its licence alone doesn't allow
      * it): shown beside the licence on its models' pages and on its evaluator page. */
     permission: z.string().optional(),
+    /** The evaluator's own record in charities/, where it differs from its id: a model of the evaluator reads
+     * its own figures for the charities it recommends, whoever the site leads with (INV-29). */
+    charity: z.string().optional(),
   })
   .strict();
 export type Owner = z.infer<typeof Owner>;

@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assumptionValues, buildLibrary, compute, headline, toCommon } from "./model";
-import { applyWaivers, checkAll, costsOutsideShare, inv10, inv11, inv13, inv14, inv16, inv17, inv18, inv22, inv2b, inv2c, inv2d, inv3, inv5, inv5b, inv6, inv7, inv9b, inv9c, inv24, keyOf, type Allowlist, type Waivers } from "./invariants";
+import { applyWaivers, checkAll, costsOutsideShare, inv10, inv11, inv13, inv14, inv16, inv17, inv18, inv22, inv2b, inv2c, inv2d, inv3, inv5, inv5b, inv6, inv7, inv9b, inv9c, inv24, inv29, keyOf, type Allowlist, type Waivers } from "./invariants";
 
 const root = join(import.meta.dirname, "../..");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -638,4 +638,19 @@ describe("INV-11: evaluator-internal exchange rates", () => {
     // Evaluator view: 10 / 2.3 + 0.1 * 33.07 DALYs per dollar.
     expect(headline(l, m, av, {}, "evaluator")).toBeCloseTo((10 / 2.3 + 0.1 * 33.07) * 1000, 6);
   });
+});
+
+// INV-29 on the real library: a probe of one of our own models reading a non-lead evaluator's figure is
+// flagged; the model of that evaluator itself, reading its own figure, is not.
+describe("INV-29: a charity's figure is read at its lead evaluator", () => {
+  const fk = raws.find((m) => m.id === "farmkind-charityevals") as unknown as { rows: { id: string; formula?: string }[] } & Record<string, unknown>;
+  const probe = JSON.parse(JSON.stringify({ ...fk, id: "farmkind-inv29-probe" }));
+  const row = probe.rows.find((r: { id: string }) => r.id === "value_destinations");
+  row.formula = row.formula.replace("#charityevals:the-humane-league", "#ace:the-humane-league");
+  const l = buildLibrary([...raws, probe] as never[], assumptions, walk(join(root, "facts")).map(read), walk(join(root, "charities")).map(read), read(join(root, "owners.json")));
+  const flagged = inv29(l).violations;
+  it("flags an own model reading ACE's figure where our own leads", () =>
+    expect(flagged.some((v) => v.model === "farmkind-inv29-probe" && v.where === "#ace:the-humane-league")).toBe(true));
+  it("lets an evaluator's model read its own figures", () =>
+    expect(flagged.filter((v) => v.model === "animal-charity-evaluators-charityevals" || v.model === "givewell-charityevals")).toEqual([]));
 });
