@@ -83,6 +83,8 @@ export type StoryText = {
   steps?: string[];
   /** A charity of several programmes: $1,000 split by their share of the money, each with its steps. */
   programmes?: { programme: string; dollars: string; result: string; steps?: string[] }[];
+  /** After the programmes: the spending their models leave out, counted as on the rankings. */
+  unanalysed?: string[];
 };
 
 /** The story the page leads with, at the default values. */
@@ -99,6 +101,7 @@ export function storyOf(m: ResolvedModel): StoryText | undefined {
         result: formatYears(p.share * p.whole.result),
         ...(p.model.story ? { steps: steps(p.model.story, p.whole, p.share) } : {}),
       })),
+      ...(c.unanalysed ? { unanalysed: unanalysedSteps(c.unanalysed, c.modelled, c.result) } : {}),
     };
   }
   if (!m.story) return undefined;
