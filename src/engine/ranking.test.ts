@@ -97,7 +97,7 @@ describe("ranking plan", () => {
   });
 
   it("a model of an unpublished part of its line always carries the caveat, with no share", () => {
-    const m = lib.models.get("end-fund-deworming-sogive-2022")!;
+    const m = lib.models.get("pallium-india-hli")!;
     expect(m.covers?.share).toBeUndefined();
     expect(coverage(lib, m.charity, m.owner)!.unknown.length).toBe(1);
     expect(coverageFlag(lib, m)?.text).toMatch(/only part of .*by an amount the accounts don't show/);
