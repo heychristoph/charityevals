@@ -3,7 +3,9 @@
   "name": "Fish Welfare Initiative: farm programme in Andhra Pradesh (charityevals, 2025)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"IND":1},
+  "beneficiaries": {
+    "IND": 1
+  },
   "beneficiaries_note": "Our build: the farm programme's carp farms in Andhra Pradesh, India, and their farmers.",
   "template": "corporate-campaign",
   "estimate_basis": "unit_cost",
@@ -178,12 +180,26 @@
       "explainer": "Programme support that serves all three programmes; spread over them in proportion to their own lines (our judgment, as nothing in the accounts splits it)."
     },
     {
+      "id": "nellore_cost_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Nellore's share of the farm programme's cost (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.23,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Nellore has 41 of the programme's 179 farms (23%), but the charity retracted its 2025 episodes after a staffer fabricated data, so they count zero. Nellore's farms are small grow-out farms (3.6 acres on average), so its cost share is at most about that farm share: 23%, our estimate (15% to 25%; the accounts do not split the programme by area). Its cost is cut from the modelled cost and is a left-out gap of spending."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
       "label": "Farm programme spending with its share of programme support, 2025",
       "format": "usd",
-      "formula": "ara_expenses_990 * program_expenses / (program_expenses - support_expenses_990)",
-      "explainer": "The farm programme's line plus its share of the support line, in proportion to the three programme lines: about 3.5% more. Management and fundraising come in through the overhead ratio below."
+      "formula": "ara_expenses_990 * program_expenses / (program_expenses - support_expenses_990) * (1 - nellore_cost_share)",
+      "explainer": "The farm programme's line plus its share of the support line, in proportion to the three programme lines (about 3.5% more), less Nellore's share of it (nellore_cost_share): Nellore's 2025 episodes count zero, so its cost is left out. Management and fundraising come in through the overhead ratio below."
     },
     {
       "id": "overhead_ratio",
@@ -1131,11 +1147,11 @@
       "note": "The charity's trial followed episodes only to day 3; the days spared are our judgment from the charity's own duration algorithm, with a wide range (4 to 20 days for a counted episode, 0.3 to 3 for a milder one). The largest single uncertainty in the fish route."
     },
     {
-      "what": "Nellore's 2025 episodes, retracted by the charity",
+      "what": "Nellore farms (41 of 179): 2025 episodes retracted by the charity",
       "handling": "left-out",
-      "share": 0.03,
-      "of": "result",
-      "note": "The cost includes Nellore's 2025 operations (41 of 179 farms), but its episodes count zero after a staffer's data fabrication was found (/post/data-issues). Nellore farms are small grow-out farms (3.6 acres on average), so the count lost is small; would raise the result a little."
+      "share": 0.05,
+      "of": "spending",
+      "note": "The charity retracted Nellore's 2025 episodes after a staffer's data fabrication was found (/post/data-issues), so they count zero. Its 41 of 179 farms are about 23% of the farm programme's cost (our estimate, 15% to 25%: small grow-out farms of 3.6 acres on average, visited as often as the others), about 5% of its spending. That cost is left out of the modelled cost (nellore_cost_share) and the result is per dollar of the other farms' work. Would raise the result a little if the episodes counted."
     }
   ],
   "story": {

@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "epoch-ai",
   "owner": "charityevals",
-  "summary": "Epoch AI (San Francisco) tracks and forecasts the trajectory of AI: public databases of AI models, compute, chips and data centres, capability benchmarks (FrontierMath, the Epoch Capabilities Index), research reports and a newsletter, used by governments, central banks and journalists, plus paid work for AI companies, investors and governments. This model covers the part of its work in 2025 that bears on catastrophic risk (about {{row:modelled_work_share}} of its spending; its first year as an independent charity, $5M spent in all, from its impact report; no audited statement for the year is public yet). At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty: each dollar of that work is valued as a typical project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). Epoch's mission is understanding AI rather than reducing its risks (about 60% of the work counted as bearing on them, the rest left out, at 0.8 of a typical project's uptake), little of it is aimed at misuse (1.7% of spending, under 3% of the counted work: its biological AI tracking, which still gives about 73% of the result), its benchmarks and paid work for AI companies and investors are taken to speed the race (−9% of the value, −30% of the part they concern), clients' fees for commissioned work are credited to the clients, and the next dollar counts at 23% of the past average after Coefficient Giving's $22.7M in October 2026. The chance of an AI catastrophe (the slider), the typical cut per dollar, the years a cut counts and the share of work counted as misuse are the biggest swings; the one branch is discounted for missing data: no outcome of the work on the risk is measured.",
+  "summary": "Epoch AI (San Francisco) tracks and forecasts the trajectory of AI: public databases of AI models, compute, chips and data centres, capability benchmarks (FrontierMath, the Epoch Capabilities Index), research reports and a newsletter, used by governments, central banks and journalists, plus paid work for AI companies, investors and governments. This model covers all its work in 2025, its first year as an independent charity ($5M spent, from its impact report; no audited statement for the year is public yet). At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty: each dollar of the work that bears on catastrophic risk is valued as a typical project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). Epoch's mission is understanding AI rather than reducing its risks (about 60% of the work counted as bearing on them, at 0.8 of a typical project's uptake), little of it is aimed at misuse (1.7% of spending, under 3% of the counted work: its biological AI tracking, which still gives about 73% of the result), its benchmarks and paid work for AI companies and investors are taken to speed the race (−9% of the value, −30% of the part they concern), clients' fees for commissioned work are credited to the clients, and the next dollar counts at 23% of the past average after Coefficient Giving's $22.7M in October 2026. The chance of an AI catastrophe (the slider), the typical cut per dollar, the years a cut counts and the share of work counted as misuse are the biggest swings; the one branch is discounted for missing data: no outcome of the work on the risk is measured.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Epoch AI",
@@ -133,10 +133,10 @@
   },
   "rows": [
     {
-      "id": "spending_2025",
+      "id": "program_spend",
       "domain": "positive",
       "section": "cost",
-      "label": "Epoch AI's spending in 2025",
+      "label": "Spending on all of Epoch AI's work in 2025",
       "format": "usd",
       "kind": "estimate",
       "source": {
@@ -152,23 +152,6 @@
         "best": 5000000,
         "high": 5500000
       }
-    },
-    {
-      "id": "program_spend",
-      "section": "cost",
-      "label": "Spending on the modelled work of Epoch AI in 2025",
-      "format": "usd",
-      "formula": "spending_2025 * modelled_work_share",
-      "explainer": "Epoch's 2025 spending (spending_2025) times the share of its work that bears on catastrophic risk (modelled_work_share, about 60%). The rest (the economics work, enterprise adoption, robotics, the power-demand report, investor consultations, data for the AI Index) is left out of the cost and listed in gaps."
-    },
-    {
-      "id": "modelled_work_share",
-      "domain": "share",
-      "section": "cost",
-      "label": "Share of spending on the modelled work: the part that bears on catastrophic risk",
-      "format": "percent",
-      "formula": "catastrophe_relevant_share",
-      "explainer": "The share of Epoch's work that bears on catastrophic risk (catastrophe_relevant_share): the cost counts only that part, the rest is a gap. Every branch still values all the spending at this share of a typical project's uptake (ai_evidence_adj), so the result is per dollar of the modelled work."
     },
     {
       "id": "total_expenses",
@@ -451,7 +434,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -459,7 +442,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -595,7 +578,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -603,7 +586,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -747,7 +730,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -755,7 +738,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -1038,7 +1021,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1116,7 +1099,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Not all of Epoch's work is about the risks counted here. Bearing on them: the compute, chip and data-centre trackers, capability benchmarks and the Capabilities Index (how fast dangerous abilities arrive), and the trend research on scaling and timelines that governments and the field plan around. Not bearing on them: the economics work (the GATE growth model's investment advice, enterprise adoption, robotics), the power-demand report commissioned by EPRI, consultations for investors (Sequoia Capital, Bridgewater Associates) and data for the AI Index. About 60%, our judgment from the 2025 outputs the impact report lists (four Data Explorers, the Benchmarking Hub and FrontierMath Tier 4 relevant; most Gradient Updates and Data Insights mixed), 35% to 80%; not higher because Epoch's mission is understanding AI's trajectory, not reducing its risks. The rest is left out of the cost (modelled_work_share) and listed in gaps: neither its cost nor its good counts."
+      "explainer": "Not all of Epoch's work is about the risks counted here. Bearing on them: the compute, chip and data-centre trackers, capability benchmarks and the Capabilities Index (how fast dangerous abilities arrive), and the trend research on scaling and timelines that governments and the field plan around. Not bearing on them: the economics work (the GATE growth model's investment advice, enterprise adoption, robotics), the power-demand report commissioned by EPRI, consultations for investors (Sequoia Capital, Bridgewater Associates) and data for the AI Index. About 60%, our judgment from the 2025 outputs the impact report lists (four Data Explorers, the Benchmarking Hub and FrontierMath Tier 4 relevant; most Gradient Updates and Data Insights mixed), 35% to 80%; not higher because Epoch's mission is understanding AI's trajectory, not reducing its risks. The rest's good is in unmodelled_benefits_adj."
     },
     {
       "id": "research_uptake_adj",
@@ -1487,12 +1470,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted. None counted at the best guess: the one good this row held, the work that does not bear on catastrophic risk (economics of AI, power demand, adoption, which the Federal Reserve, the IMF, the IEA and the Bank of England cited in 2025, and better public understanding of AI), is now left out of the cost (modelled_work_share) and listed in gaps, so its good is not counted either. 0 at the best guess, up to 10% if the data and trackers serve others beyond the risk, our judgment.",
+      "explainer": "Good beyond the catastrophes counted: the work left out by catastrophe_relevant_share (economics of AI, power demand, adoption) informs central banks, energy planners and labour-market policy (the Federal Reserve, the IMF, the IEA and the Bank of England cited it in 2025), and better public understanding of AI helps governments handle its everyday harms. 10% of the modelled value, our judgment, 0 to 30%.",
       "side_effect": "added",
       "value": {
         "low": 0,
-        "best": 0,
-        "high": 0.1
+        "best": 0.1,
+        "high": 0.3
       }
     },
     {
@@ -1516,7 +1499,7 @@
       "label": "Harm: spending that can push capabilities (US dollars)",
       "unit": "usd",
       "format": "usd",
-      "formula": "cost_total / modelled_work_share",
+      "formula": "cost_total",
       "explainer": "The base of the speedup harm: its spending."
     },
     {
@@ -1726,13 +1709,6 @@
     }
   },
   "gaps": [
-    {
-      "what": "Work that does not bear on catastrophic risk: economics of AI (the GATE model), enterprise adoption, robotics, the EPRI power report, investor consultations, data for the AI Index",
-      "handling": "left-out",
-      "share": 0.4,
-      "of": "spending",
-      "note": "About 40% of spending by our judgment (catastrophe_relevant_share 60%, 35% to 80%). Its cost is left out of the model's cost and its good (central banks, energy planners and labour-market policy cite it) is not counted, so the figure is per dollar of the work that bears on the risk; the rest is counted at the median charity's figure. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
-    },
     {
       "what": "The later careers of the charity's own staff",
       "handling": "left-out",

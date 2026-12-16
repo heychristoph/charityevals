@@ -35,7 +35,7 @@ Its central aim, Australia exporting green iron, aluminium and ammonia in place 
 | Other national policies | share | 4% | small |
 | Public and regional support | share | 3% | no measure |
 | Backlash in mining regions | share (a harm) | 2% | rated minor by Giving Green |
-| Green-industry exports | left out | 2% | no win in the period |
+| Green-industry exports | left out (a gap of spending, about 25%, our estimate) | 0% of the result | no win in the period; its cost is out of the modelled cost too |
 | Lower electricity prices | left out | 1% | a transfer within Australia |
 | Queensland's renewable targets | ruled out | 0% | repealed in December 2025, before any tonnes |
 | Local content rules in the scheme's tenders | left out (could be a harm) | 0% | can raise the build's cost as well as add local jobs; small either way |
@@ -77,7 +77,7 @@ The shared assumptions move the result most: the discount rate, how much a tonne
 
 ### What isn't modelled
 
-Its other wins are a share of the main branch, listed above. Its green-export agenda has won nothing yet, and a past average counts only wins. If the next dollar helps win it, the result is too low. Three more things are not counted, and each would move the result up a little:
+Its other wins are a share of the main branch, listed above. Its green-export agenda has won nothing yet, and a past average counts only wins. So its share of the spending, about a quarter (our estimate, 15% to 40%; the charity publishes no split), is left out of the cost and the result is per dollar of the other three quarters. If the next dollar helps win it, the result is too low. Three more things are not counted, and each would move the result up a little:
 
 - the methane from coal mines and gas fields that supply less fuel;
 - the gain to electricity users from lower wholesale prices, net of generators' loss;

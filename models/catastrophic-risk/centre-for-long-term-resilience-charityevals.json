@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "centre-for-long-term-resilience",
   "owner": "charityevals",
-  "summary": "The Centre for Long-Term Resilience (CLTR, London) advises the UK government on extreme risks through three policy units: biosecurity (the UK's Biological Security Strategy, DNA synthesis screening, mirror life), AI (frontier AI regulation, misuse, incident response) and risk management (how government assesses and prepares for risks). This model covers its work in its year to 30 November 2025, about $2.9M, except the part of the AI unit's work on chronic and societal risks (about 6% of spending, left out of the cost and the value); its filed accounts leave out the income and expenditure account, so spending is built from its 19 staff and its advertised pay. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical project's cut in the forecast risks of a pandemic and an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default); after each branch's adjustments about 77% of the result is the biosecurity work (about half the cost), 17% the AI work and the rest risk management, and no law or standard it worked on was won in the year. The biggest uncertainties are how much a dollar of pandemic work cuts the risk (Rethink calls its figures placeholders; ten times either way), the years a cut counts and the next-dollar figure ({{row:marginal_vs_past_average}}); every branch is discounted for missing data, since no outcome of the work is measured.",
+  "summary": "The Centre for Long-Term Resilience (CLTR, London) advises the UK government on extreme risks through three policy units: biosecurity (the UK's Biological Security Strategy, DNA synthesis screening, mirror life), AI (frontier AI regulation, misuse, incident response) and risk management (how government assesses and prepares for risks). This model covers all its work in its year to 30 November 2025, about $2.9M; its filed accounts leave out the income and expenditure account, so spending is built from its 19 staff and its advertised pay. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical project's cut in the forecast risks of a pandemic and an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default); after each branch's adjustments about 77% of the result is the biosecurity work (about half the cost), 17% the AI work and the rest risk management, and no law or standard it worked on was won in the year. The biggest uncertainties are how much a dollar of pandemic work cuts the risk (Rethink calls its figures placeholders; ten times either way), the years a cut counts and the next-dollar figure ({{row:marginal_vs_past_average}}); every branch is discounted for missing data, since no outcome of the work is measured.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Centre for Long-Term Resilience",
@@ -240,19 +240,10 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled work in the year to 30 November 2025",
+      "label": "Spending on all programmes in the year to 30 November 2025",
       "format": "usd",
-      "explainer": "All of CLTR's programmes in its year to 30 November 2025 (the latest accounts, filed 28 August 2026), every one modelled, the AI unit's chronic and societal risk work aside: the biosecurity policy unit, the AI policy unit and the risk management unit, split below by staff (bio_cost_share, ai_cost_share, rm_cost_share). The cost counts only the modelled work: programme spending times modelled_work_share ({{row:modelled_work_share}}), which leaves out the part of the AI unit's work on chronic and societal risks (a gap).",
-      "formula": "program_expenses * modelled_work_share"
-    },
-    {
-      "id": "modelled_work_share",
-      "domain": "share",
-      "section": "cost",
-      "label": "Share of programme spending on the modelled work (all but the AI unit's chronic and societal risk work)",
-      "format": "percent",
-      "formula": "1 - ai_cost_share * (1 - ai_catastrophe_relevant_share)",
-      "explainer": "One minus the AI unit's share of the cost times the part of its work outside the catastrophe chances (1 - ai_catastrophe_relevant_share): the cost counts only the modelled work. The branch shares stay shares of all the programme spending, so each branch's dollars are unchanged (the AI branch still counts its catastrophe-relevant share in ai_evidence_adj) and the result is per dollar of modelled work."
+      "explainer": "All of CLTR's programmes in its year to 30 November 2025 (the latest accounts, filed 28 August 2026), every one modelled: the biosecurity policy unit, the AI policy unit and the risk management unit, split below by staff (bio_cost_share, ai_cost_share, rm_cost_share).",
+      "formula": "program_expenses"
     },
     {
       "id": "overhead_ratio",
@@ -483,7 +474,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -491,7 +482,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -659,7 +650,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -667,7 +658,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -795,7 +786,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -803,7 +794,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -875,7 +866,7 @@
       "label": "Risk management: deaths averted",
       "format": "number",
       "unit": "deaths",
-      "formula": "cost_total * rm_cost_share / modelled_work_share / 1e6 * rm_deaths_per_million * rm_discounted_years"
+      "formula": "cost_total * rm_cost_share / 1e6 * rm_deaths_per_million * rm_discounted_years"
     },
     {
       "id": "rm_future_dalys",
@@ -883,7 +874,7 @@
       "label": "Risk management: future healthy years kept",
       "format": "number",
       "unit": "DALYs",
-      "formula": "cost_total * rm_cost_share / modelled_work_share / 1e6 * rm_future_per_million * rm_discounted_years",
+      "formula": "cost_total * rm_cost_share / 1e6 * rm_future_per_million * rm_discounted_years",
       "never_started": true
     },
     {
@@ -1173,7 +1164,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) + (cost_total * rm_cost_share / modelled_work_share / 1e6 * rm_future_per_million * rm_discounted_years)) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) + (cost_total * rm_cost_share / 1e6 * rm_future_per_million * rm_discounted_years)) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1279,7 +1270,7 @@
         "retrieved": "2026-11-14",
         "quote": "Mitigating chronic and societal AI risks"
       },
-      "explainer": "One of the AI unit's five focus areas is chronic and societal risks (AI's effects on institutions and society), which the catastrophe chances don't cover; its cost is left out of the model's cost (modelled_work_share) and listed in gaps, and its good is not counted. A little under one fifth of the unit's work: 85%, our judgment, 70% to 95%."
+      "explainer": "One of the AI unit's five focus areas is chronic and societal risks (AI's effects on institutions and society), which the catastrophe chances don't cover; its value is in unmodelled_benefits_adj. A little under one fifth of the unit's work: 85%, our judgment, 70% to 95%."
     },
     {
       "id": "ai_evidence_adj",
@@ -1657,12 +1648,12 @@
       "section": "adjustments",
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
-      "explainer": "Good beyond the catastrophes counted, each part a share of the modelled value: the risk management work's value in ordinary emergencies (floods, cyber attacks on infrastructure, outbreaks far smaller than COVID-19), left out of the chain by rm_evidence_adj, about 4% (the AI unit's work on chronic and societal risks is now left out of the cost and the value, in gaps); smaller AI misuse and AI incidents than a catastrophe (no shared forecast: ai_smaller_per_year 0), medicines-supply security and mentoring for others' biosecurity fellowships, about 4%. 8% (3% to 28%), our judgment.",
+      "explainer": "Good beyond the catastrophes counted, each part a share of the modelled value: the risk management work's value in ordinary emergencies (floods, cyber attacks on infrastructure, outbreaks far smaller than COVID-19) and the AI unit's work on chronic and societal risks (both left out of the chains by rm_evidence_adj and ai_catastrophe_relevant_share), about 6%; smaller AI misuse and AI incidents than a catastrophe (no shared forecast: ai_smaller_per_year 0), medicines-supply security and mentoring for others' biosecurity fellowships, about 4%. 10% (3% to 30%), our judgment.",
       "side_effect": "added",
       "value": {
         "low": 0.03,
-        "best": 0.08,
-        "high": 0.28
+        "best": 0.1,
+        "high": 0.3
       },
       "kind": "judgment"
     },
@@ -1697,7 +1688,7 @@
       "label": "Harm: spending that can push capabilities (US dollars)",
       "unit": "usd",
       "format": "usd",
-      "formula": "cost_total * ai_cost_share / modelled_work_share",
+      "formula": "cost_total * ai_cost_share",
       "explainer": "The base of the speedup harm: its spending on AI."
     },
     {
@@ -1919,13 +1910,6 @@
     }
   },
   "gaps": [
-    {
-      "what": "The AI unit's work on chronic and societal risks (AI's effects on institutions and society, outside the catastrophe chances)",
-      "handling": "left-out",
-      "share": 0.06,
-      "of": "spending",
-      "note": "About 6% of spending: the AI unit is about 40% of the cost and 15% of its work (ai_catastrophe_relevant_share, 70% to 95% relevant) is on these risks. Its cost is left out of the model's cost and its good is not counted, so the figure is per dollar of modelled work; the rest is counted at the median charity's figure. Spending is itself a judged estimate (staff and advertised pay), not accounts."
-    },
     {
       "what": "The later careers of the charity's own staff",
       "handling": "left-out",

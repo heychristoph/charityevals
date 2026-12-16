@@ -48,7 +48,7 @@ The programme is cheap per fish and its own trial shows the advice works, but ea
 - Stocking density: the charity no longer counts it (shallow evidence in this setting, under 1% of its count).
 - Fewer antibiotics and chemicals in healthier ponds: no measure, likely small.
 - More fish farmed on farms whose water improves: a small negative side effect is counted, not a full model.
-- Nellore's 2025 episodes: the charity retracted them after finding a staffer's fabricated data; we count them at zero against their cost (a small grow-out area, a few percent of the count).
+- Nellore's 2025 episodes: the charity retracted them after finding a staffer's fabricated data; we count them at zero and leave their cost out too: Nellore's 41 of 179 farms are about 23% of the farm programme's cost (our estimate, 15% to 25%), about 5% of the charity's spending, a left-out gap, and the result is per dollar of the other farms' work.
 - 2026 changes: the Farm Ambassador version (local samplers paid per visit) started in November 2026 and is not yet the programme modelled.
 
 ### How this model was checked

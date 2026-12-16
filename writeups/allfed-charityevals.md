@@ -1,6 +1,6 @@
 ### Summary
 
-ALLFED, the Alliance to Feed the Earth in Disasters, works on feeding everyone after a catastrophe that blocks the sun or breaks the food supply. The main case is the famine after a nuclear war, when soot from burning cities cools the climate. Our model of its work in 2024, except the 10% spent on food after a loss of electricity and industry (left out of the cost and the value), comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is, on how many would starve after one, and on an estimate of what a typical dollar of such work achieves. All three are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
+ALLFED, the Alliance to Feed the Earth in Disasters, works on feeding everyone after a catastrophe that blocks the sun or breaks the food supply. The main case is the famine after a nuclear war, when soot from burning cities cools the climate. Our model of all its work in 2024 comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely a nuclear war is, on how many would starve after one, and on an estimate of what a typical dollar of such work achieves. All three are deeply uncertain, so the plausible range runs from {{low}} to {{high}}.
 
 ### What the charity does
 
@@ -28,7 +28,7 @@ The money is split by the catastrophe each dollar is against:
 |---|---|---|
 | {{row:nuclear_cost_share}} | Sun-blocking catastrophes, chiefly nuclear winter | A typical nuclear dollar, applied to the famine |
 | 8% | Food supply in an extreme pandemic | A typical pandemic dollar, applied to the 10% of deaths from hunger |
-| 10% | Loss of electricity and industry | Left out of the cost and the value: no shared forecast covers it |
+| 10% | Loss of electricity and industry | A share of the benefits not modelled |
 
 Then come the adjustments for the nuclear work:
 
@@ -41,7 +41,7 @@ Then come the adjustments for the nuclear work:
 
 The first is our judgment, with a wide range. ALLFED is most of a small field, but its plans have to be carried out by governments in the chaos after a war. Few groups do this work, so less of it would happen anyway. ALLFED's share of the resources is below 1 because of its volunteers' and its president's unpaid time and its co-authors' time.
 
-Benefits not modelled add 21%. The largest part is the same food work after a volcanic winter: a large eruption has about a one-in-six chance this century. Smaller nuclear wars and ordinary food shocks make up the rest. One harm is counted: preparing for a war could make it seem more survivable, at −2%.
+Benefits not modelled add 25%. The largest part is the same food work after a volcanic winter: a large eruption has about a one-in-six chance this century. Smaller nuclear wars, the loss-of-industry work and ordinary food shocks make up the rest. One harm is counted: preparing for a war could make it seem more survivable, at −2%.
 
 ALLFED's main funder cut its support for 2025, and ALLFED appealed for $800,000 and, short of it, halved its programmes and team in 2025. It still held about 21 months of reserves at the end of 2024. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
