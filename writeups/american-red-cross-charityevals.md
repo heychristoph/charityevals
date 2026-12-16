@@ -23,7 +23,7 @@ Most of the value is money, goods, meals and shelter for American households. Th
 
 ### How the model works
 
-- **Cost**: the three domestic programmes' expenses from the audited FY2025 statements, with fundraising and management spread over them, less our estimate of 10% (5-15%) for work the model does not credit (a gap).
+- **Cost**: the three domestic programmes' expenses from the audited FY2025 statements, with fundraising and management spread over all programmes.
 - **Value delivered**: the audited "financial and material assistance" lines (cash, relief items and grants, $282 million). We count 90% of them as reaching people, plus meals and shelter nights at what they would cost to buy, counted over the weeks they are used. It enters the shared log-income scale at the households' own consumption: home-fire households at the poorest fifth's (two-thirds of the average American's), large-disaster survivors a little above it, since most who get disaster financial help have low incomes.
 - **Fire deaths**: we rebuild these from national rates rather than taking the Red Cross's count. The inputs are the US residential fire death rate (2,890 deaths in 2023), the higher risk in homes without a working alarm (they have 57% of the deaths), and half of the homes served lacking one. A working alarm halves the risk (NFPA, and a meta-analysis of such comparisons), and an installed alarm works for about four and a half years (Dallas's door-to-door programme). That gives about ten deaths averted a year. The Red Cross credits the campaign with 295 lives saved in the year, but that count includes people who would have escaped anyway, and alarms fitted in earlier years.
 - **Adjustments**: each branch has its own evidence and counterfactual adjustment, weighted by its share of the value. FEMA gives nothing for a single home fire, so little of that help would have come anyway; in declared disasters FEMA, insurers and other charities would have covered about half. Volunteers give about 9 million hours a year, valued at the US value of a volunteer hour, so the Red Cross's share of the resources is about 0.7.
@@ -48,7 +48,7 @@ Most of the value is money, goods, meals and shelter for American households. Th
 
 ### What isn't modelled
 
-We list these without counting them (their cost, about 10% of the spending, is left out as a gap), beyond a share in unmodelled benefits:
+We list these without counting them, beyond a share in unmodelled benefits:
 
 - deaths averted by evacuation shelters before hurricanes and floods
 - burns averted by smoke alarms

@@ -172,19 +172,10 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled program (programme expenses less the coverage in no area)",
+      "label": "Spending on the modelled program",
       "format": "usd",
-      "formula": "program_expenses * modelled_work_share",
-      "explainer": "All of the Bulletin's programme expenses in the year to 30 June 2025, every programme modelled: the open website (more than 350 articles a year, mostly by outside experts working with its editors), the bimonthly magazine, the Doomsday Clock and its January 2025 announcement, the Nuclear Notebook (written by the Federation of American Scientists, published by the Bulletin), webinars and events, and the Next Generation, editorial fellows and Arts + Science programmes. The return reports them as one line; the areas are split below by our judgment. The cost counts only the modelled work: these expenses times modelled_work_share ({{row:modelled_work_share}}), leaving out the work in no area (other_cost_share, a gap)."
-    },
-    {
-      "id": "modelled_work_share",
-      "domain": "share",
-      "section": "cost",
-      "label": "Share of programme spending on the modelled work (all but the work in no area)",
-      "format": "percent",
-      "formula": "1 - other_cost_share",
-      "explainer": "One minus other_cost_share: the cost counts only the work that has an effect branch; the work in no area is left out and listed in gaps. The branch shares stay shares of all the programme spending, so each branch's dollars are unchanged and the result is per dollar of the modelled work."
+      "formula": "program_expenses",
+      "explainer": "All of the Bulletin's programme expenses in the year to 30 June 2025, every programme modelled: the open website (more than 350 articles a year, mostly by outside experts working with its editors), the bimonthly magazine, the Doomsday Clock and its January 2025 announcement, the Nuclear Notebook (written by the Federation of American Scientists, published by the Bulletin), webinars and events, and the Next Generation, editorial fellows and Arts + Science programmes. The return reports them as one line; the areas are split below by our judgment."
     },
     {
       "id": "overhead_ratio",
@@ -455,7 +446,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -463,7 +454,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -603,7 +594,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -611,7 +602,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -731,7 +722,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -739,7 +730,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -777,7 +768,7 @@
       "section": "effect",
       "label": "Climate: value of the climate work (units of value, before adjustments)",
       "format": "number",
-      "formula": "cost_total * climate_cost_share / modelled_work_share * climate_value_per_dollar",
+      "formula": "cost_total * climate_cost_share * climate_value_per_dollar",
       "unit": "UoV",
       "explainer": "The climate spending × a typical climate dollar's value; how far this charity's climate work beats or trails a typical dollar is climate_evidence_adj. The average already counts its own wait and years."
     },
@@ -799,7 +790,7 @@
         "retrieved": "2026-11-14",
         "page": "articles dated 1 July 2024 to 30 June 2025: 16 on civil nuclear power, waste and radiation compensation in the nuclear-energy listing (33 articles); about 20 on other technology and politics in the disruptive-technologies listing (https://thebulletin.org/disruptive-technologies/); about a third of the 50 in the biosecurity listing (https://thebulletin.org/disruptive-technologies/biosecurity/) on health politics outside pandemics"
       },
-      "explainer": "Coverage that bears on none of the four risks: civil nuclear power, waste and radiation compensation (5.1% of the year's articles), other technology and politics (government efficiency, Mars, Signal, elections, 6.3%) and health politics outside pandemics (about 4.8%, a third of the biosecurity listing), with the Arts + Science programme. It cuts no risk of a global catastrophe, so it is in no area: its cost is left out of the model's cost (modelled_work_share) and listed in gaps, and its good is not counted. 15% (8% to 22%). The return reports one programme, so the areas are split by what the Bulletin published in the fiscal year: its topic listings hold 316 articles dated 1 July 2024 to 30 June 2025 (162 under nuclear risk, 33 of them also under nuclear energy; 84 under climate change; 96 under disruptive technologies, 50 of them under biosecurity). Counted once each, an article under two topics split equally: nuclear war 43.5%, climate 23.9%, the biosecurity listing 14.3% (about a third of it US vaccine politics, malaria, tuberculosis and gene-therapy prices rather than pandemics), AI 6.9%, other technology and politics (government efficiency, Mars, Signal, elections) 6.3%, and civil nuclear power, waste and radiation compensation 5.1%. Articles stand in for cost: each area has one editor (staff page), and the Clock statement and the Nuclear Notebook add a little to the nuclear share."
+      "explainer": "Coverage that bears on none of the four risks: civil nuclear power, waste and radiation compensation (5.1% of the year's articles), other technology and politics (government efficiency, Mars, Signal, elections, 6.3%) and health politics outside pandemics (about 4.8%, a third of the biosecurity listing), with the Arts + Science programme. It cuts no risk of a global catastrophe, so it is in no area; its value is a small share in unmodelled_benefits_adj. 15% (8% to 22%). The return reports one programme, so the areas are split by what the Bulletin published in the fiscal year: its topic listings hold 316 articles dated 1 July 2024 to 30 June 2025 (162 under nuclear risk, 33 of them also under nuclear energy; 84 under climate change; 96 under disruptive technologies, 50 of them under biosecurity). Counted once each, an article under two topics split equally: nuclear war 43.5%, climate 23.9%, the biosecurity listing 14.3% (about a third of it US vaccine politics, malaria, tuberculosis and gene-therapy prices rather than pandemics), AI 6.9%, other technology and politics (government efficiency, Mars, Signal, elections) 6.3%, and civil nuclear power, waste and radiation compensation 5.1%. Articles stand in for cost: each area has one editor (staff page), and the Clock statement and the Nuclear Notebook add a little to the nuclear share."
     },
     {
       "id": "pol_cost_share",
@@ -1008,7 +999,7 @@
       "label": "Check: cost shares add up to 1",
       "format": "percent",
       "formula": "ai_cost_share + bio_cost_share + nuclear_cost_share + climate_cost_share + other_cost_share + pol_cost_share + fb_cost_share",
-      "explainer": "Must be 1: every dollar of the programme is in exactly one branch (other_cost_share is the work in no area, left out of the cost)."
+      "explainer": "Must be 1: every dollar of the programme is in exactly one branch (other_cost_share is the work in no area)."
     },
     {
       "id": "deaths_averted",
@@ -1050,7 +1041,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1509,11 +1500,11 @@
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.09,
-        "high": 0.29
+        "best": 0.1,
+        "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Good beyond what is counted, each part a share of the modelled value (mostly the nuclear branch's): coverage of a single detonation or a limited nuclear war (Iran, India and Pakistan), which kills far fewer than 10% of people and has no shared forecast (nuclear_smaller_per_year 0), 8%; an eighty-year public archive that teachers, students and other writers use, 1%. 9% (0 to 29%) in all, our judgment.",
+      "explainer": "Good beyond what is counted, each part a share of the modelled value (mostly the nuclear branch's): coverage of a single detonation or a limited nuclear war (Iran, India and Pakistan), which kills far fewer than 10% of people and has no shared forecast (nuclear_smaller_per_year 0), 8%; the work outside the four risks in other_cost_share (15% of the cost: civil nuclear power and its waste, government efficiency, technology and democracy, health politics; its harms far smaller than a catastrophe's), 1%; an eighty-year public archive that teachers, students and other writers use, 1%. 10% (0 to 30%) in all, our judgment.",
       "side_effect": "added"
     },
     {
@@ -1552,7 +1543,7 @@
       "label": "Harm: spending that can push capabilities (US dollars)",
       "unit": "usd",
       "format": "usd",
-      "formula": "cost_total * ai_cost_share / modelled_work_share",
+      "formula": "cost_total * ai_cost_share",
       "explainer": "The base of the speedup harm: its spending on AI."
     },
     {
@@ -1779,13 +1770,6 @@
     }
   },
   "gaps": [
-    {
-      "what": "Coverage that bears on none of the four risks: civil nuclear power and waste, other technology and politics, health politics outside pandemics, Arts + Science",
-      "handling": "left-out",
-      "share": 0.15,
-      "of": "spending",
-      "note": "About 15% of the year's articles and spending by our judgment (other_cost_share, 8% to 22%; the return reports one programme). It cuts no risk of a global catastrophe and has no effect branch: its cost is left out of the model's cost and its good is not counted, and the rest is counted at the median charity's figure. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
-    },
     {
       "what": "The later careers of the charity's own staff",
       "handling": "left-out",

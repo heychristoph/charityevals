@@ -1,6 +1,6 @@
 ### Summary
 
-The Centre for Long-Term Resilience (CLTR) is a London think tank that advises the UK government on extreme risks, mainly pandemics and advanced AI. Our model of its work in the year to 30 November 2025, except the AI unit's work on chronic and societal risks (about 6% of spending, left out of the cost and the value), comes to **{{result}} years of healthy life per $1,000**. About 77% of that comes from the biosecurity work, about half the cost. About 17% comes from the AI work and the rest from risk management. The plausible range runs from {{low}} to {{high}}.
+The Centre for Long-Term Resilience (CLTR) is a London think tank that advises the UK government on extreme risks, mainly pandemics and advanced AI. Our model of all its work in the year to 30 November 2025 comes to **{{result}} years of healthy life per $1,000**. About 77% of that comes from the biosecurity work, about half the cost. About 17% comes from the AI work and the rest from risk management. The plausible range runs from {{low}} to {{high}}.
 
 ### What the charity does
 
@@ -26,7 +26,7 @@ No split by unit is published either. One senior adviser and some leadership tim
 | Work others would not have done now | 0.75 | 0.6 | 0.7 |
 | CLTR's share of the resources | 0.9 | 0.9 | 0.8 |
 
-The AI work's chronic and societal AI risks part (15% of the unit, which the forecasts don't cover) is left out of the cost and the value. Risk management counts at 0.4 because better government planning is a step further from the risk, and much of its value is in ordinary emergencies. Every part is discounted 50% for missing data.
+The AI figure includes a 15% cut for its work on chronic and societal AI risks, which the forecasts don't cover. Risk management counts at 0.4 because better government planning is a step further from the risk, and much of its value is in ordinary emergencies. Every part is discounted 50% for missing data.
 
 Side effects add 10%, mostly risk management's value in ordinary emergencies and the AI unit's societal work. Harms take off 3.5%: a little faster progress in the technologies, and published analyses of how they could be misused.
 

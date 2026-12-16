@@ -136,11 +136,11 @@
       "note": "A harm Giving Green rates minor, since the charity consults the communities: -3% of the modelled value. Moves the result down."
     },
     {
-      "what": "Australia becomes a green-industry exporter, cutting importers' industrial emissions",
+      "what": "Green-industry exports: Australia becomes an exporter, cutting importers' industrial emissions",
       "handling": "left-out",
-      "share": 0.02,
-      "of": "result",
-      "note": "The core of its 'Superpower' agenda and of Giving Green's case: green iron, aluminium and ammonia made with Australian renewables in place of coal-made metal abroad. No win of the period yet (the A$100 billion industry package it helped draft was not adopted; Future Made in Australia is in the catch-all above); a past average counts only wins, so it is left out. If the next dollar helps win it, the result is too low."
+      "share": 0.25,
+      "of": "spending",
+      "note": "The core of its 'Superpower' agenda and of Giving Green's case: green iron, aluminium and ammonia made with Australian renewables in place of coal-made metal abroad. No win of the period yet (the A$100 billion industry package it helped draft was not adopted; Future Made in Australia is in the catch-all above), so no effect is valued. About a quarter of its spending, our estimate (0.15 to 0.4; it publishes no split of its work by agenda): the cost counts only the other three quarters (modelled_work_share) and the result is per dollar of that work. If the next dollar helps win it, the result is too low."
     },
     {
       "what": "Lower wholesale electricity prices: bills fall, generators earn less",
@@ -278,7 +278,7 @@
       "sign": "good",
       "share": 0.02,
       "decision": "left-out",
-      "note": "No win in the period; a past average counts only wins (gaps)."
+      "note": "No win in the period, so no effect is valued; its cost is left out of the modelled cost too (a quarter of spending, our estimate; see gaps)."
     },
     {
       "route": "Lower wholesale electricity prices: bills fall, generators earn less",
@@ -432,12 +432,26 @@
       "explainer": "Total expenses less the two lines the accounts name as fundraising and as finance and governance. Staff time on management sits inside the staff line and isn't split out, so this is a little high; it doesn't move the result, because the model covers all the work and the cost below is total expenses either way."
     },
     {
+      "id": "modelled_work_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the work that is modelled, without the green-industry export agenda (our estimate)",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.75,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Beyond Zero Emissions publishes no split of its work by agenda. Its 'Superpower' green-industry export work (green iron, aluminium and ammonia for export) has no win in the period and nothing is valued for it, so the cost counts only the rest: about three quarters, our estimate (0.6 to 0.85). The other quarter is a left-out gap of spending."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled work (all of it), year to June 2025",
+      "label": "Spending on the modelled work, year to June 2025",
       "format": "usd",
-      "formula": "program_expenses",
-      "explainer": "All of Beyond Zero Emissions' work is research, policy advice and regional engagement for the same end, and the model credits it with the wins of all of it (and a share for the wins not modelled), so the modelled spending is all programme spending."
+      "formula": "program_expenses * modelled_work_share",
+      "explainer": "Research, policy advice and regional engagement are one body of work for the same end, and the model credits it with the wins of all of it except the green-industry export agenda, which has no win in the period and is valued at 0. So the modelled spending is programme spending times modelled_work_share; the export agenda's quarter (our estimate) is a left-out gap of spending."
     },
     {
       "id": "overhead_ratio",

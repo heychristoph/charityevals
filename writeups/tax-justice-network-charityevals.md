@@ -12,7 +12,7 @@ Tax havens let multinationals and wealthy people avoid tax. When tax authorities
 
 ### How the model works
 
-- **Cost:** an average year of spending since 2003, from the published accounts of 2005 to 2025 (hosted bodies left out) in 2025 prices, with a judged GBP 60,000 a year for 2003-2004, before the company had accounts. That comes to 45% of 2025's GBP 2.09 million.
+- **Cost:** an average year of spending since 2003, from the published accounts of 2005 to 2025 (hosted bodies left out) in 2025 prices, with a judged GBP 60,000 a year for 2003-2004, before the company had accounts. That comes to 45% of 2025's GBP 2.09 million. Only about 90% of that counts (our estimate, 85% to 95%): its human rights, gender and other work has no effect row, so its tenth of the spending is left out of the cost and the result is per dollar of the rest.
 - **Transparency standards (about 54% of the result):**
   - tax authorities report EUR 4 billion a year of extra revenue from the transparency standards (2024, the OECD Global Forum), 70% of it in developing countries;
   - we judge 35% of the developing countries' share is in low and lower-middle income countries, 35% of that in India. That revenue is valued as GiveWell values a dollar of government spending: about 1.5 times cash in its African programme countries, a quarter of that in India. Revenue in upper-middle and high-income countries is valued as money spread over everyone's consumption, much less per dollar;

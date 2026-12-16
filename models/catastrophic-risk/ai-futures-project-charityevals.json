@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "ai-futures-project",
   "owner": "charityevals",
-  "summary": "AI Futures Project (Berkeley, California) forecasts how advanced AI could unfold and what to do about it: its scenario AI 2027 (April 2025), the research behind it, four-hour tabletop exercises in which players act as governments and AI companies, a blog, and policy and media engagement. This model covers the part of its work in 2024 and 2025 together that bears on catastrophic risk (about {{row:modelled_work_share}} of its spending; the rest is left out of the cost and the value): its only tax return is for 2024, when most of the research was done ({{row:fy2024_total_expenses}} spent), while the scenario's release and the exercises came in 2025, whose spending is our judgment from its own budget (about {{row:spend_2025}}; no return yet). At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty: each dollar is valued as a typical AI project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts) at {{row:ai_evidence_adj}} of a typical project's uptake for its unusual reach, less the push its race story may give the race (about {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar) and the credibility a dated forecast can cost the cause, and the next dollar counts at {{row:marginal_vs_past_average}} of the past average. The chance of an AI catastrophe (the slider), the typical cut per dollar, the work's uptake and its push toward racing are the biggest swings; the one branch is discounted for missing data: no outcome of the work on the risk is measured.",
+  "summary": "AI Futures Project (Berkeley, California) forecasts how advanced AI could unfold and what to do about it: its scenario AI 2027 (April 2025), the research behind it, four-hour tabletop exercises in which players act as governments and AI companies, a blog, and policy and media engagement. This model covers all its work in 2024 and 2025 together: its only tax return is for 2024, when most of the research was done ({{row:fy2024_total_expenses}} spent), while the scenario's release and the exercises came in 2025, whose spending is our judgment from its own budget (about {{row:spend_2025}}; no return yet). At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty: each dollar is valued as a typical AI project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts) at {{row:ai_evidence_adj}} of a typical project's uptake for its unusual reach, less the push its race story may give the race (about {{row:capabilities_dollars_per_dollar}} of capabilities investment per dollar) and the credibility a dated forecast can cost the cause, and the next dollar counts at {{row:marginal_vs_past_average}} of the past average. The chance of an AI catastrophe (the slider), the typical cut per dollar, the work's uptake and its push toward racing are the biggest swings; the one branch is discounted for missing data: no outcome of the work on the risk is measured.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI Futures Project",
@@ -292,19 +292,10 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled work of AI Futures Project, 2024 and 2025",
+      "label": "Spending on all of AI Futures Project's work, 2024 and 2025",
       "format": "usd",
-      "explainer": "Every programme modelled, as one: scenario forecasting and research (AI 2027 and its supplements on compute, timelines, takeoff, goals and security; the timelines and takeoff models), the AGI tabletop exercises, the blog, and policy and media engagement. The 990 lists one programme and no split by activity. All of it is programme spending of the two years, the 2025 part a ranged judgment (spend_2025); the cost counts only the part that bears on catastrophic risk (modelled_work_share, about 90%), the rest is a gap.",
-      "formula": "program_expenses * modelled_work_share"
-    },
-    {
-      "id": "modelled_work_share",
-      "domain": "share",
-      "section": "cost",
-      "label": "Share of programme spending on the modelled work: the part that bears on catastrophic risk",
-      "format": "percent",
-      "formula": "catastrophe_relevant_share",
-      "explainer": "The share of the work that bears on catastrophic risk (catastrophe_relevant_share): the cost counts only that part, the rest (timelines and compute forecasts for general planning, the scenario's economic and geopolitical narrative) is left out and listed in gaps. Every branch still values all the spending at this share of a typical project's uptake (ai_evidence_adj), so the result is per dollar of the modelled work, not diluted by the rest."
+      "explainer": "Every programme modelled, as one: scenario forecasting and research (AI 2027 and its supplements on compute, timelines, takeoff, goals and security; the timelines and takeoff models), the AGI tabletop exercises, the blog, and policy and media engagement. The 990 lists one programme and no split by activity. All of it is programme spending of the two years, the 2025 part a ranged judgment (spend_2025).",
+      "formula": "program_expenses"
     },
     {
       "id": "total_expenses",
@@ -561,7 +552,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -569,7 +560,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -705,7 +696,7 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
       "unit": "deaths"
     },
     {
@@ -713,7 +704,7 @@
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -857,7 +848,7 @@
       "section": "effect",
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
       "unit": "deaths"
     },
     {
@@ -865,7 +856,7 @@
       "section": "effect",
       "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -1148,7 +1139,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / modelled_work_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / modelled_work_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / modelled_work_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1226,7 +1217,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Almost all of the work is about catastrophic outcomes of advanced AI: AI 2027's two endings (an AI that escapes control in the race ending, a narrow escape and concentration of power in the slowdown ending), the exercises that play out the same race, and recommendations to make it go better. Less directly: the timelines and compute forecasts, which serve anyone planning around AI (investors and companies too), and the scenario's economic and geopolitical narrative. 90%, our judgment, 75% to 100%. The rest is left out of the cost (modelled_work_share) and listed in gaps: neither its cost nor its good counts."
+      "explainer": "Almost all of the work is about catastrophic outcomes of advanced AI: AI 2027's two endings (an AI that escapes control in the race ending, a narrow escape and concentration of power in the slowdown ending), the exercises that play out the same race, and recommendations to make it go better. Less directly: the timelines and compute forecasts, which serve anyone planning around AI (investors and companies too), and the scenario's economic and geopolitical narrative. 90%, our judgment, 75% to 100%. The rest's good is in unmodelled_benefits_adj."
     },
     {
       "id": "research_uptake_adj",
@@ -1575,12 +1566,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted, each sized as a share of the modelled value: two exercise players changed their career path because of it (self-reported; if one of them works five years on the risk that they would not have, at the field's $250,000 a work-year and a few hours' share of the credit, about 3%); its timelines, takeoff and compute forecasts are used by forecasters, researchers and funders outside the risk to plan, and others copy its scenario format (about 3%). The work that does not bear on catastrophic risk is left out of the cost and of the value (gaps), so its good is not counted here. 6%, our judgment, 0 to 23%.",
+      "explainer": "Good beyond the catastrophes counted, each sized as a share of the modelled value: two exercise players changed their career path because of it (self-reported; if one of them works five years on the risk that they would not have, at the field's $250,000 a work-year and a few hours' share of the credit, about 3%); its timelines, takeoff and compute forecasts are used by forecasters, researchers and funders outside the risk to plan, and others copy its scenario format (about 3%); the work left out by catastrophe_relevant_share helps governments and the public think about AI's economic and security effects short of catastrophe (about 2%). 8%, our judgment, 0 to 25%.",
       "side_effect": "added",
       "value": {
         "low": 0,
-        "best": 0.06,
-        "high": 0.23
+        "best": 0.08,
+        "high": 0.25
       }
     },
     {
@@ -1618,7 +1609,7 @@
       "label": "Harm: spending that can push capabilities (US dollars)",
       "unit": "usd",
       "format": "usd",
-      "formula": "cost_total / modelled_work_share",
+      "formula": "cost_total",
       "explainer": "The base of the speedup harm: its spending."
     },
     {
@@ -1863,8 +1854,8 @@
     {
       "what": "Forecasts used by forecasters, researchers and funders outside the risk",
       "handling": "catch-all",
-      "share": 0.01,
-      "note": "Its timelines, takeoff and compute forecasts help others plan for AI beyond catastrophe: about 1% of the value, with copies of its format (1%) the 2% in unmodelled_benefits_adj. Raises the result a little.",
+      "share": 0.02,
+      "note": "Its timelines, takeoff and compute forecasts help others plan for AI beyond catastrophe: about 2% of the value, with copies of its format (1%) the 3% in unmodelled_benefits_adj. Raises the result a little.",
       "of": "result"
     },
     {
@@ -1875,11 +1866,11 @@
       "of": "result"
     },
     {
-      "what": "Work that does not bear on catastrophic risk: timelines and compute forecasts for general planning, the scenario's economic and geopolitical narrative, public thinking about AI's everyday effects",
-      "handling": "left-out",
-      "share": 0.1,
-      "of": "spending",
-      "note": "About a tenth of spending by our judgment (catastrophe_relevant_share, 75% to 100% relevant). Its cost is left out of the model's cost and its good is not counted, so the figure is per dollar of the work that bears on the risk; the rest is counted at the median charity's figure. Leaving it out lowers the charity's figure only where it does more good per dollar than the modelled work."
+      "what": "Better public thinking about AI short of catastrophe",
+      "handling": "catch-all",
+      "share": 0.02,
+      "note": "The work left out by catastrophe_relevant_share helps governments and the public think about AI's economic and security effects: about 2% in unmodelled_benefits_adj. Raises the result a little.",
+      "of": "result"
     },
     {
       "what": "2025 spending",

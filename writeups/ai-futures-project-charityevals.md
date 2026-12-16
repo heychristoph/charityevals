@@ -1,6 +1,6 @@
 ### Summary
 
-AI Futures Project forecasts how advanced AI could unfold and recommends what to do about it. Its best-known work is the scenario AI 2027. Our model of the part of its work in 2024 and 2025 that bears on catastrophic risk (about {{row:modelled_work_share}} of its spending; the rest is left out of the cost and the value) comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely an AI catastrophe is and on an estimate of what a typical dollar of AI safety work does to that risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}. The result is barely above zero at the best guess. Its forecasts reached far more people than a typical project's, but the model also counts a real chance that its story of a race between the US and China helped speed the race up.
+AI Futures Project forecasts how advanced AI could unfold and recommends what to do about it. Its best-known work is the scenario AI 2027. Our model of its work in 2024 and 2025 comes to **{{result}} years of healthy life per $1,000**. That figure rests on forecasts of how likely an AI catastrophe is and on an estimate of what a typical dollar of AI safety work does to that risk. Both are deeply uncertain, so the plausible range runs from {{low}} to {{high}}. The result is barely above zero at the best guess. Its forecasts reached far more people than a typical project's, but the model also counts a real chance that its story of a race between the US and China helped speed the race up.
 
 ### What the charity does
 
@@ -42,7 +42,7 @@ All the spending is AI work. The model's pandemic, nuclear, policy-win and train
 
 | Adjustment | Value | Reason |
 |---|---|---|
-| Share of the work bearing on catastrophic risk | {{row:catastrophe_relevant_share}} | Nearly all of it is about AI escaping control, concentration of power and the race. The cost counts only this part; the rest (forecasts for general planning, the scenario's economic and geopolitical story) is left out of the cost and the value |
+| Share of the work bearing on catastrophic risk | {{row:catastrophe_relevant_share}} | Nearly all of it is about AI escaping control, concentration of power and the race |
 | That work's uptake against a typical AI project | {{row:research_uptake_adj}} | About three times a typical project's reach among the people who decide, but a scenario turns reach into action less readily than work aimed at one decision |
 | Work no one else would have done now | {{row:ai_counterfactual_adj}} | Others forecast AI and run war games, but no close substitute for a detailed scenario like this existed |
 | The charity's share of the resources behind its work | {{row:ai_attribution_share_shared}} | An outside writer, the website's builders, outside forecasters and the players of the exercises behind AI 2027 are the others' share |
@@ -52,7 +52,7 @@ None of the work is aimed at misuse, meaning people using AI to cause harm. Its 
 
 Side effects:
 
-- **Other benefits** add {{row:unmodelled_benefits_adj}}: the two career changes, and others' use of its forecasts and its format.
+- **Other benefits** add {{row:unmodelled_benefits_adj}}: the two career changes, others' use of its forecasts and its format, and better public thinking about AI short of catastrophe.
 - **Speeding up the race** is counted in healthy years, not as a share. Critics argue that AI 2027 is read as a story about beating China, and the Vice President, asked about it, said the US could not pause unless China did. A vivid story of superhuman AI by 2027 can also draw money and talent to AI companies. Against that, its endings and recommendations argue for slowing down. The model takes each dollar of the work to be worth {{row:capabilities_dollars_per_dollar}} of capabilities investment. That is the shared figure for AI policy research and forecasting ($0.3 per dollar, from $0.02 to $3) times {{row:race_push_multiple}} ({{range:race_push_multiple}}). The multiple is the work's reach among decision makers and its race framing, less what others' race stories had already done: Leopold Aschenbrenner's Situational Awareness (2024) told the race story first. At the best guesses this takes away a large share of the good the work does.
 - **Lost credibility** takes {{row:credibility_harm_share}} ({{range:credibility_harm_share}}). If the dated scenario is seen to fail, warnings about AI risk in general may count for less. When the charity lengthened its timelines in late 2025, a critic reported the scenario as postponed.
 - **Information hazards** subtract nothing at the best guess: it publishes no threat analyses.
