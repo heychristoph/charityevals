@@ -78,7 +78,7 @@ describe("ranking plan", () => {
   });
 
   it("a model of one project inside a line (covers) counts only its share of the line's money", () => {
-    const m = lib.models.get("opportunity-green-giving-green")!;
+    const m = lib.models.get("global-alliance-for-improved-nutrition-givewell")!;
     const c = coverage(lib, m.charity, m.owner)!;
     expect(c.share).toBeCloseTo(m.covers!.share!, 6);
     expect(c.unmodelled[0].label).toMatch(/^the rest of /);
@@ -106,7 +106,11 @@ describe("ranking plan", () => {
   it("a charity without accounts carries the caveat; a company selling the modelled output doesn't", () => {
     const ansh = lib.models.get("ansh-kangaroo-care-2024")!;
     expect(coverageFlag(lib, ansh)?.text).toMatch(/can't be checked/);
-    expect(coverageFlag(lib, lib.models.get("climeworks-giving-green")!)).toBeUndefined();
+    // No ranked model now sells its output (Giving Green's Climeworks model is held until Giving Green
+    // publishes its new round: inventory/held/giving-green/), so the held model stands in.
+    const held = buildLibrary([read(join(root, "inventory/held/giving-green/climeworks-giving-green.json"))], read(join(root, "assumptions/default.json")),
+      walk(join(root, "facts")).map(read), walk(join(root, "charities")).map(read), read(join(root, "owners.json")));
+    expect(coverageFlag(held, held.models.get("climeworks-giving-green")!)).toBeUndefined();
   });
 
   it("a chip says how much of the spending a partial figure analyses", () => {

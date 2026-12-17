@@ -413,7 +413,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "$daly_per_child_death * $uov_per_daly / @moral_weights.uov_per_death_under5",
-      "explainer": "Not a slider. Models value a death as GiveWell's moral weight for its age (@moral_weights) times this, in units of value. It is the healthy years a young child's death counts as, times what a healthy year is worth, over GiveWell's value for that death: so a death counts as the same healthy years whatever a healthy year is worth, older people's lives count less in GiveWell's proportion, and it is 1 at the defaults. An evaluator view pins $daly_per_child_death (and, where the evaluator has its own, $uov_per_daly), never this."
+      "explainer": "Not a slider. Models value a death as GiveWell's moral weight for its age (@moral_weights) times this, in units of value. It is the healthy years a young child's death counts as, times what a healthy year is worth, over GiveWell's value for that death: so a death counts as the same healthy years whatever a healthy year is worth, older people's lives count less in GiveWell's proportion. It is about 22.2 at the defaults (since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it; 50.5 healthy years × 51.06 ÷ 116.25), and 1 at GiveWell's own values. An evaluator view pins $daly_per_child_death (and, where the evaluator has its own, $uov_per_daly), never this."
     },
     {
       "id": "health_value_multiplier",
@@ -422,7 +422,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "$uov_per_daly / @value_mix.givewell_uov_per_daly",
-      "explainer": "Not a slider. A multiple of cash whose value is partly healthy years lived without illness (not deaths) is worked out at GiveWell's value of a healthy year; models multiply that part by this, so it counts the same healthy years whatever you set a healthy year to be worth. It is 1 at the defaults (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. A multiple of cash whose value is partly healthy years lived without illness (not deaths) is worked out at GiveWell's value of a healthy year; models multiply that part by this, so it counts the same healthy years whatever you set a healthy year to be worth. It is about 22.2 at the defaults (51.06 ÷ GiveWell's 2.3, since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3), and 1 at GiveWell's own values (docs/normalization.md 2.27)."
     },
     {
       "id": "global_fund_value_multiplier",
@@ -431,7 +431,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.global_fund_deaths * $life_value_multiplier + 1 - @value_mix.global_fund_deaths",
-      "explainer": "Not a slider. GiveWell values a dollar of Global Fund or PMI spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.global_fund_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. GiveWell values a dollar of Global Fund or PMI spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.global_fund_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is about 15.8 at the defaults (0.7 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.3), and 1 in GiveWell's own view (docs/normalization.md 2.27)."
     },
     {
       "id": "gavi_value_multiplier",
@@ -440,7 +440,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.gavi_deaths * $life_value_multiplier + 1 - @value_mix.gavi_deaths",
-      "explainer": "Not a slider. GiveWell values a dollar of Gavi spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.gavi_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. GiveWell values a dollar of Gavi spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.gavi_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is about 17.7 at the defaults (0.79 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.21), and 1 in GiveWell's own view (docs/normalization.md 2.27)."
     },
     {
       "id": "government_value_multiplier",
@@ -449,7 +449,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.government_deaths * $life_value_multiplier + 1 - @value_mix.government_deaths",
-      "explainer": "Not a slider. GiveWell values a dollar of domestic government spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.government_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. GiveWell values a dollar of domestic government spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.government_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is about 11.6 at the defaults (0.5 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.5), and 1 in GiveWell's own view (docs/normalization.md 2.27)."
     },
     {
       "id": "government_general_value_multiplier",
@@ -458,7 +458,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.government_general_deaths * $life_value_multiplier + 1 - @value_mix.government_general_deaths",
-      "explainer": "Not a slider. A dollar a government raises or spends outside its health programmes (a tax's running costs, enforcement, revenue raised) counts at GiveWell's figure for government spending, which is partly deaths averted and mostly income here (@value_mix.government_general_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. A dollar a government raises or spends outside its health programmes (a tax's running costs, enforcement, revenue raised) counts at GiveWell's figure for government spending, which is partly deaths averted and mostly income here (@value_mix.government_general_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is about 4.2 at the defaults (0.15 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.85), and 1 at GiveWell's own values (docs/normalization.md 2.27)."
     },
     {
       "id": "oda_value_multiplier",
@@ -467,7 +467,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.oda_deaths * $life_value_multiplier + 1 - @value_mix.oda_deaths",
-      "explainer": "Not a slider. The site values a dollar of a rich country's aid budget as one multiple of cash, which is partly deaths averted and partly income (@value_mix.oda_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. The site values a dollar of a rich country's aid budget as one multiple of cash, which is partly deaths averted and partly income (@value_mix.oda_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is about 11.6 at the defaults (0.5 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.5), and 1 at GiveWell's own values (docs/normalization.md 2.27)."
     },
     {
       "id": "humanitarian_value_multiplier",
@@ -476,7 +476,7 @@
       "unit": "×",
       "format": "multiple",
       "formula": "@value_mix.humanitarian_deaths * $life_value_multiplier + 1 - @value_mix.humanitarian_deaths",
-      "explainer": "Not a slider. The site values a dollar of humanitarian aid as one multiple of cash, which is partly deaths averted and partly income (@value_mix.humanitarian_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
+      "explainer": "Not a slider. The site values a dollar of humanitarian aid as one multiple of cash, which is partly deaths averted and partly income (@value_mix.humanitarian_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is about 4.2 at the defaults (0.15 × $life_value_multiplier, about 22.2 since 2 December 2026, when a healthy year became worth 51 units of value instead of GiveWell's 2.3, so against income a death counts about 22 times what GiveWell's units give it, + 0.85), and 1 at GiveWell's own values (docs/normalization.md 2.27)."
     },
     {
       "id": "missing_data_discount",
@@ -695,7 +695,7 @@
         "note": "Read through secondary summaries of the table (the book itself was not opened at build): climate change about 1 in 1,000, other environmental damage about 1 in 1,000.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "How likely you think it is that climate change itself ends humanity's future this century, through warming far beyond the central forecasts. It decides how much a way to cool the planet in an emergency is worth beyond the deaths it would avert.\n\nThe default, 0.1%, is Toby Ord's estimate in The Precipice (2020). No forecasting tournament has asked this question. A tonne of CO₂ kept out of the air does not read this: one tonne changes the chance too little to count. Climate disasters the world survives (a failed monsoon, flooded coasts) are counted as deaths, not here."
+      "explainer": "How likely you think it is that climate change itself ends humanity's future this century, through warming far beyond the central forecasts. It decides how much a way to cool the planet in an emergency is worth beyond the deaths it would avert.\n\nThe default, 0.1%, is Toby Ord's estimate in The Precipice (2020). No forecasting tournament has asked this question. Charities valued by the tonnes of CO₂ they cut don't read this: a tonne's share of the chance would add about 1 to 3% to its value at the default, and up to about double at 3% (a rough check counting the deaths of people alive today). Climate disasters the world survives (a failed monsoon, flooded coasts) are counted as deaths, not here."
     },
     {
       "id": "species_existence_value",
