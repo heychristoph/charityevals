@@ -57,7 +57,7 @@ fields at the end, never reorder.
 | --- | --- | --- | --- |
 | `page_view` | | | |
 | `session_start` | | | (sent once on "Accept", with the page it happened on; not a view) |
-| `donate_click` | `charity_page` or `rankings` | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
+| `donate_click` | `charity_page`, `rankings` or `quiz` (the values quiz's result) | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
 | `assumption_change` | assumption id | `higher`, `lower`, `default`, `on`, `off` | new value (sent 1.5 s after the slider settles) |
 | `assumption_reset` | | | how many were changed |
 | `link_copy` | | | how many were changed |
@@ -72,7 +72,11 @@ fields at the end, never reorder.
 | `preset` | value set picked | | |
 | `values_jump` | | | how many values were changed (the phone's "Your values" button) |
 | `onboarding_open` | | | (the values screen opened on a first visit) |
-| `onboarding_done` | value set the visitor left it with | | |
+| `onboarding_done` | value set the visitor left it with (`quiz` when they went to the values quiz instead) | | |
+| `quiz_open` | where: `home` (the dek), `onboarding` (the values screen) or `link` (a link to `/#quiz`) | | |
+| `quiz_answer` | question id (`src/lib/quiz.ts`: `chicken`, `future`, `long-shot`, `unmeasured`, `unborn`) | answer id | |
+| `quiz_result` | the value set nearest the answers (`default` for the site's own) | | |
+| `quiz_share` | the value set shared | `native` (the device's share sheet) or `copy` (link copied) | |
 | `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
 | `compare_pick` | charity id the visitor picked to compare with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |

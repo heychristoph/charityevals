@@ -25,6 +25,10 @@ export const EVENTS = [
   "values_jump",
   "onboarding_open",
   "onboarding_done",
+  "quiz_open",
+  "quiz_answer",
+  "quiz_result",
+  "quiz_share",
   "amount_change",
   "compare_pick",
 ] as const;
