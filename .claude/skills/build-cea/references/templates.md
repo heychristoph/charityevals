@@ -53,7 +53,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
 | `attribution_share_shared` / `attribution_share` | the charity's share among those who paid for or did the same work; the share used (Convention 2) |
 | `mobiliser_share` | `$mobiliser_share`, in a win's or research branch's used share (Convention 2) |
 | `implementation_adj` | share of reported reach that gets the intervention as studied (monitoring, trackers, the shared fulfilment rate) |
-| `leverage_funging_adj` | others would have paid anyway (<1), or the money pulls others in (>1) |
+| `leverage_funging_adj` | others would have paid anyway (<1), or the money pulls others in (>1); `public_drawn_in_value` |
 | `unmodelled_benefits_adj` | effects not modelled, each listed as a signed share of modelled value |
 | `staff_cost_share`, `salary_gap` | staff's forgone pay, credited by share of resources (Convention 1, else `@staff_pay.share_<kind>`; the gap always `@staff_pay.gap_<kind>`) |
 | `marginal_vs_past_average` | past averages only: `@next_dollar.<charity id, - as _>` (`published` 1; normalization.md 2.10, written if missing): the easiest wins come first |

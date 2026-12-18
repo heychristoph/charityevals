@@ -1,6 +1,6 @@
 # Audit: island-conservation-charityevals, round 4
 Result: 5.246e-6 daly/$ = 0.005246 years of healthy life per 1,000 dollars (range 9.58e-5–0.0513, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.00182 (×2.9). Verdict: pass.
-Model-sha: e52b97dd2b0e06a99a9f37def5b808fd74beed83baee9fb27ffd8989d3576ef8
+Model-sha: aea235c8f2108571e8c72a4772e2c14aea844a9a1f0ae76b3120415ca0973b4b
 Rules: 0.19.2
 Scope: unchanged from rounds 1–3. All programme spending ($10,409,854 in 2025; 2021–2025 average $8.92M a year in 2025 dollars, $11.15M with overhead) is set against the twelve eradications of 2021–2025, as a `past_average`. Only `@next_dollar.island_conservation` and its text changed.
 Preflight: pass. The two low "generated" lines only say summaries are not regenerated. audit-model raises no lint or invariant finding.
@@ -37,3 +37,5 @@ Top five (tornado):
 The model would gain most from two things:
 - a report on whether Alto Velo's 2026 operation was done and who paid for it, which moves use between about 0.09 and 0.55;
 - Floreana's confirmation of rodent-free status.
+
+Re-stamped (18 Dec 2026), rule freed-public-money: Funging's freed public money valued at its next use (docs/normalization.md 2.20): public_drawn_in_value, outside the adjustments. Mechanical: headline 0.005246 → 0.00525 (+0.089%), 7 rows changed, against HEAD.

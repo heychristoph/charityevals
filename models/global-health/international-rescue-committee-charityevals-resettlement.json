@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "international-rescue-committee",
   "owner": "charityevals",
-  "summary": "The International Rescue Committee's Resettlement, Asylum and Integration programmes ($387m in the year to September 2025, 94% in the United States): reception, case management, cash and goods, job placement and other services for about 317,000 refugees, asylum seekers and other newcomers, and immigration legal services for 14,049 clients, unaccompanied children among them. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}): the help is worth its money on the site's log-income scale at newcomers' US consumption, which is many times that of the people overseas aid reaches. About half the result is the legal branch, where help that changes a case's outcome is valued as status or the income of staying instead of being removed, with the risk of being killed after removal. The biggest uncertainties are how many legal outcomes the help changes and how much of the services others would have given anyway; both branches are discounted for missing data.",
+  "summary": "The International Rescue Committee's Resettlement, Asylum and Integration programmes ($387m in the year to September 2025, 94% in the United States): reception, case management, cash and goods, job placement and other services for about 317,000 refugees, asylum seekers and other newcomers, and immigration legal services for 14,049 clients, unaccompanied children among them. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}): the help is worth its money on the site's log-income scale at newcomers' US consumption, which is many times that of the people overseas aid reaches. About two-fifths of the result is the legal branch, where help that changes a case's outcome is valued as status or the income of staying instead of being removed, with the risk of being killed after removal. The biggest uncertainties are how many legal outcomes the help changes and how much of the services others would have given anyway; both branches are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: International Rescue Committee, resettlement, asylum and integration (year to September 2025)",
@@ -723,7 +723,25 @@
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.95 (0.8-1.05), both branches: most of the line is paid by federal, state and local grants (the IRC helped allocate $35m in state and local budgets in 2025); a donor's dollar fills gaps the grants leave and may partly replace public money."
+      "explainer": "Judgment 0.95 (0.8-1.05), both branches: most of the line is paid by federal, state and local grants (the IRC helped allocate $35m in state and local budgets in 2025); a donor's dollar fills gaps the grants leave and may partly replace public money. Below 1 now raises the result slightly: the public money freed is valued at its next use (public_drawn_in_value, docs/normalization.md 2.20)."
+    },
+    {
+      "id": "public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_state_local_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): what a dollar of US public money costs those who pay for it (@public_funds.mcpf over the payers' consumption on the log scale, the site's figure for public money, 2.14), at state and local payers (@public_funds.us_state_local_payer_multiple): federal reception and placement money is set per arrival, so the public money a gift can displace is mostly state and local grants. The European offices (6% of the spending) are counted at the same figure."
+    },
+    {
+      "id": "public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "program_spend * (leverage_funging_adj - 1) * public_dollar_next_use_value",
+      "explainer": "The funging step (leverage_funging_adj) scales the result by the share of the work the gift adds: below 1, others would have paid for part of it, and that money is not lost but freed for its owner's next use; above 1, money drawn in loses its next use. Here the others are the federal, state and local governments whose grants pay for most of the line (the European offices, 6% of the spending, are counted at the same figure). program_spend × (leverage_funging_adj − 1) × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued)."
     },
     {
       "id": "svc_missing_data_adj",
@@ -998,6 +1016,15 @@
       "explainer": "The fixed bridge (normalization.md 2.6)."
     },
     {
+      "id": "dalys_from_public_drawn_in",
+      "section": "bridges",
+      "label": "Public money drawn in (negative: freed), in healthy years",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "public_drawn_in_value / ($uov_per_daly)",
+      "explainer": "Units of value put into healthy years by the site's conversion, as every bridge (docs/normalization.md 2.6)."
+    },
+    {
       "id": "wellbys_bridged",
       "section": "bridges",
       "label": "WELLBYs, after adjustments",
@@ -1067,8 +1094,8 @@
       "section": "outcome",
       "label": "Healthy years, both branches",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
-      "explainer": "The branches' healthy years (each already adjusted), plus the side effects not in the branches (each read at the shared side-effect weight).",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj) - dalys_from_public_drawn_in",
+      "explainer": "The branches' healthy years (each already adjusted), plus the side effects not in the branches (each read at the shared side-effect weight). Public money the gift frees, at its next use, adds outside the adjustments (less public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20).",
       "unit": "DALYs"
     },
     {
