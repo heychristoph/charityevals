@@ -4,12 +4,12 @@
 // more: the page's sentence, its likely range, whose estimate and when. Build time only.
 //
 // Not every charity gets one:
-// - Not where the figure rests on GiveWell's work, whose licence (CC BY-NC-SA) doesn't let us hand a
+// - Not where the figure rests on GiveWell's work (directly, by extending it or by reading it live), whose licence (CC BY-NC-SA) doesn't let us hand a
 //   picture of it to anyone's site, commercial or not, until GiveWell agrees.
 // - Not where the result is a net harm: a card is something a charity chooses to show.
 // - Not for an idea's estimate (`theoretical`), which isn't the charity's own results.
 import { lib, primaryOf } from "./data";
-import { assumptionValues, comparable, type ResolvedModel } from "../engine/model";
+import { assumptionValues, comparable, referencedModels, type ResolvedModel } from "../engine/model";
 import { charityFigure, modelFigure } from "../engine/figures";
 import { rankingPlan } from "../engine/ranking";
 import { possessive } from "./format";
@@ -42,9 +42,11 @@ function build(id: string): Card | undefined {
   const charity = lib.charities.get(id);
   const main = primaryOf(lib, id);
   if (!charity || !main || main.theoretical || !comparable(lib, main)) return undefined;
-  // Every model behind the figure: the main one and the programmes its evaluator's figure combines.
+  // Every model behind the figure: the main one, the programmes its evaluator's figure combines, and every
+  // model those read through `#id` references, directly or not.
   const parts = rankingPlan(lib, id).find((e) => e.owner === main.owner)?.parts.map((p) => p.model) ?? [];
-  if ([main, ...parts].some(fromGiveWell)) return undefined;
+  const behind = [main, ...parts];
+  if ([...behind, ...behind.flatMap((m) => referencedModels(lib, m))].some(fromGiveWell)) return undefined;
 
   const av = assumptionValues(lib.assumptions);
   const fig = charityFigure(lib, id, av, (m) => modelFigure(lib, m, av), false);

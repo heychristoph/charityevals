@@ -60,3 +60,8 @@ describe("card text layout", () => {
     expect(measure("10⁻⁴", 30)).toBeLessThan(measure("10-4", 30));
   });
 });
+
+it("no card where the figure reads a GiveWell model live", () => {
+  // One for the World's own model reads #givewell:against-malaria-foundation without extending it.
+  expect(cardOf("one-for-the-world")).toBeUndefined();
+});
