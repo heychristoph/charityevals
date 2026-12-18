@@ -1,0 +1,150 @@
+---
+// Where a gift to a charity is tax-deductible, as a server-rendered table on its page: every country with a
+// checked route (giving/, docs/giving.md), each route there with its link, the page that says so and the
+// date it was checked. The donate button (DonateBox) picks one route for the visitor's country in the
+// browser; this is the same data for every country at once, in the page's HTML. Each country with a hub
+// (/give/<country>, src/lib/give-hubs.ts) links to it.
+import type { Giving } from "../lib/giving";
+import { deductibleCountries, waysIn } from "../lib/giving";
+import { countryName, countryInSentence, hubPath } from "../lib/give-hubs";
+import { longDate } from "../lib/updated";
+
+interface Props {
+  name: string;
+  giving: Giving;
+}
+const { name, giving } = Astro.props;
+const countries = deductibleCountries(giving)
+  .map((code) => ({ code, name: countryName(code), ways: waysIn(giving, code), hub: hubPath(code) }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const withHub = countries.filter((c) => c.hub);
+const KIND = {
+  charity: "its own registered entity",
+  "effective-giving": "an effective-giving organisation passes the gift on",
+  evaluator: "an evaluator passes the gift on",
+  platform: "a donation platform passes the gift on",
+  network: "a cross-border giving network passes the gift on",
+} as const;
+---
+
+{countries.length > 0 ? (
+  <div class="gt">
+    <p class="gt-intro small">
+      A gift to {name} is tax-deductible in {countries.length === 1 ? "one country" : `${countries.length} countries`} by the routes below, as each source said on the date checked. The donate button above takes the first route for your country; choose the country under "Give from" in Your values. Tax rules change: check the rules where you pay tax before relying on a deduction.
+    </p>
+    <table class="gt-table">
+      <thead>
+        <tr><th scope="col">Country</th><th scope="col">Route</th><th scope="col">Source</th><th scope="col">Checked</th></tr>
+      </thead>
+      {countries.map((c) => (
+        <tbody>
+          {c.ways.map((w, i) => (
+            <tr>
+              {i === 0 && <th scope="rowgroup" rowspan={c.ways.length} class="gt-country">{c.name}</th>}
+              <td class="gt-route">
+                <a href={w.url} rel="noopener" data-track="route" data-track-country={c.code} data-track-detail={w.via}>{w.name}</a>
+                <span class="gt-kind">, {KIND[w.kind]}</span>
+                {[w.note, w.about].filter((t): t is string => !!t).map((t) => <span class="gt-note">{t.charAt(0).toUpperCase() + t.slice(1)}{/[.!?)]$/.test(t) ? "" : "."}</span>)}
+              </td>
+              <td class="gt-source"><a href={w.source} rel="noopener" data-track-kind="giving-source">Source</a></td>
+              <td class="gt-checked num"><time datetime={w.checked}>{longDate(w.checked)}</time></td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+    {withHub.length > 0 && (
+      <p class="gt-hubs small">
+        Other charities you can give to tax-deductibly from {withHub.map((c, i) => <>{i > 0 && (i === withHub.length - 1 ? " or " : ", ")}<a href={c.hub}>{countryInSentence(c.code)}</a></>)}.
+      </p>
+    )}
+  </div>
+) : (
+  giving.none && <p class="gt-intro small">{giving.none}</p>
+)}
+
+<style>
+  .gt {
+    display: grid;
+    gap: var(--s3);
+  }
+  .gt-intro,
+  .gt-hubs {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: var(--measure);
+  }
+  .gt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .gt-table th,
+  .gt-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--s2) var(--s3) var(--s2) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .gt-table thead th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    border-bottom-color: var(--rule-strong);
+  }
+  .gt-country {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .gt-kind {
+    color: var(--ink-2);
+  }
+  .gt-note {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .gt-checked {
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+  .gt-route a {
+    overflow-wrap: anywhere;
+  }
+  /* A phone: each country is a block, its routes under it, source and date on one line. */
+  @media (max-width: 640px) {
+    .gt-table thead {
+      display: none;
+    }
+    .gt-table,
+    .gt-table tbody,
+    .gt-table tr,
+    .gt-table th,
+    .gt-table td {
+      display: block;
+    }
+    .gt-table tbody {
+      border-bottom: 1px solid var(--rule);
+      padding: var(--s2) 0;
+    }
+    .gt-table th,
+    .gt-table td {
+      border: 0;
+      padding: 0;
+    }
+    .gt-table tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px var(--s3);
+      padding: var(--s1) 0;
+    }
+    .gt-country,
+    .gt-route {
+      grid-column: 1 / -1;
+    }
+    .gt-checked {
+      text-align: left;
+    }
+  }
+</style>
