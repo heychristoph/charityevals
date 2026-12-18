@@ -1,7 +1,7 @@
 # Audit: dogs-trust-charityevals-rabies, round 3
 
 Result: 4.834e-4 uov/$ = 0.2417 years of healthy life per $1,000 (combined range 0.041–1.415); global-health median 0.403 (×0.60). Verdict: pass (0 high).
-Model-sha: d0c78fe44e6ff04be8e5f4b991cee949c380528dec983a627038cc105523b3c4
+Model-sha: 1006c2092136af99ae6a081c058567050183e7dca8ce385455443d977f60e349
 Rules: 0.3.13
 
 Scope: unchanged from round 2 (the "rabies" line, 20% of the 2025 international line, $6.877m; sister model takes the rest). Round 3 checks only the round-2 highs and mediums and what the changes introduced.
@@ -55,3 +55,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (18 Dec 2026), rule freed-public-money: Funging's freed public money valued at its next use (docs/normalization.md 2.20): public_drawn_in_value, outside the adjustments. Mechanical: headline 0.2102 → 0.2137 (+1.7%), 5 rows changed, against HEAD.

@@ -1722,9 +1722,24 @@ read by every model that values aid taken from or returned to donors' other aid:
 Refugee Service's, Norwegian Refugee Council's and Oxfam's advocacy (all 0.6 before, unchanged), Refugees
 International (0.5 before; −4%), Doctors Without Borders' advocacy and Coalition for Rainforest Nations (as its
 complement, the new-money share; 0.3 and 0.4 before; MSF +0.4%, CfRN's best guess unchanged) and Opportunity Green
-(`imo_jet_respent_share`; best guess −0.00012 → about +0.0076 years per $1,000). Scope: aid
-displaced by aid or public money a model's work wins; build-cea's `leverage_funging_adj` (a funder's own spending
-cut, valued at nothing) is not yet aligned with it. Where its use is known, that use's figure: a downstream model read live, GiveWell's
+(`imo_jet_respent_share`; best guess −0.00012 → about +0.0076 years per $1,000). Public money a
+gift frees through build-cea's funging step (`leverage_funging_adj` below 1: a government would have paid for part
+of the work; above 1, public money drawn in loses its next use) is valued the same way, outside the adjustments:
+the outcome less `public_drawn_in_value` = the spending × (the step − 1) × the public share where the funders
+are mixed (`freed_public_share`) × `public_dollar_next_use_value` (negative when money is freed; healthy-year
+models bridge it, 2.6). A low- or middle-income government's dollar at GiveWell's
+`@givewell_shared.cf_value_government` (its country figure where it has one, `cf_value_government_india`) ×
+`$government_value_multiplier` (2.27; `$government_general_value_multiplier` outside health); rich-country domestic
+public money at its payers' cost (`@public_funds.mcpf` over the payers' consumption on the survey scale with the payer
+multiple, 2.14, 2.23) (18 December 2026). GiveWell's funging step covers only governments' and multilaterals' money and
+counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued.
+Readers since 18 December 2026: Dogs Trust's rabies, the IRC's resettlement (state and local payers), the Refugee
+Council (UK payers), United Way's own services (state and local payers), Island Conservation and Team Rubicon (SBP
+grant); the moves are in audits/versions.json (0.19.13, 0.19.14). The other models with the step away from 1 name private
+money (foundations, sponsors, affiliates' donors, reserves; the Good Food Institute's 1.3 draws in private venture
+money), money moving inside the charity (UNICEF's shared figure; HIAS, whose federal money, if restored, pays for
+the same refugees either way, so the gift frees HIAS's own money) or, Habitat for Humanity International's
+institutional money, funders not yet named. Where its use is known, that use's figure: a downstream model read live, GiveWell's
 `@givewell_shared.cf_value_*` (Gavi pledges, buyers' savings, nutrition commitments at the government-spending
 figure), money to a
 modelled agency at that model's value, domestic benefits as the recipients' gain less the payers' cost, both

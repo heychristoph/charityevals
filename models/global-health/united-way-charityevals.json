@@ -1708,6 +1708,38 @@
       "explainer": "Our judgment: United Way's own programmes (early-learning and reading initiatives, the 988 line, coaching) are its own, but partners and public money would take over some of them; nearer the template's default than the grants. 90%, from 70% to 100%."
     },
     {
+      "id": "own_freed_public_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Own services funging: share of the money others would have paid that is public money",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Of the own services that would have run without United Way (own_funging_adj), the share partners' public money (state and local grants) would have paid rather than private partners. No split is published. Our judgment 50% (25-75%)."
+    },
+    {
+      "id": "own_public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_state_local_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): what a dollar of US state and local public money costs those who pay for it (@public_funds.mcpf over the payers' consumption on the log scale, @public_funds.us_state_local_payer_multiple, 2.14)."
+    },
+    {
+      "id": "own_public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Own services: public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "own_direct_spend * (own_funging_adj - 1) * own_freed_public_share * own_public_dollar_next_use_value",
+      "explainer": "The own services' funging step (own_funging_adj) scales their result by the share that wouldn't have run without United Way; the rest would have been paid by partners, and the public part of that money is freed for its next use. own_direct_spend × (own_funging_adj − 1) × own_freed_public_share × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued). The grants' leverage (grant_leverage_adj) draws in matched money, most of it private, not valued here."
+    },
+    {
       "id": "bn_leverage_funging_adj",
       "section": "adjustments",
       "label": "Basic needs: leverage and funging",
@@ -1909,6 +1941,15 @@
       "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
     },
     {
+      "id": "dalys_from_own_public_drawn_in",
+      "section": "bridges",
+      "label": "Own services: public money drawn in (negative: freed), in healthy years",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "own_public_drawn_in_value / ($uov_per_daly)",
+      "explainer": "Units of value put into healthy years by the site's conversion, as every bridge (docs/normalization.md 2.6)."
+    },
+    {
       "id": "wellbys_bridged",
       "section": "bridges",
       "label": "Life satisfaction gained, in wellbeing-adjusted life years (after the other grants' branch's adjustments)",
@@ -1961,9 +2002,9 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj) * wait_discount",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj) * wait_discount - dalys_from_own_public_drawn_in",
       "unit": "DALYs",
-      "explainer": "Every outcome in healthy years, each branch already adjusted (Convention 4), times the share for effects not modelled and the discount for the wait before a gift is spent."
+      "explainer": "Every outcome in healthy years, each branch already adjusted (Convention 4), times the share for effects not modelled and the discount for the wait before a gift is spent. Public money the own services' funging frees, at its next use, adds outside the adjustments (less own_public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20)."
     },
     {
       "id": "dalys_per_dollar",

@@ -579,7 +579,39 @@
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "Governments' budget response: they may vaccinate a little less where WVS does (funging) or more once it shows results; 0.95, 0.85 to 1.05."
+      "explainer": "Governments' budget response: they may vaccinate a little less where WVS does (funging) or more once it shows results; 0.95, 0.85 to 1.05. The government money freed (or drawn in) is valued at its next use (public_drawn_in_value, docs/normalization.md 2.20); worth more per dollar than the rabies work at the defaults, so below 1 raises the result."
+    },
+    {
+      "id": "india_dose_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the governments' freed money that is India's",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.5,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "India is half the model's beneficiaries (beneficiaries: IND 0.5, the rest Malawi, Cambodia, Bangladesh, Guinea, Timor-Leste and Laos), so half the government money funging frees or draws in is India's. Our judgment 50% (40-60%)."
+    },
+    {
+      "id": "public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "(india_dose_share * @givewell_shared.cf_value_government_india + (1 - india_dose_share) * @givewell_shared.cf_value_government) * $government_value_multiplier",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): GiveWell's figure for what a dollar of a low- or middle-income government's spending would otherwise do, India's for India's share (@givewell_shared.cf_value_government_india, about 0.37 times cash) and its standard figure, from its African programme countries, for the other countries (@givewell_shared.cf_value_government, about 1.5 times cash), in the site's units by the government-spending multiplier (docs/normalization.md 2.27). At the defaults a freed government dollar is worth about twice a dollar of the rabies work, so funging raises the result: a lower leverage_funging_adj gives a higher result."
+    },
+    {
+      "id": "public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "program_spend * (leverage_funging_adj - 1) * public_dollar_next_use_value",
+      "explainer": "The funging step (leverage_funging_adj) scales the result by the share of the work the gift adds: below 1, others would have paid for part of it, and that money is not lost but freed for its owner's next use; above 1, money drawn in loses its next use. Here the others are the governments of the countries WVS works in, which may vaccinate a little less where it does (below 1) or more once it shows results (above 1). program_spend × (leverage_funging_adj − 1) × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued)."
     },
     {
       "id": "gift_to_grant_years",
@@ -773,8 +805,8 @@
       "label": "Total units of value",
       "format": "number",
       "unit": "units of value",
-      "explainer": "Illness and the other supplementary shares add to the modelled value side by side, as one sum of shares does in GiveWell's sheets; illness counted in DALYs comes in through its bridge.",
-      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity"
+      "explainer": "Illness and the other supplementary shares add to the modelled value side by side, as one sum of shares does in GiveWell's sheets; illness counted in DALYs comes in through its bridge. Public money the gift frees, at its next use, adds outside the adjustments (less public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20).",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity - public_drawn_in_value"
     },
     {
       "id": "uov_per_dollar",

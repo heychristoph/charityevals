@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "refugee-council",
   "owner": "charityevals",
-  "summary": "The Refugee Council is the UK's national refugee charity; this model covers its four service lines in the year to March 2025 (£12.25m): casework for about 1,700 refugees resettled with English councils, advice, housing and asylum-support help for about {{row:households_reached}} people seeking asylum and newly recognised refugees, and advice, reception and youth work for 7,022 separated children and young people. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}): the help is valued at its money and wellbeing worth to clients in the UK, who consume many times what the people overseas aid reaches do, and councils and the Home Office would commission much of it from someone else. About half the result is resettlement (benefits and earnings brought forward), two-fifths integration and destitution (support secured, homelessness averted) and the rest children's services, including children moved from adult hotels into care after age-dispute challenges. The biggest uncertainties are what the help is worth to each client and how much others would have given anyway; every branch is discounted for missing data, since no outcome is measured against a comparison group.",
+  "summary": "The Refugee Council is the UK's national refugee charity; this model covers its four service lines in the year to March 2025 (£12.25m): casework for about 1,700 refugees resettled with English councils, advice, housing and asylum-support help for about {{row:households_reached}} people seeking asylum and newly recognised refugees, and advice, reception and youth work for 7,022 separated children and young people. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}): the help is valued at its money and wellbeing worth to clients in the UK, who consume many times what the people overseas aid reaches do, and councils and the Home Office would commission much of it from someone else. About half the result is children's services, including children moved from adult hotels into care after age-dispute challenges, a quarter integration and destitution (support secured, homelessness averted), a tenth resettlement (benefits and earnings brought forward) and a tenth the council and Home Office money a gift frees for other uses. The biggest uncertainties are what the help is worth to each client and how much others would have given anyway; every branch is discounted for missing data, since no outcome is measured against a comparison group.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Refugee Council (UK), resettlement, children's services, integration and destitution (year to March 2025)",
@@ -891,7 +891,39 @@
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.9 (0.75-1.05): 76% of these lines' spending is restricted (£9.3m of £12.25m) (council and Home Office contracts, grants); a donor's unrestricted pound mostly tops up children's services and integration, where contracts leave gaps, and may partly replace money a funder would otherwise give."
+      "explainer": "Judgment 0.9 (0.75-1.05): 76% of these lines' spending is restricted (£9.3m of £12.25m) (council and Home Office contracts, grants); a donor's unrestricted pound mostly tops up children's services and integration, where contracts leave gaps, and may partly replace money a funder would otherwise give. Below 1 raises the result slightly (0.75: +3%; 1.05: −3%): the public money freed is valued at its next use (public_drawn_in_value, docs/normalization.md 2.20)."
+    },
+    {
+      "id": "freed_public_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Funging: share of the money others would have paid that is public money",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.76
+      },
+      "kind": "judgment",
+      "explainer": "Of the money a donor's pound may replace (leverage_funging_adj), the share that is public: 76% of these lines' spending is restricted (£9.3m of £12.25m, SOFA p. 34), and public grants and contracts in these lines (Leeds, the Home Office, Hertfordshire, Lewisham and NHS London: £7.88m, note 5a) are 64% of their spending (84% of the restricted money); in children's services, integration and destitution, where the leverage explainer says a donor's pound mostly goes, they are about 37%. Our judgment 60% (30-76%, the restricted share at most), between the two."
+    },
+    {
+      "id": "public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.uk_tax_payer_multiple * @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr)",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): what a dollar of UK public money costs those who pay for it (@public_funds.mcpf over the payers' consumption on the survey scale, @public_funds.uk_tax_payer_multiple, 2.14)."
+    },
+    {
+      "id": "public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "program_spend * (leverage_funging_adj - 1) * freed_public_share * public_dollar_next_use_value",
+      "explainer": "The funging step (leverage_funging_adj) scales the result by the share of the work the gift adds: below 1, others would have paid for part of it, and that money is not lost but freed for its owner's next use; above 1, money drawn in loses its next use. Here the others are councils and the Home Office, whose contracts pay for most of these lines (the public share, freed_public_share). program_spend × (leverage_funging_adj − 1) × freed_public_share × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued)."
     },
     {
       "id": "res_missing_data_adj",
@@ -1009,6 +1041,15 @@
       "formula": "uov_bridged / ($uov_per_daly)",
       "unit": "DALYs",
       "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "dalys_from_public_drawn_in",
+      "section": "bridges",
+      "label": "Public money drawn in (negative: freed), in healthy years",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "public_drawn_in_value / ($uov_per_daly)",
+      "explainer": "Units of value put into healthy years by the site's conversion, as every bridge (docs/normalization.md 2.6)."
     },
     {
       "id": "wellbys_bridged",
@@ -1133,9 +1174,9 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj) - dalys_from_public_drawn_in",
       "unit": "DALYs",
-      "explainer": "The three branches' healthy years, each already adjusted, plus the side effects."
+      "explainer": "The three branches' healthy years, each already adjusted, plus the side effects. Public money the gift frees, at its next use, adds outside the adjustments (less public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20)."
     },
     {
       "id": "dalys_per_dollar",

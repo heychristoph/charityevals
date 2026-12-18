@@ -1394,6 +1394,38 @@
       "explainer": "Below 1: about a fifth of revenue is US federal grants and a fifth fees for service (2025 accounts, p. 5), and some of that money would have reached eradications through others; above 1 where Island Conservation's projects pull in partners' and governments' money. Our judgment: 0.9 (0.8 to 1.05), the template's anchor."
     },
     {
+      "id": "freed_public_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Funging: share of the money others would have paid that is public money",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Of the money that would have reached eradications through others (leverage_funging_adj), the share that is public: US federal grants are about a fifth of revenue and fees for service another fifth (2025 accounts, p. 5), the fees mostly paid by government agencies and the rest by NGOs and foundations. Our judgment 50% (30-90%)."
+    },
+    {
+      "id": "public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): what a dollar of US public money costs those who pay for it (@public_funds.mcpf over the federal payers' consumption on the log scale, the site's figure for public money, 2.14)."
+    },
+    {
+      "id": "public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "program_spend * (leverage_funging_adj - 1) * freed_public_share * public_dollar_next_use_value",
+      "explainer": "The funging step (leverage_funging_adj) scales the result by the share of the work the gift adds: below 1, others would have paid for part of it, and that money is not lost but freed for its owner's next use; above 1, money drawn in loses its next use. Here the others are governments whose grants and fees pay for much of the work (the public share, freed_public_share; the rest is private money, which counts as cost). program_spend × (leverage_funging_adj − 1) × freed_public_share × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued)."
+    },
+    {
       "id": "missing_data_adj",
       "section": "adjustments",
       "label": "Counted less where the outcome isn't measured for this charity",
@@ -1440,6 +1472,15 @@
       "formula": "uov_bridged / ($uov_per_daly)",
       "unit": "DALYs",
       "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "dalys_from_public_drawn_in",
+      "section": "bridges",
+      "label": "Public money drawn in (negative: freed), in healthy years",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "public_drawn_in_value / ($uov_per_daly)",
+      "explainer": "Units of value put into healthy years by the site's conversion, as every bridge (docs/normalization.md 2.6)."
     },
     {
       "id": "wellbys_bridged",
@@ -1505,9 +1546,9 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby + dalys_from_tco2e + dalys_from_ced) * total_adj * (1 + unmodelled_benefits_adj)",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby + dalys_from_tco2e + dalys_from_ced) * total_adj * (1 + unmodelled_benefits_adj) - dalys_from_public_drawn_in",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments. Public money the gift frees, at its next use, adds outside the adjustments (less public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20)."
     },
     {
       "id": "dalys_per_dollar",

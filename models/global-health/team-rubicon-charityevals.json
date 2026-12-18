@@ -953,6 +953,38 @@
       "explainer": ""
     },
     {
+      "id": "sbp_freed_public_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "SBP grant funging: share of the money others would have paid that is public money",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Of the homes SBP's other funders would have paid for without Team Rubicon's grant (sbp_funging_adj), the share paid by FEMA-funded state programmes rather than private funders. SBP names both; no split is published. Our judgment 50% (20-80%)."
+    },
+    {
+      "id": "sbp_public_dollar_next_use_value",
+      "section": "adjustments",
+      "label": "Value of a dollar of public money at its next use, units of value",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money a gift frees (or draws in) is valued at its next use (docs/normalization.md 2.20, as GiveWell's funging values a government's freed money): what a dollar of US public money costs those who pay for it (@public_funds.mcpf over the federal payers' consumption on the log scale, the site's figure for public money, 2.14)."
+    },
+    {
+      "id": "sbp_public_drawn_in_value",
+      "section": "adjustments",
+      "label": "Public money drawn in (negative: freed), at its next use, units of value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "sbp_grant * (sbp_leverage_funging_adj - 1) * sbp_freed_public_share * sbp_public_dollar_next_use_value",
+      "explainer": "The funging step (sbp_leverage_funging_adj) scales the result by the share of the work the gift adds: below 1, others would have paid for part of it, and that money is not lost but freed for its owner's next use; above 1, money drawn in loses its next use. Here the others are FEMA-funded state rebuilding programmes among SBP's other funders (the public share, sbp_freed_public_share; private funders' money counts as cost). sbp_grant × (sbp_leverage_funging_adj − 1) × sbp_freed_public_share × its value per dollar: negative when money is freed, and the outcome takes it away (docs/normalization.md 2.20; GiveWell's funging step covers only governments' and multilaterals' money and counts other philanthropic money as cost; the site does the same, so private funders' freed money is not valued)."
+    },
+    {
       "id": "resp_missing_data_adj",
       "section": "adjustments",
       "label": "Response: missing-data step",
@@ -1089,6 +1121,15 @@
       "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
     },
     {
+      "id": "dalys_from_sbp_public_drawn_in",
+      "section": "bridges",
+      "label": "Public money drawn in (negative: freed), in healthy years",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "sbp_public_drawn_in_value / ($uov_per_daly)",
+      "explainer": "Units of value put into healthy years by the site's conversion, as every bridge (docs/normalization.md 2.6)."
+    },
+    {
       "id": "wellbys_bridged",
       "section": "bridges",
       "label": "WELLBYs, the volunteers' branch, adjusted",
@@ -1117,8 +1158,8 @@
       "section": "outcome",
       "label": "Healthy years, all branches",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
-      "explainer": "Every outcome in healthy years, each branch already adjusted (Convention 4), times the share for effects not modelled."
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj) - dalys_from_sbp_public_drawn_in",
+      "explainer": "Every outcome in healthy years, each branch already adjusted (Convention 4), times the share for effects not modelled. Public money the gift frees, at its next use, adds outside the adjustments (less sbp_public_drawn_in_value, negative when money is freed; docs/normalization.md 2.20)."
     },
     {
       "id": "dalys_per_dollar",
