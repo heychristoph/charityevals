@@ -58,6 +58,9 @@ describe("analytics events", () => {
     expect(blob(toDataPoint({ e: "page_view", src: "jane@example.org" }), "source")).toBe("other");
     expect(blob(toDataPoint({ e: "page_view" }), "source")).toBe("");
     expect(blob(toDataPoint({ e: "donate_click", src: "agent" }), "source")).toBe("");
+    // The session that starts on "Accept" keeps where the visit came from.
+    const start = toDataPoint({ e: "session_start", c: 1, s: ID, src: "agent", r: "example.org" });
+    expect([blob(start, "source"), blob(start, "referrer")]).toEqual(["agent", "example.org"]);
   });
 
   it("only appends columns: the first eleven keep their places", () => {
