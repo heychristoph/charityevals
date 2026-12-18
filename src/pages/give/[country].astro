@@ -29,6 +29,10 @@ const route = (w: Way) => (w.kind === "charity" ? "Its own registered entity" : 
 // sentence of its own.
 const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?)]$/.test(t) ? "" : ".");
 const fee = (w: Way) => [w.note, w.about].filter((t): t is string => !!t).map(sentence);
+// An alternative route's own note (which programme a gift funds), and its intermediary's fee or cap unless it
+// is the first route's, already in the fee column: two routes through one intermediary can fund different
+// programmes.
+const alsoNotes = (w: Way, first: Way) => [w.note, w.about !== first.about ? w.about : undefined].filter((t): t is string => !!t).map(sentence);
 // The strip: the shared log scale (scale.ts), the bar from the low end to the high, the dot at the estimate.
 const strip = (low: number, high: number, central: number) => {
   const lo = low > 0 ? xFor(low, 100) : 0;
@@ -102,9 +106,12 @@ const schema = [
               </td>
               <td class="g-route">
                 {route(first)}
-                {more.length > 0 && (
-                  <span class="g-more">Also: {more.map((w, k) => <>{k > 0 && ", "}<a href={w.url} rel="noopener" data-track="donate" data-track-place="hub" data-charity={r.charity.id} data-track-detail={w.via}>{w.name}</a></>)}</span>
-                )}
+                {more.map((w) => (
+                  <span class="g-more">
+                    {w.kind === "charity" ? "Also: " : "Also through "}<a href={w.url} rel="noopener" data-track="donate" data-track-place="hub" data-charity={r.charity.id} data-track-detail={w.via}>{w.kind === "charity" ? "its own registered entity" : w.name}</a>
+                    {alsoNotes(w, first).length > 0 && <>: {alsoNotes(w, first).join(" ")}</>}
+                  </span>
+                ))}
               </td>
               <td class="g-fee">{fee(first).map((t) => <span>{t}</span>)}</td>
               <td class="g-give">
@@ -260,6 +267,7 @@ const schema = [
     display: block;
     font-size: 14px;
     color: var(--ink-2);
+    margin-top: var(--s1);
   }
   .g-fee span {
     display: block;
