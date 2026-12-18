@@ -226,7 +226,14 @@ export function initAnalytics() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       if (a.dataset.track === "donate") {
-        track("donate_click", { charity: a.dataset.charity, key: document.querySelector("[data-track-charity]") ? "charity_page" : "rankings", detail: a.dataset.trackDetail });
+        // Where: a country's giving hub names itself (data-track-place="hub"); else a charity page or the rankings.
+        const place = a.dataset.trackPlace ?? (document.querySelector("[data-track-charity]") ? "charity_page" : "rankings");
+        track("donate_click", { charity: a.dataset.charity, key: place, detail: a.dataset.trackDetail });
+        return;
+      }
+      // A route in a charity page's "Where a gift is tax-deductible" table: the country and the route.
+      if (a.dataset.track === "route") {
+        track("route_click", { key: a.dataset.trackCountry, detail: a.dataset.trackDetail });
         return;
       }
       const url = new URL(a.href, location.href);

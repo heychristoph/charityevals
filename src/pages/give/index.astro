@@ -1,0 +1,65 @@
+---
+// Giving by country: each country with a hub page (at least HUB_MIN checked charities with a tax-deductible
+// way to give from it), then the countries with fewer, by name (src/lib/give-hubs.ts, docs/giving.md).
+import Prose from "../../layouts/Prose.astro";
+import { giveCountries, hubs, HUB_MIN } from "../../lib/give-hubs";
+import { breadcrumbList } from "../../lib/seo";
+import { repo } from "../../lib/site";
+
+const fewer = giveCountries.filter((c) => c.count < HUB_MIN).sort((a, b) => a.name.localeCompare(b.name));
+const site = Astro.site!;
+const schema = [
+  breadcrumbList([{ name: "Rankings", url: new URL("/", site).href }, { name: "Giving by country", url: new URL("/give", site).href }]),
+  {
+    "@type": "ItemList",
+    name: "Tax-deductible charities by country",
+    itemListElement: hubs.map((h, i) => ({ "@type": "ListItem", position: i + 1, name: `Tax-deductible charities from ${h.name}`, url: new URL(`/give/${h.slug}`, site).href })),
+  },
+];
+---
+
+<Prose
+  title="Giving by country"
+  description={`Which charities on charityevals you can give to tax-deductibly from ${hubs.length} countries, each list in the order of the site's cost-effectiveness estimate, with the route, the source and the date checked.`}
+  schema={schema}
+>
+  <p>
+    A gift is tax-deductible only through an organisation registered where you pay tax: the charity's own entity there,
+    or an organisation that passes the gift on. For each country below with at least {HUB_MIN} charities we have checked,
+    a page lists them in the order of our own cost-effectiveness estimate at the site's default values, with the route,
+    any fee or cap, the link to give, the source and the date checked.
+  </p>
+  <ul class="give-list">
+    {hubs.map((h) => (
+      <li><a href={`/give/${h.slug}`}>{h.name}</a> <span class="muted num">{h.count} charities</span></li>
+    ))}
+  </ul>
+  {fewer.length > 0 && (
+    <p>
+      Checked so far in fewer than {HUB_MIN} charities, so without a page of their own (each charity's page lists its
+      routes under "Where a gift is tax-deductible"): {fewer.map((c, i) => <>{i > 0 && ", "}{c.name} <span class="muted num">({c.count})</span></>)}.
+    </p>
+  )}
+  <p>
+    On the <a href="/">rankings</a>, "Give from" in Your values shows only the charities with a tax-deductible way to
+    give from your country, at your own values. Tax rules change: check them where you pay tax before relying on a
+    deduction. How the routes are found and kept up to date is in <a href={`${repo}/blob/main/docs/giving.md`}>docs/giving.md</a>.
+  </p>
+</Prose>
+
+<style>
+  .give-list {
+    columns: 2;
+    column-gap: var(--s6);
+    padding-left: 1.1em;
+  }
+  .give-list li {
+    break-inside: avoid;
+    margin-bottom: var(--s1);
+  }
+  @media (max-width: 640px) {
+    .give-list {
+      columns: 1;
+    }
+  }
+</style>

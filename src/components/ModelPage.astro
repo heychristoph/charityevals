@@ -22,6 +22,7 @@ import { modelMeta, modelSchema } from "../lib/seo";
 import { longDate, updatedOn } from "../lib/updated";
 import { modelsOf, currentModelsOf, isIdeaCharity } from "../engine/model";
 import DonateBox from "./DonateBox.tsx";
+import GivingTable from "./GivingTable.astro";
 import CaveatSign from "./CaveatSign.tsx";
 import { charityFigure, modelFigure } from "../engine/figures";
 import { assumptionValues } from "../engine/model";
@@ -91,6 +92,9 @@ const audit = auditOf(model.id);
 // runs it yet, and the idea's page is about the idea even where one now does.
 const giving = givingOf(charity.id);
 const donatable = !model.theoretical && !isIdeaCharity(lib, charity.id) && !!(charity.donate || giving);
+// The same routes for every country at once, in the HTML (GivingTable): on the charity's main page only,
+// so its other models' pages don't repeat it.
+const givingTable = main && donatable && giving && (giving.ways.length > 0 || !!giving.none);
 // The rankings' warning sign for this evaluator's figure of the charity, at the default values, on the
 // page of each model the figure counts.
 const defaults = assumptionValues(lib.assumptions);
@@ -210,6 +214,12 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               ))}
             </ul>
           </div>
+        </details>
+      )}
+      {givingTable && (
+        <details class="resources ly-layer" id="tax-deductible">
+          <summary><Fragment set:html={'<svg class="ly-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'} /><h2 id="tax-title">Where a gift is tax-deductible</h2></summary>
+          <GivingTable name={charity.name} giving={giving!} />
         </details>
       )}
       {resources.length > 0 && (

@@ -12,6 +12,7 @@
 /** Events that show a visitor engaging, not just arriving. */
 export const INTERACTIONS = [
   "donate_click",
+  "route_click",
   "assumption_change",
   "assumption_reset",
   "link_copy",
