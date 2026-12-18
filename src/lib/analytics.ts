@@ -221,8 +221,11 @@ export function initAnalytics() {
   // A campaign tag on the link (?src=agent, ?utm_source=hn): the Worker keeps it only if it's on its list.
   const q = new URLSearchParams(location.search);
   const source = q.get("src") ?? q.get("utm_source") ?? undefined;
-  landing = { referrer: ref && ref !== location.hostname ? ref : undefined, source };
+  const referrer = ref && ref !== location.hostname ? ref : undefined;
+  landing = { referrer, source };
   track("page_view", {}, landing);
+  // Arrived from a charity's card on another site (src/lib/card.ts): which site, by its host name only.
+  if (source?.toLowerCase() === "embed") track("embed_engaged", { key: referrer });
   window.addEventListener("pagehide", flush);
   // A choice made in another tab replaces whatever this tab holds in memory.
   window.addEventListener("storage", (e) => {

@@ -1,13 +1,14 @@
-// The site is static: Cloudflare serves dist/ directly. This Worker only runs for /api/*, /mcp and
+// The site is static: Cloudflare serves dist/ directly. This Worker only runs for /api/*, /mcp, /card/* and
 // /data/library.json (see run_worker_first in wrangler.jsonc; that file is served from its gzipped copy,
 // worker/library-file.ts) and otherwise handles three things: the MCP server for AI assistants
 // (worker/mcp/, answering from the build's /data/mcp-*.json files); the "suggest a charity" form, sent
 // through Email Routing, which only delivers to the account's verified destination addresses (the
 // secret SUGGEST_TO, the inbox hello@charityevals.org forwards to); and visitor analytics events,
-// written to Workers Analytics Engine (worker/events.ts, docs/analytics.md).
+// written to Workers Analytics Engine (worker/events.ts, docs/analytics.md). It also passes the charity
+// cards (/card/*) through, to count how often other sites show them (cardView).
 
 import { country } from "./country";
-import { toDataPoint } from "./events";
+import { embedView, toDataPoint } from "./events";
 import { LIBRARY_PATH, libraryFile } from "./library-file";
 import { DAILY_CUSTOM } from "./mcp/budget";
 import { cached, cachedLoader, LoadError, type LibraryInput } from "./mcp/library";
@@ -123,6 +124,23 @@ async function event(request: Request, env: Env): Promise<Response> {
   return done;
 }
 
+/**
+ * GET /card/<id>.png or .svg: the card, as built, and one count if another site's page showed it (its host
+ * name only, worker/events.ts embedView). The site is static, so this is the one way to know a card is
+ * seen on a site whose visitors never follow its link. Not counted for crawlers, or when the browser asks
+ * not to be tracked (Global Privacy Control, Do Not Track), as on our own pages.
+ */
+async function cardView(request: Request, env: Env): Promise<Response> {
+  const res = await env.ASSETS.fetch(request);
+  const h = request.headers;
+  if (request.method === "GET" && res.ok && !BOT.test(h.get("User-Agent") ?? "") && h.get("Sec-GPC") !== "1" && h.get("DNT") !== "1") {
+    const url = new URL(request.url);
+    const point = embedView(url.pathname, h.get("Referer"), url.hostname);
+    if (point) env.EVENTS?.writeDataPoint(point);
+  }
+  return res;
+}
+
 type McpEnv = Env & { MCP_LIMITER?: RateLimiter; MCP_BUDGET?: DurableObjectNamespace<McpBudget> };
 
 /** A file the build wrote under /data/, as JSON; undefined where there is none. */
@@ -161,6 +179,7 @@ export default {
     if (pathname === "/api/event") return event(request, env);
     if (pathname === "/api/country") return country(request);
     if (pathname === LIBRARY_PATH) return libraryFile(request, env.ASSETS);
+    if (pathname.startsWith("/card/")) return cardView(request, env);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

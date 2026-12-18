@@ -104,8 +104,10 @@ export function seoName(m: ResolvedModel): string {
 
 const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate", meta: "Meta" } as const;
 
-/** A story page's own words at default values: its sentence and its likely range (src/lib/whole.ts). */
-function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
+/** A story page's own words at default values: its sentence (with the page's **bold**) and its likely
+ * range (src/lib/whole.ts), for the whole charity on its main page. The embed card (src/lib/card.ts) says
+ * the same. */
+export function storyFigure(m: ResolvedModel, primary: boolean): { sentence: string; low: number; high: number } | undefined {
   if (!m.story) return undefined;
   const av = assumptionValues(lib.assumptions);
   const programs = primary ? programsOf(m) : undefined;
@@ -113,9 +115,15 @@ function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
   const w = c ? undefined : wholeOf(m, av, {});
   const sentence = c ? charitySentence(c) : fillStory(m.story.sentence, w!.values, w!.modelled, formatYears);
   const [low, high] = c ? [c.low, c.high] : [w!.low, w!.high];
-  if (!sentence) return undefined;
-  const range = formatYears(low) === formatYears(high) ? formatYears(low) : `${formatYears(low)} to ${formatYears(high)}`;
-  return `${sentence.replace(/\*\*/g, "")} ${range} years of healthy life per $1,000.`;
+  return sentence ? { sentence, low, high } : undefined;
+}
+
+/** "3.1 to 12", or one figure where both ends round the same. */
+export const rangeText = (low: number, high: number) => (formatYears(low) === formatYears(high) ? formatYears(low) : `${formatYears(low)} to ${formatYears(high)}`);
+
+function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
+  const s = storyFigure(m, primary);
+  return s && `${s.sentence.replace(/\*\*/g, "")} ${rangeText(s.low, s.high)} years of healthy life per $1,000.`;
 }
 
 export function modelMeta(m: ResolvedModel) {
