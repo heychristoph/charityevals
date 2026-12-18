@@ -10,7 +10,7 @@ import type { Charity } from "../engine/schema";
 import { rankingsAt, type CharityResult } from "./use-results";
 
 /** A country gets a hub page from this many checked charities. */
-export const HUB_MIN = 10;
+export const HUB_MIN = 5;
 
 const names = new Intl.DisplayNames(["en"], { type: "region" });
 /** Where the English name ICU gives is not what a donor would search for. */
