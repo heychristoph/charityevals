@@ -13,12 +13,15 @@ interface Props {
   noindex?: boolean;
   /** schema.org nodes for this page, added to the site's own (WebSite, Organization). */
   schema?: object[];
+  /** The social preview, 1200×630, when the page has its own (a charity's card, src/lib/card.ts). */
+  image?: { path: string; alt: string };
 }
-const { title, description = "Open cost-effectiveness analyses for charities. Every number has a source, a range and an explanation, and your own assumptions re-rank everything.", active, noindex = false, schema = [] } = Astro.props;
+const { title, description = "Open cost-effectiveness analyses for charities. Every number has a source, a range and an explanation, and your own assumptions re-rank everything.", active, noindex = false, schema = [], image } = Astro.props;
 const fullTitle = documentTitle(title);
 const metaDescription = description.replace(/\s+/g, " ").trim();
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+const ogImage = new URL(image?.path ?? "/og.png", Astro.site);
+const ogAlt = image?.alt ?? "charityevals: adjustable charity cost-effectiveness models, by AI.";
 const structured = jsonLd([...siteSchema(), ...schema]);
 const nav = [
   { id: "rankings", href: "/", label: "Rankings" },
@@ -50,7 +53,7 @@ const nav = [
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="charityevals: adjustable charity cost-effectiveness models, by AI." />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
@@ -75,6 +78,11 @@ const nav = [
           document.documentElement.classList.add("own-values", "awaiting-values");
           setTimeout(function () { document.documentElement.classList.remove("own-values"); }, 4000);
           setTimeout(function () { document.documentElement.classList.remove("awaiting-values"); }, 15000);
+        } else if (/[?&](gift|compare)=/.test(q)) {
+          // A charity page's amount or comparison in the link (src/lib/gift.ts): its islands hold their
+          // place unseen until they have hydrated, so $1,000 doesn't show first.
+          document.documentElement.classList.add("own-values");
+          setTimeout(function () { document.documentElement.classList.remove("own-values"); }, 4000);
         }
       } catch (e) {}
     </script>
@@ -119,6 +127,7 @@ const nav = [
           <a href="https://charityevals.substack.com/" rel="noopener">Subscribe</a>
           <a href="/suggest">Suggest a charity</a>
           <a href="/causes">Causes</a>
+          <a href="/give">Giving by country</a>
           <a href="/evaluators">Evaluators</a>
           <a href="/about">About</a>
           <a href="/method">Method</a>

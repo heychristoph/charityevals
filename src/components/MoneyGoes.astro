@@ -1,0 +1,98 @@
+---
+// Where the money goes: a US charity's spending split and its top executive's pay, as its latest Form 990
+// files them (src/lib/form-990.ts). Static HTML on the charity's own page, no island: the figures don't
+// move with the visitor's values, and play no part in the estimate above.
+import { filingYear, moneyRows, type Form990 } from "../lib/form-990";
+
+interface Props {
+  /** The charity's name, as the page has it (the filer's legal name is in the source line). */
+  name: string;
+  form: Form990;
+}
+const { name, form } = Astro.props;
+const rows = moneyRows(form);
+const year = filingYear(form);
+---
+
+<section class="money-goes" aria-labelledby="money-goes-title">
+  <h2 id="money-goes-title">Where the money goes</h2>
+  <p class="mg-lede">
+    From the <a href={form.url} rel="noopener" data-track-kind="form-990">Form 990 for {year}</a> that {name} filed with the US tax
+    authority (IRS). Pay and overhead say little about what a gift achieves.
+  </p>
+  <table class="mg-table">
+    <caption class="visually-hidden">Spending and top executive pay, Form 990 for {year}</caption>
+    <thead>
+      <tr><th scope="col">Item</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share of spending</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr><th scope="row">{r.label}{r.note && <span class="mg-note small muted">{r.note}, as filed</span>}</th><td class="num">{r.amount}</td><td class="num">{r.share ?? ""}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="mg-source small muted">
+    Spending is total functional expenses and its three columns (Part IX, line 25); pay is reportable compensation from the
+    organisation and related organisations plus other compensation (Part VII, Section A, columns D to F){!form.top_pay && <>; the filing names no chief executive, executive director or president among its officers, so no pay is shown</>}.
+    Source: <a href={form.url} rel="noopener">Form 990 for {year}</a> of {form.filer}, EIN {form.ein}, IRS e-file {form.object_id}.
+  </p>
+</section>
+
+<style>
+  .money-goes {
+    order: 2;
+    margin-top: var(--s6);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--rule);
+  }
+  .money-goes h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 var(--s2);
+  }
+  .mg-lede {
+    margin: 0 0 var(--s3);
+    max-width: var(--measure);
+  }
+  .mg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .mg-table th,
+  .mg-table td {
+    padding: var(--s2) var(--s3);
+    text-align: left;
+    vertical-align: top;
+  }
+  .mg-table th:first-child {
+    padding-left: 0;
+    font-weight: 400;
+  }
+  .mg-table td:last-child {
+    padding-right: 0;
+  }
+  .mg-table thead th {
+    font: 600 14px/1.3 var(--sans);
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mg-table tbody tr + tr > * {
+    border-top: 1px solid var(--rule);
+  }
+  .mg-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .mg-note {
+    display: block;
+  }
+  .mg-source {
+    margin: var(--s3) 0 0;
+  }
+  .mg-source a {
+    overflow-wrap: anywhere;
+  }
+</style>

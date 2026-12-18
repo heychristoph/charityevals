@@ -57,7 +57,8 @@ fields at the end, never reorder.
 | --- | --- | --- | --- |
 | `page_view` | | | |
 | `session_start` | | | (sent once on "Accept", with the page it happened on; not a view) |
-| `donate_click` | `charity_page` or `rankings` | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
+| `donate_click` | `charity_page`, `rankings`, `hub` (a country's giving hub, `/give/<country>`: its Donate link or an "Also" route) or `quiz` (the values quiz's result) | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
+| `route_click` | country code the route is for (`AU`) | the route: `charity` or an intermediary id | (a route in the "Where a gift is tax-deductible" table on a charity's page; `blob3` is the page's charity. Not counted in the weekly summary's donate clicks, which are the donate button and hubs) |
 | `assumption_change` | assumption id | `higher`, `lower`, `default`, `on`, `off` | new value (sent 1.5 s after the slider settles) |
 | `assumption_reset` | | | how many were changed |
 | `link_copy` | | | how many were changed |
@@ -72,8 +73,45 @@ fields at the end, never reorder.
 | `preset` | value set picked | | |
 | `values_jump` | | | how many values were changed (the phone's "Your values" button) |
 | `onboarding_open` | | | (the values screen opened on a first visit) |
-| `onboarding_done` | value set the visitor left it with | | |
-| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |
+| `onboarding_done` | value set the visitor left it with (`quiz` when they went to the values quiz instead) | | |
+| `quiz_open` | where: `home` (the dek), `onboarding` (the values screen) or `link` (a link to `/#quiz`) | | |
+| `quiz_answer` | question id (`src/lib/quiz.ts`: `chicken`, `future`, `long-shot`, `unmeasured`, `unborn`) | answer id | |
+| `quiz_result` | the value set nearest the answers (`default` for the site's own) | | |
+| `quiz_share` | the value set shared | `native` (the device's share sheet) or `copy` (link copied) | |
+| `embed_open` | | | (the Embed panel opened on a charity's page) |
+| `embed_copy` | | | (its "Copy code" button) |
+| `embed_engaged` | the other site's host name, from the referrer; empty if the browser sent none | | (a page view that arrived with `?src=embed`, the link on a charity's card; sent besides the `page_view`) |
+| `embed_view` | the other site's host name | `png` or `svg` | (written by the Worker, not the page: a card shown on another site; `blob2` is the card's path, `blob3` its charity) |
+| `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
+| `compare_pick` | charity id the visitor picked to compare with | | |
+| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub) or `link` | |
+
+## Charity cards
+
+Each charity with a card (`src/lib/card.ts`: not for models built on work whose licence restricts reuse, nor for net harms) has
+`/card/<id>.png` and `.svg`, and an Embed panel on its page with a plain `<a><img></a>` snippet whose link
+carries `?src=embed`. Two counts, both anonymous:
+
+- **Shown** (`embed_view`): the site is static and another site's visitors never run our script, so the
+  Worker serves `/card/*` (`run_worker_first` in `wrangler.jsonc`) and writes one row per request whose
+  `Referer` is another site: that site's host name (browsers send only the origin across sites by default;
+  any path is dropped), the card and its format. Nothing else from the request is read except the user
+  agent, to drop crawlers, and `Sec-GPC` / `DNT`, which stop the count. No Referer (a strict referrer
+  policy, an image opened directly), our own pages and crawlers aren't counted, and browsers cache the
+  image, so this undercounts. Fetching the card through the Worker costs one Worker request per load.
+- **Followed** (`embed_engaged`): a page view arriving with `?src=embed`, keyed by the referring host. Like
+  every page event it follows the visitor's choice (none after "Decline" or with GPC / Do Not Track).
+
+Cards on other sites by host, last 30 days:
+
+```sql
+SELECT blob8 AS site, blob3 AS charity, sumIf(_sample_interval, blob1 = 'embed_view') AS shown,
+       sumIf(_sample_interval, blob1 = 'embed_engaged') AS followed
+FROM charityevals_events
+WHERE blob1 IN ('embed_view', 'embed_engaged') AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY site, charity
+ORDER BY shown DESC
+```
 
 ## Querying
 
@@ -193,7 +231,8 @@ other value is stored as `other`, so no tag can carry a name or an address.
 Analytics Engine keeps three months. `scripts/analytics-weekly.ts` summarises one week (Monday to Monday,
 UTC): page views, interactions and donate clicks for everyone; visitors, engaged visitors and donating
 visitors among those who accepted; sessions, engaged sessions and donate clicks by source (campaign tag,
-else referring site, else direct); top referrers; donate clicks by charity; every event's count.
+else referring site, else direct); top referrers; donate clicks by charity; charity cards shown and followed
+by site; every event's count.
 "Engaged" means any event in `INTERACTIONS` in that script: anything beyond opening pages.
 
 ```sh

@@ -5,6 +5,22 @@ when a gift from there is tax-deductible, says so in its label ("Donate · tax-d
 tooltip names the route. The country is detected, or chosen under "Give from" in Your values, and kept in
 the browser (`localStorage`, `charityevals:giving-country`).
 
+The same routes for every country at once are in the page's HTML, under "Where a gift is tax-deductible"
+on the charity's main page (`src/components/GivingTable.astro`): each country, each route there (its own
+entity or an organisation that passes the gift on, with the link to give), the source and the date its
+file was checked, and a link to the country's hub where there is one. It is the version search engines and
+visitors without JavaScript read; the donate button stays the one the visitor's country picks.
+
+## Country hubs
+
+`/give/<country>` (`src/pages/give/[country].astro`, `src/lib/give-hubs.ts`) lists every charity with a
+checked, tax-deductible way to give from one country, in the order of the rankings at the default values,
+with its estimate and range, the first route there, its fee or cap, a donate link, the source and the date
+checked. Only countries with at least `HUB_MIN` (10) checked charities get a page, so there are no thin
+pages for countries with one or two; `/give` lists the hubs and names the other countries with their
+counts. The slug is the country's English name (`united-kingdom`, `hong-kong`). A country passes 10 when
+routes are added and gets its page on the next build. Hubs are in English; there is no tax calculator yet.
+
 ## Where the country comes from
 
 1. The visitor's own choice, if they made one.
@@ -60,7 +76,7 @@ above the list saying how many have been checked, since a charity missing from i
 checked yet.
 
 `npm run check` validates the files (known charity and intermediary, real ISO country codes, a source
-for every route). The charities JSON (`/data/charities.json`) carries the routes as `tax_deductible`.
+for every route). The charities JSON (`/data/charities.json`) carries the routes as `tax_deductible`, each with its `source` and `checked` date.
 
 ## Adding a charity
 

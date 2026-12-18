@@ -7,8 +7,8 @@ import { modelRange, unanalysedOf, withUnanalysed, type Unanalysed } from "../en
 import { declaredLocations, locationsOf, locationWeights, programmeFigure, rankingPlan } from "../engine/ranking";
 import { fullRaw, lib, rawFacts, summarised } from "./data";
 import { editsFor } from "./edit-state";
-import { fillStory, storyValue } from "./story";
-import { charityStoryNumbers, charityStoryValue } from "../engine/story";
+import { fillStory, giftText, giftValue, STORY_GIFT, withGift } from "./story";
+import { charityStoryNumbers } from "../engine/story";
 import { formatValue } from "./format";
 
 export type Place = { label: string; share: number; model: ResolvedModel };
@@ -184,14 +184,17 @@ export function charityOf(programs: Program[], av: Record<string, number>, urlEd
 
 /** The charity's sentence: what $1,000 pays for in each programme, at its share of the money, from the
  * first thing each programme's story counts after the money ("$1,000 pays for **96 children protected
- * for a year**, **41 bed nets** and …"). The three largest programmes; undefined if none counts one. */
-export function charitySentence(c: Charity, charity = lib.charities.get(c.programs[0]?.model.charity ?? "")): string | undefined {
+ * for a year**, **41 bed nets** and …"). The three largest programmes; undefined if none counts one.
+ * `gift`: the amount the reader typed in the page's box, which the numbers that grow with it follow
+ * (src/lib/story.ts giftValue). */
+export function charitySentence(c: Charity, charity = lib.charities.get(c.programs[0]?.model.charity ?? ""), gift = STORY_GIFT): string | undefined {
   // The charity's own sentence, when its file has one and this split has every programme it names.
   const own = charity?.story;
   if (own && charityStoryNumbers(own).every((n) => c.programs.some((p) => p.program === n.program))) {
-    return own.replace(/\{([a-z0-9-]+):\s*([^}|]+?)\s*(?:\|\s*([^}]+?)\s*)?\}/g, (_, program: string, expr: string, fmt?: string) => {
+    return withGift(own, gift).replace(/\{([a-z0-9-]+):\s*([^}|]+?)\s*(?:\|\s*([^}]+?)\s*)?\}/g, (_, program: string, expr: string, fmt?: string) => {
       const p = c.programs.find((x) => x.program === program)!;
-      const x = charityStoryValue(expr, p.whole.values, p.whole.result, p.share);
+      // As src/engine/story.ts charityStoryValue: the programme's share of the money is `share`.
+      const x = giftValue(expr, { ...p.whole.values, share: p.share }, p.whole.result, gift);
       return formatValue(x, fmt === "$" ? "usd" : fmt === "%" ? "percent" : "number");
     });
   }
@@ -201,12 +204,12 @@ export function charitySentence(c: Charity, charity = lib.charities.get(c.progra
     if (i < 0) return [];
     const [src, fmt] = steps[i].total!.split("|").map((x) => x.trim());
     if (fmt === "y") return [];
-    const x = storyValue(src, p.whole.values, p.whole.result) * p.share;
+    const x = giftValue(src, p.whole.values, p.whole.result, gift) * p.share;
     if (!Number.isFinite(x) || x <= 0) return [];
-    const text = fillStory(steps[i].text, p.whole.values, p.whole.result, (y) => formatValue(y));
+    const text = fillStory(steps[i].text, p.whole.values, p.whole.result, (y) => formatValue(y), gift);
     return [`**${formatValue(x, fmt === "$" ? "usd" : fmt === "%" ? "percent" : "number")} ${text}**`];
   }).slice(0, 3);
   if (!items.length) return undefined;
   const list = items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-  return `$1,000 pays for ${list}.`;
+  return `${giftText(gift)} pays for ${list}.`;
 }

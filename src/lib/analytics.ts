@@ -164,27 +164,41 @@ export function track(name: string, props: Props = {}, extra: { referrer?: strin
 
 const timers = new Map<string, { t: ReturnType<typeof setTimeout>; send: () => void }>();
 
+/** Sends `send` 1.5 s after the last call with the same `key`, under the choice in force when the change
+ * was made: none while collection is off, and none if the choice changes before it's sent (see setConsent). */
+function settled(key: string, send: () => void) {
+  clearTimeout(timers.get(key)?.t);
+  timers.delete(key);
+  const consent = getConsent();
+  if (!collecting(consent)) return;
+  const run = () => {
+    timers.delete(key);
+    if (getConsent() !== consent) return;
+    send();
+  };
+  timers.set(key, { t: setTimeout(run, 1500), send: run });
+}
+
 /**
  * An assumption changed. Dragging a slider fires many changes; only the value it settles on is sent,
  * 1.5 s after the last move, rounded to two significant figures.
  */
 export function trackAssumption(id: string, value: number, defaultValue: number, toggle = false) {
-  clearTimeout(timers.get(id)?.t);
-  timers.delete(id);
-  // A change is sent under the choice in force when it was made: none while collection is off, and
-  // none if the choice changes before it's sent (see setConsent).
-  const consent = getConsent();
-  if (!collecting(consent)) return;
-  const send = () => {
-    timers.delete(id);
-    if (getConsent() !== consent) return;
+  settled(id, () => {
     const detail = toggle ? (value >= 0.5 ? "on" : "off") : value > defaultValue ? "higher" : value < defaultValue ? "lower" : "default";
     track("assumption_change", { key: id, detail, value });
-  };
-  timers.set(id, { t: setTimeout(send, 1500), send });
+  });
 }
 
-/** Drops changes still waiting out their 1.5 s: after "Reset", they're values the visitor discarded. */
+/** The amount in a charity page's gift box changed: as an assumption, only the amount typing settles on
+ * is sent, 1.5 s after the last key (the Worker rounds it to two significant figures). */
+export function trackAmount(value: number) {
+  // Not an assumption id: assumption ids are snake_case words.
+  settled(":amount", () => track("amount_change", { value }));
+}
+
+/** Drops changes still waiting out their 1.5 s (the gift box's amount among them): after "Reset", they're
+ * values the visitor discarded; after a new analytics choice, they were made under the old one. */
 export function cancelAssumptionEvents() {
   for (const { t } of timers.values()) clearTimeout(t);
   timers.clear();
@@ -207,8 +221,11 @@ export function initAnalytics() {
   // A campaign tag on the link (?src=agent, ?utm_source=hn): the Worker keeps it only if it's on its list.
   const q = new URLSearchParams(location.search);
   const source = q.get("src") ?? q.get("utm_source") ?? undefined;
-  landing = { referrer: ref && ref !== location.hostname ? ref : undefined, source };
+  const referrer = ref && ref !== location.hostname ? ref : undefined;
+  landing = { referrer, source };
   track("page_view", {}, landing);
+  // Arrived from a charity's card on another site (src/lib/card.ts): which site, by its host name only.
+  if (source?.toLowerCase() === "embed") track("embed_engaged", { key: referrer });
   window.addEventListener("pagehide", flush);
   // A choice made in another tab replaces whatever this tab holds in memory.
   window.addEventListener("storage", (e) => {
@@ -232,7 +249,15 @@ export function initAnalytics() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       if (a.dataset.track === "donate") {
-        track("donate_click", { charity: a.dataset.charity, key: document.querySelector("[data-track-charity]") ? "charity_page" : "rankings", detail: a.dataset.trackDetail });
+        // Where: a country's giving hub (data-track-place="hub") or the values quiz (data-track-key="quiz") names
+        // itself; else a charity page or the rankings.
+        const place = a.dataset.trackPlace ?? a.dataset.trackKey ?? (document.querySelector("[data-track-charity]") ? "charity_page" : "rankings");
+        track("donate_click", { charity: a.dataset.charity, key: place, detail: a.dataset.trackDetail });
+        return;
+      }
+      // A route in a charity page's "Where a gift is tax-deductible" table: the country and the route.
+      if (a.dataset.track === "route") {
+        track("route_click", { key: a.dataset.trackCountry, detail: a.dataset.trackDetail });
         return;
       }
       const url = new URL(a.href, location.href);

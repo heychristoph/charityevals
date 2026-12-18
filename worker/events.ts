@@ -9,6 +9,7 @@ export const EVENTS = [
   "page_view",
   "session_start",
   "donate_click",
+  "route_click",
   "assumption_change",
   "assumption_reset",
   "link_copy",
@@ -25,6 +26,16 @@ export const EVENTS = [
   "values_jump",
   "onboarding_open",
   "onboarding_done",
+  "embed_open",
+  "embed_copy",
+  "embed_engaged",
+  "embed_view",
+  "quiz_open",
+  "quiz_answer",
+  "quiz_result",
+  "quiz_share",
+  "amount_change",
+  "compare_pick",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 
@@ -76,12 +87,17 @@ export function token(v: unknown, max = 80): string {
 const ID = /^[a-z0-9]{16,32}$/i;
 const HOST = /^[a-z0-9.-]{1,100}$/i;
 
+/** Events only the Worker writes (embedView), never accepted from a page. */
+const WORKER_ONLY: readonly EventName[] = ["embed_view"];
+/** Events whose key is another site's host name: kept as a host name or not at all. */
+const HOST_KEYED: readonly EventName[] = ["embed_engaged", "embed_view"];
+
 /** Turns a posted body into a data point, or undefined to drop it. */
 export function toDataPoint(body: unknown, country?: string): DataPoint | undefined {
   if (!body || typeof body !== "object") return undefined;
   const b = body as Record<string, unknown>;
   const event = token(b.e, 40) as EventName;
-  if (!EVENTS.includes(event)) return undefined;
+  if (!EVENTS.includes(event) || WORKER_ONLY.includes(event)) return undefined;
   // Path only: the site keeps assumption values in the query string, and they belong to the visitor.
   const path = typeof b.p === "string" && b.p.startsWith("/") ? token(b.p.split(/[?#]/)[0], 200) || "/" : "/";
   const consent = b.c === 1;
@@ -101,7 +117,7 @@ export function toDataPoint(body: unknown, country?: string): DataPoint | undefi
     consent ? "consent" : "anon",
     visitor,
     session,
-    token(b.k, 100),
+    HOST_KEYED.includes(event) ? (typeof b.k === "string" && HOST.test(b.k) ? b.k.toLowerCase() : "") : token(b.k, 100),
     token(b.d, 40),
     referrer,
     consent && country && /^[A-Z]{2}$/.test(country) ? country : "",
@@ -110,4 +126,33 @@ export function toDataPoint(body: unknown, country?: string): DataPoint | undefi
   // The index is Analytics Engine's sampling key: per session with consent (a journey is kept or
   // dropped whole), otherwise per event name.
   return { indexes: [session || `anon:${event}`], blobs, doubles: [n] };
+}
+
+/**
+ * A card shown on another site (GET /card/<id>.png or .svg, worker/index.ts): the card's path, its charity
+ * and the host name of the page it's on, from the Referer header (browsers send only the origin to other
+ * sites by default; the path, if sent, is dropped). Nothing else from the request: no IP address, no user
+ * agent, no id, and the visitor of that site was never asked, so this is an anonymous count like the
+ * first tier. Undefined, so not counted, without an outside host: no Referer, our own pages, a bad path.
+ */
+export function embedView(path: string, referer: string | null, ownHost: string): DataPoint | undefined {
+  const m = path.match(/^\/card\/([a-z0-9-]{1,80})\.(png|svg)$/);
+  if (!m || !referer) return undefined;
+  let host: string;
+  try {
+    host = new URL(referer).hostname.toLowerCase();
+  } catch {
+    return undefined;
+  }
+  const bare = (h: string) => h.replace(/^www\./, "");
+  if (!HOST.test(host) || bare(host) === bare(ownHost.toLowerCase())) return undefined;
+  const blobs = BLOBS.map(() => "");
+  const set = (name: (typeof BLOBS)[number], v: string) => (blobs[BLOBS.indexOf(name)] = v);
+  set("event", "embed_view");
+  set("path", path);
+  set("charity", m[1]);
+  set("tier", "anon");
+  set("key", host);
+  set("detail", m[2]);
+  return { indexes: ["anon:embed_view"], blobs, doubles: [0] };
 }

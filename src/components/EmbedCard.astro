@@ -1,0 +1,112 @@
+---
+// The "Embed" panel on a charity's page, opened by the button beside "Cite" (ModelReuse): the charity's card
+// (src/lib/card.ts) and the code to put it on another site. The code is a plain link around a plain image,
+// no script, so it works wherever a site takes HTML (WordPress, Squarespace, Wix and the like). Only for
+// charities that have a card.
+import { cardPath, embedSnippet } from "../lib/card";
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const snippet = embedSnippet(id);
+---
+
+<div class="embed" id="embed-panel" hidden>
+  <p>
+    Show this estimate on your own site: paste the code where the card should go (an HTML or embed block). It links to
+    this page, shows the result at the default values, and is redrawn whenever the model changes.
+  </p>
+  <img src={cardPath(id)} width="600" height="315" alt="This charity's card: its name, what $1,000 does, the likely range and the date." loading="lazy" />
+  <label class="embed-label" for="embed-code">Code to paste</label>
+  <textarea id="embed-code" readonly rows="4" spellcheck="false">{snippet}</textarea>
+  <p class="embed-actions">
+    <button type="button" class="link-button embed-copy" data-embed-copy>Copy code</button>
+    {" · "}<a href={cardPath(id, "png")} data-track-kind="card-png">PNG</a>
+    {" · "}<a href={cardPath(id, "svg")} data-track-kind="card-svg">SVG</a>
+  </p>
+  <p class="muted">
+    A card on a site doesn't mean the charity has reviewed or endorsed this estimate, or that we endorse the charity
+    (<a href="/terms">terms</a>).
+  </p>
+</div>
+
+<script>
+  import { track } from "../lib/analytics";
+
+  // Delegated, like "Cite": the toggle sits in the page's links.
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element | null;
+    const toggle = target?.closest<HTMLButtonElement>("[data-embed-toggle]");
+    const panel = document.getElementById("embed-panel");
+    if (toggle && panel) {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) track("embed_open");
+      return;
+    }
+    const copy = target?.closest<HTMLButtonElement>("[data-embed-copy]");
+    const code = document.getElementById("embed-code") as HTMLTextAreaElement | null;
+    if (!copy || !code) return;
+    const done = () => {
+      copy.textContent = "Code copied";
+      setTimeout(() => (copy.textContent = "Copy code"), 1600);
+    };
+    track("embed_copy");
+    // Selected either way, so the code can be copied by hand where the clipboard is blocked.
+    code.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(code.value).then(done, () => {});
+  });
+</script>
+
+<style>
+  .embed {
+    margin-top: var(--s3);
+    padding: var(--s4);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    max-width: 68ch;
+  }
+  .embed p {
+    margin: 0 0 var(--s3);
+  }
+  .embed p:last-child {
+    margin-bottom: 0;
+  }
+  .embed img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin-bottom: var(--s3);
+  }
+  .embed-label {
+    display: block;
+    margin-bottom: var(--s1);
+    color: var(--ink-2);
+  }
+  .embed textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font: 13px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: var(--s2);
+    resize: vertical;
+  }
+  .embed-actions {
+    margin-top: var(--s2);
+  }
+  .embed-copy {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>

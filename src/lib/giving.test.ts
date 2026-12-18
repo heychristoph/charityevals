@@ -58,6 +58,8 @@ describe("giving routes", () => {
     expect(byCharity.get("x")!.checked).toBe("2026-12-01");
     expect(waysIn(byCharity.get("y"), "US").map((w) => w.note)).toEqual(["US only"]);
     expect(byCharity.get("y")!.checked).toBe("2026-11-01");
+    // Each route keeps its own source and the date its own file was checked, for the page's table.
+    expect(byCharity.get("x")!.ways.map((w) => [w.source, w.checked])).toEqual([["https://example.org/s", "2026-12-03"], ["https://example.org/list", "2026-12-01"]]);
   });
 
   it("refuses list entries for unknown charities and lists of unknown intermediaries", () => {

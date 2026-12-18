@@ -13,6 +13,13 @@ import { updatedOn } from "./updated";
 
 export const SITE = "https://charityevals.org";
 export const SITE_NAME = "charityevals";
+/** Other names people write the site by, so search engines show "charityevals" as the site name for
+ * any of them (Google's site-name guidance: WebSite.alternateName). */
+export const SITE_ALTERNATE_NAMES = ["charityevals.org", "Charity Evals"];
+/** The site's own profiles elsewhere (Organization.sameAs). Only accounts the site controls belong
+ * here. The GitHub organisation github.com/charityevals is not claimed yet: once it is (and the repo
+ * moves there), add "https://github.com/charityevals" to this list. */
+export const SAME_AS: string[] = [repo];
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 
@@ -97,8 +104,10 @@ export function seoName(m: ResolvedModel): string {
 
 const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate", meta: "Meta" } as const;
 
-/** A story page's own words at default values: its sentence and its likely range (src/lib/whole.ts). */
-function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
+/** A story page's own words at default values: its sentence (with the page's **bold**) and its likely
+ * range (src/lib/whole.ts), for the whole charity on its main page. The embed card (src/lib/card.ts) says
+ * the same. */
+export function storyFigure(m: ResolvedModel, primary: boolean): { sentence: string; low: number; high: number } | undefined {
   if (!m.story) return undefined;
   const av = assumptionValues(lib.assumptions);
   const programs = primary ? programsOf(m) : undefined;
@@ -106,9 +115,15 @@ function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
   const w = c ? undefined : wholeOf(m, av, {});
   const sentence = c ? charitySentence(c) : fillStory(m.story.sentence, w!.values, w!.modelled, formatYears);
   const [low, high] = c ? [c.low, c.high] : [w!.low, w!.high];
-  if (!sentence) return undefined;
-  const range = formatYears(low) === formatYears(high) ? formatYears(low) : `${formatYears(low)} to ${formatYears(high)}`;
-  return `${sentence.replace(/\*\*/g, "")} ${range} years of healthy life per $1,000.`;
+  return sentence ? { sentence, low, high } : undefined;
+}
+
+/** "3.1 to 12", or one figure where both ends round the same. */
+export const rangeText = (low: number, high: number) => (formatYears(low) === formatYears(high) ? formatYears(low) : `${formatYears(low)} to ${formatYears(high)}`);
+
+function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
+  const s = storyFigure(m, primary);
+  return s && `${s.sentence.replace(/\*\*/g, "")} ${rangeText(s.low, s.high)} years of healthy life per $1,000.`;
 }
 
 export function modelMeta(m: ResolvedModel) {
@@ -244,6 +259,7 @@ export function siteSchema() {
       "@id": WEBSITE_ID,
       url: abs("/"),
       name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAMES,
       inLanguage: "en",
       publisher: { "@id": ORG_ID },
     },
@@ -251,11 +267,13 @@ export function siteSchema() {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAMES,
       url: abs("/"),
+      // Google wants a square raster logo of at least 112 px at a crawlable address: public/icon-512.png.
       logo: { "@type": "ImageObject", url: abs("/icon-512.png"), width: 512, height: 512 },
       email: publisher.email,
       founder: { "@type": "Person", name: publisher.name, url: publisher.url },
-      sameAs: [repo],
+      sameAs: SAME_AS,
     },
   ];
 }

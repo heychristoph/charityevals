@@ -7,6 +7,9 @@ import { shouldAsk } from "./analytics";
 // Kept light (no React, no data): the page opens it from a small script before its islands load.
 
 export const ONBOARDED_KEY = "charityevals:onboarded";
+/** Dispatched on window when the values screen closes, so Consent.astro, which stays shut while that screen
+ * is due, can ask the analytics question if it is still open (the quiz link closes the screen without it). */
+export const ONBOARDING_CLOSED_EVENT = "charityevals:onboarding-closed";
 
 export function shouldOnboard(o: { path: string; search: string; referrer: string; origin: string; done: boolean }): boolean {
   if (o.done) return false;
