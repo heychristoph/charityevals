@@ -1716,8 +1716,12 @@ of `careers_backfire_share`. A careers model whose AI employers are modelled add
 A dollar of aid or public money a model's work wins, keeps, displaces or improves is valued at what that aid
 does per dollar. Aid a funder no longer has to give (displaced by the money a model's work wins) is valued at its next use, as
 GiveWell's funging values a funder's freed money: the share the funder spends as other aid at that aid's figure, the
-rest nothing (owner, 18 December 2026; first model: Opportunity Green, `imo_jet_respent_share`, 0.5, 0.2-0.9, from
-CARE 2023: most climate finance comes out of aid budgets; −0.00012 → about +0.006 years per $1,000). Where its use is known, that use's figure: a downstream model read live, GiveWell's
+rest nothing (owner, 18 December 2026). The share is how fixed donors' aid budgets are, one shared figure,
+`@aid_value.aid_budget_fixed_share` (0.6, 0.3-0.9; CARE 2023: only 7% of donors' climate finance was new money),
+read both ways: Save the Children's advocacy (a bigger pledge taken from other aid; its 0.6 typed before, unchanged)
+and Opportunity Green (`imo_jet_respent_share`; best guess −0.00012 → about +0.0076 years per $1,000). Scope: aid
+displaced by aid or public money a model's work wins; build-cea's `leverage_funging_adj` (a funder's own spending
+cut, valued at nothing) is not yet aligned with it. Where its use is known, that use's figure: a downstream model read live, GiveWell's
 `@givewell_shared.cf_value_*` (Gavi pledges, buyers' savings, nutrition commitments at the government-spending
 figure), money to a
 modelled agency at that model's value, domestic benefits as the recipients' gain less the payers' cost, both

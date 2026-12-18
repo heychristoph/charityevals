@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "opportunity-green",
   "owner": "charityevals",
-  "summary": "Opportunity Green (London and Brussels) uses law, policy and analysis to cut shipping and aviation emissions: it supports climate-vulnerable countries at the International Maritime Organization, runs the SASHA Coalition of clean-fuel companies and brings legal cases; this model counts its part in the two policies its work of June 2022 to March 2026 pressed most, both still pending (it spent £2.54M in the year to March 2026): the IMO's Net-Zero Framework for shipping, whose adoption was adjourned and is due for decision in December 2026, and the EU's proposal to extend emissions trading to more international flights. At the defaults the result is small and positive, {{result}} years of healthy life per $1,000: on the site's values the framework's tonnes are worth less than ships' extra fuel costs (about $300 a tonne by the IMO's own impact assessment, about half of it borne in poorer importing countries), but the part of the IMO Fund's revenue that would go to climate-vulnerable countries as development aid, with the aid donors spend elsewhere when it lets them give less climate aid, more than makes up the difference, net of what the ships' payments into the Fund cost those who pay them; the sign is uncertain. The sign turns on how much of the Fund reaches those countries and what that aid does, the compliance cost per tonne and who bears it; Opportunity Green's share of the advocacy is small (about 3%), and both branches are discounted for missing data.",
+  "summary": "Opportunity Green (London and Brussels) uses law, policy and analysis to cut shipping and aviation emissions: it supports climate-vulnerable countries at the International Maritime Organization, runs the SASHA Coalition of clean-fuel companies and brings legal cases; this model counts its part in the two policies its work of June 2022 to March 2026 pressed most, both still pending (it spent £2.54M in the year to March 2026): the IMO's Net-Zero Framework for shipping, whose adoption was adjourned and is due for decision in December 2026, and the EU's proposal to extend emissions trading to more international flights. At the defaults the result is small and positive, {{result}} years of healthy life per $1,000: on the site's values the framework's tonnes are worth less than ships' extra fuel costs (about $300 a tonne by the IMO's own impact assessment, about half of it borne in poorer importing countries), and the part of the IMO Fund's revenue that would go to climate-vulnerable countries as development aid makes up most of the difference, net of what the ships' payments into the Fund cost those who pay them. Most of the good comes from the climate aid the Fund lets donors stop giving, part of which they spend as other aid, valued at the site's figure for a donor's whole aid budget; the result turns on how much of the Fund reaches those countries, how much aid it displaces and what that aid does, and the compliance cost per tonne; the sign is uncertain. Opportunity Green's share of the advocacy is small (about 3%), and both branches are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Opportunity Green",
@@ -89,7 +89,7 @@
     {
       "what": "Who pays for EU allowances on the newly covered flights, and what governments do with the money",
       "handling": "left-out",
-      "note": "The allowance payments are about 1.1% of the shipping compliance term (about 15 against 1,370 units of value a year in this model); counted as a cost with nothing for the revenue's use, the result would go from about −0.0001 to −0.0002. The revenue's use offsets most of it. Moves the result down a little at most."
+      "note": "The allowance payments are about 1.1% of the shipping compliance term (about 15 against 1,370 units of value a year in this model); counted as a cost with nothing for the revenue's use, the result would be about 1% lower. The revenue's use offsets most of it. Moves the result down a little at most."
     }
   ],
   "rows": [
@@ -979,7 +979,7 @@
         "retrieved": "2026-11-15",
         "note": "Developed countries' goal of $300 billion a year by 2035 counts finance 'from a wide variety of sources, public and private, bilateral and multilateral, including alternative sources'."
       },
-      "explainer": "Rich donors may count the Fund's disbursements toward their climate-finance goal, which admits alternative sources such as levies, and give less of their own climate aid to the same countries. Our judgment, 15% of the money replaces aid that would have come anyway (0 to 40%)."
+      "explainer": "Rich donors may count the Fund's disbursements toward their climate-finance goal, which admits alternative sources such as levies, and give less of their own climate aid to the same countries. Because part of what donors keep is spent as other aid (imo_jet_respent_share), more displacement raises the result. Our judgment, 15% of the money replaces aid that would have come anyway (0 to 40%)."
     },
     {
       "id": "imo_jet_respent_share",
@@ -987,20 +987,8 @@
       "section": "adjustments",
       "label": "IMO branch: share of the climate aid donors no longer give that they spend as other aid",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "CARE Denmark, Seeing Double: Decoding the additionality of climate finance (Hattle, 2023)",
-        "url": "https://care.dk/media/ckjh2s3p/seeing-double-2023.pdf",
-        "retrieved": "2026-12-17",
-        "page": "p. 3",
-        "note": "Only 7% of the climate finance rich countries reported for 2011-2020 was new and additional to their aid commitments (0.7% of GNI); by the weaker test (above 2009 development finance) 52% was not additional. Climate finance comes mostly out of aid budgets, so aid a donor no longer gives as climate finance stays largely in the aid budget."
-      },
-      "explainer": "When the Fund's money lets donors give less climate aid (imo_jet_displaced_share), the money they keep is valued at its next use, as every model on the site values money a funder no longer has to spend (GiveWell's funging; docs/normalization.md 2.20): the share they spend as other aid counts as a dollar of a donor's whole aid budget (aid_value.oda_vs_cash × $oda_value_multiplier), the rest nothing. CARE (2023) finds 52% to 93% of donors' climate finance came out of aid budgets; recent aid cuts argue for the lower half. Our judgment, 50% (20% to 90%)."
+      "formula": "@aid_value.aid_budget_fixed_share",
+      "explainer": "When the Fund's money lets donors give less climate aid (imo_jet_displaced_share), the money they keep is valued at its next use, as docs/normalization.md 2.20 values aid a funder no longer has to give, after GiveWell's funging: the share they spend as other aid counts as a dollar of a donor's whole aid budget (aid_value.oda_vs_cash × $oda_value_multiplier), the rest nothing. The share is how fixed donors' aid budgets are, the site's shared figure (facts/aid_value.json, 60%, 30% to 90%; CARE 2023 finds only 7% of donors' climate finance was new and additional to their aid commitments), read wherever a model's work makes donors give more or less of one kind of aid."
     },
     {
       "id": "imo_revenue_delivered_adj",
