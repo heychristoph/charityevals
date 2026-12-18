@@ -10,6 +10,7 @@ import Headline from "./Headline.tsx";
 import StoryLine from "./StoryLine.tsx";
 import WholeLayers from "./WholeLayers.tsx";
 import WholeStoryLine from "./WholeStoryLine.tsx";
+import Gift from "./Gift.tsx";
 import { programsOf } from "../lib/whole";
 import { sourcesOf, writeupIdOf } from "../lib/page-text";
 import ModelReuse from "./ModelReuse.astro";
@@ -135,6 +136,10 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
             ? fetched ? <WholeStoryLine client:model={fetched} id={model.id} /> : <WholeStoryLine client:results id={model.id} />
             : summarised(model) ? <StoryLine client:model={model.id} id={model.id} bulk /> : <StoryLine client:results id={model.id} />}
         </p>
+        {/* The amount box: the story follows it (Gift.tsx). Not on an idea's page: no one runs it to give to. */}
+        {!model.theoretical && (programs
+          ? fetched ? <Gift client:model={fetched} id={model.id} whole /> : <Gift client:results id={model.id} whole />
+          : summarised(model) ? <Gift client:model={model.id} id={model.id} bulk /> : <Gift client:results id={model.id} />)}
       </header>
       {model.theoretical && (
         <aside class="theory-note" role="note" aria-label="Purely theoretical estimate">
