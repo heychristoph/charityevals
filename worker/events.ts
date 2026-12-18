@@ -64,9 +64,9 @@ export const BLOBS = [
   "session", // blob7: random id per tab, consent only
   "key", // blob8: what was acted on: assumption id, evaluator, view, link host, ...
   "detail", // blob9: how: "higher"/"lower"/"default", "on"/"off", link kind, ...
-  "referrer", // blob10: referring site's host name, page views only, external sites only
+  "referrer", // blob10: referring site's host name, page views and session starts only, external sites only
   "country", // blob11: two-letter country from Cloudflare, consent only
-  "source", // blob12: campaign tag from the link (SOURCES, else "other"), page views only
+  "source", // blob12: campaign tag from the link (SOURCES, else "other"), page views and session starts only
 ] as const;
 
 export type DataPoint = { indexes: [string]; blobs: string[]; doubles: number[] };
@@ -91,8 +91,10 @@ export function toDataPoint(body: unknown, country?: string): DataPoint | undefi
   const consent = b.c === 1;
   const visitor = consent && typeof b.v === "string" && ID.test(b.v) ? b.v : "";
   const session = consent && typeof b.s === "string" && ID.test(b.s) ? b.s : "";
-  const referrer = event === "page_view" && typeof b.r === "string" && HOST.test(b.r) ? b.r.toLowerCase() : "";
-  const tag = event === "page_view" && typeof b.src === "string" ? b.src.toLowerCase().slice(0, 40) : "";
+  // Where a visit came from: on page views, and on the session start that follows a first "Accept".
+  const arrival = event === "page_view" || event === "session_start";
+  const referrer = arrival && typeof b.r === "string" && HOST.test(b.r) ? b.r.toLowerCase() : "";
+  const tag = arrival && typeof b.src === "string" ? b.src.toLowerCase().slice(0, 40) : "";
   const source = tag ? ((SOURCES as readonly string[]).includes(tag) ? tag : "other") : "";
   const n = typeof b.n === "number" && Number.isFinite(b.n) ? Number(b.n.toPrecision(2)) : 0;
   const blobs = [

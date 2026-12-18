@@ -47,9 +47,9 @@ fields at the end, never reorder.
 | `blob7` | session | random, per tab, consent only |
 | `blob8` | key | what was acted on |
 | `blob9` | detail | how |
-| `blob10` | referrer | other site's host name, page views only |
+| `blob10` | referrer | other site's host name, page views and session starts only |
 | `blob11` | country | two letters, consent only |
-| `blob12` | source | campaign tag from `?src=` or `?utm_source=`, page views only: a tag in `SOURCES` (`worker/events.ts`), any other as `other` |
+| `blob12` | source | campaign tag from `?src=` or `?utm_source=`, page views and session starts only: a tag in `SOURCES` (`worker/events.ts`), any other as `other` |
 | `double1` | value | a number, two significant figures |
 | `index1` | sampling key | session id, or `anon:<event>` |
 
