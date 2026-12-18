@@ -13,6 +13,7 @@ import { charityOf, programsOf, wholeOf } from "../lib/whole";
 import { DEFAULT_GIFT, parseGift, setCompare, setGift, useCompare, useGift, withGiftParam } from "../lib/gift";
 import { giftText } from "../lib/story";
 import { track, trackAmount } from "../lib/analytics";
+import { usePageDistribution, withPageDistribution } from "../lib/live-distribution";
 import { modelOf } from "./Headline";
 import "./gift.css";
 
@@ -44,12 +45,15 @@ export default function Gift({ id, bulk = false, whole = false }: { id: string; 
   const gift = useGift();
   const compare = useCompare();
   const { results } = useResults();
+  // The page's own simulation of the model, once the reader has changed something, as the bottom line
+  // uses it (src/lib/live-distribution.ts).
+  const page = usePageDistribution(model.id);
   // This page's own figure, as its bottom line shows it: the whole charity, every location (and on a
   // charity of several programmes, every programme) weighted by its money.
   const own = useMemo(() => {
     if (programs) return charityOf(programs, av, urlEdits);
-    return wholeOf(model, av, editsFor(model, urlEdits, lib));
-  }, [programs, model, av, urlEdits]);
+    return wholeOf(model, av, editsFor(model, urlEdits, lib), withPageDistribution(lib, model.id, page));
+  }, [programs, model, av, urlEdits, page]);
 
   const inputId = useId();
   // What's in the box while typing; undefined shows the amount itself.
