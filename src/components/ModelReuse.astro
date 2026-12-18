@@ -1,7 +1,8 @@
 ---
 // A model's reuse terms and a one-line citation, in the links under its name: the licence from
 // licenceOf (ours, or the source's), anything slotted (an evaluator's permission), and a "Cite" button
-// that copies the citation with today's date.
+// that copies the citation with today's date; on a charity's page that has a card, an "Embed" button
+// beside it that opens the code to show the card on another site (EmbedCard, placed by the page).
 import { licenceLabel, licenceOf } from "../lib/licence";
 import { plainModelName } from "../lib/format";
 import { lib, modelUrl } from "../lib/data";
@@ -11,8 +12,10 @@ import type { ResolvedModel } from "../engine/model";
 
 interface Props {
   model: ResolvedModel;
+  /** Whether the page has the Embed panel (EmbedCard). */
+  embed?: boolean;
 }
-const { model } = Astro.props;
+const { model, embed = false } = Astro.props;
 const licence = licenceOf(model);
 const text = licenceLabel(licence);
 const url = abs(modelUrl(lib, model));
@@ -23,6 +26,7 @@ const report = `${repo}/issues/new?${new URLSearchParams({ template: "report-err
 
 <span class="muted"> · {licence.url ? <a href={licence.url} rel="license noopener" data-track-kind="licence">{text}</a> : text}</span><slot />
 {" · "}<button type="button" class="link-button cite-button" data-cite={cite}>Cite</button>
+{embed && <>{" · "}<button type="button" class="link-button cite-button" aria-expanded="false" aria-controls="embed-panel" data-embed-toggle>Embed</button></>}
 {" · "}<a href={report} rel="noopener" data-track-kind="report-error">Report an error</a>
 
 <script>

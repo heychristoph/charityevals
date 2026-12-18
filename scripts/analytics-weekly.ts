@@ -26,6 +26,8 @@ export const INTERACTIONS = [
   "preset",
   "values_jump",
   "onboarding_done",
+  "embed_open",
+  "embed_copy",
 ];
 
 const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");
@@ -72,6 +74,12 @@ export function queries(start: Date, end: Date) {
     donates: `SELECT blob3 AS charity, sum(_sample_interval) AS clicks
       FROM charityevals_events WHERE ${when} AND blob1 = 'donate_click'
       GROUP BY charity ORDER BY clicks DESC LIMIT 15`,
+    // Charity cards on other sites (src/lib/card.ts): shown (embed_view, counted by the Worker) and
+    // followed (embed_engaged), by the site's host name.
+    embeds: `SELECT blob8 AS site, blob3 AS charity, sumIf(_sample_interval, blob1 = 'embed_view') AS shown,
+        sumIf(_sample_interval, blob1 = 'embed_engaged') AS followed
+      FROM charityevals_events WHERE ${when} AND blob1 IN ('embed_view', 'embed_engaged')
+      GROUP BY site, charity ORDER BY shown DESC, followed DESC LIMIT 25`,
     events: `SELECT blob1 AS event, sum(_sample_interval) AS n
       FROM charityevals_events WHERE ${when}
       GROUP BY event ORDER BY n DESC`,
@@ -117,6 +125,7 @@ async function main() {
   console.log("## Sessions by source (accepted analytics)\n\n" + table(out.bySource));
   console.log("## Page views by referrer or campaign tag (all visitors)\n\n" + table(out.referrers));
   console.log("## Donate clicks by charity\n\n" + table(out.donates));
+  console.log("## Charity cards on other sites\n\n" + table(out.embeds));
   console.log("## All events\n\n" + table(out.events));
 }
 

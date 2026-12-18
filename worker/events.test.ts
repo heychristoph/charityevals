@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BLOBS, EVENTS, toDataPoint, token } from "./events";
+import { BLOBS, EVENTS, embedView, toDataPoint, token } from "./events";
 import { INTERACTIONS, queries } from "../scripts/analytics-weekly";
 
 const blob = (p: ReturnType<typeof toDataPoint>, name: (typeof BLOBS)[number]) => p!.blobs[BLOBS.indexOf(name)];
@@ -69,6 +69,28 @@ describe("analytics events", () => {
     const q = queries(new Date("2026-12-07T00:00:00Z"), new Date("2026-12-14T00:00:00Z"));
     expect(q.bySource).toContain(`blob${BLOBS.indexOf("source") + 1}`);
     expect(q.totals).toContain("toDateTime('2026-12-14 00:00:00')");
+  });
+
+  it("keeps only a host name as the key of embed events, and never takes embed_view from a page", () => {
+    expect(blob(toDataPoint({ e: "embed_engaged", k: "Blog.Example.org" }), "key")).toBe("blog.example.org");
+    expect(blob(toDataPoint({ e: "embed_engaged", k: "https://blog.example.org/post?x=1" }), "key")).toBe("");
+    expect(toDataPoint({ e: "embed_view", k: "example.org" })).toBeUndefined();
+  });
+
+  it("counts a card shown on another site by its host name only", () => {
+    const p = embedView("/card/givedirectly.png", "https://www.example.org/our-partners?ref=1", "charityevals.org");
+    expect(blob(p, "event")).toBe("embed_view");
+    expect(blob(p, "charity")).toBe("givedirectly");
+    expect(blob(p, "key")).toBe("www.example.org");
+    expect(blob(p, "detail")).toBe("png");
+    expect(blob(p, "tier")).toBe("anon");
+    expect(p!.blobs).toHaveLength(BLOBS.length);
+    expect(p!.blobs.join(" ")).not.toContain("our-partners");
+    // Not counted: no Referer, our own pages, anything but a card.
+    expect(embedView("/card/givedirectly.png", null, "charityevals.org")).toBeUndefined();
+    expect(embedView("/card/givedirectly.png", "https://www.charityevals.org/givedirectly", "charityevals.org")).toBeUndefined();
+    expect(embedView("/card/../og.png", "https://example.org/", "charityevals.org")).toBeUndefined();
+    expect(embedView("/card/givedirectly.png", "not a url", "charityevals.org")).toBeUndefined();
   });
 
   it("has at most 20 blobs", () => {

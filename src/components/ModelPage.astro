@@ -13,6 +13,8 @@ import WholeStoryLine from "./WholeStoryLine.tsx";
 import { programsOf } from "../lib/whole";
 import { sourcesOf, writeupIdOf } from "../lib/page-text";
 import ModelReuse from "./ModelReuse.astro";
+import EmbedCard from "./EmbedCard.astro";
+import { cardOf, cardPath } from "../lib/card";
 import { plainModelName, possessive } from "../lib/format";
 import { lib, rankable, modelUrl, historyUrl, modelFile, primaryOf, summarised, charityHref } from "../lib/data";
 import { similarTo } from "../lib/similar";
@@ -70,6 +72,9 @@ const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welf
 const meta = modelMeta(model);
 // The charity's main page headlines the evaluator's figure as the rankings combine it (Headline).
 const main = primaryOf(lib, charity.id)?.id === model.id;
+// The charity's card (src/lib/card.ts), on its main page: the social preview, and the Embed panel.
+const card = main ? cardOf(charity.id) : undefined;
+const image = card && { path: cardPath(charity.id), alt: `${charity.name}: ${card.sentence.replace(/\*\*/g, "")} ${card.range}. charityevals estimate.` };
 // An idea a charity runs today links that charity: its page here, or its website if it has none.
 const runBy = model.theoretical?.runs ? charityHref(lib, charity.id) : undefined;
 const actual = !!runBy?.startsWith("/");
@@ -102,7 +107,7 @@ const updated = updatedOn(modelUrl(lib, model));
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
 ---
 
-<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active={model.theoretical ? "ideas" : "rankings"}>
+<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active={model.theoretical ? "ideas" : "rankings"} image={image}>
   <div class="page layout simple" style={`--cause: var(--cause-${model.cause})`} data-track-charity={charity.id} data-track-model={model.id}>
     <div class="main">
       <div class="crumbs-row small">
@@ -225,8 +230,9 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               {model.source?.sheet && <><a href={model.source.sheet} data-track-kind="spreadsheet">Spreadsheet</a> · </>}
               <a href={`${repo}/blob/main/${file}`} data-track-kind="model-file">Model file</a> · <a href={historyUrl(model)} data-track-kind="history">History</a>
               {audit && <> · <a href={`${repo}/blob/main/${audit.path}`} data-track-kind="audit">Audit</a>{audit.rules && <>, <a href="/changelog">rules {audit.rules}</a>{audit.behind && <span class="muted"> (latest {latestRules})</span>}</>}</>}
-              <ModelReuse model={model}>{owner.permission && <span class="muted"> · {owner.permission}</span>}</ModelReuse>
+              <ModelReuse model={model} embed={!!card}>{owner.permission && <span class="muted"> · {owner.permission}</span>}</ModelReuse>
             </p>
+            {card && <EmbedCard id={charity.id} />}
             {elsewhere.length > 0 && (
               <p class="m-links">
                 Other models: {elsewhere.map((m, i) => <>{i > 0 && " · "}<a href={modelUrl(lib, m)}>{plainModelName(m.name)}</a> ({lib.owners.get(m.owner)?.short ?? m.owner})</>)}
