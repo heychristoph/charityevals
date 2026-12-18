@@ -1,6 +1,6 @@
 # Audit: doctors-without-borders-charityevals-advocacy, round 9
 Result: 0.01216 years of healthy life per 1,000 dollars (range 9.221e-07 – 10.4, as the page shows it). Verdict: pass.
-Model-sha: cadf9ebcc255c65f5099d6b8c4d16883ee5aa2d5cfe7211c1f1d03138ee701a6
+Model-sha: c8a6f3bf64997d4a7d39e4ce45ad32957cd64e3323bf30f9db145b69947070b6
 Rules: 0.7.1
 Scope: A scoped verification (round 9) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.01749 → 0.01216. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r8): pass.
@@ -13,3 +13,5 @@ Checks:
 No open high or medium.
 
 Re-stamped (9 Dec 2026), rule reform-speedup: A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Mechanical: headline unchanged, against the tree before the rule.
+
+Re-stamped (18 Dec 2026), rule aid-budget-fixed-share: Shared figure for how fixed donors' aid budgets are (@aid_value.aid_budget_fixed_share, docs/normalization.md 2.20) replaces this model's own typed share, so every model valuing aid taken from or returned to donors' other aid reads one figure. Mechanical: headline 0.01216 → 0.01221 (+0.41%), 10 rows changed, against HEAD.
