@@ -26,6 +26,8 @@ export const INTERACTIONS = [
   "preset",
   "values_jump",
   "onboarding_done",
+  "amount_change",
+  "compare_pick",
 ];
 
 const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");
