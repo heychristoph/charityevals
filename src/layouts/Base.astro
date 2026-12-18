@@ -77,6 +77,11 @@ const nav = [
           document.documentElement.classList.add("own-values", "awaiting-values");
           setTimeout(function () { document.documentElement.classList.remove("own-values"); }, 4000);
           setTimeout(function () { document.documentElement.classList.remove("awaiting-values"); }, 15000);
+        } else if (/[?&](gift|compare)=/.test(q)) {
+          // A charity page's amount or comparison in the link (src/lib/gift.ts): its islands hold their
+          // place unseen until they have hydrated, so $1,000 doesn't show first.
+          document.documentElement.classList.add("own-values");
+          setTimeout(function () { document.documentElement.classList.remove("own-values"); }, 4000);
         }
       } catch (e) {}
     </script>

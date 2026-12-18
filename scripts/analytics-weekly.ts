@@ -29,6 +29,8 @@ export const INTERACTIONS = [
   "quiz_answer",
   "quiz_result",
   "quiz_share",
+  "amount_change",
+  "compare_pick",
 ];
 
 const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");

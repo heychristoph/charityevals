@@ -29,6 +29,8 @@ export const EVENTS = [
   "quiz_answer",
   "quiz_result",
   "quiz_share",
+  "amount_change",
+  "compare_pick",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

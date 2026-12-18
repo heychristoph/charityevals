@@ -77,6 +77,8 @@ fields at the end, never reorder.
 | `quiz_answer` | question id (`src/lib/quiz.ts`: `chicken`, `future`, `long-shot`, `unmeasured`, `unborn`) | answer id | |
 | `quiz_result` | the value set nearest the answers (`default` for the site's own) | | |
 | `quiz_share` | the value set shared | `native` (the device's share sheet) or `copy` (link copied) | |
+| `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
+| `compare_pick` | charity id the visitor picked to compare with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |
 
 ## Querying
