@@ -52,11 +52,14 @@ export function queries(start: Date, end: Date) {
         sumIf(_sample_interval, blob1 = 'donate_click') AS donate_clicks,
         sumIf(_sample_interval, blob1 = 'page_view' AND blob5 = 'consent') AS consenting_page_views
       FROM charityevals_events WHERE ${when}`,
-    // Sampling keeps or drops whole sessions, so each one's rows share one _sample_interval: weight each
-    // visitor or session by it, as the totals do, so these stay estimates of the whole.
-    engaged: `SELECT sum(w) AS visitors, sumIf(w, engaged > 0) AS engaged_visitors, sumIf(w, donates > 0) AS donating_visitors
+    // Sampling keeps or drops whole sessions (the Worker indexes by session), so a session's weight is its
+    // _sample_interval, but a visitor's isn't: one with several sessions has several chances to be kept. So
+    // visitors are counted as seen, not scaled up: exact while sample_interval is 1 (no sampling, the case
+    // at this site's traffic), and a floor when it isn't. Sessions, below, are weighted.
+    engaged: `SELECT count() AS visitors, countIf(engaged > 0) AS engaged_visitors, countIf(donates > 0) AS donating_visitors,
+             max(si) AS sample_interval
       FROM (
-        SELECT blob6 AS visitor, max(_sample_interval) AS w, countIf(blob1 IN (${list})) AS engaged, countIf(blob1 = 'donate_click') AS donates
+        SELECT blob6 AS visitor, max(_sample_interval) AS si, countIf(blob1 IN (${list})) AS engaged, countIf(blob1 = 'donate_click') AS donates
         FROM charityevals_events WHERE ${when} AND blob5 = 'consent' AND blob6 != ''
         GROUP BY visitor
       )`,
@@ -122,6 +125,8 @@ async function main() {
   console.log(`# charityevals analytics, ${week.start} to ${week.end} (end exclusive)\n`);
   console.log("## Totals (all visitors)\n\n" + table(out.totals));
   console.log("## Visitors who accepted analytics\n\n" + table(out.engaged));
+  if (out.engaged.some((r) => Number(r.sample_interval) > 1))
+    console.log("Sampled this week: visitor counts are visitors seen, a floor; the other figures are estimates of the whole.\n");
   console.log("## Sessions by source (accepted analytics)\n\n" + table(out.bySource));
   console.log("## Page views by referrer or campaign tag (all visitors)\n\n" + table(out.referrers));
   console.log("## Donate clicks by charity\n\n" + table(out.donates));
