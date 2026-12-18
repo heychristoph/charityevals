@@ -1,6 +1,6 @@
 # Audit: broiler-breeder-hunger-charityevals, round 2
 Result: 11.78 ced/$ = 0.06972 years of healthy life per 1,000 dollars (range 0.000–2.130, 74% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001792 (×38.91). Verdict: pass.
-Model-sha: 498a05c4b1346a61c93ea9c1324d675300cc62ab96f3f1008099d26c4d4d29df
+Model-sha: d08526d2359e7a2fa11a5d1950bbf015032a47ec897be1d7b33a556dae575287
 Rules: 0.19.12
 Scope: Scoped verification of round 1's 4 highs and 4 mediums, the changes made for them, and any new high or medium those changes introduced. The rows added or rebuilt are checked as closely as in a first audit:
 - offspring rows: offspring_suffering_change, offspring_welfare_side_effect, broiler_life_sads_2026;
@@ -146,3 +146,5 @@ What would most improve the model:
 - A sourced split of the market between the two breeding groups.
 
 Verdict: pass (no high or medium open; 7 lows for the builder).
+
+Re-stamped (18 Dec 2026): Round 2's value-preserving lows: L2 (offspring_performance_gain relabelled as a share of the live price), L3 (both offspring rows say they are drawn independently), L5 (write-up names round 2's fresh fetches), L7 (the hunger-share fact's note gives Exp 1's corticosterone analysis by age). Open: L1 (parent-flock cost counted twice in broiler_cost_change, about -0.5%), L4 (farm_cost_share_of_price unanchored, under 1%); L6 done (summaries). Mechanical: headline unchanged, against HEAD.
