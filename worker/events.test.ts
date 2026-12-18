@@ -72,6 +72,8 @@ describe("analytics events", () => {
     const q = queries(new Date("2026-12-07T00:00:00Z"), new Date("2026-12-14T00:00:00Z"));
     expect(q.bySource).toContain(`blob${BLOBS.indexOf("source") + 1}`);
     expect(q.totals).toContain("toDateTime('2026-12-14 00:00:00')");
+    // Every count is weighted by sampling, so the report's parts agree with its totals.
+    for (const k of ["totals", "engaged", "bySource", "referrers", "donates", "events"] as const) expect(q[k]).toContain("_sample_interval");
   });
 
   it("has at most 20 blobs", () => {
