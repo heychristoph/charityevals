@@ -58,11 +58,15 @@ export function queries(start: Date, end: Date) {
         FROM charityevals_events WHERE ${when} AND blob5 = 'consent' AND blob6 != ''
         GROUP BY visitor
       )`,
-    // A session's source (only functions the Analytics Engine SQL reference lists: no concat, no max on text): the campaign tag it landed with, else the other site it came from, else direct.
+    // A session's source is where its first arrival came from (the first page view or the session start on
+    // "Accept", whichever is earlier): its campaign tag, else the other site, else direct. Later pages in the
+    // same tab may carry other tags; the earliest wins. Only functions the Analytics Engine SQL reference
+    // lists: argMax on minus the time picks the earliest row.
     bySource: `SELECT source, sum(w) AS sessions, sumIf(w, engaged > 0) AS engaged_sessions, sum(donates * w) AS donate_clicks
       FROM (
         SELECT blob7 AS session, max(_sample_interval) AS w,
-               if(argMax(blob12, length(blob12)) != '', format('src:{}', argMax(blob12, length(blob12))), if(argMax(blob10, length(blob10)) != '', argMax(blob10, length(blob10)), 'direct')) AS source,
+               argMax(if(blob12 != '', format('src:{}', blob12), if(blob10 != '', blob10, 'direct')),
+                      if(blob1 IN ('page_view', 'session_start'), -toUnixTimestamp(timestamp), -9999999999)) AS source,
                countIf(blob1 IN (${list})) AS engaged, countIf(blob1 = 'donate_click') AS donates
         FROM charityevals_events WHERE ${when} AND blob5 = 'consent' AND blob7 != ''
         GROUP BY session
