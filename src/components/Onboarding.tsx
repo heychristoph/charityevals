@@ -38,7 +38,15 @@ export default function Onboarding() {
     <dialog ref={dialog} className="onboarding" aria-labelledby="onboarding-title" onCancel={(e) => e.preventDefault()} suppressHydrationWarning>
       <div className="onboarding-body">
         <h2 id="onboarding-title" tabIndex={-1}>Your values first</h2>
-        <p className="onboarding-lead">Pick the set closest to yours.</p>
+        <p className="onboarding-lead">
+          Pick the set closest to yours, or{" "}
+          {/* Closes this screen as a pick of the site's own values would, then opens the quiz (Quiz.tsx, which
+           * listens for [data-quiz-open]); the analytics question, if open, is left to the banner. */}
+          <button type="button" className="link-button onboarding-quiz" data-quiz-open="onboarding" onClick={() => finish(picked ?? "quiz")}>
+            answer five questions
+          </button>{" "}
+          to find it.
+        </p>
         <ValueSets picked={picked} onPick={pick} short />
         {/* Shown only while the analytics question is open; html[data-onboarding] says which (onboarding.css). */}
         <div className="onboarding-consent ob-ask">

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Rankings from "../components/Rankings.tsx";
 import AssumptionsPanel from "../components/AssumptionsPanel.tsx";
 import Onboarding from "../components/Onboarding.tsx";
+import Quiz from "../components/Quiz.tsx";
 
 ---
 
@@ -12,7 +13,10 @@ import Onboarding from "../components/Onboarding.tsx";
       <header class="intro">
         <h1>Which charities do the most good per dollar, on your assumptions?</h1>
         <p class="dek">
-          Every cause on one scale, built by AI from public sources. Change the values and the ranking moves.
+          Every cause on one scale, built by AI from public sources. Change the values and the ranking moves, or <button
+            type="button"
+            class="link-button dek-quiz"
+            data-quiz-open="home">answer five questions</button> to set them.
         </p>
       </header>
       <Rankings client:results />
@@ -23,6 +27,8 @@ import Onboarding from "../components/Onboarding.tsx";
     </aside>
   </div>
   <Onboarding client:load />
+  {/* The values quiz: opened from the dek, the first-visit screen or a link to /#quiz. */}
+  <Quiz client:load />
   <script>
     // The walk-through's first screen opens as soon as the page is parsed, before the island loads.
     import { openOnboarding } from "../lib/onboarding";
@@ -48,6 +54,15 @@ import Onboarding from "../components/Onboarding.tsx";
     line-height: 1.5;
     color: var(--ink-2);
     max-width: 62ch;
+  }
+  /* A link button that runs on with the sentence around it (assumptions.css makes link buttons inline-flex). */
+  .dek-quiz {
+    display: inline;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
   }
   .count {
     margin-top: var(--s5);
