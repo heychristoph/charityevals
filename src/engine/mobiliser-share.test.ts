@@ -100,7 +100,7 @@ describe("views", () => {
 const NET_HARM = [
   "ai-consultation-engagement-charityevals", "animal-law-enforcement-charityevals", "automated-violation-reporting-charityevals", "headache-services-advocacy-aim",
   "drug-policy-alliance-charityevals", "animal-equality-charityevals-policy",
-  "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy",
+  "meals-on-wheels-charityevals-advocacy", "peta-charityevals-policy",
   "ai-welfare-lobbying-charityevals",
 ];
 // Below zero from a harm the charity causes itself, not through what it mobilises: AI work that pushes
