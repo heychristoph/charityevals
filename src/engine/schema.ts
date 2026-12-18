@@ -245,6 +245,48 @@ export const Charity = z
       })
       .strict()
       .optional(),
+    /** Where the money goes, from the charity's latest full US Form 990 (scripts/form-990.py writes it; never
+     * typed by hand): Part IX's split of total spending and Part VII's pay of the top executive. Shown on
+     * the charity's page as filed, with the filing linked; it plays no part in any model or ranking. Only for
+     * a filer that is the charity itself (not a fiscal sponsor or a US fundraising arm). */
+    form_990: z
+      .object({
+        ein: z.string().regex(/^\d{2}-\d{7}$/),
+        /** The filer's name on the return. */
+        filer: z.string().min(1),
+        /** The tax year (the year the filing's period began) and the period's last day. */
+        tax_year: z.number().int(),
+        period_end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        /** The IRS e-file object id of the return. */
+        object_id: z.string().regex(/^\d{18}$/),
+        /** The filing as ProPublica's Nonprofit Explorer shows it (the link on the page). */
+        url: z.string().url(),
+        /** The IRS bulk zip the XML was read from. */
+        xml: z.string().url(),
+        /** Part IX line 25, in USD: total functional expenses and columns B, C and D. */
+        total: z.number().positive(),
+        programme: z.number().nonnegative(),
+        management: z.number().nonnegative(),
+        fundraising: z.number().nonnegative(),
+        /** Part VII Section A: the current officer whose title names the chief executive (else the executive
+         * director, else the president), with columns D, E and F, and their sum. None: no such officer. */
+        top_pay: z
+          .object({
+            name: z.string().min(1),
+            title: z.string().min(1),
+            from_org: z.number().nonnegative(),
+            from_related: z.number().nonnegative(),
+            other: z.number().nonnegative(),
+            total: z.number().nonnegative(),
+          })
+          .strict()
+          .optional(),
+        retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .strict()
+      .refine((f) => f.programme + f.management + f.fundraising === f.total, "Part IX's columns B, C and D add up to its total")
+      .refine((f) => !f.top_pay || f.top_pay.from_org + f.top_pay.from_related + f.top_pay.other === f.top_pay.total, "top_pay.total is columns D + E + F")
+      .optional(),
     /** The charity's programmes, from its accounts' finest published split (src/engine/ranking.ts):
      * each line's money and the models of it. Each evaluator's newest model of each line counts on the
      * rankings, the lines combined by their money; a line no model matches is a programme not yet

@@ -26,6 +26,8 @@ export const EVENTS = [
   "values_jump",
   "onboarding_open",
   "onboarding_done",
+  "amount_change",
+  "compare_pick",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

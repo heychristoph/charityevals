@@ -74,6 +74,8 @@ fields at the end, never reorder.
 | `values_jump` | | | how many values were changed (the phone's "Your values" button) |
 | `onboarding_open` | | | (the values screen opened on a first visit) |
 | `onboarding_done` | value set the visitor left it with | | |
+| `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
+| `compare_pick` | charity id the visitor picked to compare with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub) or `link` | |
 
 ## Querying
