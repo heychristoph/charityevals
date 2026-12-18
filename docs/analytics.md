@@ -57,7 +57,8 @@ fields at the end, never reorder.
 | --- | --- | --- | --- |
 | `page_view` | | | |
 | `session_start` | | | (sent once on "Accept", with the page it happened on; not a view) |
-| `donate_click` | `charity_page` or `rankings` | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
+| `donate_click` | `charity_page`, `rankings`, `hub` (a country's giving hub, `/give/<country>`: its Donate link or an "Also" route) or `quiz` (the values quiz's result) | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
+| `route_click` | country code the route is for (`AU`) | the route: `charity` or an intermediary id | (a route in the "Where a gift is tax-deductible" table on a charity's page; `blob3` is the page's charity. Not counted in the weekly summary's donate clicks, which are the donate button and hubs) |
 | `assumption_change` | assumption id | `higher`, `lower`, `default`, `on`, `off` | new value (sent 1.5 s after the slider settles) |
 | `assumption_reset` | | | how many were changed |
 | `link_copy` | | | how many were changed |
@@ -72,14 +73,18 @@ fields at the end, never reorder.
 | `preset` | value set picked | | |
 | `values_jump` | | | how many values were changed (the phone's "Your values" button) |
 | `onboarding_open` | | | (the values screen opened on a first visit) |
-| `onboarding_done` | value set the visitor left it with | | |
+| `onboarding_done` | value set the visitor left it with (`quiz` when they went to the values quiz instead) | | |
+| `quiz_open` | where: `home` (the dek), `onboarding` (the values screen) or `link` (a link to `/#quiz`) | | |
+| `quiz_answer` | question id (`src/lib/quiz.ts`: `chicken`, `future`, `long-shot`, `unmeasured`, `unborn`) | answer id | |
+| `quiz_result` | the value set nearest the answers (`default` for the site's own) | | |
+| `quiz_share` | the value set shared | `native` (the device's share sheet) or `copy` (link copied) | |
 | `embed_open` | | | (the Embed panel opened on a charity's page) |
 | `embed_copy` | | | (its "Copy code" button) |
 | `embed_engaged` | the other site's host name, from the referrer; empty if the browser sent none | | (a page view that arrived with `?src=embed`, the link on a charity's card; sent besides the `page_view`) |
 | `embed_view` | the other site's host name | `png` or `svg` | (written by the Worker, not the page: a card shown on another site; `blob2` is the card's path, `blob3` its charity) |
 | `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
 | `compare_pick` | charity id the visitor picked to compare with | | |
-| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |
+| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub) or `link` | |
 
 ## Charity cards
 

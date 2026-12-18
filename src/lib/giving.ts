@@ -111,6 +111,10 @@ export type Way = {
   note?: string;
   /** About the intermediary, for every charity it passes gifts to (a fee, a minimum, a cap). */
   about?: string;
+  /** The page that says a gift by this route reaches the charity and is deductible there. */
+  source: string;
+  /** When the file this route comes from was last checked against its sources (YYYY-MM-DD). */
+  checked: string;
 };
 /** `checked`: the oldest date among the files its routes come from. `none`: why there's no route at all. */
 export type Giving = { checked: string; ways: Way[]; none?: string };
@@ -146,13 +150,13 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
     g.ways.push(way);
     byCharity.set(charity, g);
   };
-  const viaIntermediary = (at: string, id: string, r: { label?: string; countries?: string[]; url: string; note?: string }): Way | undefined => {
+  const viaIntermediary = (at: string, id: string, r: { label?: string; countries?: string[]; url: string; note?: string }, source: string, checked: string): Way | undefined => {
     const via = im.data[id];
     if (!via) {
       errors.push(`${at}: unknown intermediary ${id} (giving/intermediaries.json)`);
       return;
     }
-    return { via: id, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note, about: via.note };
+    return { via: id, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note, about: via.note, source, checked };
   };
 
   for (const g of own.values()) {
@@ -161,10 +165,10 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
       const at = `giving/charities/${g.charity}.json routes[${i}]`;
       if (r.via === "charity") {
         if (!r.countries) errors.push(`${at}: a charity's own route names its countries`);
-        add(g.charity, g.checked, { via: "charity", name: r.label ?? charityNames.get(g.charity) ?? g.charity, kind: "charity", url: r.url, countries: r.countries ?? [], note: r.note });
+        add(g.charity, g.checked, { via: "charity", name: r.label ?? charityNames.get(g.charity) ?? g.charity, kind: "charity", url: r.url, countries: r.countries ?? [], note: r.note, source: r.source, checked: g.checked });
         return;
       }
-      const w = viaIntermediary(at, r.via, r);
+      const w = viaIntermediary(at, r.via, r, r.source, g.checked);
       if (w) add(g.charity, g.checked, w);
     });
   }
@@ -193,7 +197,7 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
         (own.get(charity)?.routes ?? []).filter((r) => r.via === l.intermediary).flatMap((r) => r.countries ?? im.data[l.intermediary]?.countries ?? []),
       );
       for (const e of Array.isArray(entry) ? entry : [entry]) {
-        const w = viaIntermediary(at, l.intermediary, e);
+        const w = viaIntermediary(at, l.intermediary, e, e.source ?? l.source, l.checked);
         if (!w) continue;
         w.countries = w.countries.filter((c) => !covered.has(c));
         if (w.countries.length) add(charity, l.checked, w);

@@ -9,6 +9,7 @@ export const EVENTS = [
   "page_view",
   "session_start",
   "donate_click",
+  "route_click",
   "assumption_change",
   "assumption_reset",
   "link_copy",
@@ -29,6 +30,10 @@ export const EVENTS = [
   "embed_copy",
   "embed_engaged",
   "embed_view",
+  "quiz_open",
+  "quiz_answer",
+  "quiz_result",
+  "quiz_share",
   "amount_change",
   "compare_pick",
 ] as const;
