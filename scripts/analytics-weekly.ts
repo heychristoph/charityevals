@@ -28,6 +28,8 @@ export const INTERACTIONS = [
   "onboarding_done",
   "embed_open",
   "embed_copy",
+  "amount_change",
+  "compare_pick",
 ];
 
 const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");

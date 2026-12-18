@@ -29,6 +29,8 @@ export const EVENTS = [
   "embed_copy",
   "embed_engaged",
   "embed_view",
+  "amount_change",
+  "compare_pick",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

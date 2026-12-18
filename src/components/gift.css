@@ -1,0 +1,90 @@
+/* The gift box under a charity's story (Gift.tsx): one line of sans text in Slate, the amount in a box
+   like a value's (assumptions.css .value-field) that turns Ledger Blue once changed. */
+.gift {
+  display: grid;
+  gap: var(--s2);
+  font-size: 17px;
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.gift p {
+  margin: 0;
+}
+.gift b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.gift-line label {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gift-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 1px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.gift-amount:hover,
+.gift-amount:focus-within {
+  border-color: var(--blue);
+}
+.gift-amount.changed {
+  color: var(--blue);
+}
+.gift-amount input {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums lining-nums;
+  /* The box is as wide as the amount (set on the input), never wider than the line. */
+  max-width: 14ch;
+}
+.gift-amount input:focus-visible {
+  outline: none;
+}
+.gift-amount:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.gift-compare a {
+  font-weight: 600;
+}
+.gift-actions {
+  display: inline-flex;
+  gap: var(--s3);
+  margin-left: var(--s1);
+}
+.gift .link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+}
+.gift-pick input[type="search"] {
+  width: min(28ch, 100%);
+  padding: 2px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+.gift-pick input[type="search"]:focus {
+  border-color: var(--blue);
+}
+@media (max-width: 640px) {
+  .gift {
+    font-size: 16px;
+  }
+}

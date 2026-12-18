@@ -77,6 +77,8 @@ fields at the end, never reorder.
 | `embed_copy` | | | (its "Copy code" button) |
 | `embed_engaged` | the other site's host name, from the referrer; empty if the browser sent none | | (a page view that arrived with `?src=embed`, the link on a charity's card; sent besides the `page_view`) |
 | `embed_view` | the other site's host name | `png` or `svg` | (written by the Worker, not the page: a card shown on another site; `blob2` is the card's path, `blob3` its charity) |
+| `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
+| `compare_pick` | charity id the visitor picked to compare with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |
 
 ## Charity cards

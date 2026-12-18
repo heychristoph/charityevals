@@ -34,6 +34,8 @@ scripts/import-resources.sh  refreshes each charity's evidence and sources list
 .claude/skills/build-idea-cea/ Claude skill: model and write up a charity idea no one runs yet (shown on Ideas, never ranked)
 .claude/skills/audit-cea/    Claude skill: independent audit of a model (sources, double counting, sensitivity)
 scripts/audit-model.ts       mechanical audit: template lint, tornado, reference class
+.claude-plugin/marketplace.json  Claude Code plugin marketplace (one plugin: plugins/charityevals/)
+plugins/charityevals/        Claude Code plugin: the MCP server and a skill for using it
 evaluation/                  backtests of build-cea, import-cea, build-idea-cea and audit-cea against real models (docs/eval-skills.md)
 ```
 
@@ -84,6 +86,26 @@ npm test                      # engine tests
 npm run dev                   # site at http://localhost:4321
 npm run build                 # check, then static build into dist/
 ```
+
+## Use it from Claude Code
+
+One command installs the `charityevals` plugin: the site's MCP server (`https://charityevals.org/mcp`,
+no sign-in) and a skill for answering giving questions with it. In Claude Code:
+
+```
+/plugin install charityevals --marketplace heychristoph/charityevals
+```
+
+Or in two steps (any version that has plugins):
+
+```
+/plugin marketplace add heychristoph/charityevals
+/plugin install charityevals@charityevals
+```
+
+Then ask, say, "Compare GiveDirectly and Helen Keller Intl at a 1% discount rate". The model-building
+skills under `.claude/skills/` are not in the plugin: they write models into this repository and load
+on their own when you work in a clone of it. Other clients: [charityevals.org/ai](https://charityevals.org/ai).
 
 ## Importing a CEA
 
