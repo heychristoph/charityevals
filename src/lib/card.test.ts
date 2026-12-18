@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
 vi.stubGlobal("__REPO_ROOT__", process.cwd());
 import { lib, primaryOf } from "./data";
-import { cardIds, cardOf, embedSnippet, fromGiveWell } from "./card";
+import { cardIds, cardOf, embedSnippet, restricted, restrictedLicence } from "./card";
 import { cardSvg, measure, wrap } from "./card-image";
 
 describe("charity cards", () => {
   const ids = cardIds();
 
-  it("leave out figures built on GiveWell's work, net harms and ideas", () => {
+  it("leave out figures built on restricted work, net harms and ideas", () => {
     expect(ids.length).toBeGreaterThan(100);
     for (const id of ids) {
       const main = primaryOf(lib, id)!;
-      expect(fromGiveWell(main), id).toBe(false);
+      expect(restricted(main), id).toBe(false);
       expect(main.theoretical, id).toBeFalsy();
       expect(cardOf(id)!.central, id).toBeGreaterThan(0);
     }
@@ -19,6 +19,20 @@ describe("charity cards", () => {
     expect(givewell.length).toBeGreaterThan(0);
     expect(givewell.filter((id) => cardOf(id))).toEqual([]);
     expect(cardOf("redwood-research")).toBeUndefined();
+  });
+
+  it("read licences: non-commercial and all rights reserved are out, permission and SoGive's terms are in", () => {
+    expect(restrictedLicence("CC BY-NC-SA 3.0 US")).toBe(true);
+    expect(restrictedLicence("CC BY-NC 4.0 (the Evaluation Hub)")).toBe(true);
+    expect(restrictedLicence("© Animal Charity Evaluators, all rights reserved (ACE's terms of use)")).toBe(true);
+    expect(restrictedLicence("© Happier Lives Institute; no licence published")).toBe(true);
+    expect(restrictedLicence("© Animal Charity Evaluators, all rights reserved (ACE's terms of use); published with ACE's permission")).toBe(false);
+    expect(restrictedLicence("No licence on the page. SoGive's data terms: free with attribution")).toBe(false);
+    expect(restrictedLicence("")).toBe(false);
+    for (const owner of ["the-life-you-can-save", "hli"]) {
+      const theirs = [...lib.charities.keys()].filter((id) => primaryOf(lib, id)?.owner === owner && restricted(primaryOf(lib, id)!));
+      expect(theirs.filter((id) => cardOf(id)), owner).toEqual([]);
+    }
   });
 
   it("never claim more than an estimate", () => {
@@ -61,7 +75,7 @@ describe("card text layout", () => {
   });
 });
 
-it("no card where the figure reads a GiveWell model live", () => {
+it("no card where the figure reads a restricted model live", () => {
   // One for the World's own model reads #givewell:against-malaria-foundation without extending it.
   expect(cardOf("one-for-the-world")).toBeUndefined();
 });

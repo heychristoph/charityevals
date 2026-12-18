@@ -81,7 +81,7 @@ fields at the end, never reorder.
 
 ## Charity cards
 
-Each charity with a card (`src/lib/card.ts`: not for models built on GiveWell's work, nor for net harms) has
+Each charity with a card (`src/lib/card.ts`: not for models built on work whose licence restricts reuse, nor for net harms) has
 `/card/<id>.png` and `.svg`, and an Embed panel on its page with a plain `<a><img></a>` snippet whose link
 carries `?src=embed`. Two counts, both anonymous:
 

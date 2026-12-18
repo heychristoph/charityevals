@@ -4,8 +4,11 @@
 // more: the page's sentence, its likely range, whose estimate and when. Build time only.
 //
 // Not every charity gets one:
-// - Not where the figure rests on GiveWell's work (directly, by extending it or by reading it live), whose licence (CC BY-NC-SA) doesn't let us hand a
-//   picture of it to anyone's site, commercial or not, until GiveWell agrees.
+// - Not where the figure rests on an evaluator's work whose licence doesn't let us hand a picture of it to
+//   anyone's site, commercial or not (directly, by extending it or by reading it live): non-commercial
+//   licences (GiveWell, The Life You Can Save) and all rights reserved without permission (ACE, HLI, a
+//   charity's own sheet), until the evaluator agrees. SoGive's terms allow reuse with credit and a link
+//   back, which the card gives; ACE models published with ACE's permission are fine.
 // - Not where the result is a net harm: a card is something a charity chooses to show.
 // - Not for an idea's estimate (`theoretical`), which isn't the charity's own results.
 import { lib, primaryOf } from "./data";
@@ -19,10 +22,16 @@ import type { CardText } from "./card-image";
 
 export const cardPath = (id: string, ext: "svg" | "png" = "png") => `/card/${id}.${ext}`;
 
-/** Whether a model rests on GiveWell's work: theirs, under their licence, or extending one that is. */
-export function fromGiveWell(m: ResolvedModel): boolean {
+/** Whether a licence keeps a model's figure off a card. */
+export function restrictedLicence(license: string): boolean {
+  if (/with [^;.]*permission/i.test(license)) return false;
+  return /GiveWell|NonCommercial|BY-NC|all rights reserved|no licence published/i.test(license);
+}
+
+/** Whether a model rests on restricted work: GiveWell's, under such a licence, or extending one that is. */
+export function restricted(m: ResolvedModel): boolean {
   for (let x: ResolvedModel | undefined = m; x; x = x.extends ? lib.models.get(x.extends) : undefined)
-    if (x.owner === "givewell" || /GiveWell|CC BY-NC-SA/i.test(x.source?.license ?? "")) return true;
+    if (x.owner === "givewell" || restrictedLicence(x.source?.license ?? "")) return true;
   return false;
 }
 
@@ -46,7 +55,7 @@ function build(id: string): Card | undefined {
   // model those read through `#id` references, directly or not.
   const parts = rankingPlan(lib, id).find((e) => e.owner === main.owner)?.parts.map((p) => p.model) ?? [];
   const behind = [main, ...parts];
-  if ([...behind, ...behind.flatMap((m) => referencedModels(lib, m))].some(fromGiveWell)) return undefined;
+  if ([...behind, ...behind.flatMap((m) => referencedModels(lib, m))].some(restricted)) return undefined;
 
   const av = assumptionValues(lib.assumptions);
   const fig = charityFigure(lib, id, av, (m) => modelFigure(lib, m, av), false);
