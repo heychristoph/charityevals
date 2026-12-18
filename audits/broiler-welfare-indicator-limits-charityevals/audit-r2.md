@@ -1,6 +1,6 @@
 # Audit: broiler-welfare-indicator-limits-charityevals, round 2
 Result: 1.439 ced/$ = 0.008517 years of healthy life per 1,000 dollars (range 0.000–0.03117, 95% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001792 (×4.75). Verdict: pass.
-Model-sha: f0640e98120ededa8f89cd1bd2bfb0c0e5e33adddd637743dc5b4af1f82fdcda
+Model-sha: f8f8f1c1a6eef880e4873ea1578ef610379274f52172c41cadb47cfe52119749
 Rules: 0.19.12
 Scope: Idea model (theoretical), unchanged in scope from round 1: a small technical policy group in Brussels pressing for a binding duty to set limits under Article 9 of the Commission's poultry proposal COM(2026) 1187 (Council ST 17116/26). Two branches on EU broilers (footpads about 94% of the modelled result, walking ability about 6%), the rest in the catch-all. No accounts (idea). Round 2 is a scoped verification: round 1's high and two mediums, the changes made for them, and any new high or medium those changes introduced.
 Preflight: pass (no blocking line). One low, "generated/distributions.json: simulation is out of date": checked and a false positive. The stored entry, less the two keys `storedDistribution` (src/engine/figures.ts) adds (`judgment`, `points`), equals a fresh `simulate()` exactly (`sameJson` true without them, false with them), and the same line appears for committed models (`open-farm-monitoring-data-charityevals`, `keel-bone-fractures-charityevals`), so scripts/preflight.ts compares unlike objects. Waived for this model; the fix belongs in scripts/preflight.ts (compare against the stored entry less `judgment`, `points` and `joint`), not here. `npm run check`: all models valid.
@@ -52,3 +52,5 @@ Checked and not a finding:
 5. `unmodelled_benefits_adj` (judgment, +19%, −60% to +100%), led by the defence of Article 9 (+23%) and displacement (−20%).
 
 What would most improve the model: a measured strictness anchor for the footpad limits (the levels the five scoring states use against Denmark's), which sets the branch that carries 94% of the result; an anchor for the 3-point defence effect; and a trilogue-era count of the Parliament's amendments surviving into final texts for `p_success` step 3(b).
+
+Re-stamped (18 Dec 2026): Summary wording of the range (round 2 low 1); values unchanged. Mechanical: headline unchanged, against 28d60aed.
