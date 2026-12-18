@@ -48,20 +48,19 @@ export function formatShown(row: { format?: ResolvedRow["format"]; shown_as?: Sh
   return formatValue(v * (s?.factor ?? 1), s?.format ?? row.format);
 }
 
-/** Years of healthy life per $1,000, readable across five orders of magnitude, to about two
- * significant figures (24, 4.4, 910). */
+/** Years of healthy life per $1,000, readable across many orders of magnitude, to about two
+ * significant figures (24, 4.4, 910, 0.047, 3.1 × 10⁻⁵). Small results keep their digits, so two
+ * charities below a tenth can still be told apart. */
 export function formatYears(x: number): string {
   if (!Number.isFinite(x)) return "—";
   if (x === 0) return "0";
-  // Below a tenth either way, the site's precision ends: "<0.1", or "> −0.1" for a small net harm.
-  if (x > 0 && x < 0.1) return "<0.1";
-  if (x < 0 && x > -0.1) return "> −0.1";
   // Net harm (docs/normalization.md 2.21): the same digits with a minus sign.
   if (x < 0) return `−${formatYears(-x)}`;
   if (x >= 100) return Number(x.toPrecision(SIG)).toLocaleString("en-US");
   if (x >= 10) return x.toFixed(0);
   if (x >= 1) return x.toFixed(1);
-  return x.toPrecision(2);
+  // Two significant figures; powers of ten only where plain digits would run long (below 0.001).
+  return formatValue(x, "small");
 }
 
 /** Dollars per year of healthy life, from years per $1,000. */

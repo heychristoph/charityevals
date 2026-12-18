@@ -11,9 +11,13 @@ third-party scripts, no cookies, no IP addresses, no free text. What visitors ar
   data point through an allow-list (unknown events dropped, every field cut to a short token, query
   strings removed from paths). It writes to the `EVENTS` binding, dataset `charityevals_events`
   (`wrangler.jsonc`). The dataset is created on the first write after deploy.
-- `src/components/Consent.astro` is the dialog that asks on the first visit (not on `/privacy`, and not when
-  the browser sends Global Privacy Control or Do Not Track, which counts as declining). The privacy page
-  reopens it to change the choice.
+- `src/components/Consent.astro` is the banner that asks on the first visit (not on `/privacy`, and not when
+  the browser sends Global Privacy Control or Do Not Track, which counts as declining). It doesn't block the
+  page: a visitor who ignores it stays in the first tier ("Before choosing") on every page until they answer.
+  The privacy page reopens it to change the choice.
+- Because the banner can be ignored, more traffic is anonymous than under the old blocking dialog (until
+  18 December 2026). Visitor and session counts cover only those who accepted; compare the consent share
+  (query below) before and after that date rather than raw session counts.
 
 Two tiers, chosen by the visitor:
 
@@ -43,8 +47,9 @@ fields at the end, never reorder.
 | `blob7` | session | random, per tab, consent only |
 | `blob8` | key | what was acted on |
 | `blob9` | detail | how |
-| `blob10` | referrer | other site's host name, page views only |
+| `blob10` | referrer | other site's host name, page views and session starts only |
 | `blob11` | country | two letters, consent only |
+| `blob12` | source | campaign tag from `?src=` or `?utm_source=`, page views and session starts only: a tag in `SOURCES` (`worker/events.ts`), any other as `other` |
 | `double1` | value | a number, two significant figures |
 | `index1` | sampling key | session id, or `anon:<event>` |
 
@@ -63,6 +68,11 @@ fields at the end, never reorder.
 | `tree_open` | | `lever` or `spread` when following the biggest lever or uncertainty | depth opened (1 = the bottom line) |
 | `tree_metric` | `spread` or `lever`: what the tree's bars show | | |
 | `suggestion_sent` | | | |
+| `metric` | measure picked: `daly`, `dollars`, `wellby` | | |
+| `preset` | value set picked | | |
+| `values_jump` | | | how many values were changed (the phone's "Your values" button) |
+| `onboarding_open` | | | (the values screen opened on a first visit) |
+| `onboarding_done` | value set the visitor left it with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>` or `link` | |
 
 ## Querying
@@ -82,7 +92,9 @@ q "SELECT count() FROM charityevals_events FORMAT TabSeparated"
 Analytics Engine samples at high volume. Every row carries `_sample_interval`, the number of events it
 stands for, so count with `sum(_sample_interval)` rather than `count()`. Consenting visitors' events are
 sampled by session (whole sessions kept or dropped), so per-session funnels stay intact; at this site's
-volume sampling is unlikely to kick in at all. Only one table per query, no joins; subqueries in `FROM`
+volume sampling is unlikely to kick in at all. Distinct visitors can't be scaled up that way (a visitor
+with several sessions has several chances to be kept), so the weekly summary counts them as seen and says
+so when a week was sampled. Only one table per query, no joins; subqueries in `FROM`
 work.
 
 Most viewed charities, last 30 days:
@@ -168,6 +180,29 @@ GROUP BY tier
 
 Other useful ones: `blob10` for where page views come from, `blob8` of `outbound_click` for which evidence
 sites people follow, `double1` of `derivation_open` for how deep they read.
+
+## Campaign tags
+
+Links we place ourselves carry `?src=<tag>`, for example the agent's mail (`agent`), the embed card
+(`embed`) or a newsletter (`newsletter`); `?utm_source=` works too. Only tags in `SOURCES` in
+`worker/events.ts` are kept, so add a tag there, in the same pull request, before using it in a link. Any
+other value is stored as `other`, so no tag can carry a name or an address.
+
+## Weekly summary
+
+Analytics Engine keeps three months. `scripts/analytics-weekly.ts` summarises one week (Monday to Monday,
+UTC): page views, interactions and donate clicks for everyone; visitors, engaged visitors and donating
+visitors among those who accepted; sessions, engaged sessions and donate clicks by source (campaign tag,
+else referring site, else direct); top referrers; donate clicks by charity; every event's count.
+"Engaged" means any event in `INTERACTIONS` in that script: anything beyond opening pages.
+
+```sh
+CF_ACCOUNT_ID=... CF_API_TOKEN=... npx tsx scripts/analytics-weekly.ts          # last full week, Markdown
+CF_ACCOUNT_ID=... CF_API_TOKEN=... npx tsx scripts/analytics-weekly.ts --json --end 2026-12-21
+```
+
+Each Monday the JSON goes into the private `charityevals-marketing` repo as
+`analytics/weekly/<start date>.json`, so a year can be compared after the raw events expire.
 
 ## Locally
 

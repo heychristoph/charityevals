@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { BLOBS, toDataPoint, token } from "./events";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { BLOBS, EVENTS, toDataPoint, token } from "./events";
+import { INTERACTIONS, queries } from "../scripts/analytics-weekly";
 
 const blob = (p: ReturnType<typeof toDataPoint>, name: (typeof BLOBS)[number]) => p!.blobs[BLOBS.indexOf(name)];
 const ID = "a1b2c3d4e5f6a7b8c9d0e1f2";
@@ -40,6 +43,37 @@ describe("analytics events", () => {
     expect(blob(p, "key")).toBe("discountrateDROP");
     expect(p!.doubles).toEqual([0.043]);
     expect(token("hello world @x")).toBe("helloworldx");
+  });
+
+  it("accepts every event the page sends: a name missing here is dropped without a trace", () => {
+    const files = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? files(join(dir, d.name)) : /\.(tsx?|astro)$/.test(d.name) ? [join(dir, d.name)] : []));
+    const sent = new Set(files("src").flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\btrack\("([a-z_]+)"/g)].map((m) => m[1])));
+    expect(sent.size).toBeGreaterThan(5);
+    expect([...sent].filter((e) => !(EVENTS as readonly string[]).includes(e))).toEqual([]);
+  });
+
+  it("keeps a listed campaign tag on page views, and nothing else", () => {
+    expect(blob(toDataPoint({ e: "page_view", src: "Agent" }), "source")).toBe("agent");
+    expect(blob(toDataPoint({ e: "page_view", src: "jane@example.org" }), "source")).toBe("other");
+    expect(blob(toDataPoint({ e: "page_view" }), "source")).toBe("");
+    expect(blob(toDataPoint({ e: "donate_click", src: "agent" }), "source")).toBe("");
+    // The session that starts on "Accept" keeps where the visit came from.
+    const start = toDataPoint({ e: "session_start", c: 1, s: ID, src: "agent", r: "example.org" });
+    expect([blob(start, "source"), blob(start, "referrer")]).toEqual(["agent", "example.org"]);
+  });
+
+  it("only appends columns: the first eleven keep their places", () => {
+    expect(BLOBS.slice(0, 11)).toEqual(["event", "path", "charity", "model", "tier", "visitor", "session", "key", "detail", "referrer", "country"]);
+  });
+
+  it("counts as engagement only events the Worker keeps, and the weekly queries read the source column", () => {
+    expect(INTERACTIONS.filter((e) => !(EVENTS as readonly string[]).includes(e))).toEqual([]);
+    const q = queries(new Date("2026-12-07T00:00:00Z"), new Date("2026-12-14T00:00:00Z"));
+    expect(q.bySource).toContain(`blob${BLOBS.indexOf("source") + 1}`);
+    expect(q.totals).toContain("toDateTime('2026-12-14 00:00:00')");
+    // Every count is weighted by sampling, so the report's parts agree with its totals.
+    for (const k of ["totals", "engaged", "bySource", "referrers", "donates", "events"] as const) expect(q[k]).toContain("_sample_interval");
   });
 
   it("has at most 20 blobs", () => {
