@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "opportunity-green",
   "owner": "charityevals",
-  "summary": "Opportunity Green (London and Brussels) uses law, policy and analysis to cut shipping and aviation emissions: it supports climate-vulnerable countries at the International Maritime Organization, runs the SASHA Coalition of clean-fuel companies and brings legal cases; this model counts its part in the two policies its work of June 2022 to March 2026 pressed most, both still pending (it spent £2.54M in the year to March 2026): the IMO's Net-Zero Framework for shipping, whose adoption was adjourned and is due for decision in December 2026, and the EU's proposal to extend emissions trading to more international flights. At the defaults the result is negative in expectation, {{result}} years of healthy life per $1,000: on the site's values the framework's tonnes are worth far less than ships' extra fuel costs (about $300 a tonne by the IMO's own impact assessment, about half of it borne in poorer importing countries), and the part of the IMO Fund's revenue that would go to climate-vulnerable countries as development aid makes up only part of the difference, less what the ships' payments into the Fund cost those who pay them; even the sign is uncertain. The sign turns on how much of the Fund reaches those countries and what that aid does, the compliance cost per tonne and who bears it; Opportunity Green's share of the advocacy is small (about 3%), and both branches are discounted for missing data.",
+  "summary": "Opportunity Green (London and Brussels) uses law, policy and analysis to cut shipping and aviation emissions: it supports climate-vulnerable countries at the International Maritime Organization, runs the SASHA Coalition of clean-fuel companies and brings legal cases; this model counts its part in the two policies its work of June 2022 to March 2026 pressed most, both still pending (it spent £2.54M in the year to March 2026): the IMO's Net-Zero Framework for shipping, whose adoption was adjourned and is due for decision in December 2026, and the EU's proposal to extend emissions trading to more international flights. At the defaults the result is small and positive, {{result}} years of healthy life per $1,000: on the site's values the framework's tonnes are worth less than ships' extra fuel costs (about $300 a tonne by the IMO's own impact assessment, about half of it borne in poorer importing countries), and the part of the IMO Fund's revenue that would go to climate-vulnerable countries as development aid makes up most of the difference, net of what the ships' payments into the Fund cost those who pay them. Most of the good comes from the climate aid the Fund lets donors stop giving, part of which they spend as other aid, valued at the site's figure for a donor's whole aid budget; the result turns on how much of the Fund reaches those countries, how much aid it displaces and what that aid does, and the compliance cost per tonne; the sign is uncertain. Opportunity Green's share of the advocacy is small (about 3%), and both branches are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Opportunity Green",
@@ -80,6 +80,18 @@
     }
   ],
   "story": {"sentence":"$1,000 helps win cleaner shipping and flying rules that cut **{1000 * (outcome_total - tco2e_from_uov) / cost_per_period_year} tonnes of CO₂**, with the rules' cost to the people who pay counted too.","questions":{"imo_attribution_share_shared":"How much of the shipping rule's win is down to Opportunity Green?","ets_attribution_share_shared":"How much of the flying rule's win is down to Opportunity Green?","unmodelled_benefits_adj":"How much good does its other work add?"},"steps":[{"total":"1000|$","text":"given to Opportunity Green"},{"op":"× {(outcome_total - tco2e_from_uov) / cost_per_period_year}","text":"tonnes of CO₂ cut per dollar, if its campaigns help win the rules"},{"total":"1000 * (outcome_total - tco2e_from_uov) / cost_per_period_year","text":"tonnes of CO₂ cut"},{"op":"− {-1000 * tco2e_from_uov / cost_per_period_year}","text":"tonnes' worth of harm from the rules' cost to people who pay"},{"total":"1000 * outcome_total / cost_per_period_year","text":"tonnes of CO₂ cut, net of that harm"},{"op":"× {result / (1000 * outcome_total / cost_per_period_year)}","text":"years of healthy life per tonne, from fewer heat deaths, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "gaps": [
+    {
+      "what": "Newer work on steel, trucking, data centres and farming; the legal cases (the pending EU Taxonomy case, the ArcelorMittal complaint) and the advertising complaints",
+      "handling": "catch-all",
+      "note": "No rule changed by it yet; counted only through unmodelled_benefits_adj, 10% of the modelled tonnes (0 to 40%). Could move the result either way: a won rule also carries compliance costs (docs/normalization.md 2.21)."
+    },
+    {
+      "what": "Who pays for EU allowances on the newly covered flights, and what governments do with the money",
+      "handling": "left-out",
+      "note": "The allowance payments are about 1.1% of the shipping compliance term (about 15 against 1,370 units of value a year in this model); counted as a cost with nothing for the revenue's use, the result would be about 1% lower. The revenue's use offsets most of it. Moves the result down a little at most."
+    }
+  ],
   "rows": [
     {
       "id": "program_expenses_gbp",
@@ -967,7 +979,16 @@
         "retrieved": "2026-11-15",
         "note": "Developed countries' goal of $300 billion a year by 2035 counts finance 'from a wide variety of sources, public and private, bilateral and multilateral, including alternative sources'."
       },
-      "explainer": "Rich donors may count the Fund's disbursements toward their climate-finance goal, which admits alternative sources such as levies, and give less of their own aid to the same countries. Our judgment, 15% of the money replaces aid that would have come anyway (0 to 40%)."
+      "explainer": "Rich donors may count the Fund's disbursements toward their climate-finance goal, which admits alternative sources such as levies, and give less of their own climate aid to the same countries. Because part of what donors keep is spent as other aid (imo_jet_respent_share), more displacement raises the result. Our judgment, 15% of the money replaces aid that would have come anyway (0 to 40%)."
+    },
+    {
+      "id": "imo_jet_respent_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "IMO branch: share of the climate aid donors no longer give that they spend as other aid",
+      "format": "percent",
+      "formula": "@aid_value.aid_budget_fixed_share",
+      "explainer": "When the Fund's money lets donors give less climate aid (imo_jet_displaced_share), the money they keep is valued at its next use, as docs/normalization.md 2.20 values aid a funder no longer has to give, after GiveWell's funging: the share they spend as other aid counts as a dollar of a donor's whole aid budget (aid_value.oda_vs_cash × $oda_value_multiplier), the rest nothing. The share is how fixed donors' aid budgets are, the site's shared figure (facts/aid_value.json, 60%, 30% to 90%; CARE 2023 finds only 7% of donors' climate finance was new and additional to their aid commitments), read wherever a model's work makes donors give more or less of one kind of aid."
     },
     {
       "id": "imo_revenue_delivered_adj",
@@ -989,8 +1010,8 @@
       "label": "IMO branch: just-transition funding for climate-vulnerable countries, units of value",
       "format": "number",
       "unit": "uov",
-      "formula": "imo_fund_revenue_per_year * imo_jet_share * (@aid_value.development_vs_cash - imo_jet_displaced_share * (@aid_value.oda_vs_cash * $oda_value_multiplier)) * @cash.uov_per_dollar * evidence_adj * imo_p_adopted * p_success * discounted_years * imo_attribution_share * imo_period_share * imo_revenue_delivered_adj * missing_data_adj",
-      "explainer": "Aid won is worth what that aid does (docs/normalization.md 2.20). The Fund's uses are of a known kind: the IMO lists infrastructure, research, technology transfer, training, capacity building and help for small island and least developed states, none of it health or relief, so a dollar of development aid of that kind (facts: aid_value.development_vs_cash, half of cash) times cash to the very poor (facts: cash.uov_per_dollar). Less the donors' own aid it replaces, valued as a dollar of a donor's aid budget (facts: aid_value.oda_vs_cash), since that is what the recipients lose; times the evidence adjustment, since the revenue and its split are the same ex-ante modelling as the tonnes; same years, wait, chance, credit and period share as the tonnes, and its own delivered share. The yearly figure is the first five years' and is held flat over the years a won reform counts (a judgment: T&E's fuel-rewards-first case has none left after 2031). The ships' payments into the Fund are netted in their own row (imo_levy_payer_uov). The Fund's rewards for clean fuels buy tonnes already in the framework's projected cut and are not counted again."
+      "formula": "imo_fund_revenue_per_year * imo_jet_share * (@aid_value.development_vs_cash * (1 - imo_jet_displaced_share) + imo_jet_displaced_share * imo_jet_respent_share * @aid_value.oda_vs_cash * $oda_value_multiplier) * @cash.uov_per_dollar * evidence_adj * imo_p_adopted * p_success * discounted_years * imo_attribution_share * imo_period_share * imo_revenue_delivered_adj * missing_data_adj",
+      "explainer": "Aid won is worth what that aid does (docs/normalization.md 2.20). The Fund's uses are of a known kind: the IMO lists infrastructure, research, technology transfer, training, capacity building and help for small island and least developed states, none of it health or relief, so a dollar of development aid of that kind (facts: aid_value.development_vs_cash, half of cash) times cash to the very poor (facts: cash.uov_per_dollar). Less the donors' own climate aid it replaces (imo_jet_displaced_share), which is aid of the same kind (adaptation, mitigation, capacity), so valued the same, as development aid: what the recipients lose; plus the share of it donors spend as other aid instead (imo_jet_respent_share), at a dollar of a donor's whole aid budget (aid_value.oda_vs_cash × $oda_value_multiplier); times the evidence adjustment, since the revenue and its split are the same ex-ante modelling as the tonnes; same years, wait, chance, credit and period share as the tonnes, and its own delivered share. The yearly figure is the first five years' and is held flat over the years a won reform counts (a judgment: T&E's fuel-rewards-first case has none left after 2031). The ships' payments into the Fund are netted in their own row (imo_levy_payer_uov). The Fund's rewards for clean fuels buy tonnes already in the framework's projected cut and are not counted again."
     },
     {
       "id": "imo_levy_payer_uov",

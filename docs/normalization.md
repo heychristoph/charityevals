@@ -611,7 +611,7 @@ death counted as. The reader now sets the value of a young child's life in healt
 `$daly_per_child_death` (default 116.25262 / 2.3 = 50.54, GiveWell's value at its rate; range 0.6–1.4×),
 and the multiplier is a **derived assumption**: an assumptions row with a `formula` over other assumptions
 and facts in place of a value, `$daly_per_child_death * $uov_per_daly / @moral_weights.uov_per_death_under5`
-(1 at the defaults, so no result moved). A death's value is then the slider's healthy years × the
+(1 at the defaults then, so no result moved; about 22.2 since the healthy-year rate became 51.06 on 2 December 2026, 2.1). A death's value is then the slider's healthy years × the
 healthy-year rate × the age profile of GiveWell's weights relative to under five: the healthy-year rate
 moves only what is valued through income, the life slider only deaths. Formulas keep naming
 `$life_value_multiplier`; the engine reads any derived assumption as its formula wherever it is named
@@ -1686,7 +1686,11 @@ healthy life per $1,000 at the defaults (1.1-410).
 One more chance is a slider in the same group since 8 December 2026 (issue #37; 2.28), with no forecasting
 tournament behind it: `$climate_catastrophe_chance` (0.1%, 0-3%: Ord's figure for climate), read only by models
 of work that could change that chance directly (SilverLining, by the share of the century's warming its cooling
-would take away). The `catastrophic-risk` family doesn't read it: no typical dollar's cut exists for it. A second,
+would take away). The `catastrophic-risk` family doesn't read it: no typical dollar's cut exists for it. Nor does
+the tonne's conversion (2.5). Its slider used to say a tonne changes the chance too little to count; a rough check (17 December
+2026: the chance × a tonne's share of the 2.7 °C expected by 2100 × the deaths of people alive, spread evenly to 2100 at
+`$discount_rate`) puts a tonne's share at about 1-3% of its value at 0.1% and up to about double at 3%, so the slider now
+says that instead. Wiring it in would be a rule change. A second,
 `$eco_catastrophe_chance` (ecological breakdown ending the future), was built and dropped the same day: nature
 counts for its own sake (2.28), not as an existential risk.
 
@@ -1710,7 +1714,17 @@ of `careers_backfire_share`. A careers model whose AI employers are modelled add
 ### 2.20 Aid won or kept: what that aid does per dollar (November 2026)
 
 A dollar of aid or public money a model's work wins, keeps, displaces or improves is valued at what that aid
-does per dollar. Where its use is known, that use's figure: a downstream model read live, GiveWell's
+does per dollar. Aid a funder no longer has to give (displaced by the money a model's work wins) is valued at its next use, as
+GiveWell's funging values a funder's freed money: the share the funder spends as other aid at that aid's figure, the
+rest nothing (owner, 18 December 2026). The share is how fixed donors' aid budgets are, one shared figure,
+`@aid_value.aid_budget_fixed_share` (0.6, 0.3-0.9; CARE 2023: only 7% of donors' climate finance was new money),
+read by every model that values aid taken from or returned to donors' other aid: Save the Children's, Jesuit
+Refugee Service's, Norwegian Refugee Council's and Oxfam's advocacy (all 0.6 before, unchanged), Refugees
+International (0.5 before; −4%), Doctors Without Borders' advocacy and Coalition for Rainforest Nations (as its
+complement, the new-money share; 0.3 and 0.4 before; MSF +0.4%, CfRN's best guess unchanged) and Opportunity Green
+(`imo_jet_respent_share`; best guess −0.00012 → about +0.0076 years per $1,000). Scope: aid
+displaced by aid or public money a model's work wins; build-cea's `leverage_funging_adj` (a funder's own spending
+cut, valued at nothing) is not yet aligned with it. Where its use is known, that use's figure: a downstream model read live, GiveWell's
 `@givewell_shared.cf_value_*` (Gavi pledges, buyers' savings, nutrition commitments at the government-spending
 figure), money to a
 modelled agency at that model's value, domestic benefits as the recipients' gain less the payers' cost, both
@@ -2073,8 +2087,10 @@ splits it by what that programme buys, so each part moves with its own slider: d
 facts (`@value_mix.*`), from the site's full models of GiveWell's analyses of the same programme (New
 Incentives 79% deaths, malaria nets and SMC 73%, vitamin A 80%, water 66%, GiveWell's Top Charities by its
 funding 75%) or judged (Global Fund 70%, Gavi 79%, government health spending 50%, a government's budget outside
-health 15%, a rich country's aid budget 50%, humanitarian aid 15%, clubfoot treatment 85% healthy years). Each multiplier is 1 at the defaults and in
-GiveWell's own view (its evaluator views pin its weights), so nothing moves when a split is added; it matters
+health 15%, a rich country's aid budget 50%, humanitarian aid 15%, clubfoot treatment 85% healthy years). Each multiplier was 1 at the defaults when the
+splits were added and is 1 in GiveWell's own view (its evaluator views pin its weights), so nothing moved then; since the healthy-year rate
+became 51.06 on 2 December 2026 (2.1) the multipliers are deaths' share × 22.2 + the rest (Global Fund 15.8, Gavi 17.7,
+government health and a rich country's aid budget 11.6, government outside health and humanitarian aid 4.2); it matters
 when the value of a healthy year moves away from GiveWell's, and without it a lives-saving programme stated
 only as a multiple (a grant, a value-of-information sheet) would count as income.
 
