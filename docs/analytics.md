@@ -123,7 +123,9 @@ q "SELECT count() FROM charityevals_events FORMAT TabSeparated"
 Analytics Engine samples at high volume. Every row carries `_sample_interval`, the number of events it
 stands for, so count with `sum(_sample_interval)` rather than `count()`. Consenting visitors' events are
 sampled by session (whole sessions kept or dropped), so per-session funnels stay intact; at this site's
-volume sampling is unlikely to kick in at all. Only one table per query, no joins; subqueries in `FROM`
+volume sampling is unlikely to kick in at all. Distinct visitors can't be scaled up that way (a visitor
+with several sessions has several chances to be kept), so the weekly summary counts them as seen and says
+so when a week was sampled. Only one table per query, no joins; subqueries in `FROM`
 work.
 
 Most viewed charities, last 30 days:
