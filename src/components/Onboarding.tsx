@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { setConsent, track } from "../lib/analytics";
-import { markOnboarded, openOnboarding } from "../lib/onboarding";
+import { markOnboarded, ONBOARDING_CLOSED_EVENT, openOnboarding } from "../lib/onboarding";
 import { ValueSets } from "./Choices";
 import "./onboarding.css";
 
@@ -25,6 +25,8 @@ export default function Onboarding() {
     markOnboarded();
     track("onboarding_done", { key: set });
     dialog.current?.close();
+    // Without an analytics choice (the quiz link), the banner asks it now (Consent.astro).
+    window.dispatchEvent(new Event(ONBOARDING_CLOSED_EVENT));
   };
 
   const pick = (id: string) => {
