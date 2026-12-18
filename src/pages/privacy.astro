@@ -3,11 +3,11 @@ import Prose from "../layouts/Prose.astro";
 import { publisher } from "../lib/site";
 ---
 
-<Prose title="Privacy" description="What data charityevals collects, why, and how to say no." updated="28 October 2026">
+<Prose title="Privacy" description="What data charityevals collects, why, and how to say no." updated="18 December 2026">
   <p>
     Short version: no accounts, no cookies, no third-party scripts. We count which pages and charities people look at
     without identifying anyone; if you accept, we also connect the pages of one visit using a random id kept in your
-    browser. You choose when you first visit, and can <a href="#changing">change your choice</a> at any time. The assumptions you set stay in your browser.
+    browser. A banner asks on your first visit; you can ignore it, answer it, or <a href="#changing">change your choice</a> at any time. The assumptions you set stay in your browser.
   </p>
 
   <h2>Who is responsible</h2>
@@ -34,15 +34,15 @@ import { publisher } from "../lib/site";
   <p>
     We want to know which charities people look at, which assumptions they change and which donate links they follow,
     so we can improve the site. We collect this ourselves: the page sends small events to our own server, which stores
-    them in Cloudflare Workers Analytics Engine. There are two levels, and you choose when you first visit.
+    them in Cloudflare Workers Analytics Engine. There are two levels. On your first visit a banner at the bottom of the page asks which you allow; the page works the same whether you answer or not, and as long as you don't, only the anonymous counts below are sent.
   </p>
-  <h3>Before you choose: anonymous counts</h3>
+  <h3>Until you choose: anonymous counts</h3>
   <p>
     Each event records only what happened, on which page, and when: for example "page view, /givedirectly" or
     "assumption changed, discount rate, higher, 0.05". The events we record are page views (with the site you came
-    from, by its name only, such as news.ycombinator.com), clicks on donate links (and which organisation the link goes through), changes to assumptions (the value
+    from, by its name only, such as news.ycombinator.com, and a campaign tag if the link you followed had one from our own short list, such as ?src=newsletter), clicks on donate links (and which organisation the link goes through), changes to assumptions (the value
     you settle on, rounded), resetting or copying your assumptions, switching between our model and the evaluator's,
-    switching evaluators, opening a step of a calculation (how deep, not which), opening the full model table,
+    switching evaluators, choosing a measure or a set of values, opening and finishing the values screen, opening the values panel on a phone, opening a step of a calculation (how deep, not which), opening the full model table,
     sending the suggestion form (that it was sent, never what it said), and following a link to another site (the
     site's name and the kind of link).
   </p>

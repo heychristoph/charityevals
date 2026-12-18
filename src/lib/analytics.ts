@@ -131,7 +131,7 @@ function pageContext(): { charity?: string; model?: string } {
 const collecting = (consent: Consent) => consent === "granted" || (consent === undefined && !privacySignal());
 
 /** Sends one event, if the visitor's choice allows it. Never throws, never waits. */
-export function track(name: string, props: Props = {}, extra: { referrer?: string } = {}) {
+export function track(name: string, props: Props = {}, extra: { referrer?: string; source?: string } = {}) {
   if (typeof window === "undefined") return;
   try {
     const consent = getConsent();
@@ -147,6 +147,7 @@ export function track(name: string, props: Props = {}, extra: { referrer?: strin
       d: props.detail,
       n: props.value,
       r: extra.referrer,
+      src: extra.source,
       c: granted ? 1 : 0,
       v: granted ? idIn(store("local"), VISITOR_KEY) : undefined,
       s: granted ? idIn(store("session"), SESSION_KEY) : undefined,
@@ -198,7 +199,10 @@ function flush() {
 /** Page view and link clicks, wired once per page by the Consent component. */
 export function initAnalytics() {
   const ref = document.referrer ? new URL(document.referrer).hostname : "";
-  track("page_view", {}, { referrer: ref && ref !== location.hostname ? ref : undefined });
+  // A campaign tag on the link (?src=agent, ?utm_source=hn): the Worker keeps it only if it's on its list.
+  const q = new URLSearchParams(location.search);
+  const source = q.get("src") ?? q.get("utm_source") ?? undefined;
+  track("page_view", {}, { referrer: ref && ref !== location.hostname ? ref : undefined, source });
   window.addEventListener("pagehide", flush);
   // A choice made in another tab replaces whatever this tab holds in memory.
   window.addEventListener("storage", (e) => {

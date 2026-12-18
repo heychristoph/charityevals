@@ -1,11 +1,11 @@
 ---
-// The analytics choice: a modal dialog on the first visit that blocks the page until the visitor
-// accepts or declines (the native <dialog> makes the rest of the page inert and traps focus). Both
-// choices are buttons on this one layer, so declining takes one click, as GDPR consent requires.
-// It isn't shown when the browser sends Global Privacy Control or Do Not Track (treated as "Decline"),
-// nor on the privacy page itself, which it links to; that page reopens it to change the choice.
-// Plain DOM, no island: nothing to hydrate. What each choice means is in src/lib/analytics.ts and on
-// the privacy page.
+// The analytics choice: a banner along the bottom of the page on the first visit. It doesn't block the
+// page: the visitor can read, scroll and click on without answering, and until they do, only the
+// anonymous counts are sent (src/lib/analytics.ts). Both choices are buttons on this one layer, so
+// declining takes one click, as GDPR consent requires. It isn't shown when the browser sends Global
+// Privacy Control or Do Not Track (treated as "Decline"), nor on the privacy page itself, which it links
+// to; that page reopens it to change the choice. A non-modal <dialog> (show(), not showModal()): no
+// backdrop, no focus trap. Plain DOM, no island: nothing to hydrate.
 
 interface Props {
   /** Ask on load if there's no choice yet. Off on the privacy page, so the policy can be read first. */
@@ -15,17 +15,19 @@ const { ask = true } = Astro.props;
 ---
 
 <dialog class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" data-ask={ask ? "" : undefined}>
-  <h2 id="consent-title">Help us improve charityevals</h2>
-  <p id="consent-text">
-    We'd like to see which charities people look at and how they get there. Accept, and a random id in this browser
-    connects the pages of your visit: no cookies, no names, no ads. Decline, and we count nothing. <a
-      href="/privacy#analytics">How it works</a
-    >
-  </p>
-  <p class="consent-state" id="consent-state" aria-live="polite"></p>
+  <div class="consent-body">
+    <h2 id="consent-title">Help us improve charityevals</h2>
+    <p id="consent-text">
+      Accept, and a random id in this browser connects the pages of your visit, so we see which charities people look
+      at and how they get there: no cookies, no names, no ads. Decline, and we count nothing. Until you choose, we count
+      only anonymous page views and clicks. <a href="/privacy#analytics">How it works</a>
+    </p>
+    <p class="consent-state" id="consent-state" aria-live="polite"></p>
+  </div>
   <div class="consent-actions">
     <button type="button" class="consent-accept" data-consent="accept">Accept</button>
     <button type="button" class="consent-decline" data-consent="decline">Decline</button>
+    <button type="button" class="consent-close" data-consent-close hidden>Close</button>
   </div>
 </dialog>
 
@@ -35,35 +37,47 @@ const { ask = true } = Astro.props;
 
   const dialog = document.getElementById("consent") as HTMLDialogElement;
   const state = document.getElementById("consent-state")!;
-  /** Opened on load without a choice: it stays until one is made. */
-  let blocking = false;
+  const closer = dialog.querySelector<HTMLButtonElement>("[data-consent-close]")!;
+  const root = document.documentElement;
 
   const describe = () => {
     const c = getConsent();
     state.textContent = c === "granted" ? "Your current choice: accepted." : c === "denied" ? "Your current choice: declined." : "";
   };
 
-  const open = (block: boolean) => {
-    blocking = block;
+  // The page keeps room for the banner at its foot, so it never covers the last lines or the footer.
+  const room = new ResizeObserver(() => root.style.setProperty("--consent-h", dialog.open ? `${dialog.offsetHeight}px` : "0px"));
+  room.observe(dialog);
+
+  /** `asked`: opened on load without a choice, so it stays until one is made and takes no focus.
+   * Otherwise the visitor opened it to change an earlier choice: focus goes to it and it can be closed. */
+  const open = (asked: boolean) => {
     describe();
-    if (!dialog.open) dialog.showModal();
-    dialog.querySelector<HTMLButtonElement>(".consent-accept")!.focus();
+    closer.hidden = asked;
+    // show() moves focus into the dialog (its first link); asked on load, the page keeps it.
+    const had = document.activeElement as HTMLElement | null;
+    if (!dialog.open) dialog.show();
+    if (asked && dialog.contains(document.activeElement)) {
+      if (had && had !== document.body) had.focus({ preventScroll: true });
+      else (document.activeElement as HTMLElement).blur();
+    }
+    root.style.setProperty("--consent-h", `${dialog.offsetHeight}px`);
+    if (!asked) dialog.querySelector<HTMLButtonElement>(".consent-accept")!.focus();
+  };
+  const close = () => {
+    dialog.close();
+    root.style.setProperty("--consent-h", "0px");
   };
 
   for (const b of dialog.querySelectorAll<HTMLButtonElement>("[data-consent]"))
     b.addEventListener("click", () => {
       setConsent(b.dataset.consent === "accept");
-      blocking = false;
-      dialog.close();
+      close();
     });
-
-  // Escape closes it only when the visitor opened it to change an earlier choice.
-  dialog.addEventListener("cancel", (e) => {
-    if (blocking) e.preventDefault();
-  });
-  // Some browsers close a modal on a repeated Escape regardless; without a choice, it comes back.
-  dialog.addEventListener("close", () => {
-    if (blocking) open(true);
+  closer.addEventListener("click", close);
+  // Escape closes it only when it was opened to change a choice; asked on load, it waits for one.
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !closer.hidden) close();
   });
 
   for (const b of document.querySelectorAll<HTMLElement>("[data-consent-open]")) b.addEventListener("click", () => open(false));
@@ -75,29 +89,43 @@ const { ask = true } = Astro.props;
 </script>
 
 <style>
+  /* Along the bottom, full width, above the page; the page itself stays usable. */
   .consent {
-    width: min(480px, calc(100% - 32px));
-    max-height: calc(100% - 32px);
-    margin: auto;
-    padding: var(--s6);
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius);
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    z-index: 30;
+    display: none;
+    gap: var(--s3) var(--s5);
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: var(--s4) max(var(--s5), env(safe-area-inset-right)) max(var(--s4), env(safe-area-inset-bottom)) max(var(--s5), env(safe-area-inset-left));
+    border: 0;
+    border-top: 1px solid var(--rule-strong);
     background: var(--paper);
     color: var(--ink-2);
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.45;
+    box-shadow: 0 -4px 16px rgb(29 36 51 / 0.08);
   }
-  .consent::backdrop {
-    background: rgb(29 36 51 / 0.55);
+  .consent[open] {
+    display: flex;
   }
-  /* The page behind can't scroll while the dialog is open. */
-  :global(html:has(dialog.consent[open])) {
-    overflow: hidden;
+  /* Room at the page's foot for the banner (its height, set by the script). */
+  :global(body) {
+    padding-bottom: var(--consent-h, 0px);
+  }
+  .consent-body {
+    flex: 1 1 420px;
+    max-width: 720px;
   }
   .consent h2 {
-    font-size: 24px;
+    font-size: 18px;
     color: var(--ink);
-    margin-bottom: var(--s3);
+    margin-bottom: var(--s1);
   }
   .consent-state:empty {
     display: none;
@@ -109,18 +137,20 @@ const { ask = true } = Astro.props;
   .consent-actions {
     display: flex;
     gap: var(--s3);
-    margin-top: var(--s5);
+    flex: 0 1 auto;
   }
   .consent-actions button {
-    font: 600 18px/1.2 var(--sans);
-    min-height: 52px;
-    padding: var(--s3) var(--s5);
+    font: 600 17px/1.2 var(--sans);
+    min-height: 48px;
+    padding: var(--s2) var(--s5);
     border-radius: var(--radius);
     cursor: pointer;
   }
-  /* The one filled button on the site: the choice we ask for. Decline stays a full, visible button. */
+  .consent-actions button[hidden] {
+    display: none;
+  }
+  /* Accept and Decline the same size and weight: neither is the easier click. */
   .consent-accept {
-    flex: 2;
     background: var(--blue);
     border: 1px solid var(--blue);
     color: #fff;
@@ -129,22 +159,32 @@ const { ask = true } = Astro.props;
     background: var(--blue-ink);
     border-color: var(--blue-ink);
   }
-  .consent-decline {
-    flex: 1;
+  .consent-decline,
+  .consent-close {
     background: var(--paper);
     border: 1px solid var(--rule-strong);
     color: var(--ink);
   }
-  .consent-decline:hover {
+  .consent-decline:hover,
+  .consent-close:hover {
     border-color: var(--ink-3);
     background: var(--paper-2);
   }
   @media (max-width: 640px) {
     .consent {
-      padding: var(--s5);
+      font-size: 15px;
+      padding-top: var(--s3);
     }
     .consent-actions {
-      flex-direction: column;
+      width: 100%;
+    }
+    .consent-actions button {
+      flex: 1;
+    }
+  }
+  @media print {
+    .consent {
+      display: none !important;
     }
   }
 </style>

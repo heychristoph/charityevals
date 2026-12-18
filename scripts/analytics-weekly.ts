@@ -1,0 +1,126 @@
+// A weekly summary of visitor analytics, to keep past Analytics Engine's three months (docs/analytics.md,
+// "Weekly summary"). Prints Markdown, or JSON with --json; the growth agent files each week's JSON in
+// the private charityevals-marketing repo, so a year can be compared.
+//
+//   CF_ACCOUNT_ID=... CF_API_TOKEN=... npx tsx scripts/analytics-weekly.ts [--end 2026-12-21] [--json]
+//
+// The week is the seven days before --end (00:00 UTC), by default the seven days before this Monday.
+// "Engaged" means a visitor did something beyond opening pages: any event in INTERACTIONS. Visitors can
+// be counted only among those who accepted analytics (they carry a random id); before a choice, events
+// are anonymous, so for them the summary counts interactions, not people.
+
+/** Events that show a visitor engaging, not just arriving. */
+export const INTERACTIONS = [
+  "donate_click",
+  "assumption_change",
+  "assumption_reset",
+  "link_copy",
+  "view_toggle",
+  "evaluator_tab",
+  "derivation_open",
+  "tree_open",
+  "tree_metric",
+  "suggestion_sent",
+  "outbound_click",
+  "metric",
+  "preset",
+  "values_jump",
+  "onboarding_done",
+];
+
+const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");
+
+function weekEnd(arg?: string): Date {
+  if (arg) return new Date(`${arg}T00:00:00Z`);
+  const d = new Date();
+  d.setUTCHours(0, 0, 0, 0);
+  // Back to this Monday (getUTCDay: 0 Sunday … 6 Saturday).
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d;
+}
+
+const ts = (d: Date) => `toDateTime('${d.toISOString().slice(0, 19).replace("T", " ")}')`;
+
+export function queries(start: Date, end: Date) {
+  const when = `timestamp >= ${ts(start)} AND timestamp < ${ts(end)}`;
+  return {
+    totals: `SELECT
+        sumIf(_sample_interval, blob1 = 'page_view') AS page_views,
+        sumIf(_sample_interval, blob1 IN (${list})) AS interactions,
+        sumIf(_sample_interval, blob1 = 'donate_click') AS donate_clicks,
+        sumIf(_sample_interval, blob1 = 'page_view' AND blob5 = 'consent') AS consenting_page_views
+      FROM charityevals_events WHERE ${when}`,
+    engaged: `SELECT count() AS visitors, countIf(engaged > 0) AS engaged_visitors, countIf(donates > 0) AS donating_visitors
+      FROM (
+        SELECT blob6 AS visitor, countIf(blob1 IN (${list})) AS engaged, countIf(blob1 = 'donate_click') AS donates
+        FROM charityevals_events WHERE ${when} AND blob5 = 'consent' AND blob6 != ''
+        GROUP BY visitor
+      )`,
+    // A session's source (only functions the Analytics Engine SQL reference lists: no concat, no max on text): the campaign tag it landed with, else the other site it came from, else direct.
+    bySource: `SELECT source, count() AS sessions, countIf(engaged > 0) AS engaged_sessions, sum(donates) AS donate_clicks
+      FROM (
+        SELECT blob7 AS session,
+               if(argMax(blob12, length(blob12)) != '', format('src:{}', argMax(blob12, length(blob12))), if(argMax(blob10, length(blob10)) != '', argMax(blob10, length(blob10)), 'direct')) AS source,
+               countIf(blob1 IN (${list})) AS engaged, countIf(blob1 = 'donate_click') AS donates
+        FROM charityevals_events WHERE ${when} AND blob5 = 'consent' AND blob7 != ''
+        GROUP BY session
+      )
+      GROUP BY source ORDER BY engaged_sessions DESC, sessions DESC LIMIT 25`,
+    referrers: `SELECT if(blob12 != '', format('src:{}', blob12), blob10) AS source, sum(_sample_interval) AS page_views
+      FROM charityevals_events WHERE ${when} AND blob1 = 'page_view' AND (blob10 != '' OR blob12 != '')
+      GROUP BY source ORDER BY page_views DESC LIMIT 25`,
+    donates: `SELECT blob3 AS charity, sum(_sample_interval) AS clicks
+      FROM charityevals_events WHERE ${when} AND blob1 = 'donate_click'
+      GROUP BY charity ORDER BY clicks DESC LIMIT 15`,
+    events: `SELECT blob1 AS event, sum(_sample_interval) AS n
+      FROM charityevals_events WHERE ${when}
+      GROUP BY event ORDER BY n DESC`,
+  };
+}
+
+type Row = Record<string, string | number>;
+
+async function sql(q: string): Promise<Row[]> {
+  const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env;
+  if (!CF_ACCOUNT_ID || !CF_API_TOKEN) throw new Error("Set CF_ACCOUNT_ID and CF_API_TOKEN (Account Analytics: Read), see docs/analytics.md");
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/analytics_engine/sql`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${CF_API_TOKEN}` },
+    body: `${q.replace(/\s+/g, " ")} FORMAT JSON`,
+  });
+  if (!res.ok) throw new Error(`Analytics Engine ${res.status}: ${await res.text()}`);
+  return ((await res.json()) as { data: Row[] }).data;
+}
+
+function table(rows: Row[]): string {
+  if (!rows.length) return "_none_\n";
+  const cols = Object.keys(rows[0]);
+  return [`| ${cols.join(" | ")} |`, `| ${cols.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${cols.map((c) => r[c]).join(" | ")} |`)].join("\n") + "\n";
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const endArg = args.includes("--end") ? args[args.indexOf("--end") + 1] : undefined;
+  const end = weekEnd(endArg);
+  const start = new Date(end.getTime() - 7 * 864e5);
+  const q = queries(start, end);
+  const out: Record<string, Row[]> = {};
+  for (const [k, v] of Object.entries(q)) out[k] = await sql(v);
+  const week = { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) };
+  if (args.includes("--json")) {
+    console.log(JSON.stringify({ week, ...out }, null, 2));
+    return;
+  }
+  console.log(`# charityevals analytics, ${week.start} to ${week.end} (end exclusive)\n`);
+  console.log("## Totals (all visitors)\n\n" + table(out.totals));
+  console.log("## Visitors who accepted analytics\n\n" + table(out.engaged));
+  console.log("## Sessions by source (accepted analytics)\n\n" + table(out.bySource));
+  console.log("## Page views by referrer or campaign tag (all visitors)\n\n" + table(out.referrers));
+  console.log("## Donate clicks by charity\n\n" + table(out.donates));
+  console.log("## All events\n\n" + table(out.events));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

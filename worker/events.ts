@@ -20,8 +20,34 @@ export const EVENTS = [
   "tree_metric",
   "suggestion_sent",
   "outbound_click",
+  "metric",
+  "preset",
+  "values_jump",
+  "onboarding_open",
+  "onboarding_done",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
+
+/** Campaign tags a link may carry (`?src=` or `?utm_source=`), kept on the page view it lands on. Any
+ * other value is stored as "other", so a tag can never carry a name or an address. Add a tag here before
+ * using it in a link. */
+export const SOURCES = [
+  "agent", // mail from the charity desk agent
+  "embed", // the embed card on another site
+  "card", // a shared result or social card
+  "quiz",
+  "hn",
+  "newsletter",
+  "substack",
+  "mcp",
+  "plugin",
+  "dataset",
+  "reddit",
+  "linkedin",
+  "x",
+  "bluesky",
+  "mastodon",
+] as const;
 
 /** The data point layout. Analytics Engine columns are positional, so this order is the schema. */
 export const BLOBS = [
@@ -36,6 +62,7 @@ export const BLOBS = [
   "detail", // blob9: how: "higher"/"lower"/"default", "on"/"off", link kind, ...
   "referrer", // blob10: referring site's host name, page views only, external sites only
   "country", // blob11: two-letter country from Cloudflare, consent only
+  "source", // blob12: campaign tag from the link (SOURCES, else "other"), page views only
 ] as const;
 
 export type DataPoint = { indexes: [string]; blobs: string[]; doubles: number[] };
@@ -61,6 +88,8 @@ export function toDataPoint(body: unknown, country?: string): DataPoint | undefi
   const visitor = consent && typeof b.v === "string" && ID.test(b.v) ? b.v : "";
   const session = consent && typeof b.s === "string" && ID.test(b.s) ? b.s : "";
   const referrer = event === "page_view" && typeof b.r === "string" && HOST.test(b.r) ? b.r.toLowerCase() : "";
+  const tag = event === "page_view" && typeof b.src === "string" ? b.src.toLowerCase().slice(0, 40) : "";
+  const source = tag ? ((SOURCES as readonly string[]).includes(tag) ? tag : "other") : "";
   const n = typeof b.n === "number" && Number.isFinite(b.n) ? Number(b.n.toPrecision(2)) : 0;
   const blobs = [
     event,
@@ -74,6 +103,7 @@ export function toDataPoint(body: unknown, country?: string): DataPoint | undefi
     token(b.d, 40),
     referrer,
     consent && country && /^[A-Z]{2}$/.test(country) ? country : "",
+    source,
   ];
   // The index is Analytics Engine's sampling key: per session with consent (a journey is kept or
   // dropped whole), otherwise per event name.
