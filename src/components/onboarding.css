@@ -1,5 +1,7 @@
-/* The values walk-through: one full-height layer over the landing page. */
-.onboarding {
+/* The values walk-through: one full-height layer over the landing page. The values quiz (Quiz.tsx,
+ * quiz.css) is the same layer. */
+.onboarding,
+.quiz {
   width: min(720px, calc(100% - 32px));
   max-width: none;
   max-height: calc(100% - 32px);
@@ -11,13 +13,16 @@
   color: var(--ink-2);
   flex-direction: column;
 }
-.onboarding[open] {
+.onboarding[open],
+.quiz[open] {
   display: flex;
 }
-.onboarding::backdrop {
+.onboarding::backdrop,
+.quiz::backdrop {
   background: rgb(29 36 51 / 0.55);
 }
-html:has(dialog.onboarding[open]) {
+html:has(dialog.onboarding[open]),
+html:has(dialog.quiz[open]) {
   overflow: hidden;
 }
 .onboarding-body {
@@ -33,6 +38,15 @@ html:has(dialog.onboarding[open]) {
   font-size: 19px;
   line-height: 1.5;
   margin: 0;
+}
+/* "answer five questions": a link button that runs on with the sentence (Quiz.tsx). */
+.onboarding-quiz {
+  display: inline;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
 /* The analytics question and its buttons show only while it is open. */
 html:not([data-onboarding="ask"]) .onboarding .ob-ask {
@@ -56,7 +70,8 @@ html:not([data-onboarding="ask"]) .onboarding .ob-ask {
 .onboarding .choices {
   margin: var(--s5) 0 0;
 }
-.onboarding h2 {
+.onboarding h2,
+.quiz h2 {
   font-size: 26px;
   color: var(--ink);
   margin: 0 0 var(--s5);
@@ -91,7 +106,8 @@ html:not([data-onboarding="ask"]) .onboarding .ob-ask {
   border-color: var(--blue-ink);
 }
 @media (max-width: 640px) {
-  .onboarding {
+  .onboarding,
+  .quiz {
     width: 100%;
     height: 100%;
     border: 0;

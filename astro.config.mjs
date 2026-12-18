@@ -28,8 +28,9 @@ export default defineConfig({
       },
     },
     sitemap({
-      // The 404 page, and the history pages (noindex: tables rebuilt from git, little to search for).
-      filter: (page) => !/\/(404|assumptions|data)\/?$/.test(page) && !/\/history\/?$/.test(page),
+      // The 404 page, the history pages (noindex: tables rebuilt from git, little to search for) and the
+      // shared quiz results (noindex: one per value set, src/pages/quiz).
+      filter: (page) => !/\/(404|assumptions|data)\/?$/.test(page) && !/\/history\/?$/.test(page) && !/\/quiz\//.test(page),
       serialize: (item) => {
         const date = lastmod(item.url);
         return date ? { ...item, lastmod: date } : item;

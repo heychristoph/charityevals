@@ -178,6 +178,15 @@ export function applyPreset(id: string) {
   listeners.forEach((l) => l());
 }
 
+/** These values and every other slider at its default, in one change (the values quiz, Quiz.tsx): one
+ * recompute of the rankings rather than one per value. */
+export function applyValues(o: Overrides) {
+  ensureLoaded();
+  current = sanitize(o);
+  persist();
+  listeners.forEach((l) => l());
+}
+
 /** Every set a reader can pick. The site's own values (every slider at its default) aren't one of them:
  * they're what applies until a set is picked. */
 export const VALUE_SETS: { id: string; label: string; about: string }[] = PRESETS;

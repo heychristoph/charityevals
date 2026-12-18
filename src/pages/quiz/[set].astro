@@ -1,0 +1,54 @@
+---
+// A shared values-quiz result (Quiz.tsx): one page per value set, so a link's preview shows that set's card
+// (public/quiz/<set>.png, drawn by scripts/og-image.ts). The sharer's own values ride in the link's query, as
+// any share link's do (src/lib/assumption-state.ts), and the top three are worked out on them in the browser.
+// Kept out of search results: seven near-identical pages with nothing to find.
+import Base from "../../layouts/Base.astro";
+import QuizTop from "../../components/QuizTop.tsx";
+import { QUIZ_SETS, setName } from "../../lib/quiz";
+import "../../components/quiz.css";
+
+export function getStaticPaths() {
+  return QUIZ_SETS.map((s) => ({ params: { set: s.id } }));
+}
+const set = QUIZ_SETS.find((s) => s.id === Astro.params.set)!;
+const name = setName(set);
+---
+
+<Base
+  title={`Values closest to ${name}`}
+  description={`A five-question values quiz: values closest to ${name}, and the charities that do most per dollar on them.`}
+  noindex
+  image={{ src: `/quiz/${set.id}.png`, alt: `Values closest to ${name}: a five-question quiz on charityevals.` }}
+>
+  <div class="page quiz-page">
+    <header>
+      <h1>Values closest to {name}</h1>
+      <p class="dek">{set.about}</p>
+    </header>
+    <QuizTop client:results lead="On these values" />
+    <p class="quiz-links">
+      <a href="/#quiz">Take the five questions yourself</a> · <a href="/">See the full rankings on these values</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .quiz-page {
+    max-width: 820px;
+    padding-top: var(--s6);
+  }
+  header {
+    display: grid;
+    gap: var(--s3);
+  }
+  .dek {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .quiz-links {
+    margin-top: var(--s6);
+  }
+</style>

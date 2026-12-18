@@ -27,6 +27,9 @@ export const INTERACTIONS = [
   "preset",
   "values_jump",
   "onboarding_done",
+  "quiz_answer",
+  "quiz_result",
+  "quiz_share",
   "amount_change",
   "compare_pick",
 ];

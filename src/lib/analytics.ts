@@ -246,8 +246,9 @@ export function initAnalytics() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       if (a.dataset.track === "donate") {
-        // Where: a country's giving hub names itself (data-track-place="hub"); else a charity page or the rankings.
-        const place = a.dataset.trackPlace ?? (document.querySelector("[data-track-charity]") ? "charity_page" : "rankings");
+        // Where: a country's giving hub (data-track-place="hub") or the values quiz (data-track-key="quiz") names
+        // itself; else a charity page or the rankings.
+        const place = a.dataset.trackPlace ?? a.dataset.trackKey ?? (document.querySelector("[data-track-charity]") ? "charity_page" : "rankings");
         track("donate_click", { charity: a.dataset.charity, key: place, detail: a.dataset.trackDetail });
         return;
       }
