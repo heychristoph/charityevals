@@ -101,7 +101,9 @@ export function setConsent(analytics: boolean) {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: analytics }));
   // The page's anonymous view can't be tied to the new session, so start the session here, with this
   // page's context. It's its own event, so view counts don't count this page twice.
-  if (analytics && was !== "granted") track("session_start");
+  // It carries where this page's visit came from, so the session keeps its source (the view that
+  // first carried it was anonymous).
+  if (analytics && was !== "granted") track("session_start", {}, landing);
 }
 
 function randomId(): string {
@@ -196,13 +198,17 @@ function flush() {
   }
 }
 
+/** Where this page's visit came from: the other site and the link's campaign tag, if any. */
+let landing: { referrer?: string; source?: string } = {};
+
 /** Page view and link clicks, wired once per page by the Consent component. */
 export function initAnalytics() {
   const ref = document.referrer ? new URL(document.referrer).hostname : "";
   // A campaign tag on the link (?src=agent, ?utm_source=hn): the Worker keeps it only if it's on its list.
   const q = new URLSearchParams(location.search);
   const source = q.get("src") ?? q.get("utm_source") ?? undefined;
-  track("page_view", {}, { referrer: ref && ref !== location.hostname ? ref : undefined, source });
+  landing = { referrer: ref && ref !== location.hostname ? ref : undefined, source };
+  track("page_view", {}, landing);
   window.addEventListener("pagehide", flush);
   // A choice made in another tab replaces whatever this tab holds in memory.
   window.addEventListener("storage", (e) => {
