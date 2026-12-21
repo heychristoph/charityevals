@@ -44,7 +44,7 @@ const within = MEASURES.filter((m) => m.id === "payShare" || m.id === "programme
 });
 const pctOf = (v: number | undefined, r: { total: number }) => (v === undefined ? "—" : share(v, r.total));
 
-const title = "CEO pay and overhead vs cost-effectiveness";
+const title = "CEO pay vs cost-effectiveness";
 const docTitle = `CEO pay and overhead vs cost-effectiveness: ${n} charities' Form 990s`;
 const description = clip(
   `Does a charity's CEO pay or overhead predict what a donation achieves? ${n} US charities' Form 990s against their cost-effectiveness estimates: rank correlations, a chart and the full table.`,
@@ -56,9 +56,9 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
 <Base title={docTitle} description={description} schema={schema}>
   <article class="page pay">
     <header class="intro">
-      <p class="kicker small muted">{title}</p>
-      <h1>{headline}</h1>
-      <p class="dek">
+      <h1>{title}</h1>
+      <p class="dek">{headline}.</p>
+      <p>
         Rank correlation with each charity's estimate: CEO pay as a share of spending {said(all.payShare)}; programme
         share of spending {said(all.programmeShare)}. Estimates are years of healthy life per $1,000, at the default
         values, as the <a href="/">rankings</a> show them.
@@ -209,10 +209,6 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
     gap: var(--s3);
     margin-bottom: var(--s6);
     max-width: 80ch;
-  }
-  .kicker {
-    margin: 0;
-    text-transform: none;
   }
   h1 {
     margin: 0;

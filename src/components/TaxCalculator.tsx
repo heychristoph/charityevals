@@ -27,7 +27,6 @@ type Words = {
   assumptions: string;
   sources: string;
   checked: (date: string) => string;
-  estimate: string;
 };
 
 const EN: Words = {
@@ -54,7 +53,6 @@ const EN: Words = {
   assumptions: "What this estimate assumes",
   sources: "Sources",
   checked: (date) => `Checked against these pages on ${date}. Tax rules change and your own situation may differ: this is not tax advice.`,
-  estimate: "Estimate",
 };
 
 const DE: Words = {
@@ -81,7 +79,6 @@ const DE: Words = {
   assumptions: "Was diese Schätzung annimmt",
   sources: "Quellen",
   checked: (date) => `Am ${date} mit diesen Seiten abgeglichen. Steuerregeln ändern sich, und Ihre eigene Lage kann anders sein: Dies ist keine Steuerberatung.`,
-  estimate: "Schätzung",
 };
 
 const NL: Words = {
@@ -108,7 +105,6 @@ const NL: Words = {
   assumptions: "Wat deze schatting aanneemt",
   sources: "Bronnen",
   checked: (date) => `Op ${date} met deze pagina’s vergeleken. Belastingregels veranderen en jouw situatie kan anders zijn: dit is geen belastingadvies.`,
-  estimate: "Schatting",
 };
 
 const FR: Words = {
@@ -135,7 +131,6 @@ const FR: Words = {
   assumptions: "Ce que suppose cette estimation",
   sources: "Sources",
   checked: (date) => `Vérifié par rapport à ces pages le ${date}. Les règles fiscales changent et votre situation peut être différente : ceci n’est pas un conseil fiscal.`,
-  estimate: "Estimation",
 };
 
 export const WORDS = { en: EN, de: DE, nl: NL, fr: FR } as const;
@@ -256,7 +251,6 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
         )}
       </div>
       <div className="tax-result" aria-live="polite">
-        <span className="tax-badge">{w.estimate}</span>
         {needsIncome ? (
           <p>{w.incomeNeeded}</p>
         ) : (
