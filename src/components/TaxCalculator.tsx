@@ -166,13 +166,13 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
   const [incomeText, setIncomeText] = useState("");
   if (!rule) return null;
 
-  const amount = parse(amountText) ?? 0;
+  const amount = Math.max(0, parse(amountText) ?? 0);
   const income = parse(incomeText);
   const rate =
     rule.rate?.kind === "choice"
       ? rule.rate.choices.find((c) => c.id === rateId)?.value
       : rule.rate?.kind === "free"
-        ? Math.min(100, parse(rateText) ?? 0) / 100
+        ? Math.min(100, Math.max(0, parse(rateText) ?? 0)) / 100
         : undefined;
   const res = rule.compute({ amount, rate, income, option });
   // What shapes the rule, for analytics: the option, then the rate band (never the income).
@@ -194,7 +194,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
             onChange={(e) => {
               setAmountText(e.target.value);
               const v = parse(e.target.value);
-              if (v !== undefined) changed({ amount: v });
+              if (v !== undefined) changed({ amount: Math.max(0, v) });
             }}
           />
         </label>

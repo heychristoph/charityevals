@@ -8,6 +8,7 @@ describe("parseNumber", () => {
     expect(parseNumber("500.5")).toBe(500.5);
     expect(parseNumber("$2,500")).toBe(2500);
     expect(parseNumber("")).toBeUndefined();
+    expect(parseNumber("-10,000")).toBe(-10000);
   });
   test("German, Dutch and French", () => {
     expect(parseNumber("500,50", true)).toBe(500.5);
