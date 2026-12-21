@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseNumber } from "./parse-number";
+import { parseNumber, writesDecimalComma } from "./parse-number";
 
 describe("parseNumber", () => {
   test("English", () => {
@@ -17,5 +17,11 @@ describe("parseNumber", () => {
     expect(parseNumber("1 000,50", true)).toBe(1000.5);
     expect(parseNumber("1'000.50", true)).toBe(1000.5);
     expect(parseNumber("1.234.567", true)).toBe(1234567);
+  });
+  test("the country's convention", () => {
+    expect(writesDecimalComma("DE")).toBe(true);
+    expect(writesDecimalComma("NL")).toBe(true);
+    expect(writesDecimalComma("GB")).toBe(false);
+    expect(parseNumber("35.000", writesDecimalComma("NL"))).toBe(35000);
   });
 });

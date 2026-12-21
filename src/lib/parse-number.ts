@@ -22,3 +22,7 @@ export function parseNumber(text: string, decimalComma = false): number | undefi
   const v = Number(`${whole.replace(/[.,]/g, "") || "0"}.${frac.replace(/[.,]/g, "") || "0"}`);
   return Number.isFinite(v) && v >= 0 ? v : undefined;
 }
+
+// Countries with a calculator whose own convention is a decimal comma ("1.000,50"); the rest write "1,000.50".
+const DECIMAL_COMMA = new Set(["DE", "AT", "NL", "BE", "FR", "ES", "IT", "NO", "DK", "SE", "FI", "PT", "PL", "CZ", "EE", "LV"]);
+export const writesDecimalComma = (country: string) => DECIMAL_COMMA.has(country.toUpperCase());

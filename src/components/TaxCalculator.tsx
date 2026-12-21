@@ -6,7 +6,7 @@
 import { useId, useMemo, useState } from "react";
 import { taxRule, type Flag, type TaxRule } from "../lib/tax-relief";
 import { trackTaxCalc } from "../lib/analytics";
-import { parseNumber } from "../lib/parse-number";
+import { parseNumber, writesDecimalComma } from "../lib/parse-number";
 import "./tax-calc.css";
 
 /** The calculator's own words. */
@@ -145,8 +145,8 @@ export type CalcLang = keyof typeof WORDS;
 export default function TaxCalculator({ country, lang = "en", checkedText }: { country: string; lang?: CalcLang; checkedText: string }) {
   const rule = taxRule(country) as TaxRule | undefined;
   const w = WORDS[lang];
-  // German, Dutch and French write a decimal comma.
-  const parse = (t: string) => parseNumber(t, lang !== "en");
+  // "1.000" is a thousand where the language or the country writes a decimal comma.
+  const parse = (t: string) => parseNumber(t, lang !== "en" || writesDecimalComma(country));
   // The rule's own words in this language, where it has them; English otherwise.
   const rw = lang === "en" ? undefined : rule?.words?.[lang];
   const label = (id: string, en: string) => rw?.choices?.[id] ?? en;
