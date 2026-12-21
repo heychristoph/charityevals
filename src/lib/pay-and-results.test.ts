@@ -55,7 +55,9 @@ describe("rank correlation", () => {
     expect(direction({ n: 50, rho: -0.4, low: -0.6, high: -0.1 })).toBe("down");
     expect(direction({ n: 50, rho: 0.2, low: -0.1, high: 0.4 })).toBe("none");
     const none = { n: 50, rho: 0.2, low: -0.1, high: 0.4 }, up = { n: 50, rho: 0.4, low: 0.2, high: 0.6 };
-    expect(overheadOf({ programmeShare: none } as never)).toBe("Spending more on programmes and less on overhead doesn't tell you much either");
+    expect(overheadOf({ programmeShare: none } as never)).toBe("Charities that spend more on programmes and less on overhead show no clear difference in the good they do");
+    expect(headlineOf([], { payShare: none } as never)).toMatch(/no clear link/);
+    expect(headlineOf([], { payShare: { n: 95, rho: 0.03, low: -0.19, high: 0.25 } } as never)).toMatch(/almost nothing/);
     expect(overheadOf({ programmeShare: up } as never)).toMatch(/do somewhat more good per dollar/);
     expect(rhoText(-0.321)).toBe("−0.32");
     expect(rhoText(-0.001)).toBe("0.00");

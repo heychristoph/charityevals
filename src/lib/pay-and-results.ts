@@ -178,7 +178,11 @@ export function strength(rho: number): string {
 export function headlineOf(rows: PayRow[], s: Record<MeasureId, Correlation | undefined>): string {
   const n = counted(rows).length;
   const d = direction(s.payShare);
-  if (d === "none") return `Across ${n} US charities, what the CEO is paid tells you almost nothing about how much good your donation does`;
+  // "Almost nothing" only where the link is both unclear and near zero; an unclear but sizeable one is just unclear.
+  if (d === "none")
+    return s.payShare && Math.abs(s.payShare.rho) < 0.1 && s.payShare.n >= 30
+      ? `Across ${n} US charities, what the CEO is paid tells you almost nothing about how much good your donation does`
+      : `Across ${n} US charities, there is no clear link between what the CEO is paid and how much good your donation does`;
   return `Across ${n} US charities, those that spend more of their budget on CEO pay tend to do ${d === "up" ? "more" : "less"} good per dollar, though with many exceptions`;
 }
 
@@ -186,7 +190,7 @@ export function headlineOf(rows: PayRow[], s: Record<MeasureId, Correlation | un
 export function overheadOf(s: Record<MeasureId, Correlation | undefined>): string {
   const c = s.programmeShare;
   const d = direction(c);
-  if (d === "none") return "Spending more on programmes and less on overhead doesn't tell you much either";
+  if (d === "none") return "Charities that spend more on programmes and less on overhead show no clear difference in the good they do";
   const how = c && Math.abs(c.rho) >= 0.5 ? "clearly" : "somewhat";
   return d === "up"
     ? `Charities that spend more of their budget on programmes rather than overhead do ${how} more good per dollar, but with many exceptions`
