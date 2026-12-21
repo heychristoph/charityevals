@@ -44,6 +44,21 @@ Every number is inspectable: each input has a source, a low/best/high range, a k
 
 Name: charityevals (domain charityevals.org). Voice: rigorous, calm, transparent; plain words over jargon; never overclaim precision.
 
+## Readers
+
+Each page is written for the person who lands on it, not for the person who built it. Most visitors are donors, not researchers: they know no statistics and came with an everyday question.
+
+| Page | Who lands there | Their question |
+| --- | --- | --- |
+| Rankings, charity pages | A donor choosing where to give | Which charity does the most good with my money? |
+| Pay and overhead | Someone worried a charity's CEO is overpaid | Does a big CEO salary or high overhead mean my gift is wasted? |
+| Giving by country, tax calculator | A donor in that country | Can I give tax-deductibly from here, and what does it cost me? |
+| Quiz | A curious visitor, often from a share | Which charities fit what I care about? |
+| For charities, card | A charity's staff | What do you say about us, and how do we fix it? |
+| Agent, For AIs | A developer or an AI tool | How do I query this? |
+
+**The Reader First Rule.** The first screen (title, dek and the paragraph after) answers the reader's question in their words. Statistics terms (correlation, ρ, interval, bootstrap, log scale, significance, regression) never appear there; they go in a method section further down, each explained in a plain sentence.
+
 ## Evidence on Hand
 
 - Models: about 400 across some 225 charities, imported from evaluators (GiveWell, ACE, HLI, SoGive, The Life You Can Save, Ambitious Impact) or built by charityevals. Every imported one reproduces its source's figures.

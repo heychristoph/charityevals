@@ -7,7 +7,7 @@ import Base from "../../layouts/Base.astro";
 import PayScatter from "../../components/PayScatter.astro";
 import { CAUSE_LABEL } from "../../components/Rankings.tsx";
 import { PAY_PAGE, payData } from "../../lib/pay-data";
-import { MEASURES, counted, direction, headlineOf, rhoText, strength, type Correlation } from "../../lib/pay-and-results";
+import { MEASURES, counted, direction, headlineOf, overheadOf, rhoText, strength, type Correlation } from "../../lib/pay-and-results";
 import { dollars, filingYear, share } from "../../lib/form-990";
 import { formatYears } from "../../lib/format";
 import { clip, payDatasetSchema } from "../../lib/seo";
@@ -44,10 +44,15 @@ const within = MEASURES.filter((m) => m.id === "payShare" || m.id === "programme
 });
 const pctOf = (v: number | undefined, r: { total: number }) => (v === undefined ? "—" : share(v, r.total));
 
-const title = "CEO pay vs cost-effectiveness";
+const title = "Charity CEO pay and overhead";
+// The scale a worried donor wants: what share of spending the typical (median) and the highest CEO pay is.
+const paid = shown.map((r) => r.payShare).filter((v): v is number => v !== undefined && v > 0).sort((a, b) => a - b);
+const pct = (v: number) => `${v < 0.01 ? (v * 100).toFixed(1) : Math.round(v * 100)}%`;
+const median = paid.length ? paid[Math.floor((paid.length - 1) / 2)] : undefined;
+const top = paid.at(-1);
 const docTitle = `CEO pay and overhead vs cost-effectiveness: ${n} charities' Form 990s`;
 const description = clip(
-  `Does a charity's CEO pay or overhead predict what a donation achieves? ${n} US charities' Form 990s against their cost-effectiveness estimates: rank correlations, a chart and the full table.`,
+  `Does a high CEO salary or overhead mean your donation does less good? ${n} US charities' CEO pay and overhead from their Form 990s, against how much good a gift does: a chart and the full table.`,
 );
 const schema = payDatasetSchema(PAY_PAGE, docTitle, description, `${PAY_PAGE}.csv`);
 const shapes: Record<string, string> = { "global-health": "circle", "catastrophic-risk": "square", climate: "triangle", "animal-welfare": "diamond", meta: "down" };
@@ -59,69 +64,44 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
       <h1>{title}</h1>
       <p class="dek">{headline}.</p>
       <p>
-        Rank correlation with each charity's estimate: CEO pay as a share of spending {said(all.payShare)}; programme
-        share of spending {said(all.programmeShare)}. Estimates are years of healthy life per $1,000, at the default
-        values, as the <a href="/">rankings</a> show them.
+        {median !== undefined && top !== undefined && <>At the typical charity here, the CEO's pay is {pct(median)} of what the charity spends; the highest is {pct(top)}. </>}
+        {overheadOf(all)}. What counts is what a charity's work achieves, so compare charities by the good a gift does, as
+        the <a href="/">rankings</a> do.
+      </p>
+      <p class="small muted">
+        Good done is our estimate of the years of healthy life a $1,000 gift adds. Pay and spending are from each charity's
+        latest Form 990, the return US charities file with the tax authority (IRS).
       </p>
     </header>
 
     <section aria-labelledby="pay-chart">
-      <h2 id="pay-chart">Each charity, by its filing and its estimate</h2>
+      <h2 id="pay-chart">Each charity: CEO pay, programmes and good done</h2>
       <ul class="legend small" aria-label="Causes">
         {causes.map((c) => (
           <li><svg class={`key ${shapes[c] ?? "circle"}`} viewBox="-6 -6 12 12" aria-hidden="true" style={`--c: var(--cause-${c})`}>{shapes[c] === "circle" || !shapes[c] ? <circle r="4.8" /> : shapes[c] === "square" ? <rect x="-4.2" y="-4.2" width="8.4" height="8.4" /> : shapes[c] === "triangle" ? <path d="M0,-5.6L5.2,3.6L-5.2,3.6z" /> : shapes[c] === "diamond" ? <path d="M0,-5.6L5.6,0L0,5.6L-5.6,0z" /> : <path d="M-5.2,-3.6L5.2,-3.6L0,5.6z" />}</svg>{CAUSE_LABEL[c] ?? c}</li>
         ))}
       </ul>
+      <p class="small">
+        Each dot is one charity. Further right means a bigger share of its spending goes on CEO pay (left chart) or on
+        programmes (right chart); higher up means more good per $1,000. If pay predicted good done, the dots would form a
+        slope.
+      </p>
       <div class="panels">
         <PayScatter rows={shown} x="payShare" label="CEO pay as a share of total spending" yMin={yMin} yMax={yMax} />
         <PayScatter rows={shown} x="programmeShare" label="Programmes as a share of total spending" yMin={yMin} yMax={yMax} repeat />
       </div>
       <p class="small muted">
-        Higher is more healthy life per $1,000; each step up the scale is ten times more. Each point links to the charity's page.
+        Higher means more good per $1,000; each step up is ten times more. Each point links to the charity's page.
         {noPay > 0 && <> {noPay} {noPay === 1 ? "charity whose filing names" : "charities whose filings name"} no chief executive {noPay === 1 ? "is" : "are"} only in the right-hand chart.</>}
       </p>
     </section>
 
-    <section aria-labelledby="pay-causes">
-      <h2 id="pay-causes">Within each cause</h2>
-      <p>
-        Causes differ in both their estimates and their kind of charity, so the same rank correlations within each cause with
-        at least ten charities. Spearman's ρ runs from −1 to 1; 0 is no relation. In brackets, the 95% bootstrap interval.
-      </p>
-      <div class="scroll">
-        <table class="data">
-          <caption class="visually-hidden">Rank correlation of each measure with the estimate, all charities and by cause</caption>
-          <thead>
-            <tr>
-              <th scope="col">Against the estimate</th>
-              <th scope="col" class="num">All ({n})</th>
-              {byCause.map((b) => <th scope="col" class="num">{CAUSE_LABEL[b.cause] ?? b.cause} ({counted(rows).filter((r) => r.cause === b.cause).length})</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {MEASURES.map((m) => (
-              <tr>
-                <th scope="row">{m.label}</th>
-                <td class="num">{corr(all[m.id])}</td>
-                {byCause.map((b) => <td class="num">{corr(b.s[m.id])}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {within.length > 0 && <p>{within.join(" ")}</p>}
-      {payVsSize && all.total && (
-        <p>
-          CEO pay in dollars mostly follows size: its rank correlation with total spending is {rhoText(payVsSize.rho)} ({strength(payVsSize.rho)}),
-          and total spending against the estimate is {rhoText(all.total.rho)}. Pay as a share of spending divides size out.
-        </p>
-      )}
-    </section>
 
     <section aria-labelledby="pay-table">
       <h2 id="pay-table">The charities</h2>
       <p class="small muted">
-        Best estimate first. Pay is the top executive's, from the latest Form 990; shares are of total spending.{" "}
+        The charities doing the most good per $1,000 come first. A figure below zero means our estimate is that a gift does more
+        harm than good; the charity's page says why. Pay is the top executive's, from the latest Form 990; shares are of total spending.{" "}
         <a href={`${PAY_PAGE}.csv`} download>Download as CSV</a>.
       </p>
       <div class="scroll">
@@ -155,11 +135,56 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
       </div>
     </section>
 
+    <section aria-labelledby="pay-causes">
+      <h2 id="pay-causes">The numbers behind this</h2>
+      <p>
+        We put the charities in order twice, once by a measure such as CEO pay share and once by good done, and checked how
+        closely the two orders match. The match is a number from −1 to 1 (Spearman's ρ): 0 means no link, 1 that the two
+        orders are the same, −1 that one is the reverse of the other. The range in brackets is where the true figure most
+        likely lies (a 95% interval).
+      </p>
+      <p>
+        All charities: CEO pay share {said(all.payShare)}; programme share {said(all.programmeShare)}.
+      </p>
+      <p>
+        Causes differ both in how much good their charities do and in what kind of charities they are, so the table repeats
+        the check within each cause with at least ten charities.
+      </p>
+      <div class="scroll">
+        <table class="data">
+          <caption class="visually-hidden">Rank correlation of each measure with the estimate, all charities and by cause</caption>
+          <thead>
+            <tr>
+              <th scope="col">Against the estimate</th>
+              <th scope="col" class="num">All ({n})</th>
+              {byCause.map((b) => <th scope="col" class="num">{CAUSE_LABEL[b.cause] ?? b.cause} ({counted(rows).filter((r) => r.cause === b.cause).length})</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {MEASURES.map((m) => (
+              <tr>
+                <th scope="row">{m.label}</th>
+                <td class="num">{corr(all[m.id])}</td>
+                {byCause.map((b) => <td class="num">{corr(b.s[m.id])}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {within.length > 0 && <p>{within.join(" ")}</p>}
+      {payVsSize && all.total && (
+        <p>
+          CEO pay in dollars mostly follows size: its rank correlation with total spending is {rhoText(payVsSize.rho)} ({strength(payVsSize.rho)}),
+          and total spending against the estimate is {rhoText(all.total.rho)}. So this page compares pay as a share of spending, which big and small charities can be compared on.
+        </p>
+      )}
+    </section>
+
     <section aria-labelledby="pay-method" class="method">
       <h2 id="pay-method">How this was made</h2>
       <p>
         Every charity on the <a href="/">rankings</a> whose file holds a Form 990: {rows.length} charities.{" "}
-        {left > 0 && <>The {left} whose estimate is zero or below are in the table but not in the chart or the correlations, whose scale has no zero. </>}
+        {left > 0 && <>The {left} whose estimate is zero or below are in the table but not in the chart or the correlations, since the chart cannot show zero or below. </>}
         {unranked > 0 && <>{unranked} more {unranked === 1 ? "has" : "have"} a Form 990 but no figure on the rankings, and {unranked === 1 ? "is" : "are"} left out. </>}
       </p>
       <ul>
@@ -176,8 +201,8 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
         </li>
         <li>
           <strong>Statistics.</strong> Spearman's rank correlation, which uses only the order of the charities and so is not swayed
-          by the estimates' huge spread. Each interval is the 2.5th to 97.5th percentile of 2,000 bootstrap resamples of the
-          charities. Worked out again every time the site is built.
+          by the estimates' huge spread. Each range comes from redrawing the set of charities at random 2,000 times and keeping the middle 95% of
+          the results (a bootstrap interval). Worked out again every time the site is built.
         </li>
       </ul>
       <h3>Caveats</h3>
@@ -186,7 +211,7 @@ const shapes: Record<string, string> = { "global-health": "circle", "catastrophi
         <li>One year's filing per charity, and filing years differ.</li>
         <li>Estimates are uncertain ranges, often spanning ten times or more; the correlations use only the best guesses.</li>
         <li>
-          Correlation is not the point. A link here describes which charities in this set have higher shares and higher
+          A link is not a cause. A link here describes which charities in this set have higher shares and higher
           estimates; it does not show that paying less, or spending less on overhead, would make a charity achieve more.
         </li>
       </ul>
