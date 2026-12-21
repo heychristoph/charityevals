@@ -181,8 +181,8 @@ export function headlineOf(rows: PayRow[], s: Record<MeasureId, Correlation | un
   // "Almost nothing" only where the link is both unclear and near zero; an unclear but sizeable one is just unclear.
   if (d === "none")
     return s.payShare && Math.abs(s.payShare.rho) < 0.1 && s.payShare.n >= 30
-      ? `Across ${n} US charities, what the CEO is paid tells you almost nothing about how much good your donation does`
-      : `Across ${n} US charities, there is no clear link between what the CEO is paid and how much good your donation does`;
+      ? `Across ${n} US charities, the share of its budget a charity pays its CEO tells you almost nothing about how much good your donation does`
+      : `Across ${n} US charities, there is no clear link between the share of its budget a charity pays its CEO and how much good your donation does`;
   return `Across ${n} US charities, those that spend more of their budget on CEO pay tend to do ${d === "up" ? "more" : "less"} good per dollar, though with many exceptions`;
 }
 
