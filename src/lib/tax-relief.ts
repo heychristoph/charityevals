@@ -39,6 +39,19 @@ export type TaxResult = {
  * `minimum`: below the minimum `at`, no relief; `income`: the rule needs the visitor's income to say. */
 export type Flag = { kind: "cap" | "floor" | "minimum" | "income"; at?: number };
 
+/** A rule's words in another language, for a translated hub (src/lib/hub-i18n.ts): the same fields as the
+ * English, and the labels of its choices by id. Anything left out shows in English. */
+export type RuleWords = {
+  taxYear: string;
+  rule: string;
+  limits: string[];
+  assumptions: string[];
+  rateLabel?: string;
+  incomeLabel?: string;
+  optionsLabel?: string;
+  choices?: Record<string, string>;
+};
+
 export type TaxRule = {
   country: string;
   currency: string;
@@ -62,6 +75,8 @@ export type TaxRule = {
   options?: { label: string; choices: Choice[]; default: string };
   /** A gift to start with, in the currency. */
   start: number;
+  /** The rule in the languages of the hub's translations. */
+  words?: Partial<Record<"de" | "nl" | "fr", RuleWords>>;
   compute(i: TaxInput): TaxResult;
 };
 
@@ -263,6 +278,31 @@ const NL: TaxRule = {
   },
   income: { label: "Your drempelinkomen (total income in boxes 1, 2 and 3), for an ordinary gift", required: true },
   start: 1000,
+  words: {
+    nl: {
+      taxYear: "2026",
+      rule: "Giften aan een ANBI zijn aftrekbaar van je inkomen in box 1 (giftenaftrek). Van een gewone gift telt het deel boven een drempel van 1% van je drempelinkomen (minimaal € 60), tot 10% ervan. Een periodieke gift, elk jaar hetzelfde bedrag gedurende minstens vijf jaar en schriftelijk vastgelegd, telt helemaal mee. De aftrek levert je tarief in box 1 op, in 2026 maximaal 37,56%.",
+      limits: [
+        "Gewone giften: de drempel is 1% van je drempelinkomen, minimaal € 60; het maximum is 10% ervan.",
+        "Periodieke giften: geen drempel; maximaal € 1.500.000 per jaar.",
+        "Boven € 78.426 inkomen levert de aftrek 37,56% op, niet 49,50% (tariefsaanpassing).",
+      ],
+      assumptions: [
+        "Tarieven voor wie jonger is dan de AOW-leeftijd.",
+        "Deze gift is al je giften van dit jaar, dus alleen deze gift telt voor de drempel.",
+        "De extra 25% voor giften aan culturele ANBI’s blijft buiten beschouwing.",
+      ],
+      optionsLabel: "Soort gift",
+      rateLabel: "Je tarief in box 1",
+      incomeLabel: "Je drempelinkomen (totaal inkomen in box 1, 2 en 3), voor een gewone gift",
+      choices: {
+        ordinary: "Een gewone gift",
+        periodic: "Een periodieke gift (vijf jaar of langer, schriftelijk)",
+        "35.75": "35,75% (inkomen tot € 38.883)",
+        "37.56": "37,56% (meer dan € 38.883)",
+      },
+    },
+  },
   compute({ amount, rate = 0.3756, income, option = "ordinary" }) {
     const flags: Flag[] = [];
     if (option === "periodic") return deduction(amount, Math.min(amount, 1_500_000), rate, flags);
@@ -278,7 +318,7 @@ const NL: TaxRule = {
 const DE: TaxRule = {
   country: "DE",
   currency: "EUR",
-  taxYear: "the current rule (§ 10b EStG, as the NRW tax administration states it)",
+  taxYear: "the current year (§ 10b EStG)",
   checked: CHECKED,
   sources: [
     { title: "Finanzverwaltung NRW, Steuertipps für alle Bürgerinnen und Bürger: Spenden", url: "https://www.finanzverwaltung.nrw.de/system/files/media/document/file/230328_Steuertipps_Alle_web.pdf" },
@@ -293,6 +333,22 @@ const DE: TaxRule = {
   rate: { kind: "free", label: "Your marginal rate (Grenzsteuersatz), %", default: 30 },
   income: { label: "Your Gesamtbetrag der Einkünfte (for the 20% cap)" },
   start: 500,
+  words: {
+    de: {
+      taxYear: "das laufende Jahr (§ 10b EStG)",
+      rule: "Spenden für steuerbegünstigte Zwecke können Sie als Sonderausgaben abziehen: Sie mindern Ihr zu versteuerndes Einkommen, Ihre Steuer sinkt also um die Spende mal Ihren Grenzsteuersatz.",
+      limits: [
+        "Spenden sind bis zu 20 Prozent des Gesamtbetrags der Einkünfte abziehbar; was darüber liegt, wird ins Folgejahr übertragen.",
+        "Sie brauchen eine Zuwendungsbestätigung; bis 300 € genügt ein Kontoauszug oder Überweisungsbeleg (vereinfachter Nachweis).",
+      ],
+      assumptions: [
+        "Nur die Einkommensteuer: Solidaritätszuschlag und Kirchensteuer, die ebenfalls sinken können, bleiben außen vor.",
+        "Sie geben Ihren Grenzsteuersatz selbst ein.",
+      ],
+      rateLabel: "Ihr Grenzsteuersatz, %",
+      incomeLabel: "Ihr Gesamtbetrag der Einkünfte (für die 20-Prozent-Grenze)",
+    },
+  },
   compute({ amount, rate = 0.3, income }) {
     const flags: Flag[] = [];
     return deduction(amount, capped(amount, 0.2, income, flags), rate, flags);
@@ -303,7 +359,7 @@ const DE: TaxRule = {
 const AT: TaxRule = {
   country: "AT",
   currency: "EUR",
-  taxYear: "the current rule (BMF)",
+  taxYear: "the current year",
   checked: CHECKED,
   sources: [
     { title: "BMF, Allgemeine Informationen für Spenderinnen und Spender", url: "https://www.bmf.gv.at/themen/steuern/spenden-gemeinnuetzigkeit/informationen-fuer-spenderinnen-und-spender/informationen-fuer-spender.html" },
@@ -317,6 +373,19 @@ const AT: TaxRule = {
   rate: { kind: "free", label: "Your marginal rate, %", default: 30 },
   income: { label: "Your Gesamtbetrag der Einkünfte (for the 10% cap)" },
   start: 500,
+  words: {
+    de: {
+      taxYear: "das laufende Jahr",
+      rule: "Spenden an eine Organisation in der Liste der spendenbegünstigten Einrichtungen sind Sonderausgaben: Sie mindern Ihr steuerpflichtiges Einkommen, Ihre Steuer sinkt also um die Spende mal Ihren Grenzsteuersatz.",
+      limits: [
+        "Spenden sind bis zu 10 Prozent des Gesamtbetrages der Einkünfte des jeweiligen Jahres absetzbar.",
+        "Die Organisation meldet die Spende selbst an das Finanzamt: Geben Sie ihr Vor- und Zunamen und Geburtsdatum an, wie im Meldezettel.",
+      ],
+      assumptions: ["Sie geben Ihren Grenzsteuersatz selbst ein.", "Diese Spende ist Ihre einzige in diesem Jahr."],
+      rateLabel: "Ihr Grenzsteuersatz, %",
+      incomeLabel: "Ihr Gesamtbetrag der Einkünfte (für die 10-Prozent-Grenze)",
+    },
+  },
   compute({ amount, rate = 0.3, income }) {
     const flags: Flag[] = [];
     return deduction(amount, capped(amount, 0.1, income, flags), rate, flags);
@@ -336,6 +405,18 @@ const FR: TaxRule = {
   assumptions: ["The 75% rate for gifts to organisations helping people in difficulty (up to €2,000) is left out.", "This gift is your only one this year."],
   income: { label: "Your household's revenu imposable (for the 20% cap)" },
   start: 500,
+  words: {
+    fr: {
+      taxYear: "les dons faits en 2026 (impôt 2027)",
+      rule: "Les dons à un organisme d’intérêt général ouvrent droit à une réduction d’impôt égale à 66 % du don.",
+      limits: ["Les dons sont retenus dans la limite de 20 % du revenu imposable de votre foyer."],
+      assumptions: [
+        "Le taux de 75 % pour les dons aux organismes d’aide aux personnes en difficulté (jusqu’à 2 000 €) n’est pas pris en compte.",
+        "Ce don est votre seul don de l’année.",
+      ],
+      incomeLabel: "Le revenu imposable de votre foyer (pour la limite de 20 %)",
+    },
+  },
   compute({ amount, income }) {
     const flags: Flag[] = [];
     return deduction(amount, capped(amount, 0.2, income, flags), 0.66, flags);

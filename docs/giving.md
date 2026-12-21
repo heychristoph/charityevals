@@ -19,7 +19,23 @@ with its estimate and range, the first route there, its fee or cap, a donate lin
 checked. Only countries with at least `HUB_MIN` (5) checked charities get a page, so there are no thin
 pages for countries with one or two; `/give` lists the hubs and names the other countries with their
 counts. The slug is the country's English name (`united-kingdom`, `hong-kong`). A country passes 5 when
-routes are added and gets its page on the next build. Hubs are in English.
+routes are added and gets its page on the next build.
+
+### Translations
+
+Hubs for countries where German, Dutch or French is spoken are also at `/<lang>/give/<country>` (the English
+slug, so every version maps to the English one): German for Germany, Austria and Switzerland, Dutch for the
+Netherlands and Belgium, French for France, Belgium and Switzerland (`HUB_LANGS`, `src/lib/hub-i18n.ts`).
+The English URLs are unchanged. One component draws every version (`src/components/GiveHub.astro`); only
+the hub's own words are translated (headings, intro, column labels, notes, the tax calculator's labels and
+rule text, `words` in `src/lib/tax-relief.ts`). Charity names, the routes' notes and the data stay as they
+are, links to charity pages go to the English pages, and the header and footer stay English (marked
+`lang="en"`). Each version has its own canonical URL, `hreflang` links to the others with the English one
+as `x-default`, and a language switch under the breadcrumb; the sitemap picks the pages up on its own. Tax
+terms follow the authority's own wording (Sonderausgaben, Spendenabzug, giftenaftrek, réduction d'impôt),
+and the text never says "rated" or "recommended" in any language (`src/lib/hub-i18n.test.ts`). A new hub
+in one of those countries gets its translations on the next build; a new country needs its names in
+`PLACE`.
 
 ### Tax calculator
 

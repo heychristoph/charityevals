@@ -1,0 +1,14 @@
+---
+// A country's giving hub in French, for the countries where French is spoken and a hub exists (HUB_LANGS,
+// src/lib/hub-i18n.ts). The page is src/components/GiveHub.astro; the English hub's URL is unchanged.
+import GiveHub from "../../../components/GiveHub.astro";
+import { hubs } from "../../../lib/give-hubs";
+import { HUB_LANGS } from "../../../lib/hub-i18n";
+
+export function getStaticPaths() {
+  return hubs.filter((h) => HUB_LANGS[h.code]?.includes("fr")).map((h) => ({ params: { country: h.slug }, props: { code: h.code } }));
+}
+const { code } = Astro.props as { code: string };
+---
+
+<GiveHub code={code} lang="fr" />

@@ -56,7 +56,88 @@ const EN: Words = {
   estimate: "Estimate",
 };
 
-export const WORDS = { en: EN } as const;
+const DE: Words = {
+  heading: "Was eine Spende nach Steuern kostet",
+  intro: (year) => `Eine Schätzung nach den Regeln für ${year}, wie die Steuerverwaltung sie auf ihren eigenen Seiten angibt.`,
+  gift: "Ihre Spende",
+  incomeOptional: "optional",
+  incomeNeeded: "Geben Sie Ihr Einkommen ein, um die Schätzung für diese Art von Spende zu sehen.",
+  result: (gift, cost, relief) => `Eine Spende von ${gift} kostet Sie etwa ${cost}, nach ${relief} Steuerersparnis.`,
+  noRelief: (gift) => `Eine Spende von ${gift} bringt hier keine Steuerersparnis, sie kostet Sie also ${gift}.`,
+  same: (gift) => `Eine Spende von ${gift} kostet Sie ${gift}.`,
+  toCharity: (amount) => `Die Organisation erhält etwa ${amount}.`,
+  flag: (f, money) =>
+    f.kind === "cap"
+      ? `Davon zählen in diesem Jahr nur ${money(f.at ?? 0)}: die Höchstgrenze.`
+      : f.kind === "floor"
+        ? `Die ersten ${money(f.at ?? 0)} Ihrer Spenden in diesem Jahr bringen keine Ersparnis.`
+        : f.kind === "minimum"
+          ? `Spenden unter ${money(f.at ?? 0)} bringen keine Ersparnis.`
+          : "Ohne Ihr Einkommen bleibt die Höchstgrenze außen vor.",
+  more: "Die Regel, ihre Grenzen und Quellen",
+  rule: "Die Regel",
+  limits: "Grenzen und Bedingungen",
+  assumptions: "Was diese Schätzung annimmt",
+  sources: "Quellen",
+  checked: (date) => `Am ${date} mit diesen Seiten abgeglichen. Steuerregeln ändern sich, und Ihre eigene Lage kann anders sein: Dies ist keine Steuerberatung.`,
+  estimate: "Schätzung",
+};
+
+const NL: Words = {
+  heading: "Wat een gift kost na belasting",
+  intro: (year) => `Een schatting volgens de regels voor ${year}, zoals de belastingdienst ze op zijn eigen site beschrijft.`,
+  gift: "Je gift",
+  incomeOptional: "optioneel",
+  incomeNeeded: "Vul je drempelinkomen in om de schatting voor dit soort gift te zien.",
+  result: (gift, cost, relief) => `Een gift van ${gift} kost je ongeveer ${cost}, na ${relief} belastingvoordeel.`,
+  noRelief: (gift) => `Een gift van ${gift} levert hier geen belastingvoordeel op, dus hij kost je ${gift}.`,
+  same: (gift) => `Een gift van ${gift} kost je ${gift}.`,
+  toCharity: (amount) => `Het goede doel ontvangt ongeveer ${amount}.`,
+  flag: (f, money) =>
+    f.kind === "cap"
+      ? `Hiervan telt dit jaar maar ${money(f.at ?? 0)} mee: het maximum.`
+      : f.kind === "floor"
+        ? `De eerste ${money(f.at ?? 0)} van je giften dit jaar is niet aftrekbaar (de drempel).`
+        : f.kind === "minimum"
+          ? `Giften onder ${money(f.at ?? 0)} leveren geen voordeel op.`
+          : "Zonder je inkomen blijven het maximum en de drempel buiten beschouwing.",
+  more: "De regel, de grenzen en de bronnen",
+  rule: "De regel",
+  limits: "Grenzen en voorwaarden",
+  assumptions: "Wat deze schatting aanneemt",
+  sources: "Bronnen",
+  checked: (date) => `Op ${date} met deze pagina’s vergeleken. Belastingregels veranderen en jouw situatie kan anders zijn: dit is geen belastingadvies.`,
+  estimate: "Schatting",
+};
+
+const FR: Words = {
+  heading: "Ce que coûte un don après impôt",
+  intro: (year) => `Une estimation selon les règles pour ${year}, telles que l’administration fiscale les présente sur ses propres pages.`,
+  gift: "Votre don",
+  incomeOptional: "facultatif",
+  incomeNeeded: "Indiquez votre revenu pour voir l’estimation pour ce type de don.",
+  result: (gift, cost, relief) => `Un don de ${gift} vous coûte environ ${cost}, après ${relief} de réduction d’impôt.`,
+  noRelief: (gift) => `Un don de ${gift} n’ouvre ici droit à aucun avantage fiscal : il vous coûte donc ${gift}.`,
+  same: (gift) => `Un don de ${gift} vous coûte ${gift}.`,
+  toCharity: (amount) => `L’organisation reçoit environ ${amount}.`,
+  flag: (f, money) =>
+    f.kind === "cap"
+      ? `Seuls ${money(f.at ?? 0)} sont retenus cette année : le plafond.`
+      : f.kind === "floor"
+        ? `Les premiers ${money(f.at ?? 0)} de vos dons de l’année n’ouvrent droit à rien.`
+        : f.kind === "minimum"
+          ? `Les dons de moins de ${money(f.at ?? 0)} n’ouvrent droit à rien.`
+          : "Sans votre revenu, le plafond n’est pas pris en compte.",
+  more: "La règle, ses limites et ses sources",
+  rule: "La règle",
+  limits: "Limites et conditions",
+  assumptions: "Ce que suppose cette estimation",
+  sources: "Sources",
+  checked: (date) => `Vérifié par rapport à ces pages le ${date}. Les règles fiscales changent et votre situation peut être différente : ceci n’est pas un conseil fiscal.`,
+  estimate: "Estimation",
+};
+
+export const WORDS = { en: EN, de: DE, nl: NL, fr: FR } as const;
 export type CalcLang = keyof typeof WORDS;
 
 const parse = (t: string): number | undefined => {
@@ -67,8 +148,12 @@ const parse = (t: string): number | undefined => {
 export default function TaxCalculator({ country, lang = "en", checkedText }: { country: string; lang?: CalcLang; checkedText: string }) {
   const rule = taxRule(country) as TaxRule | undefined;
   const w = WORDS[lang];
+  // The rule's own words in this language, where it has them; English otherwise.
+  const rw = lang === "en" ? undefined : rule?.words?.[lang];
+  const label = (id: string, en: string) => rw?.choices?.[id] ?? en;
   const id = useId();
-  const locale = lang === "en" ? "en-GB" : lang;
+  // In English, the country's own English locale, so a dollar reads "$500" where it is the local currency.
+  const locale = lang === "en" ? ({ US: "en-US", CA: "en-CA", NZ: "en-NZ", IE: "en-IE" } as Record<string, string>)[country] ?? "en-GB" : lang;
   const money = useMemo(() => {
     if (!rule) return (x: number) => String(x);
     const f = new Intl.NumberFormat(locale, { style: "currency", currency: rule.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -99,7 +184,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
   return (
     <section className="tax-calc" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{w.heading}</h2>
-      <p className="tax-intro small">{w.intro(rule.taxYear)}</p>
+      <p className="tax-intro small">{w.intro(rw?.taxYear ?? rule.taxYear)}</p>
       <div className="tax-fields">
         <label className="tax-field">
           <span>{w.gift}</span>
@@ -116,7 +201,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
         </label>
         {rule.options && (
           <label className="tax-field">
-            <span>{rule.options.label}</span>
+            <span>{rw?.optionsLabel ?? rule.options.label}</span>
             <select
               value={option}
               onChange={(e) => {
@@ -126,7 +211,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
             >
               {rule.options.choices.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.label}
+                  {label(c.id, c.label)}
                 </option>
               ))}
             </select>
@@ -134,7 +219,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
         )}
         {rule.rate?.kind === "choice" && (
           <label className="tax-field">
-            <span>{rule.rate.label}</span>
+            <span>{rw?.rateLabel ?? rule.rate.label}</span>
             <select
               value={rateId}
               onChange={(e) => {
@@ -144,7 +229,7 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
             >
               {rule.rate.choices.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.label}
+                  {label(c.id, c.label)}
                 </option>
               ))}
             </select>
@@ -152,14 +237,14 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
         )}
         {rule.rate?.kind === "free" && (
           <label className="tax-field tax-narrow">
-            <span>{rule.rate.label}</span>
+            <span>{rw?.rateLabel ?? rule.rate.label}</span>
             <input inputMode="decimal" autoComplete="off" value={rateText} onChange={(e) => setRateText(e.target.value)} />
           </label>
         )}
         {rule.income && (
           <label className="tax-field">
             <span>
-              {rule.income.label}
+              {rw?.incomeLabel ?? rule.income.label}
               {!rule.income.required && <span className="tax-opt"> ({w.incomeOptional})</span>}
             </span>
             <input inputMode="decimal" autoComplete="off" value={incomeText} onChange={(e) => setIncomeText(e.target.value)} />
@@ -185,16 +270,16 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
       <details className="tax-more">
         <summary>{w.more}</summary>
         <h3>{w.rule}</h3>
-        <p>{rule.rule}</p>
+        <p>{rw?.rule ?? rule.rule}</p>
         <h3>{w.limits}</h3>
         <ul>
-          {rule.limits.map((t) => (
+          {(rw?.limits ?? rule.limits).map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
         <h3>{w.assumptions}</h3>
         <ul>
-          {rule.assumptions.map((t) => (
+          {(rw?.assumptions ?? rule.assumptions).map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
