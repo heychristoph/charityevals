@@ -155,8 +155,13 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
   const locale = lang === "en" ? ({ US: "en-US", CA: "en-CA", NZ: "en-NZ", IE: "en-IE" } as Record<string, string>)[country] ?? "en-GB" : lang;
   const money = useMemo(() => {
     if (!rule) return (x: number) => String(x);
-    const f = new Intl.NumberFormat(locale, { style: "currency", currency: rule.currency, maximumFractionDigits: 2, minimumFractionDigits: 0 });
-    return (x: number) => f.format(Math.round(x * 100) / 100);
+    // Whole amounts without decimals; any other with both cent digits (€3,685.40, not €3,685.4).
+    const whole = new Intl.NumberFormat(locale, { style: "currency", currency: rule.currency, maximumFractionDigits: 0 });
+    const cents = new Intl.NumberFormat(locale, { style: "currency", currency: rule.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (x: number) => {
+      const v = Math.round(x * 100) / 100;
+      return Number.isInteger(v) ? whole.format(v) : cents.format(v);
+    };
   }, [rule, locale]);
 
   const [amountText, setAmountText] = useState(String(rule?.start ?? 100));
