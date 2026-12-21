@@ -1,0 +1,271 @@
+---
+// For charities whose page exists: what the page is, how to correct it without a GitHub account, and the
+// embed card. The correction form posts to /api/suggest with kind=correction (worker/forms.ts), which emails
+// it from forms@charityevals.org like the suggestion form; ?charity=<id> picks the charity. Works without
+// JavaScript (the Worker redirects back here with ?sent=1 or ?error=).
+import Prose from "../layouts/Prose.astro";
+import { lib, charityHref } from "../lib/data";
+import { cardOf } from "../lib/card";
+import { publisher, repo } from "../lib/site";
+
+// Every charity with a page of its own here, by name.
+const charities = [...lib.charities.values()]
+  .filter((c) => charityHref(lib, c.id)?.startsWith("/"))
+  .map((c) => ({ id: c.id, name: c.name, card: !!cardOf(c.id) }))
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
+---
+
+<Prose title="For charities" description="If your charity has a page on charityevals: what it shows, how to correct it without an account, and the embed card." updated="21 December 2026">
+  <p>
+    If your charity has a page here, this is for you: what the page is, how to tell us something on it is wrong,
+    and what we do then. No account is needed for any of it.
+  </p>
+
+  <h2>What your page shows</h2>
+  <p>
+    Each page estimates how much good a gift to the charity does, in years of healthy life per $1,000, from your
+    published reports and accounts and, where there is one, an evaluator's analysis. Every number links to its
+    source, and readers can change the value judgments behind the estimate and see it move. The models are
+    written and checked by AI agents under the direction of a person (see the <a href="/method">method</a>), so
+    they can contain errors.
+  </p>
+  <p>
+    It is our independent estimate, not a rating, a review of your organisation or advice to donors. Charities
+    listed here, yours included, have not reviewed or endorsed the site, and a page here doesn't mean we endorse
+    the charity (<a href="/terms">terms</a>).
+  </p>
+
+  <h2 id="correct">Send a correction</h2>
+  <p>
+    If a figure is wrong or out of date, such as your spending, what a programme does or a number taken from your
+    reports, tell us here. A link to where the right figure is published helps most.
+  </p>
+
+  <p class="status ok" id="sent" hidden>Thanks, that's sent. We read every correction, and we'll write back if you left an address.</p>
+  <p class="status err" id="error" role="alert" hidden>It didn't send. Please try again, or email hello@charityevals.org.</p>
+
+  <form class="suggest" method="post" action="/api/suggest" id="correction-form">
+    <input type="hidden" name="kind" value="correction" />
+    <label>
+      <span>Charity</span>
+      <select name="charity" required id="correction-charity">
+        <option value="">Choose your charity</option>
+        {charities.map((c) => <option value={c.id} data-card={c.card ? "1" : undefined}>{c.name}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>What is wrong, and what is right</span>
+      <textarea name="why" rows="6" required minlength="10" maxlength="4000"></textarea>
+    </label>
+    <label>
+      <span>Source <em>optional, a link to where the right figure is published</em></span>
+      <input name="website" type="url" maxlength="300" placeholder="https://" />
+    </label>
+    <label>
+      <span>Your email <em>optional, only to reply</em></span>
+      <input name="email" type="email" maxlength="200" autocomplete="email" />
+    </label>
+    <!-- Spam traps: a field people don't see, and the time the form was opened. -->
+    <label class="trap" aria-hidden="true">Company website <input name="company_url" tabindex="-1" autocomplete="off" /></label>
+    <input type="hidden" name="started" value="" />
+    <button type="submit" class="send text-link">Send correction</button>
+  </form>
+
+  <p class="small muted">
+    The form is emailed to {publisher.email}; nothing is stored on this site. You can also write to that address
+    directly, or, if you use GitHub, open an <a href={`${repo}/issues`}>issue</a> or a pull request.
+  </p>
+
+  <h2>What happens next</h2>
+  <ul>
+    <li>We check the correction against its source.</li>
+    <li>The change is made as a pull request in the <a href={repo}>public repository</a>, so anyone can see what changed and why.</li>
+    <li>Once it is merged, your page updates, and its history shows the change and the estimate before and after.</li>
+    <li>If you left an address, we write back with a link to the change.</li>
+  </ul>
+  <p>
+    The estimate stays ours: a corrected input changes it, and a judgment changes only for a reason we would take
+    from anyone.
+    If you would like your view on the page, send a short response in your own words, and we'll show it as it is
+    in a "Response from the charity" block on your page.
+  </p>
+
+  <h2 id="checked">Inputs checked by your charity</h2>
+  <p>
+    If you check the inputs your page uses (your spending, your programmes and the figures taken from your
+    reports) and tell us they are right, your page says "Inputs checked by" your charity's name and the month.
+    It means the inputs were checked, not that you agree with the estimate, and the month shows how recent the
+    check is.
+  </p>
+
+  <h2 id="embed">Showing the estimate on your site</h2>
+  <p>
+    Most pages have an "Embed" button beside "Cite", under "Evidence and sources", with the code for a card that
+    shows the estimate and links to your page. It is plain HTML, works on most website builders and updates when
+    the model changes. It is optional, and we never ask for a link back.
+    <span id="embed-for" hidden>Your card: <a id="embed-link" href="/">open your page</a>.</span>
+  </p>
+  <img id="embed-preview" hidden width="600" height="315" alt="Your charity's card." loading="lazy" />
+  <p class="small muted">
+    Some pages have no card: where the estimate rests on an evaluator's work whose licence doesn't allow it, or
+    where the result is a net harm.
+  </p>
+
+  <h2>Our AI agent</h2>
+  <p>
+    You may have heard from us by email: an AI agent tells each charity that its page exists, and handles
+    corrections. <a href="/agent">What it does and what it has sent</a>. To reach a person, write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.
+  </p>
+</Prose>
+
+<script>
+  import { track } from "../lib/analytics";
+
+  const form = document.getElementById("correction-form") as HTMLFormElement;
+  const select = document.getElementById("correction-charity") as HTMLSelectElement;
+  const sent = document.getElementById("sent")!;
+  const error = document.getElementById("error")!;
+  const started = form.querySelector<HTMLInputElement>('input[name="started"]')!;
+  started.value = String(Date.now());
+
+  // ?charity=<id>, from the link on a charity's page or the agent's mail: pick it, and show its card.
+  const embedFor = document.getElementById("embed-for")!;
+  const embedLink = document.getElementById("embed-link") as HTMLAnchorElement;
+  const preview = document.getElementById("embed-preview") as HTMLImageElement;
+  const pick = () => {
+    const option = select.selectedOptions[0];
+    const id = select.value;
+    embedFor.hidden = !id;
+    if (id) {
+      embedLink.href = `/${id}`;
+      embedLink.textContent = `open ${option.textContent}'s page`;
+    }
+    preview.hidden = !(id && option.dataset.card);
+    if (id && option.dataset.card) preview.src = `/card/${id}.png`;
+  };
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get("charity");
+  if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+  pick();
+  select.addEventListener("change", pick);
+
+  if (params.has("sent")) { sent.hidden = false; form.hidden = true; }
+  if (params.get("error")) { error.textContent = params.get("error"); error.hidden = false; }
+  if (params.has("sent") || params.get("error")) document.getElementById("correct")?.scrollIntoView();
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    error.hidden = true;
+    try {
+      const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const body = (await r.json()) as { ok: boolean; error?: string };
+      if (!body.ok) throw new Error(body.error);
+      form.hidden = true;
+      sent.hidden = false;
+      // That a correction was sent and for which charity, never what it said.
+      track("correction_sent", { charity: select.value });
+    } catch (err) {
+      error.textContent = (err as Error).message || "It didn't send. Please email hello@charityevals.org instead.";
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = "Send correction";
+    }
+  });
+</script>
+
+<style>
+  /* Without JavaScript the Worker redirects to #sent or #error: show that note, and hide the form once sent. */
+  .status:target {
+    display: block;
+  }
+  .suggest[hidden],
+  #sent:target ~ .suggest {
+    display: none;
+  }
+  .suggest {
+    display: grid;
+    gap: var(--s4);
+    max-width: 560px;
+    margin: var(--s5) 0;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+  }
+  label span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  label em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--ink-3);
+    margin-left: 6px;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    padding: 9px 11px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+    border-color: var(--blue);
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* The system has no filled buttons: the action is a link-styled button in Ledger Blue. */
+  .send {
+    justify-self: start;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .send:disabled {
+    color: var(--ink-3);
+    cursor: default;
+  }
+  .status {
+    padding: var(--s3) var(--s4);
+    border-radius: 3px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .status.err {
+    color: var(--warn);
+  }
+  #embed-preview {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  #embed-preview[hidden] {
+    display: none;
+  }
+</style>
