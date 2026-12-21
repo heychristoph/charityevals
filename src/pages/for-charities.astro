@@ -42,7 +42,7 @@ const charities = [...lib.charities.values()]
   </p>
 
   <p class="status ok" id="sent" hidden>Thanks, that's sent. We read every correction, and we'll write back if you left an address.</p>
-  <p class="status err" id="error" role="alert" hidden></p>
+  <p class="status err" id="error" role="alert" hidden>It didn't send. Please try again, or email hello@charityevals.org.</p>
 
   <form class="suggest" method="post" action="/api/suggest" id="correction-form">
     <input type="hidden" name="kind" value="correction" />
@@ -177,6 +177,14 @@ const charities = [...lib.charities.values()]
 </script>
 
 <style>
+  /* Without JavaScript the Worker redirects to #sent or #error: show that note, and hide the form once sent. */
+  .status:target {
+    display: block;
+  }
+  .suggest[hidden],
+  #sent:target ~ .suggest {
+    display: none;
+  }
   .suggest {
     display: grid;
     gap: var(--s4);
