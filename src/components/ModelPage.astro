@@ -111,6 +111,11 @@ const caveats = ranked?.programs.some((p) => p.result.model.id === model.id) ? r
 // When this page's model, write-up or charity last changed (the sitemap and JSON-LD give the same date).
 const updated = updatedOn(modelUrl(lib, model));
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
+// "2027-01" as "January 2027", whatever the build machine's time zone.
+const fmtMonth = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString("en-GB", { year: "numeric", month: "long", timeZone: "UTC" });
+// What the charity told us, on its own page only (/for-charities): that it checked the inputs, and its response.
+const checked = main ? charity.checked_by_charity : undefined;
+const response = main ? charity.charity_response : undefined;
 ---
 
 <Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active={model.theoretical ? "ideas" : "rankings"} image={image}>
@@ -151,6 +156,11 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
           ? fetched ? <Gift client:model={fetched} id={model.id} whole /> : <Gift client:results id={model.id} whole />
           : summarised(model) ? <Gift client:model={model.id} id={model.id} bulk /> : <Gift client:results id={model.id} />)}
       </header>
+      {checked && (
+        <p class="checked-by small muted">
+          Inputs checked by {charity.name}, {fmtMonth(checked.month)}.{checked.note && <> {checked.note}</>} <a href="/for-charities#checked">What this means</a>
+        </p>
+      )}
       {model.theoretical && (
         <aside class="theory-note" role="note" aria-label="Purely theoretical estimate">
           {model.theoretical.runs ? (
@@ -194,6 +204,13 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               {/* From the evaluator's figure to the one shown: filled by the model's island (Waterfall). */}
               <div class="wf-slot" data-waterfall={model.id}><div class="wf-skeleton" aria-hidden="true"><span class="sk-title"></span><span></span><span></span><span></span><span></span></div></div>
             </section></ModelView>
+      )}
+      {response && (
+        <aside class="charity-response" aria-labelledby="response-title">
+          <h2 id="response-title">Response from the charity</h2>
+          <blockquote><p>{response.text}</p></blockquote>
+          <p class="small muted">{charity.name}, {fmtMonth(response.month)}{response.url && <>. <a href={response.url} rel="noopener" data-track-kind="charity">Also on its site</a></>}. Its words, shown as it asked; the estimate above is ours (<a href="/for-charities">for charities</a>).</p>
+        </aside>
       )}
       {/* Where the money goes, from the charity's Form 990: on its own page only (one URL per charity). */}
       {main && !model.theoretical && charity.form_990 && <MoneyGoes name={charity.name} form={charity.form_990} />}
@@ -249,6 +266,7 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               <a href={`${repo}/blob/main/${file}`} data-track-kind="model-file">Model file</a> · <a href={historyUrl(model)} data-track-kind="history">History</a>
               {audit && <> · <a href={`${repo}/blob/main/${audit.path}`} data-track-kind="audit">Audit</a>{audit.rules && <>, <a href="/changelog">rules {audit.rules}</a>{audit.behind && <span class="muted"> (latest {latestRules})</span>}</>}</>}
               <ModelReuse model={model} embed={!!card}>{owner.permission && <span class="muted"> · {owner.permission}</span>}</ModelReuse>
+              {main && !model.theoretical && <>{" · "}<a href={`/for-charities?charity=${charity.id}`}>For charities</a></>}
             </p>
             {card && <EmbedCard id={charity.id} />}
             {elsewhere.length > 0 && (
@@ -306,6 +324,27 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
     background: color-mix(in srgb, var(--cause) 7%, transparent);
   }
   .theory-note p {
+    margin: 0;
+  }
+  .checked-by {
+    margin: 0 0 1rem;
+  }
+  .charity-response {
+    margin: var(--s5) 0;
+    padding: var(--s3) var(--s4);
+    border-left: 3px solid var(--rule-strong);
+    background: var(--paper-2);
+  }
+  .charity-response h2 {
+    font-size: 19px;
+    margin: 0 0 var(--s2);
+  }
+  .charity-response blockquote {
+    margin: 0 0 var(--s2);
+    white-space: pre-line;
+  }
+  .charity-response blockquote p,
+  .charity-response > p {
     margin: 0;
   }
   .resources summary {

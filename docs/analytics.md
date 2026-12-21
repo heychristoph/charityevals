@@ -69,6 +69,7 @@ fields at the end, never reorder.
 | `tree_open` | | `lever` or `spread` when following the biggest lever or uncertainty | depth opened (1 = the bottom line) |
 | `tree_metric` | `spread` or `lever`: what the tree's bars show | | |
 | `suggestion_sent` | | | |
+| `correction_sent` | | | (the correction form on `/for-charities` sent; `blob3` is the charity it is about. Never what it said) |
 | `metric` | measure picked: `daly`, `dollars`, `wellby` | | |
 | `preset` | value set picked | | |
 | `values_jump` | | | how many values were changed (the phone's "Your values" button) |

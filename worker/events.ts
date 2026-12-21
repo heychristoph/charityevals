@@ -20,6 +20,7 @@ export const EVENTS = [
   "tree_open",
   "tree_metric",
   "suggestion_sent",
+  "correction_sent",
   "outbound_click",
   "metric",
   "preset",
