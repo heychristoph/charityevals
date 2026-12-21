@@ -1,0 +1,154 @@
+---
+// One panel of /data/pay-and-overhead's chart: a share from the Form 990 across, the charity's estimate up
+// (log scale, which the estimates need: they span several orders of magnitude). Static SVG made at build
+// time; each point links to the charity's page, its name and figures in the link's label and tooltip.
+// Colour is the site's cause ink, and each cause has its own shape too, so colour never carries it alone.
+import type { PayRow } from "../lib/pay-and-results";
+import { formatYears } from "../lib/format";
+import { CAUSE_LABEL } from "./Rankings.tsx";
+
+interface Props {
+  rows: PayRow[];
+  /** The share across: CEO pay or programmes, of total spending. */
+  x: "payShare" | "programmeShare";
+  label: string;
+  /** The estimate axis's ends, shared by both panels (powers of ten). */
+  yMin: number;
+  yMax: number;
+  /** The second panel repeats the first's charities: hidden from screen readers and the tab order. */
+  repeat?: boolean;
+}
+const { rows, x, label, yMin, yMax, repeat = false } = Astro.props;
+
+const W = 460, H = 360;
+const M = { top: 34, right: 14, bottom: 46, left: 62 };
+const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+
+const pts = rows.filter((r) => r[x] !== undefined && r.central > 0);
+const xs = pts.map((r) => r[x]!);
+// Pay: from zero to the next 5%; programmes: from the tenth below the lowest share to 100%.
+const [x0, x1, step] = x === "payShare"
+  ? [0, Math.max(0.05, Math.ceil(Math.max(...xs) * 20 - 1e-9) / 20), 0.05]
+  : [Math.min(0.9, Math.floor(Math.min(...xs) * 10 + 1e-9) / 10), 1, 0.1];
+const xTicks: number[] = [];
+for (let t = x0; t <= x1 + 1e-9; t += step) xTicks.push(Math.round(t * 100) / 100);
+const sx = (v: number) => M.left + ((v - x0) / (x1 - x0)) * iw;
+const ly0 = Math.log10(yMin), ly1 = Math.log10(yMax);
+const sy = (v: number) => M.top + (1 - (Math.log10(v) - ly0) / (ly1 - ly0)) * ih;
+const yTicks: number[] = [];
+for (let e = Math.round(ly0); e <= Math.round(ly1); e++) yTicks.push(10 ** e);
+const yText = (v: number) => (v >= 1 ? v.toLocaleString("en-US") : v.toFixed(Math.round(-Math.log10(v))));
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+const exactPct = (v: number) => (v > 0 && v < 0.01 ? `${Number((v * 100).toPrecision(2))}%` : pct(v));
+
+/** A cause's mark around (cx, cy): circle, square, triangle, diamond, then a downward triangle. */
+const shape = (cause: string, cx: number, cy: number) => {
+  switch (cause) {
+    case "catastrophic-risk": return `M${cx - 4.2},${cy - 4.2}h8.4v8.4h-8.4z`;
+    case "climate": return `M${cx},${cy - 5.6}L${cx + 5.2},${cy + 3.6}L${cx - 5.2},${cy + 3.6}z`;
+    case "animal-welfare": return `M${cx},${cy - 5.6}L${cx + 5.6},${cy}L${cx},${cy + 5.6}L${cx - 5.6},${cy}z`;
+    case "meta": return `M${cx - 5.2},${cy - 3.6}L${cx + 5.2},${cy - 3.6}L${cx},${cy + 5.6}z`;
+    default: return undefined;
+  }
+};
+const what = x === "payShare" ? "CEO pay share" : "programme share";
+---
+
+<figure class="pay-panel">
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role={repeat ? undefined : "group"}
+    aria-hidden={repeat ? "true" : undefined}
+    aria-label={repeat ? undefined : `${label} against estimated years of healthy life per $1,000, one point per charity`}
+  >
+    <g class="grid" aria-hidden="true">
+      {yTicks.map((t) => (
+        <g>
+          <line x1={M.left} x2={W - M.right} y1={sy(t)} y2={sy(t)} />
+          <text x={M.left - 8} y={sy(t)} dy="0.32em" text-anchor="end">{yText(t)}</text>
+        </g>
+      ))}
+      {xTicks.map((t) => (
+        <g>
+          <line class="tick" x1={sx(t)} x2={sx(t)} y1={H - M.bottom} y2={H - M.bottom + 5} />
+          <text x={sx(t)} y={H - M.bottom + 18} text-anchor="middle">{pct(t)}</text>
+        </g>
+      ))}
+      <line class="axis" x1={M.left} x2={W - M.right} y1={H - M.bottom} y2={H - M.bottom} />
+      <text class="axis-label" x={M.left + iw / 2} y={H - 6} text-anchor="middle">{label}</text>
+      <text class="axis-label" x="0" y="14">Healthy years per $1,000 (log scale)</text>
+    </g>
+    <g class="points">
+      {pts.map((r) => {
+        const cx = sx(r[x]!), cy = sy(r.central);
+        const d = shape(r.cause, cx, cy);
+        const text = `${r.name} (${CAUSE_LABEL[r.cause] ?? r.cause}): ${what} ${exactPct(r[x]!)}, ${formatYears(r.central)} healthy years per $1,000`;
+        return (
+          <a href={r.href} aria-label={repeat ? undefined : text} tabindex={repeat ? -1 : undefined} style={`--c: var(--cause-${r.cause})`}>
+            <title>{text}</title>
+            <circle class="hit" cx={cx} cy={cy} r="9" />
+            {d ? <path class="mark" d={d} /> : <circle class="mark" cx={cx} cy={cy} r="4.8" />}
+          </a>
+        );
+      })}
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .pay-panel {
+    margin: 0;
+    min-width: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .grid line {
+    stroke: var(--rule);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+  .grid .axis,
+  .grid .tick {
+    stroke: var(--rule-strong);
+  }
+  .grid text {
+    font: 12px var(--sans);
+    fill: var(--ink-3);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .grid .axis-label {
+    font-size: 13px;
+    fill: var(--ink-2);
+  }
+  /* On a phone the panel is drawn at about three quarters of its size: larger type keeps it readable. */
+  @media (max-width: 520px) {
+    .grid text {
+      font-size: 15px;
+    }
+    .grid .axis-label {
+      font-size: 16px;
+    }
+  }
+  .hit {
+    fill: transparent;
+  }
+  .mark {
+    fill: var(--c);
+    fill-opacity: 0.85;
+    stroke: var(--paper);
+    stroke-width: 1.5;
+  }
+  a:hover .mark,
+  a:focus-visible .mark {
+    fill-opacity: 1;
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+</style>

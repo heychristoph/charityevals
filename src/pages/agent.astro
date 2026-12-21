@@ -1,0 +1,81 @@
+---
+// The charity desk agent: what it is, who answers for it, what it does and never does, and every message it
+// has sent (agent/sent.json, src/lib/agent-log.ts). Its mail links here from its footer.
+import Prose from "../layouts/Prose.astro";
+import { lib } from "../lib/data";
+import { sentLog, SENT_KINDS } from "../lib/agent-log";
+import { publisher } from "../lib/site";
+
+const log = sentLog().map((e) => ({ ...e, name: lib.charities.get(e.charity)?.name ?? e.charity, path: new URL(e.url).pathname }));
+const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Prose title="Our AI agent" description="The AI agent that writes to charities about their pages on charityevals: what it does, what it never does, and everything it has sent." updated="21 December 2026">
+  <p>
+    Mail from "charityevals (AI agent)" is written by an AI system, not a person. It is run by charityevals, and {publisher.name},
+    who runs the site, is responsible for everything it sends. This page says what it does, what
+    it never does, and lists every message it has sent.
+  </p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Tells each charity that has a page here that the page exists: one message, to a general address (such as info@ or press@) copied from the charity's own website, with a link to the page and to <a href="/for-charities">how to correct it</a>.</li>
+    <li>Takes corrections, by reply or through the <a href="/for-charities#correct">correction form</a>: it checks them against their source, prepares the change for a person to review, and writes back when the page is updated.</li>
+    <li>Answers replies to its own messages.</li>
+    <li>Looks for web pages that mention charityevals without linking to it.</li>
+  </ul>
+
+  <h2>What it never does</h2>
+  <ul>
+    <li>No bulk mail or newsletters: each message goes to one charity, about that charity's page.</li>
+    <li>No hidden recipients (BCC), and no personal addresses: only the general addresses a charity publishes.</li>
+    <li>At most one reminder, and none after a charity replies or asks it to stop.</li>
+    <li>No posts on social media or forums.</li>
+    <li>Its notices carry links, not figures: they don't quote an estimate, they link to the page that shows it with its sources.</li>
+    <li>For now, a person reads and sends the first message of every new conversation. We'll say here when that changes.</li>
+  </ul>
+
+  <h2>Stopping it, or reaching a person</h2>
+  <p>
+    Reply to any of its messages to say you'd rather not hear from it, and it won't write to your charity again.
+    To reach a person, write to <a href={`mailto:${publisher.email}`}>{publisher.email}</a>; {publisher.name} reads it.
+    What we do with the addresses and messages it handles is on the <a href="/privacy#email">privacy page</a>.
+  </p>
+
+  <h2 id="sent">What it has sent</h2>
+  <p>
+    One line per message: the day, the charity, the kind of message and the page it linked to. Not the text, and
+    not who it went to.
+  </p>
+  {log.length === 0 ? (
+    <p class="muted">Nothing sent yet.</p>
+  ) : (
+    <table class="sent">
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Charity</th><th scope="col">Kind</th></tr>
+      </thead>
+      <tbody>
+        {log.map((e) => (
+          <tr><td class="num"><time datetime={e.date}>{day(e.date)}</time></td><td><a href={e.path}>{e.name}</a></td><td>{SENT_KINDS[e.kind]}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Prose>
+
+<style>
+  .sent {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+  }
+  .sent th,
+  .sent td {
+    text-align: left;
+    padding: 6px 12px 6px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sent td.num {
+    white-space: nowrap;
+  }
+</style>
