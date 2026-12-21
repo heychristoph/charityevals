@@ -60,7 +60,7 @@ describe("tax relief rules", () => {
     expect(r.counted).toBe(150);
     expect(r.relief).toBe(53.63);
     // The cap: 10% of €35,000.
-    expect(nl.compute({ amount: 5000, income: 35_000, rate: 0.3575 }).counted).toBe(3150);
+    expect(nl.compute({ amount: 5000, income: 35_000, rate: 0.3575 })).toMatchObject({ counted: 3500, relief: 1251.25 });
     // The minimum threshold is €60.
     expect(nl.compute({ amount: 100, income: 1000, rate: 0.3575 }).counted).toBe(40);
     // A periodic gift counts in full; an ordinary one needs the income.
