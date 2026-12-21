@@ -282,3 +282,36 @@ export function siteSchema() {
 export function jsonLd(nodes: object[]): string {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
 }
+
+/** JSON-LD for /data/pay-and-overhead: the page and its table as a dataset (Form 990 figures and the
+ * rankings' estimates), with the CSV as its download. */
+export function payDatasetSchema(path: string, name: string, description: string, csv: string) {
+  const url = abs(path);
+  return [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": `${url}#dataset` },
+    },
+    {
+      "@type": "Dataset",
+      "@id": `${url}#dataset`,
+      name,
+      description: clip(description, 5000),
+      url,
+      creator: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      isAccessibleForFree: true,
+      keywords: ["Form 990", "CEO pay", "overhead", "programme expense ratio", "charity cost-effectiveness"],
+      spatialCoverage: "United States",
+      isBasedOn: [
+        { "@type": "CreativeWork", name: "IRS Form 990 e-file data", url: "https://www.irs.gov/charities-non-profits/form-990-series-downloads" },
+        { "@type": "CreativeWork", name: "charityevals rankings", url: abs("/") },
+      ],
+      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: abs(csv) }],
+    },
+  ];
+}

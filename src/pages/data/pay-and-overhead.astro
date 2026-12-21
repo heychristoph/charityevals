@@ -1,0 +1,319 @@
+---
+// CEO pay and overhead against cost-effectiveness: every US charity on the rankings with a Form 990, how its
+// top executive's pay and programme share relate to its estimate (rank correlations with bootstrap
+// intervals, src/lib/pay-and-results.ts), worked out at build time so the page follows the data. One page
+// for every charity: each charity's own figures are on its page's "Where the money goes".
+import Base from "../../layouts/Base.astro";
+import PayScatter from "../../components/PayScatter.astro";
+import { CAUSE_LABEL } from "../../components/Rankings.tsx";
+import { PAY_PAGE, payData } from "../../lib/pay-data";
+import { MEASURES, counted, direction, headlineOf, rhoText, strength, type Correlation } from "../../lib/pay-and-results";
+import { dollars, filingYear, share } from "../../lib/form-990";
+import { formatYears } from "../../lib/format";
+import { clip, payDatasetSchema } from "../../lib/seo";
+
+const { rows, unranked, all, byCause, payVsSize } = payData();
+const shown = counted(rows);
+const n = shown.length;
+const headline = headlineOf(rows, all);
+const left = rows.length - n;
+const noPay = shown.filter((r) => r.pay === undefined).length;
+const zeroPay = shown.filter((r) => r.pay === 0).length;
+
+// The log scale's ends: the powers of ten around every estimate shown.
+const yMin = 10 ** Math.floor(Math.log10(Math.min(...shown.map((r) => r.central))));
+const yMax = 10 ** Math.ceil(Math.log10(Math.max(...shown.map((r) => r.central))));
+const causes = [...new Set(shown.map((r) => r.cause))].sort((a, b) => Object.keys(CAUSE_LABEL).indexOf(a) - Object.keys(CAUSE_LABEL).indexOf(b));
+
+const corr = (c: Correlation | undefined) => (c ? `${rhoText(c.rho)} (${rhoText(c.low)} to ${rhoText(c.high)})` : "—");
+const said = (c: Correlation | undefined) => (c ? `ρ ${rhoText(c.rho)} (${strength(c.rho)}), 95% interval ${rhoText(c.low)} to ${rhoText(c.high)}, ${c.n} charities` : "too few charities");
+// Where the whole set shows a link, whether each cause's own interval does too.
+const within = MEASURES.filter((m) => m.id === "payShare" || m.id === "programmeShare").flatMap((m) => {
+  const d = direction(all[m.id]);
+  if (d === "none" || !byCause.length) return [];
+  const holds = byCause.filter((b) => direction(b.s[m.id]) === d).map((b) => `${(CAUSE_LABEL[b.cause] ?? b.cause).toLowerCase()} (${rhoText(b.s[m.id]!.rho)})`);
+  const name = (b: (typeof byCause)[number]) => (CAUSE_LABEL[b.cause] ?? b.cause).toLowerCase();
+  const zero = byCause.filter((b) => direction(b.s[m.id]) === "none").map(name);
+  const other = byCause.filter((b) => ![d, "none"].includes(direction(b.s[m.id]))).map(name);
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+  return [
+    `The link with ${m.short} ${holds.length ? `holds within ${list(holds)}` : "holds within no single cause"}` +
+      (zero.length ? `; within ${list(zero)} the interval includes zero` : "") +
+      (other.length ? `; within ${list(other)} it runs the other way` : "") + ".",
+  ];
+});
+const pctOf = (v: number | undefined, r: { total: number }) => (v === undefined ? "—" : share(v, r.total));
+
+const title = "CEO pay and overhead vs cost-effectiveness";
+const docTitle = `CEO pay and overhead vs cost-effectiveness: ${n} charities' Form 990s`;
+const description = clip(
+  `Does a charity's CEO pay or overhead predict what a donation achieves? ${n} US charities' Form 990s against their cost-effectiveness estimates: rank correlations, a chart and the full table.`,
+);
+const schema = payDatasetSchema(PAY_PAGE, docTitle, description, `${PAY_PAGE}.csv`);
+const shapes: Record<string, string> = { "global-health": "circle", "catastrophic-risk": "square", climate: "triangle", "animal-welfare": "diamond", meta: "down" };
+---
+
+<Base title={docTitle} description={description} schema={schema}>
+  <article class="page pay">
+    <header class="intro">
+      <p class="kicker small muted">{title}</p>
+      <h1>{headline}</h1>
+      <p class="dek">
+        Rank correlation with each charity's estimate: CEO pay as a share of spending {said(all.payShare)}; programme
+        share of spending {said(all.programmeShare)}. Estimates are years of healthy life per $1,000, at the default
+        values, as the <a href="/">rankings</a> show them.
+      </p>
+    </header>
+
+    <section aria-labelledby="pay-chart">
+      <h2 id="pay-chart">Each charity, by its filing and its estimate</h2>
+      <ul class="legend small" aria-label="Causes">
+        {causes.map((c) => (
+          <li><svg class={`key ${shapes[c] ?? "circle"}`} viewBox="-6 -6 12 12" aria-hidden="true" style={`--c: var(--cause-${c})`}>{shapes[c] === "circle" || !shapes[c] ? <circle r="4.8" /> : shapes[c] === "square" ? <rect x="-4.2" y="-4.2" width="8.4" height="8.4" /> : shapes[c] === "triangle" ? <path d="M0,-5.6L5.2,3.6L-5.2,3.6z" /> : shapes[c] === "diamond" ? <path d="M0,-5.6L5.6,0L0,5.6L-5.6,0z" /> : <path d="M-5.2,-3.6L5.2,-3.6L0,5.6z" />}</svg>{CAUSE_LABEL[c] ?? c}</li>
+        ))}
+      </ul>
+      <div class="panels">
+        <PayScatter rows={shown} x="payShare" label="CEO pay as a share of total spending" yMin={yMin} yMax={yMax} />
+        <PayScatter rows={shown} x="programmeShare" label="Programmes as a share of total spending" yMin={yMin} yMax={yMax} repeat />
+      </div>
+      <p class="small muted">
+        Higher is more healthy life per $1,000; each step up the scale is ten times more. Each point links to the charity's page.
+        {noPay > 0 && <> {noPay} {noPay === 1 ? "charity whose filing names" : "charities whose filings name"} no chief executive {noPay === 1 ? "is" : "are"} only in the right-hand chart.</>}
+      </p>
+    </section>
+
+    <section aria-labelledby="pay-causes">
+      <h2 id="pay-causes">Within each cause</h2>
+      <p>
+        Causes differ in both their estimates and their kind of charity, so the same rank correlations within each cause with
+        at least ten charities. Spearman's ρ runs from −1 to 1; 0 is no relation. In brackets, the 95% bootstrap interval.
+      </p>
+      <div class="scroll">
+        <table class="data">
+          <caption class="visually-hidden">Rank correlation of each measure with the estimate, all charities and by cause</caption>
+          <thead>
+            <tr>
+              <th scope="col">Against the estimate</th>
+              <th scope="col" class="num">All ({n})</th>
+              {byCause.map((b) => <th scope="col" class="num">{CAUSE_LABEL[b.cause] ?? b.cause} ({counted(rows).filter((r) => r.cause === b.cause).length})</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {MEASURES.map((m) => (
+              <tr>
+                <th scope="row">{m.label}</th>
+                <td class="num">{corr(all[m.id])}</td>
+                {byCause.map((b) => <td class="num">{corr(b.s[m.id])}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {within.length > 0 && <p>{within.join(" ")}</p>}
+      {payVsSize && all.total && (
+        <p>
+          CEO pay in dollars mostly follows size: its rank correlation with total spending is {rhoText(payVsSize.rho)} ({strength(payVsSize.rho)}),
+          and total spending against the estimate is {rhoText(all.total.rho)}. Pay as a share of spending divides size out.
+        </p>
+      )}
+    </section>
+
+    <section aria-labelledby="pay-table">
+      <h2 id="pay-table">The charities</h2>
+      <p class="small muted">
+        Best estimate first. Pay is the top executive's, from the latest Form 990; shares are of total spending.{" "}
+        <a href={`${PAY_PAGE}.csv`} download>Download as CSV</a>.
+      </p>
+      <div class="scroll">
+        <table class="data charities">
+          <caption class="visually-hidden">Charities with a Form 990: CEO pay, pay share, programme share, filing and estimate</caption>
+          <thead>
+            <tr>
+              <th scope="col">Charity</th>
+              <th scope="col" class="num">CEO pay</th>
+              <th scope="col" class="num">Pay share</th>
+              <th scope="col" class="num">Programme share</th>
+              <th scope="col">Form 990</th>
+              <th scope="col" class="num">Healthy years per $1,000</th>
+              <th scope="col" class="num">Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row"><a href={r.href}>{r.name}</a><span class="cause small muted">{CAUSE_LABEL[r.cause] ?? r.cause}</span></th>
+                <td class="num">{r.pay === undefined ? "—" : dollars(r.pay)}</td>
+                <td class="num">{pctOf(r.pay, r)}</td>
+                <td class="num">{share(r.form.programme, r.form.total)}</td>
+                <td><a href={r.form.url} rel="noopener">{filingYear(r.form)}</a></td>
+                <td class="num">{formatYears(r.central)}</td>
+                <td class="num">{formatYears(r.low)} to {formatYears(r.high)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="pay-method" class="method">
+      <h2 id="pay-method">How this was made</h2>
+      <p>
+        Every charity on the <a href="/">rankings</a> whose file holds a Form 990: {rows.length} charities.{" "}
+        {left > 0 && <>The {left} whose estimate is zero or below are in the table but not in the chart or the correlations, whose scale has no zero. </>}
+        {unranked > 0 && <>{unranked} more {unranked === 1 ? "has" : "have"} a Form 990 but no figure on the rankings, and {unranked === 1 ? "is" : "are"} left out. </>}
+      </p>
+      <ul>
+        <li>
+          <strong>Pay and spending.</strong> From each charity's latest full Form 990, read from the IRS e-file data: total
+          spending and its programme share are Part IX, line 25; the top executive (the chief executive, else the executive
+          director, else the president) and their pay are Part VII, Section A, columns D to F. The filing linked in each row is
+          the source.{zeroPay > 0 && <> A pay of $0 is as filed ({zeroPay} {zeroPay === 1 ? "charity" : "charities"}): the executive may be unpaid, or paid by a body the form doesn't count.</>}
+        </li>
+        <li>
+          <strong>Estimates.</strong> Each charity's figure and range as the rankings show them at the default values, in years of
+          healthy life per $1,000 (see the <a href="/method">method</a>). Readers who change the values move these figures;
+          this page does not.
+        </li>
+        <li>
+          <strong>Statistics.</strong> Spearman's rank correlation, which uses only the order of the charities and so is not swayed
+          by the estimates' huge spread. Each interval is the 2.5th to 97.5th percentile of 2,000 bootstrap resamples of the
+          charities. Worked out again every time the site is built.
+        </li>
+      </ul>
+      <h3>Caveats</h3>
+      <ul>
+        <li>Form 990 covers US filers only: charities based elsewhere, or whose US arm is not the main body, are missing or partly seen.</li>
+        <li>One year's filing per charity, and filing years differ.</li>
+        <li>Estimates are uncertain ranges, often spanning ten times or more; the correlations use only the best guesses.</li>
+        <li>
+          Correlation is not the point. A link here describes which charities in this set have higher shares and higher
+          estimates; it does not show that paying less, or spending less on overhead, would make a charity achieve more.
+        </li>
+      </ul>
+      <p class="small muted">
+        Sources: IRS Form 990 e-file data (<a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads" rel="noopener">IRS</a>,
+        each filing linked as <a href="https://projects.propublica.org/nonprofits/" rel="noopener">ProPublica's Nonprofit Explorer</a> shows it); the
+        estimates and their sources on each charity's page. Code: <code>src/lib/pay-and-results.ts</code>.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .pay {
+    padding-top: var(--s6);
+    padding-bottom: var(--s7);
+  }
+  .intro {
+    display: grid;
+    gap: var(--s3);
+    margin-bottom: var(--s6);
+    max-width: 80ch;
+  }
+  .kicker {
+    margin: 0;
+    text-transform: none;
+  }
+  h1 {
+    margin: 0;
+  }
+  .dek {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  section {
+    margin-top: var(--s7);
+  }
+  section > p,
+  .method li {
+    max-width: var(--measure);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 var(--s3);
+  }
+  h3 {
+    font-size: 17px;
+    margin: var(--s5) 0 var(--s2);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s3);
+    color: var(--ink-2);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key {
+    width: 12px;
+    height: 12px;
+    fill: var(--c);
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s6);
+    margin-bottom: var(--s3);
+  }
+  @media (max-width: 760px) {
+    .panels {
+      grid-template-columns: 1fr;
+    }
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .scroll + p {
+    margin-top: var(--s4);
+  }
+  .data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .data th,
+  .data td {
+    padding: var(--s2) var(--s3);
+    text-align: left;
+    vertical-align: top;
+  }
+  .data th:first-child {
+    padding-left: 0;
+  }
+  .data tbody th {
+    font-weight: 400;
+  }
+  .data thead th {
+    font: 600 14px/1.3 var(--sans);
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  .data tbody tr + tr > * {
+    border-top: 1px solid var(--rule);
+  }
+  .data .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .charities .cause {
+    display: block;
+  }
+  .method ul {
+    padding-left: 1.2em;
+  }
+  .method li + li {
+    margin-top: var(--s2);
+  }
+</style>
