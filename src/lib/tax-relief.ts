@@ -222,12 +222,14 @@ const CA: TaxRule = {
     "Federal credit only: your province or territory gives a credit of its own on top, not included, so the real cost is lower.",
     "This gift is your only one this year, so it gets the $200 at the lowest rate.",
     "Without your income, the 33% rate is not applied.",
+    "The 75% cap is on net income, which can differ from taxable income, so it is not applied here.",
   ],
-  income: { label: "Your taxable income (for the 33% rate and the 75% cap)" },
+  income: { label: "Your taxable income (for the 33% rate)" },
   start: 500,
   compute({ amount, income }) {
     const flags: Flag[] = [];
-    const counted = capped(amount, 0.75, income, flags);
+    // The 75% cap is on net income, not the taxable income asked for here, so it is left to the limits note.
+    const counted = amount;
     const first = Math.min(counted, 200);
     const rest = counted - first;
     const top = income !== undefined ? Math.min(rest, Math.max(0, income - CA_TOP)) : 0;

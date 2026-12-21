@@ -44,13 +44,14 @@ describe("tax relief rules", () => {
     expect(us.compute({ amount: 10_000, rate: 0.37, option: "itemize" }).relief).toBeCloseTo(3500.2, 1);
   });
 
-  test("Canada: 14% on the first $200, 29% above, 33% from income over $258,482; 75% of net income", () => {
+  test("Canada: 14% on the first $200, 29% above, 33% from income over $258,482", () => {
     const ca = TAX_RULES.CA;
     expect(ca.compute({ amount: 500 })).toMatchObject({ relief: 115, cost: 385 });
     expect(ca.compute({ amount: 150 })).toMatchObject({ relief: 21 });
     // $10,000 of gifts on $263,482 of taxable income: $5,000 of the rest at 33%.
     expect(ca.compute({ amount: 10_000, income: 263_482 }).relief).toBeCloseTo(28 + 4800 * 0.29 + 5000 * 0.33, 2);
-    expect(ca.compute({ amount: 10_000, income: 10_000 })).toMatchObject({ counted: 7500 });
+    // The 75% cap is on net income, which the calculator doesn't ask for: taxable income doesn't cap the gift.
+    expect(ca.compute({ amount: 40_000, income: 40_000 }).counted).toBeUndefined();
   });
 
   test("Netherlands: the Belastingdienst's example, drempelinkomen €35,000 and a €500 gift deducts €150", () => {
