@@ -312,8 +312,11 @@ const NL: TaxRule = {
     if (income === undefined || !(income >= 0)) return { cost: amount, relief: 0, toCharity: amount, flags: [{ kind: "income" }] };
     const floor = Math.max(income * 0.01, 60);
     flags.push({ kind: "floor", at: round2(floor) });
-    const counted = capped(amount, 0.1, income, flags) - floor;
-    return deduction(amount, counted, rate, flags);
+    // The 10% maximum applies to what is left after the threshold (Belastingdienst).
+    const cap = income * 0.1;
+    const over = Math.max(0, amount - floor);
+    if (over > cap) flags.push({ kind: "cap", at: round2(cap) });
+    return deduction(amount, Math.min(over, cap), rate, flags);
   },
 };
 
