@@ -197,6 +197,13 @@ export function trackAmount(value: number) {
   settled(":amount", () => track("amount_change", { value }));
 }
 
+/** The tax calculator on a country's giving hub (src/components/TaxCalculator.tsx) was used: the country,
+ * the choice that shapes the rule (a filing status, a kind of gift, a rate band) and the gift, in that
+ * country's currency, once typing settles (the Worker rounds it to two significant figures). */
+export function trackTaxCalc(country: string, detail: string, value: number) {
+  settled(":tax", () => track("tax_calc", { key: country, detail, value }));
+}
+
 /** Drops changes still waiting out their 1.5 s (the gift box's amount among them): after "Reset", they're
  * values the visitor discarded; after a new analytics choice, they were made under the old one. */
 export function cancelAssumptionEvents() {

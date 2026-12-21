@@ -16,10 +16,26 @@ visitors without JavaScript read; the donate button stays the one the visitor's 
 `/give/<country>` (`src/pages/give/[country].astro`, `src/lib/give-hubs.ts`) lists every charity with a
 checked, tax-deductible way to give from one country, in the order of the rankings at the default values,
 with its estimate and range, the first route there, its fee or cap, a donate link, the source and the date
-checked. Only countries with at least `HUB_MIN` (10) checked charities get a page, so there are no thin
+checked. Only countries with at least `HUB_MIN` (5) checked charities get a page, so there are no thin
 pages for countries with one or two; `/give` lists the hubs and names the other countries with their
-counts. The slug is the country's English name (`united-kingdom`, `hong-kong`). A country passes 10 when
-routes are added and gets its page on the next build. Hubs are in English; there is no tax calculator yet.
+counts. The slug is the country's English name (`united-kingdom`, `hong-kong`). A country passes 5 when
+routes are added and gets its page on the next build. Hubs are in English.
+
+### Tax calculator
+
+A hub whose country has a checked rule in `src/lib/tax-relief.ts` shows a calculator above the table
+(`src/components/TaxCalculator.tsx`): the visitor types a gift and, where the rule needs them, picks a tax
+band, how they file or the kind of gift, and may give an income for a cap or floor; it says what the gift
+costs after tax relief and, where the charity claims a top-up (UK Gift Aid, Ireland's scheme), what the
+charity receives. It is an estimate: the rule's assumptions, limits, the tax year and the tax authority's
+own pages are under it, with the date they were checked.
+
+Each rule is checked against the tax authority's own website (not a charity's or an adviser's summary)
+before it goes in, and `src/lib/tax-relief.test.ts` reproduces the authority's worked examples where it
+gives them. A country whose authority we couldn't read gets no calculator rather than a guess (Australia:
+the ATO's site turns automated requests away; Belgium: SPF Finances asks for a captcha; Switzerland: the
+deduction is cantonal). Re-check every rule when a tax year starts: update `taxYear`, the figures and
+`checked`.
 
 ## Where the country comes from
 

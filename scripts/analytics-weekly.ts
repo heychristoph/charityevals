@@ -35,6 +35,7 @@ export const INTERACTIONS = [
   "quiz_share",
   "amount_change",
   "compare_pick",
+  "tax_calc",
 ];
 
 const list = INTERACTIONS.map((e) => `'${e}'`).join(", ");

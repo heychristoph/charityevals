@@ -84,8 +84,9 @@ fields at the end, never reorder.
 | `embed_engaged` | the other site's host name, from the referrer; empty if the browser sent none | | (a page view that arrived with `?src=embed`, the link on a charity's card; sent besides the `page_view`) |
 | `embed_view` | the other site's host name | `png` or `svg` | (written by the Worker, not the page: a card shown on another site; `blob2` is the card's path, `blob3` its charity) |
 | `amount_change` | | | the amount typed in a charity page's gift box, in dollars (sent 1.5 s after typing stops) |
+| `tax_calc` | country code of the hub (`GB`) | what shapes the rule: the option and the rate band picked, joined by `:` (`itemize:24`, `ordinary:37.56`, `higher`); never the income | the gift typed in a hub's tax calculator, in that country's currency (sent 1.5 s after typing stops, rounded to two significant figures) |
 | `compare_pick` | charity id the visitor picked to compare with | | |
-| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub) or `link` | |
+| `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub), `tax-source` (a tax authority's page under a hub's tax calculator) or `link` | |
 
 ## Charity cards
 
