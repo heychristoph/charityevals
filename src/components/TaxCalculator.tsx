@@ -6,7 +6,7 @@
 import { useId, useMemo, useState } from "react";
 import { taxRule, type Flag, type TaxRule } from "../lib/tax-relief";
 import { trackTaxCalc } from "../lib/analytics";
-import { parseNumber } from "../lib/parse-number";
+import { parseNumber, writesDecimalComma } from "../lib/parse-number";
 import "./tax-calc.css";
 
 /** The calculator's own words. */
@@ -60,11 +60,12 @@ const EN: Words = {
 export const WORDS = { en: EN } as const;
 export type CalcLang = keyof typeof WORDS;
 
-const parse = (t: string) => parseNumber(t);
 
 export default function TaxCalculator({ country, lang = "en", checkedText }: { country: string; lang?: CalcLang; checkedText: string }) {
   const rule = taxRule(country) as TaxRule | undefined;
   const w = WORDS[lang];
+  // "1.000" is a thousand where the language or the country writes a decimal comma.
+  const parse = (t: string) => parseNumber(t, lang !== "en" || writesDecimalComma(country));
   const id = useId();
   const locale = lang === "en" ? "en-GB" : lang;
   const money = useMemo(() => {
