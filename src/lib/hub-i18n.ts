@@ -114,12 +114,12 @@ export type HubWords = {
 };
 
 const EN: HubWords = {
-  title: (p) => `Tax-deductible charities to give to ${p.from}`,
+  title: (p) => `Giving ${p.from}`,
   docTitle: (p) => `Tax-deductible charities from ${p.name}, by cost-effectiveness`,
   description: (n, p) =>
     `${n} charities with a checked, tax-deductible way to give ${p.from}, in the order of charityevals' cost-effectiveness estimate at its default values, with the route, any fee or cap, the source and the date checked.`,
   dek: (n, p) =>
-    `${n} charities on this site have a tax-deductible way to give ${p.from} that we have checked. They are in the order of our own cost-effectiveness estimate, at the site's default values: years of healthy life a gift of $1,000 adds, with its range.`,
+    `${n} charities you can give to tax-deductibly ${p.from}, in the order of our cost-effectiveness estimate.`,
   noteBefore: "The order is the site's estimate, not advice. With your own values the order changes: set them on the ",
   noteLink: "rankings",
   noteAfter: (p) => `, and choose ${p.menu} under "Give from" to see only these charities. A charity missing here may not be checked yet. Each route is as its source said on the date checked`,
@@ -160,12 +160,12 @@ const EN: HubWords = {
 };
 
 const DE: HubWords = {
-  title: (p) => `Steuerlich absetzbar spenden ${p.from}`,
+  title: (p) => `Spenden ${p.from}`,
   docTitle: (p) => `Steuerlich absetzbar spenden ${p.from}, nach Kosteneffektivität`,
   description: (n, p) =>
     `${n} Organisationen mit einem geprüften, steuerlich absetzbaren Weg, ${p.from} zu spenden, in der Reihenfolge der Kosteneffektivitäts-Schätzung von charityevals bei den Standardwerten, mit Weg, Gebühr oder Obergrenze, Quelle und Prüfdatum.`,
   dek: (n, p) =>
-    `${n} Organisationen auf dieser Website haben einen Weg, ${p.from} steuerlich absetzbar zu spenden, den wir geprüft haben. Sie stehen in der Reihenfolge unserer eigenen Schätzung der Kosteneffektivität bei den Standardwerten der Website: wie viele gesunde Lebensjahre eine Spende von 1.000 $ bewirkt, mit Spanne.`,
+    `${n} Organisationen, an die Sie ${p.from} steuerlich absetzbar spenden können, geordnet nach unserer Schätzung der Kosteneffektivität.`,
   noteBefore: "Die Reihenfolge ist die Schätzung der Website, keine Beratung. Mit Ihren eigenen Werten ändert sie sich: Stellen Sie diese in der ",
   noteLink: "Rangliste",
   noteAfter: (p) =>
@@ -208,12 +208,12 @@ const DE: HubWords = {
 };
 
 const NL: HubWords = {
-  title: (p) => `Fiscaal aftrekbaar doneren ${p.from}`,
+  title: (p) => `Geven ${p.from}`,
   docTitle: (p) => `Fiscaal aftrekbaar doneren ${p.from}, op kosteneffectiviteit`,
   description: (n, p) =>
     `${n} goede doelen met een gecontroleerde, fiscaal aftrekbare manier om ${p.from} te geven, in de volgorde van de schatting van kosteneffectiviteit van charityevals bij de standaardwaarden, met de route, kosten of maximum, de bron en de datum van controle.`,
   dek: (n, p) =>
-    `${n} goede doelen op deze site hebben een fiscaal aftrekbare manier om ${p.from} te geven die we hebben gecontroleerd. Ze staan in de volgorde van onze eigen schatting van de kosteneffectiviteit, bij de standaardwaarden van de site: hoeveel gezonde levensjaren een gift van $ 1.000 oplevert, met de marge.`,
+    `${n} goede doelen waaraan je ${p.from} fiscaal aftrekbaar kunt geven, in de volgorde van onze schatting van de kosteneffectiviteit.`,
   noteBefore: "De volgorde is de schatting van de site, geen advies. Met je eigen waarden verandert de volgorde: stel ze in op de ",
   noteLink: "ranglijst",
   noteAfter: (p) =>
@@ -256,12 +256,12 @@ const NL: HubWords = {
 };
 
 const FR: HubWords = {
-  title: (p) => `Donner avec un avantage fiscal ${p.from}`,
+  title: (p) => `Donner ${p.from}`,
   docTitle: (p) => `Donner avec un avantage fiscal ${p.from}, par rapport coût-efficacité`,
   description: (n, p) =>
     `${n} organisations avec un moyen vérifié de donner ${p.from} avec un avantage fiscal, dans l’ordre de l’estimation coût-efficacité de charityevals aux valeurs par défaut, avec la voie, les frais ou plafonds, la source et la date de vérification.`,
   dek: (n, p) =>
-    `${n} organisations de ce site ont un moyen de donner ${p.from} avec un avantage fiscal, que nous avons vérifié. Elles sont dans l’ordre de notre propre estimation coût-efficacité, aux valeurs par défaut du site : les années de vie en bonne santé qu’ajoute un don de 1 000 $, avec la fourchette.`,
+    `${n} organisations auxquelles vous pouvez donner ${p.from} avec un avantage fiscal, dans l’ordre de notre estimation coût-efficacité.`,
   noteBefore: "L’ordre est l’estimation du site, pas un conseil. Avec vos propres valeurs, il change : réglez-les dans le ",
   noteLink: "classement",
   noteAfter: (p) =>

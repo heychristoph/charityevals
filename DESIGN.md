@@ -202,6 +202,12 @@ A cool, near-neutral paper-and-ink palette with one interactive blue, one judgme
 
 **The Sentence Case Rule.** Labels, legends and headings are sentence case at body weight or 600. No uppercase, no small caps, no tracked-out labels.
 
+**The Title Rule.** A page title names the page in a short noun phrase, six words or fewer (a charity or place name may run longer). It is never a finding, a sentence or a question. What the page found goes in the dek. The browser title (`<title>`) may be longer for search.
+
+**The No Eyebrow Rule.** Nothing sits above a page title: no eyebrow, kicker, overline or repeated title in small type. The page header is the title, then one dek sentence, then content.
+
+**The One Sentence Dek Rule.** The dek is one sentence. Method notes, caveats and definitions go below it in body or label type, not in the dek.
+
 ## Layout
 
 A centred page column (1240px max, 24px side padding; 16px under 640px). Ranking and model pages use a two-column grid: the evidence in a flexible main column, the assumptions panel in a fixed 340px column, separated by 48px. Reading pages (assumptions, method) are a single column capped near 820px.
@@ -320,6 +326,9 @@ State changes animate over 420ms with `cubic-bezier(0.16, 1, 0.3, 1)`: interval 
 - **Don't** give a chart its own scale when it compares charities; only within-model charts fit their own domain.
 - **Don't** present a result as a lone big number or stat block without its interval.
 - **Don't** set labels in uppercase, small caps or tracked-out type.
+- **Don't** put an eyebrow or kicker above a page title, or make the title a finding or sentence.
+- **Don't** box a tool or result in a bordered, rounded card or a coloured wash; use hairlines (Blue Wash is for the overridden tag only).
+- **Don't** add badges or pills ("Estimate", "New", "Beta") to headings or results; say it in the sentence.
 - **Don't** put a hero, feature grid or card mosaic above or around the ranking.
 - **Don't** use zebra striping in tables; rows are divided by hairlines.
 - **Don't** set text lighter than Pewter (ink-3) on Paper.
