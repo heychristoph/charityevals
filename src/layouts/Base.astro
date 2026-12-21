@@ -108,6 +108,14 @@ const nav = [
       </div>
     </header>
     <script is:inline>
+      // A click on a [data-early] button before its island has loaded is kept on the button, and the island
+      // acts on it once it loads (Gift.tsx's "Compare with another charity"): on a slow phone that takes seconds.
+      document.addEventListener("click", (e) => {
+        const b = e.target instanceof Element && e.target.closest("astro-island[ssr] [data-early]");
+        if (b) b.setAttribute("data-clicked", "");
+      });
+    </script>
+    <script is:inline>
       // Where the links wrap under the wordmark (a phone), only their row stays: the header sticks with
       // the wordmark's row above the screen. --header-h is what stays, for what sticks below it and for
       // links to a heading (global.css).

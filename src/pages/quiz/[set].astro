@@ -13,24 +13,26 @@ export function getStaticPaths() {
 }
 const set = QUIZ_SETS.find((s) => s.id === Astro.params.set)!;
 const name = setName(set);
-const title = `Closest values: ${set.id === "default" ? "site defaults" : set.label}`;
+// Read by a friend who clicked a shared link (PRODUCT.md, Readers): they don't know the quiz or the site.
+const title = `Charity quiz: ${set.id === "default" ? "the site's view" : set.label}`;
 ---
 
 <Base
   title={title}
-  description={`A five-question values quiz: values closest to ${name}, and the charities that do most per dollar on them.`}
+  description={`A friend's result from a five-question quiz on what matters when giving: ${name}, and the charities that do the most good on their answers.`}
   noindex
   image={{ path: `/quiz/${set.id}.png`, alt: `Values closest to ${name}: a five-question quiz on charityevals.` }}
 >
   <div class="page quiz-page">
     <header>
       <h1>{title}</h1>
-      <p class="dek">{set.about}</p>
+      <p class="dek">Someone took our five-question quiz on what matters to them when giving, and shared what it found.</p>
     </header>
-    <QuizTop client:results lead="On these values" />
+    <QuizTop client:results lead="On their answers" />
     <p class="quiz-links">
-      <a href="/#quiz">Take the five questions yourself</a> · <a href="/">See the full rankings on these values</a>
+      Your answers may point to different charities: <a href="/#quiz">take the five questions yourself</a>, about two minutes.
     </p>
+    <p class="small muted">What their answers mean: {set.about} <a href="/">See every charity on these answers</a>.</p>
   </div>
 </Base>
 
