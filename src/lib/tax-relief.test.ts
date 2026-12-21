@@ -112,5 +112,6 @@ describe("tax relief rules", () => {
     expect(TAX_RULES.FR.compute({ amount: 500 }).relief).toBe(330);
     expect(TAX_RULES.DE.compute({ amount: 500, rate: 0.42, income: 0 }).relief).toBe(0);
     expect(TAX_RULES.DE.compute({ amount: 500, rate: 0.3, income: -10_000 }).relief).toBe(0);
+    expect(TAX_RULES.US.compute({ amount: 500, option: "itemize", income: -10_000 }).relief).toBe(0);
   });
 });

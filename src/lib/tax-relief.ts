@@ -192,8 +192,9 @@ const US: TaxRule = {
       return deduction(amount, Math.min(amount, cap), rate, flags);
     }
     let counted = amount;
-    if (income !== undefined && income >= 0) {
-      const floor = income * 0.005;
+    // A loss (AGI below zero) is an answer too: the 60% cap is then nothing.
+    if (income !== undefined && Number.isFinite(income)) {
+      const floor = Math.max(0, income) * 0.005;
       flags.push({ kind: "floor", at: round2(floor) });
       counted = capped(amount, 0.6, income, flags) - floor;
     } else flags.push({ kind: "income" });
