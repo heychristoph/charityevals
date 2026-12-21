@@ -18,7 +18,8 @@ type Words = {
   incomeNeeded: string;
   result: (gift: string, cost: string, relief: string) => string;
   noRelief: (gift: string) => string;
-  same: (gift: string) => string;
+  /** The gift costs no less, but the charity gets more (Gift Aid at basic rate). */
+  boosted: (gift: string, amount: string) => string;
   toCharity: (amount: string) => string;
   flag: (f: Flag, money: (x: number) => string) => string;
   more: string;
@@ -37,7 +38,7 @@ const EN: Words = {
   incomeNeeded: "Enter your income to see the estimate for this kind of gift.",
   result: (gift, cost, relief) => `A gift of ${gift} costs you about ${cost}, after ${relief} of tax relief.`,
   noRelief: (gift) => `A gift of ${gift} gets no tax relief here, so it costs you ${gift}.`,
-  same: (gift) => `A gift of ${gift} costs you ${gift}.`,
+  boosted: (gift, amount) => `Your ${gift} reaches the charity as about ${amount}: the tax you already paid on it is added, at no cost to you.`,
   toCharity: (amount) => `The charity receives about ${amount}.`,
   flag: (f, money) =>
     f.kind === "cap"
@@ -63,7 +64,7 @@ const DE: Words = {
   incomeNeeded: "Geben Sie Ihr Einkommen ein, um die Schätzung für diese Art von Spende zu sehen.",
   result: (gift, cost, relief) => `Eine Spende von ${gift} kostet Sie etwa ${cost}, nach ${relief} Steuerersparnis.`,
   noRelief: (gift) => `Eine Spende von ${gift} bringt hier keine Steuerersparnis, sie kostet Sie also ${gift}.`,
-  same: (gift) => `Eine Spende von ${gift} kostet Sie ${gift}.`,
+  boosted: (gift, amount) => `Ihre ${gift} kommen bei der Organisation als etwa ${amount} an: Die darauf schon gezahlte Steuer wird ohne Kosten für Sie hinzugefügt.`,
   toCharity: (amount) => `Die Organisation erhält etwa ${amount}.`,
   flag: (f, money) =>
     f.kind === "cap"
@@ -89,7 +90,7 @@ const NL: Words = {
   incomeNeeded: "Vul je drempelinkomen in om de schatting voor dit soort gift te zien.",
   result: (gift, cost, relief) => `Een gift van ${gift} kost je ongeveer ${cost}, na ${relief} belastingvoordeel.`,
   noRelief: (gift) => `Een gift van ${gift} levert hier geen belastingvoordeel op, dus hij kost je ${gift}.`,
-  same: (gift) => `Een gift van ${gift} kost je ${gift}.`,
+  boosted: (gift, amount) => `Je ${gift} komt bij het goede doel aan als ongeveer ${amount}: de belasting die je er al over betaalde wordt toegevoegd, zonder kosten voor jou.`,
   toCharity: (amount) => `Het goede doel ontvangt ongeveer ${amount}.`,
   flag: (f, money) =>
     f.kind === "cap"
@@ -115,7 +116,7 @@ const FR: Words = {
   incomeNeeded: "Indiquez votre revenu pour voir l’estimation pour ce type de don.",
   result: (gift, cost, relief) => `Un don de ${gift} vous coûte environ ${cost}, après ${relief} de réduction d’impôt.`,
   noRelief: (gift) => `Un don de ${gift} n’ouvre ici droit à aucun avantage fiscal : il vous coûte donc ${gift}.`,
-  same: (gift) => `Un don de ${gift} vous coûte ${gift}.`,
+  boosted: (gift, amount) => `Vos ${gift} arrivent à l’organisation comme environ ${amount} : l’impôt déjà payé dessus est ajouté, sans coût pour vous.`,
   toCharity: (amount) => `L’organisation reçoit environ ${amount}.`,
   flag: (f, money) =>
     f.kind === "cap"
@@ -255,8 +256,16 @@ export default function TaxCalculator({ country, lang = "en", checkedText }: { c
           <p>{w.incomeNeeded}</p>
         ) : (
           <p>
-            {res.relief > 0 ? w.result(money(amount), money(res.cost), money(res.relief)) : res.toCharity > amount ? w.same(money(amount)) : w.noRelief(money(amount))}
-            {res.toCharity > amount && <> {w.toCharity(money(res.toCharity))}</>}
+            {res.relief > 0 ? (
+              <>
+                {w.result(money(amount), money(res.cost), money(res.relief))}
+                {res.toCharity > amount && <> {w.toCharity(money(res.toCharity))}</>}
+              </>
+            ) : res.toCharity > amount ? (
+              w.boosted(money(amount), money(res.toCharity))
+            ) : (
+              w.noRelief(money(amount))
+            )}
             {res.flags
               .filter((f) => f.kind !== "income" || !rule.income?.required)
               .map((f, i) => (
