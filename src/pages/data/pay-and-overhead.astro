@@ -46,7 +46,7 @@ const pctOf = (v: number | undefined, r: { total: number }) => (v === undefined 
 
 const title = "Charity CEO pay and overhead";
 // The scale a worried donor wants: what share of spending the typical (median) and the highest CEO pay is.
-const paid = shown.map((r) => r.payShare).filter((v): v is number => v !== undefined && v > 0).sort((a, b) => a - b);
+const paid = shown.map((r) => r.payShare).filter((v): v is number => v !== undefined).sort((a, b) => a - b);
 const pct = (v: number) => `${v < 0.01 ? (v * 100).toFixed(1) : Math.round(v * 100)}%`;
 const median = paid.length ? paid[Math.floor((paid.length - 1) / 2)] : undefined;
 const top = paid.at(-1);
