@@ -29,6 +29,16 @@ describe("design rules", () => {
     expect(titles.filter(({ t }) => !OLD.has(t) && words(t) > 6)).toEqual([]);
   });
 
+  it("no statistics terms above a page's first section heading (PRODUCT.md, Reader First Rule)", () => {
+    const pages = src.filter(({ p }) => p.startsWith(join("src", "pages")) && p.endsWith(".astro"));
+    const bad = pages.filter(({ text }) => {
+      const body = text.replace(/^---[\s\S]*?\n---/, "");
+      const top = body.slice(0, body.search(/<h2|<section/) >>> 0 || body.length);
+      return /correlat|ρ|spearman|bootstrap|log scale|regression|significan|p-value|confidence interval/i.test(top.replace(/<!--[\s\S]*?-->/g, ""));
+    });
+    expect(bad.map(({ p }) => p)).toEqual([]);
+  });
+
   it("hub titles are short and deks are one sentence", () => {
     for (const w of Object.values(HUB_WORDS)) {
       const p = { from: "aus Deutschland", name: "Germany" } as never;

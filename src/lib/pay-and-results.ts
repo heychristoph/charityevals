@@ -173,17 +173,28 @@ export function strength(rho: number): string {
   return a < 0.1 ? "negligible" : a < 0.3 ? "weak" : a < 0.5 ? "moderate" : "strong";
 }
 
-/** A clause on one measure: "a higher programme share goes with higher estimates", or "CEO pay share shows
- * no clear link with cost-effectiveness" where the interval spans zero. */
-export function clause(short: string, c: Correlation | undefined): string {
-  const d = direction(c);
-  if (d === "none") return `${short} shows no clear link with cost-effectiveness`;
-  return `a higher ${short} goes with ${d === "up" ? "higher" : "lower"} estimates`;
+/** The page's answer for a donor worried about CEO pay, in plain words: what the CEO's share of spending says
+ * about the good a gift does. No statistics terms: the method section below the chart has those. */
+export function headlineOf(rows: PayRow[], s: Record<MeasureId, Correlation | undefined>): string {
+  const n = counted(rows).length;
+  const d = direction(s.payShare);
+  // "Almost nothing" only where the link is both unclear and near zero; an unclear but sizeable one is just unclear.
+  if (d === "none")
+    return s.payShare && Math.abs(s.payShare.rho) < 0.1 && s.payShare.n >= 30
+      ? `Across ${n} US charities, the share of its budget a charity pays its CEO tells you almost nothing about how much good your donation does`
+      : `Across ${n} US charities, there is no clear link between the share of its budget a charity pays its CEO and how much good your donation does`;
+  return `Across ${n} US charities, those that spend more of their budget on CEO pay tend to do ${d === "up" ? "more" : "less"} good per dollar, though with many exceptions`;
 }
 
-/** The page's headline: the two shares' findings and how many charities. */
-export function headlineOf(rows: PayRow[], s: Record<MeasureId, Correlation | undefined>): string {
-  return `Across ${counted(rows).length} US charities, ${clause("CEO pay share", s.payShare)}; ${clause("programme share", s.programmeShare)}`;
+/** The same in plain words for overhead: whether charities that spend more on programmes do more good. */
+export function overheadOf(s: Record<MeasureId, Correlation | undefined>): string {
+  const c = s.programmeShare;
+  const d = direction(c);
+  if (d === "none") return "Charities that spend more on programmes and less on overhead show no clear difference in the good they do";
+  const how = c && Math.abs(c.rho) >= 0.5 ? "clearly" : "somewhat";
+  return d === "up"
+    ? `Charities that spend more of their budget on programmes rather than overhead do ${how} more good per dollar, but with many exceptions`
+    : `Charities that spend more of their budget on programmes rather than overhead do ${how} less good per dollar, with many exceptions`;
 }
 
 /** ρ as the page writes it: two decimals, a true minus sign. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { causesWithEnough, clause, correlate, direction, headlineOf, payRows, ranks, rhoText, spearman, study } from "./pay-and-results";
+import { causesWithEnough, correlate, direction, headlineOf, overheadOf, payRows, ranks, rhoText, spearman, study } from "./pay-and-results";
 import type { Form990 } from "./form-990";
 
 const form = (total: number, programme: number, pay?: number): Form990 => ({
@@ -54,8 +54,11 @@ describe("rank correlation", () => {
     expect(direction({ n: 50, rho: 0.4, low: 0.2, high: 0.6 })).toBe("up");
     expect(direction({ n: 50, rho: -0.4, low: -0.6, high: -0.1 })).toBe("down");
     expect(direction({ n: 50, rho: 0.2, low: -0.1, high: 0.4 })).toBe("none");
-    expect(clause("CEO pay share", { n: 50, rho: 0.2, low: -0.1, high: 0.4 })).toBe("CEO pay share shows no clear link with cost-effectiveness");
-    expect(clause("programme share", { n: 50, rho: 0.4, low: 0.2, high: 0.6 })).toBe("a higher programme share goes with higher estimates");
+    const none = { n: 50, rho: 0.2, low: -0.1, high: 0.4 }, up = { n: 50, rho: 0.4, low: 0.2, high: 0.6 };
+    expect(overheadOf({ programmeShare: none } as never)).toBe("Charities that spend more on programmes and less on overhead show no clear difference in the good they do");
+    expect(headlineOf([], { payShare: none } as never)).toMatch(/no clear link/);
+    expect(headlineOf([], { payShare: { n: 95, rho: 0.03, low: -0.19, high: 0.25 } } as never)).toMatch(/almost nothing/);
+    expect(overheadOf({ programmeShare: up } as never)).toMatch(/do somewhat more good per dollar/);
     expect(rhoText(-0.321)).toBe("−0.32");
     expect(rhoText(-0.001)).toBe("0.00");
   });
@@ -81,6 +84,8 @@ describe("rows and the study", () => {
     expect(s.programmeShare!.rho).toBeCloseTo(1);
     expect(causesWithEnough(rows, 9)).toEqual(["global-health"]);
     expect(causesWithEnough(rows)).toEqual([]);
-    expect(headlineOf(rows, s)).toMatch(/^Across 10 US charities, .*; a higher programme share goes with higher estimates$/);
+    expect(headlineOf(rows, s)).toMatch(/^Across 10 US charities, /);
+    expect(overheadOf(s)).toMatch(/^Charities that spend more of their budget on programmes rather than overhead do clearly more good/);
+    for (const t of [headlineOf(rows, s), overheadOf(s)]) expect(t).not.toMatch(/correlat|ρ|interval|estimate|significan/i);
   });
 });
