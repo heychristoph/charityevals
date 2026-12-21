@@ -12,6 +12,8 @@ import { breadcrumbList } from "../../lib/seo";
 import { xFor, ZONE, clipSpan, pctStr, TICKS } from "../../components/scale";
 import { repo } from "../../lib/site";
 import type { Way } from "../../lib/giving";
+import TaxCalculator from "../../components/TaxCalculator.tsx";
+import { taxRule } from "../../lib/tax-relief";
 
 export function getStaticPaths() {
   return hubs.map((h) => ({ params: { country: h.slug }, props: { code: h.code } }));
@@ -23,6 +25,8 @@ const ranked = rows.filter((r) => r.result);
 const where = countryInSentence(code);
 const title = `Tax-deductible charities to give to from ${where}`;
 const description = `${rows.length} charities with a checked, tax-deductible way to give from ${where}, in the order of charityevals' cost-effectiveness estimate at its default values, with the route, any fee or cap, the source and the date checked.`;
+// The tax calculator, only where the country's rule has been checked against its tax authority.
+const tax = taxRule(code);
 const oldest = rows.flatMap((r) => r.ways.map((w) => w.checked)).sort()[0];
 const route = (w: Way) => (w.kind === "charity" ? "Its own registered entity" : `Through ${w.name}`);
 // The route's own note (a restriction, Gift Aid), then the intermediary's (a fee, a minimum, a cap), each a
@@ -63,6 +67,8 @@ const schema = [
         The order is the site's estimate, not advice. With your own values the order changes: set them on the <a href="/">rankings</a>, and choose {hub.name} under "Give from" to see only these charities. A charity missing here may not be checked yet. Each route is as its source said on the date checked{oldest && <> (the oldest: {longDate(oldest)})</>}; tax rules change, so check them where you pay tax before relying on a deduction.
       </p>
     </header>
+
+    {tax && <TaxCalculator client:visible country={code} checkedText={longDate(tax.checked)} />}
 
     <table class="give-table">
       <caption class="visually-hidden">{title}, by the site's estimate at its default values</caption>
