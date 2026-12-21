@@ -13,17 +13,18 @@ export function getStaticPaths() {
 }
 const set = QUIZ_SETS.find((s) => s.id === Astro.params.set)!;
 const name = setName(set);
+const title = `Closest values: ${set.id === "default" ? "site defaults" : set.label}`;
 ---
 
 <Base
-  title={`Values closest to ${name}`}
+  title={title}
   description={`A five-question values quiz: values closest to ${name}, and the charities that do most per dollar on them.`}
   noindex
   image={{ path: `/quiz/${set.id}.png`, alt: `Values closest to ${name}: a five-question quiz on charityevals.` }}
 >
   <div class="page quiz-page">
     <header>
-      <h1>Values closest to {name}</h1>
+      <h1>{title}</h1>
       <p class="dek">{set.about}</p>
     </header>
     <QuizTop client:results lead="On these values" />
