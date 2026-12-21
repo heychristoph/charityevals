@@ -225,6 +225,21 @@ export const Charity = z
      * accounts"). Its evaluators' figures then always carry the partial-coverage caveat, with no share. */
     coverage_unknown: z.string().min(1).optional(),
     summary: z.string().optional(),
+    /** The charity checked the inputs its page uses (its spending, programmes and the figures taken from
+     * its own reports) and told us so, in the month given: the page says "Inputs checked by <charity>,
+     * <month>". Only on the charity's word, in writing (/for-charities); it says nothing about the
+     * estimate itself, which stays ours. A note, if any, says what was checked. */
+    checked_by_charity: z
+      .object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), note: z.string().min(1).optional() })
+      .strict()
+      .optional(),
+    /** The charity's own response to its page, in its words, as it asked for it to be shown: a "Response
+     * from the charity" block on the page. Text as sent (only typos it agreed to fixed), the month it was
+     * sent and, if it published it, where. */
+    charity_response: z
+      .object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), text: z.string().min(1).max(2000), url: z.string().url().optional() })
+      .strict()
+      .optional(),
     /** For a charity of several programmes, the sentence its page leads with (docs/story.md): what $1,000
      * pays for, its numbers live from the programmes' models, `{<line id>: <expression>|<format>}` over
      * that programme's rows, `result` and `share` (the programme's share of the money). */

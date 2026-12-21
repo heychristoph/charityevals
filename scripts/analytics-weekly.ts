@@ -22,6 +22,7 @@ export const INTERACTIONS = [
   "tree_open",
   "tree_metric",
   "suggestion_sent",
+  "correction_sent",
   "outbound_click",
   "metric",
   "preset",
