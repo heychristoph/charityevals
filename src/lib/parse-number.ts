@@ -3,7 +3,9 @@
 // and a comma, the last is the decimal mark. With one kind used more than once, it groups. Used once, it is
 // a decimal mark unless exactly three digits follow; then the language decides ("1,000" in English, "1.000"
 // in German, Dutch and French are a thousand).
+// A leading minus is kept, so a loss typed as income reaches the rules as a loss (no relief), not as income.
 export function parseNumber(text: string, decimalComma = false): number | undefined {
+  const negative = /^\s*[-−]/.test(text);
   const t = text.trim().replace(/[\s'’_]/g, "").replace(/[^\d.,]/g, "");
   if (!/\d/.test(t)) return undefined;
   const dot = t.lastIndexOf(".");
@@ -20,7 +22,7 @@ export function parseNumber(text: string, decimalComma = false): number | undefi
   }
   const [whole, frac = ""] = decimal ? [t.slice(0, t.lastIndexOf(decimal)), t.slice(t.lastIndexOf(decimal) + 1)] : [t, ""];
   const v = Number(`${whole.replace(/[.,]/g, "") || "0"}.${frac.replace(/[.,]/g, "") || "0"}`);
-  return Number.isFinite(v) && v >= 0 ? v : undefined;
+  return Number.isFinite(v) ? (negative ? -v : v) : undefined;
 }
 
 // Countries with a calculator whose own convention is a decimal comma ("1.000,50"); the rest write "1,000.50".
