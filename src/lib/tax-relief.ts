@@ -91,8 +91,9 @@ function deduction(amount: number, counted: number, rate: number, flags: Flag[])
 
 /** Caps `amount` at `share` of `income` if the visitor gave one. */
 function capped(amount: number, share: number, income: number | undefined, flags: Flag[]): number {
-  if (income === undefined || !(income > 0)) return amount;
-  const cap = income * share;
+  // An income of 0 is an answer, not a blank: it caps the gift at nothing.
+  if (income === undefined || !Number.isFinite(income)) return amount;
+  const cap = Math.max(0, income) * share;
   if (amount > cap) {
     flags.push({ kind: "cap", at: round2(cap) });
     return cap;
@@ -191,7 +192,7 @@ const US: TaxRule = {
       return deduction(amount, Math.min(amount, cap), rate, flags);
     }
     let counted = amount;
-    if (income !== undefined && income > 0) {
+    if (income !== undefined && income >= 0) {
       const floor = income * 0.005;
       flags.push({ kind: "floor", at: round2(floor) });
       counted = capped(amount, 0.6, income, flags) - floor;
@@ -306,7 +307,7 @@ const NL: TaxRule = {
   compute({ amount, rate = 0.3756, income, option = "ordinary" }) {
     const flags: Flag[] = [];
     if (option === "periodic") return deduction(amount, Math.min(amount, 1_500_000), rate, flags);
-    if (income === undefined || !(income > 0)) return { cost: amount, relief: 0, toCharity: amount, flags: [{ kind: "income" }] };
+    if (income === undefined || !(income >= 0)) return { cost: amount, relief: 0, toCharity: amount, flags: [{ kind: "income" }] };
     const floor = Math.max(income * 0.01, 60);
     flags.push({ kind: "floor", at: round2(floor) });
     const counted = capped(amount, 0.1, income, flags) - floor;

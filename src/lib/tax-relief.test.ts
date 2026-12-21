@@ -106,4 +106,9 @@ describe("tax relief rules", () => {
     expect(TAX_RULES.SE.compute({ amount: 1800 }).relief).toBe(0);
     expect(TAX_RULES.SE.compute({ amount: 2000 }).relief).toBe(500);
   });
+  test("an income of 0 caps the gift at nothing, unlike a blank income", () => {
+    expect(TAX_RULES.FR.compute({ amount: 500, income: 0 }).relief).toBe(0);
+    expect(TAX_RULES.FR.compute({ amount: 500 }).relief).toBe(330);
+    expect(TAX_RULES.DE.compute({ amount: 500, rate: 0.42, income: 0 }).relief).toBe(0);
+  });
 });
