@@ -32,9 +32,25 @@ if (root) {
         loading = undefined;
       }));
 
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  const option = (e: SearchEntry, i: number) =>
-    `<li role="option" id="ss-${i}" aria-selected="false"><a href="/${esc(e.id)}" data-i="${i}" tabindex="-1"><span class="ss-name">${esc(e.name)}</span><span class="ss-cause">${esc(e.cause)}</span></a></li>`;
+  // Rows are built with DOM methods and textContent, never HTML strings.
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...kids: Node[]) {
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...kids);
+    return n;
+  }
+  const option = (e: SearchEntry, i: number) => {
+    const a = el("a", { href: `/${e.id}`, tabIndex: -1 }, el("span", { className: "ss-name", textContent: e.name }), el("span", { className: "ss-cause", textContent: e.cause }));
+    a.dataset.i = String(i);
+    const li = el("li", { id: `ss-${i}` }, a);
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", "false");
+    return li;
+  };
+  const note = (...kids: (Node | string)[]) => {
+    const li = el("li", { className: "ss-note" });
+    li.append(...kids);
+    return li;
+  };
 
   function show(open: boolean) {
     list.hidden = !open;
@@ -47,19 +63,20 @@ if (root) {
     input.removeAttribute("aria-activedescendant");
     if (!q) return show(false);
     if (!index) {
-      list.innerHTML = `<li class="ss-note">Loading…</li>`;
+      list.replaceChildren(note("Loading…"));
       return show(true);
     }
     hits = search(index, q);
     if (hits.length) {
-      list.innerHTML = hits.map(option).join("");
+      list.replaceChildren(...hits.map(option));
     } else {
       const near = nearest(index, q);
       hits = near;
-      list.innerHTML =
-        `<li class="ss-note">No charity matches “${esc(q)}”.${near.length ? " Did you mean:" : ""}</li>` +
-        near.map(option).join("") +
-        `<li class="ss-note"><a href="/suggest" tabindex="-1">Suggest a charity for us to add</a></li>`;
+      list.replaceChildren(
+        note(`No charity matches “${q}”.${near.length ? " Did you mean:" : ""}`),
+        ...near.map(option),
+        note(el("a", { href: "/suggest", tabIndex: -1, textContent: "Suggest a charity for us to add" })),
+      );
       // Counted once per query, never the words typed (worker/events.ts takes no free text).
       if (noneSent !== q) {
         noneSent = q;
