@@ -46,6 +46,15 @@ if (root) {
     li.setAttribute("aria-selected", "false");
     return li;
   };
+  // The last row when nothing matches: an option too, so arrows and Enter reach it.
+  const suggestRow = (i: number) => {
+    const a = el("a", { href: "/suggest", tabIndex: -1, textContent: "Suggest a charity for us to add" });
+    a.dataset.i = String(i);
+    const li = el("li", { id: "ss-suggest", className: "ss-note ss-suggest" }, a);
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", "false");
+    return li;
+  };
   const note = (...kids: (Node | string)[]) => {
     const li = el("li", { className: "ss-note" });
     li.append(...kids);
@@ -61,7 +70,10 @@ if (root) {
     const q = input.value.trim();
     active = -1;
     input.removeAttribute("aria-activedescendant");
-    if (!q) return show(false);
+    if (!q) {
+      hits = [];
+      return show(false);
+    }
     if (!index) {
       list.replaceChildren(note("Loading…"));
       return show(true);
@@ -75,7 +87,7 @@ if (root) {
       list.replaceChildren(
         note(`No charity matches “${q}”.${near.length ? " Did you mean:" : ""}`),
         ...near.map(option),
-        note(el("a", { href: "/suggest", tabIndex: -1, textContent: "Suggest a charity for us to add" })),
+        suggestRow(near.length),
       );
       // Counted once per query, never the words typed (worker/events.ts takes no free text).
       if (noneSent !== q) {
@@ -97,7 +109,11 @@ if (root) {
 
   function pick(i: number) {
     const e = hits[i];
-    if (!e) return;
+    if (!e) {
+      const a = list.querySelector<HTMLAnchorElement>(`a[data-i="${i}"]`);
+      if (a) location.href = a.href;
+      return;
+    }
     track("search_pick", { key: e.id, value: i + 1 });
     location.href = `/${e.id}`;
   }
@@ -126,7 +142,10 @@ if (root) {
   });
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    pick(active >= 0 ? active : 0);
+    // Enter with nothing chosen opens the top charity, if there is one; an empty box does nothing.
+    if (!input.value.trim()) return;
+    if (active >= 0) pick(active);
+    else if (hits.length) pick(0);
   });
   list.addEventListener("mousedown", (ev) => ev.preventDefault()); // keep focus in the box while clicking
   list.addEventListener("click", (ev) => {
