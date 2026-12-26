@@ -26,7 +26,8 @@ if (root) {
       .then((r) => r.json())
       .then((d: SearchEntry[]) => {
         index = d;
-        if (input.value) render();
+        // Only if the visitor is still in the box: leaving it while the index loaded closes the list.
+        if (input.value && document.activeElement === input) render();
       })
       .catch(() => {
         loading = undefined;
