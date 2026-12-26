@@ -1,0 +1,126 @@
+/* The header search box (Base.astro, src/scripts/site-search.ts). Global, not scoped: the script writes
+   the result rows into the list. */
+.site-search {
+  margin-left: auto;
+  align-self: center;
+  position: relative;
+}
+.site-search form {
+  position: relative;
+}
+.site-search input {
+  width: 210px;
+  font: 15px/1.3 var(--sans);
+  color: var(--ink);
+  padding: 5px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.site-search input::placeholder {
+  color: var(--ink-3);
+}
+.site-search input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+  border-color: var(--blue);
+}
+.search-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.site-search [role="listbox"] {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: max(100%, 340px);
+  max-height: min(70vh, 440px);
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--s1) 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  z-index: 30;
+}
+.site-search [role="option"] a,
+.site-search .ss-note {
+  display: block;
+  padding: 6px var(--s3);
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.site-search .ss-note {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.site-search .ss-note a {
+  color: var(--blue);
+}
+.site-search .ss-suggest[aria-selected="true"] a {
+  background: var(--paper-2);
+}
+.site-search [role="option"][aria-selected="true"] a,
+.site-search [role="option"] a:hover {
+  background: var(--paper-2);
+}
+.ss-name {
+  display: block;
+}
+.ss-cause {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+@media (max-width: 760px) {
+  /* Left of the Beta ribbon in the corner; the open box spans the header's width below it. */
+  .site-header .bar {
+    position: relative;
+  }
+  .site-search {
+    position: static;
+    margin: 0 0 0 auto;
+  }
+  .search-toggle {
+    display: block;
+  }
+  .site-search form {
+    display: none;
+  }
+  .site-search.open form {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--s2));
+    left: var(--s4);
+    right: var(--s4);
+  }
+  .site-search.open input {
+    width: 100%;
+    font-size: 16px; /* 16px stops phones zooming in on focus */
+    padding: 8px 12px;
+  }
+  .site-search [role="listbox"] {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  /* Here the header's padding no longer keeps clear of the ribbon. */
+  .site-search {
+    margin-right: 72px;
+  }
+}
+.site-search .ss-suggest {
+  padding: 0;
+}
+.site-search .ss-suggest a {
+  color: var(--blue);
+  font-size: 14px;
+}
