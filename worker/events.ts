@@ -38,6 +38,9 @@ export const EVENTS = [
   "amount_change",
   "compare_pick",
   "tax_calc",
+  "search_open",
+  "search_pick",
+  "search_none",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

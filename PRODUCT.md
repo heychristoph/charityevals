@@ -55,6 +55,7 @@ Each page is written for the person who lands on it, not for the person who buil
 | Giving by country, tax calculator | A donor in that country | Can I give tax-deductibly from here, and what does it cost me? |
 | Quiz | A curious visitor, often from a share | Which charities fit what I care about? |
 | For charities, card | A charity's staff | What do you say about us, and how do we fix it? |
+| Header search | Anyone who knows a charity's name | Is my charity here, and where is its page? |
 | Agent, For AIs | A developer or an AI tool | How do I query this? |
 
 **The Reader First Rule.** The first screen (title, dek and the paragraph after) answers the reader's question in their words. Statistics terms (correlation, ρ, interval, bootstrap, log scale, significance, regression) never appear there; they go in a method section further down, each explained in a plain sentence.
