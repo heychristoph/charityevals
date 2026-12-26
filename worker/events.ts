@@ -41,6 +41,7 @@ export const EVENTS = [
   "search_open",
   "search_pick",
   "search_none",
+  "search_suggest",
 ] as const;
 export type EventName = (typeof EVENTS)[number];
 

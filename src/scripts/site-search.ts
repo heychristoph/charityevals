@@ -47,9 +47,9 @@ if (root) {
     li.setAttribute("aria-selected", "false");
     return li;
   };
-  // The last row when nothing matches: an option too, so arrows and Enter reach it.
-  const suggestRow = (i: number) => {
-    const a = el("a", { href: "/suggest", tabIndex: -1, textContent: "Suggest a charity for us to add" });
+  // The last row, always: a way to ask for a charity that is not here. An option, so arrows and Enter reach it.
+  const suggestRow = (i: number, text: string) => {
+    const a = el("a", { href: "/suggest", tabIndex: -1, textContent: text });
     a.dataset.i = String(i);
     const li = el("li", { id: "ss-suggest", className: "ss-note ss-suggest" }, a);
     li.setAttribute("role", "option");
@@ -81,14 +81,14 @@ if (root) {
     }
     hits = search(index, q);
     if (hits.length) {
-      list.replaceChildren(...hits.map(option));
+      list.replaceChildren(...hits.map(option), suggestRow(hits.length, "Not listed? Suggest a charity"));
     } else {
       const near = nearest(index, q);
       hits = near;
       list.replaceChildren(
         note(`No charity matches “${q}”.${near.length ? " Did you mean:" : ""}`),
         ...near.map(option),
-        suggestRow(near.length),
+        suggestRow(near.length, "Suggest a charity for us to add"),
       );
       // Counted once per query, never the words typed (worker/events.ts takes no free text).
       if (noneSent !== q) {
@@ -112,7 +112,10 @@ if (root) {
     const e = hits[i];
     if (!e) {
       const a = list.querySelector<HTMLAnchorElement>(`a[data-i="${i}"]`);
-      if (a) location.href = a.href;
+      if (a) {
+        track("search_suggest");
+        location.href = a.href;
+      }
       return;
     }
     track("search_pick", { key: e.id, value: i + 1 });
@@ -135,7 +138,7 @@ if (root) {
       move(active + 1);
     } else if (ev.key === "ArrowUp") {
       ev.preventDefault();
-      move(active - 1);
+      move(active < 0 ? -1 : active - 1); // from the box, Up goes to the last row
     } else if (ev.key === "Escape") {
       if (!list.hidden) show(false);
       else if (root.classList.contains("open")) close();
