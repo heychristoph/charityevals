@@ -88,6 +88,7 @@ fields at the end, never reorder.
 | `search_open` | | | (the header search box focused, once a page) |
 | `search_pick` | charity id picked | | its place in the list (1 is the top) |
 | `search_none` | | | the length of a query that found no charity; never the words |
+| `search_suggest` | | | (the "Suggest a charity" row at the bottom of the search list) |
 | `compare_pick` | charity id the visitor picked to compare with | | |
 | `outbound_click` | host name | `source`, `spreadsheet`, `model-file`, `history`, `charity`, `resource-<type>`, `giving-source` (a route's source in a charity's tax table or on a hub), `tax-source` (a tax authority's page under a hub's tax calculator) or `link` | |
 
