@@ -44,7 +44,37 @@ export type Sensitivity = {
 };
 
 /** `edits`: the reader's own numbers (inputs by row id, facts by "@key"), held where they put them. */
+// The build asks for the same analysis of a model several times (its page, its figures, the MCP answers, the
+// preflight check), each about as costly as computing the model 2 × its inputs times. Answers are kept per
+// library, keyed by the model, the view and the assumption values; edits are never cached. The cache is
+// bounded, so a page where the visitor keeps moving sliders doesn't grow it without end.
+const CACHE_MAX = 4000;
+const caches = new WeakMap<Library, Map<string, Sensitivity>>();
+const avKeys = new WeakMap<Record<string, number>, string>();
+const avKey = (av: Record<string, number>) => {
+  let k = avKeys.get(av);
+  if (k === undefined) {
+    k = JSON.stringify(Object.keys(av).sort().map((id) => [id, av[id]]));
+    avKeys.set(av, k);
+  }
+  return k;
+};
+
 export function sensitivity(lib: Library, m: ResolvedModel, av: Record<string, number>, view: View = "charityevals", edits: Record<string, number> = {}): Sensitivity {
+  if (Object.keys(edits).length) return analyse(lib, m, av, view, edits);
+  let cache = caches.get(lib);
+  if (!cache) caches.set(lib, (cache = new Map()));
+  const key = `${m.id}\u0000${view}\u0000${avKey(av)}`;
+  let s = cache.get(key);
+  if (!s) {
+    s = analyse(lib, m, av, view, edits);
+    if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value!);
+    cache.set(key, s);
+  }
+  return s;
+}
+
+function analyse(lib: Library, m: ResolvedModel, av: Record<string, number>, view: View, edits: Record<string, number>): Sensitivity {
   const line = (a: Record<string, number>, inputs: Record<string, number> = {}) => headline(lib, m, a, { ...edits, ...inputs }, view);
   const central = line(av);
   const swings: Swing[] = [];
